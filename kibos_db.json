@@ -1,0 +1,4980 @@
+{
+  "왕관 여우": {
+    "dexNo": "No.003",
+    "el": "wood",
+    "stage": "성숙기 · 왕관 여우",
+    "stats": {
+      "hp": 12500,
+      "atk": 1151,
+      "def": 336,
+      "mast": 372,
+      "cr": 49.8,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "왕관의 숨결",
+      "cd": 24,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          72.9,
+          145.8
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wood": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "cr",
+          "mode": "scale",
+          "by": "cr",
+          "step": 10,
+          "base": 0.9,
+          "sl": [
+            0.6,
+            1.2
+          ],
+          "cap": [
+            4.5,
+            9.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "나무 기운의 빛줄기를 불러내 자신 주변을 공격해, 적에게 공격력의 48.6%만큼 나무 속성 피해를 3번 줘요. 아군 모두의 치명타율이 0.9% 올라요. 이 키보의 치명타율 10%마다 1.2%씩 더 올라 9%까지 오르고, 16초 동안 이어져요. 아군 모두에게 나무 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "화려한 모피",
+        "trigger": "onQ",
+        "condText": "키보 Q 시전 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 6.5,
+            "dur": 15
+          },
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "ocr",
+            "mode": "flat",
+            "val": 6.5,
+            "dur": 15
+          }
+        ],
+        "desc": "제어 효과에 걸리지 않아요. 키보 스킬을 쓴 뒤 15초 동안 아군 모두가 주는 치명타 피해와 초월 치명타율이 6.5% 올라요."
+      }
+    ]
+  },
+  "화염 뿔소": {
+    "dexNo": "No.006",
+    "el": "fire",
+    "stage": "성숙기 · 화염 뿔소",
+    "stats": {
+      "hp": 10081,
+      "atk": 1275,
+      "def": 160,
+      "mast": 420,
+      "cr": 60.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "화염 뿔소 돌격",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          1182.9,
+          2365.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "partner",
+          "stat": "atkPct",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 0.9,
+          "sl": [
+            0.15,
+            0.3
+          ],
+          "cap": [
+            4.5,
+            9.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "힘을 모아 앞으로 주먹을 휘둘러 적에게 공격력의 2365.8%만큼 불 속성 피해를 줘요. 자신과 파트너의 공격력이 0.9% 올라요. 이 키보의 공격력 100마다 0.3%씩 더 올라 9%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "원소의 뿔",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 모든 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "비버 마스터": {
+    "dexNo": "No.009",
+    "el": "water",
+    "stage": "성숙기 · 비버 마스터",
+    "stats": {
+      "hp": 17067,
+      "atk": 825,
+      "def": 410,
+      "mast": 372,
+      "cr": 35.5,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "비버사부 스매시",
+      "cd": 24,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          1757.1,
+          3514.2
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "breakEff",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "16초 동안 자신의 아머 파괴 효율을 25% 올려요. 앞쪽 적을 잇달아 공격해 공격력의 최대 3514.2%만큼 물 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "물 제어 특성",
+        "trigger": "onMarkGain",
+        "condText": "물 각인 공급 시(×5)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 1.0,
+            "dur": 16,
+            "maxS": 5
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 3.0,
+            "dur": 16,
+            "maxS": 5
+          }
+        ],
+        "desc": "물 각인이 공급되면 16초 동안 자신의 공격력이 1%, 아머 파괴 효율이 3% 올라요. 5중첩까지 쌓여요.",
+        "markEl": "water"
+      }
+    ]
+  },
+  "뚜루": {
+    "dexNo": "No.010",
+    "el": "earth",
+    "stage": null,
+    "stats": {
+      "hp": 10946,
+      "atk": 810,
+      "def": 292,
+      "mast": 336,
+      "cr": 42.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "뚜루 털밭",
+      "cd": 24,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          1221.6,
+          2443.2
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "날개를 펴고 앞으로 빠르게 들이받아 맞은 적에게 공격력의 2443.2%만큼 땅 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "야성의 물어뜯기",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신이 준 피해의 7%만큼 HP를 회복해요."
+      }
+    ]
+  },
+  "탕츄": {
+    "dexNo": "No.011A",
+    "el": "fire",
+    "stage": null,
+    "stats": {
+      "hp": 8533,
+      "atk": 1136,
+      "def": 186,
+      "mast": 358,
+      "cr": 55.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "친구 부르기",
+      "cd": 24,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "귀염둥이",
+        "trigger": "onEnter",
+        "condText": "전투 출전 16s",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          }
+        ],
+        "desc": "전투에 나올 때 16초 동안 자신의 공격력과 아머 파괴 효율이 14% 올라요."
+      }
+    ]
+  },
+  "배추닭": {
+    "dexNo": "No.013A",
+    "el": "wood",
+    "stage": "성숙기 · 배추닭",
+    "stats": {
+      "hp": 11723,
+      "atk": 879,
+      "def": 330,
+      "mast": 377,
+      "cr": 44.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "푸다닭",
+      "cd": 18,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          364.6,
+          729.3
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wood": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "공중에서 떨어지며 부딪쳐 적에게 공격력의 최대 729.3%만큼 나무 속성 피해를 줘요. 아군 모두에게 나무 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "큰잎 식물",
+        "trigger": "onQ",
+        "condText": "키보 Q(자신 공×1)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 20.0,
+            "dur": 6,
+            "maxS": 1
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 최대 HP의 14%만큼 자신의 HP를 회복하고, 6초 동안 자신의 공격력이 20% 올라요."
+      }
+    ]
+  },
+  "맵닭": {
+    "dexNo": "No.015",
+    "el": "fire",
+    "stage": "성숙기 · 맵닭",
+    "stats": {
+      "hp": 11092,
+      "atk": 1069,
+      "def": 356,
+      "mast": 334,
+      "cr": 47.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "완전연소!",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          986.5,
+          1973.1
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "vuln",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "fire"
+        }
+      ],
+      "desc": "앞으로 뛰어올라 적을 쫓아가요. 몸 안의 불꽃이 모여 한순간에 터지며 적에게 1973.1%의 불 속성 피해를 주고, 적이 받는 불 속성 피해가 1.5% 올라요. 이 키보의 초월 강도 100마다 0.9%씩 더 올라 15%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "에너지 문양",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "각인이 공급되면 자신의 에너지를 1 회복해요."
+      }
+    ]
+  },
+  "마늘새": {
+    "dexNo": "No.017",
+    "el": "wood",
+    "stage": "성숙기 · 마늘새",
+    "stats": {
+      "hp": 10715,
+      "atk": 803,
+      "def": 277,
+      "mast": 377,
+      "cr": 40.9,
+      "cd": 150,
+      "poise": 528
+    },
+    "q": {
+      "name": "진한 맛",
+      "cd": 18,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "식물 독소",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "블루미": {
+    "dexNo": "No.018",
+    "el": "light",
+    "stage": null,
+    "stats": {
+      "hp": 15633,
+      "atk": 470,
+      "def": 410,
+      "mast": 260,
+      "cr": 29,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "긴급 치료",
+      "cd": 24,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "5초 동안 아군 모두의 HP를 1초마다 1회 회복해요. 한 번에 이 키보 공격력의 32.6%만큼이에요."
+    },
+    "passives": [
+      {
+        "name": "따스한 솜털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "아군 모두가 받는 회복 효과가 14% 올라요."
+      }
+    ]
+  },
+  "어질버섯": {
+    "dexNo": "No.019",
+    "el": "dark",
+    "stage": null,
+    "stats": {
+      "hp": 11965,
+      "atk": 585,
+      "def": 364,
+      "mast": 222,
+      "cr": 30.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "어질어질",
+      "cd": 18,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          740.0,
+          1479.9
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "vuln",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.25,
+            0.5
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "dark"
+        }
+      ],
+      "desc": "주변에 가스를 내뿜어 적에게 공격력의 493.3%만큼 어둠 속성 피해를 3번 줘요. 적의 이동 속도가 5초 동안 10% 내려요. 적이 받는 어둠 속성 피해가 1.5% 올라요. 이 키보의 공격력 100마다 0.5%씩 더 올라 15%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "암흑의 기류",
+        "trigger": "onQ",
+        "condText": "키보 Q 시전(어둠)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "partner",
+            "stat": "elemDmg",
+            "el": "dark",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 15,
+            "maxS": 1
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 15초 동안 자신과 파트너가 주는 어둠 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "파이어킹": {
+    "dexNo": "No.022",
+    "el": "fire",
+    "stage": "성숙기 · 파이어킹",
+    "stats": {
+      "hp": 14239,
+      "atk": 706,
+      "def": 480,
+      "mast": 298,
+      "cr": 33,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "작열의 고리",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          2783.2,
+          5566.5
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "fire"
+        }
+      ],
+      "desc": "주변에 불 고리를 만들어 가까운 적에게 공격력의 1855.5%만큼 불 속성 피해를 3회 줘요. 16초 동안 아군 모두의 불 속성 피해가 1.5% 올라요. 이 키보의 초월 강도 100마다 0.9%씩 더 오르고, 최대 15%까지 올라요."
+    },
+    "passives": [
+      {
+        "name": "에너지체",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신과 파트너의 에너지 회복 속도가 12% 올라요."
+      }
+    ]
+  },
+  "윈드킹": {
+    "dexNo": "No.025",
+    "el": "wind",
+    "stage": "성숙기 · 윈드킹",
+    "stats": {
+      "hp": 15651,
+      "atk": 460,
+      "def": 681,
+      "mast": 298,
+      "cr": 30,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "광란의 열풍",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          1628.9,
+          3257.8
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wind": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "적 둘레에 거센 바람 지대를 불러내 가까운 적을 끌어당기고 공격력의 최대 3257.8%만큼 바람 속성 피해를 줘요. 아군 모두에게 바람 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "에너지체",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신과 파트너의 에너지 회복 속도가 12% 올라요."
+      }
+    ]
+  },
+  "우드킹": {
+    "dexNo": "No.028",
+    "el": "wood",
+    "stage": "성숙기 · 우드킹",
+    "stats": {
+      "hp": 15886,
+      "atk": 565,
+      "def": 422,
+      "mast": 336,
+      "cr": 39.1,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "무성한 가지 덩굴",
+      "cd": 24,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          946.2,
+          1892.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": {
+          "wood": 1
+        }
+      },
+      "effects": [],
+      "desc": "나뭇가지를 불러내 앞으로 공격해 적에게 공격력의 630.8%만큼 나무 속성 피해를 3번 줘요. 나무 각인을 1개 소모하면 적에게 3초 동안 「속박」을 걸어요. 「속박」에 걸린 적은 움직이지 못해요."
+    },
+    "passives": [
+      {
+        "name": "에너지체",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신과 파트너의 에너지 회복 속도가 12% 올라요."
+      }
+    ]
+  },
+  "아이스킹": {
+    "dexNo": "No.031",
+    "el": "ice",
+    "stage": "성숙기 · 아이스킹",
+    "stats": {
+      "hp": 12945,
+      "atk": 565,
+      "def": 528,
+      "mast": 336,
+      "cr": 39.1,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "아이스킹 존",
+      "cd": 24,
+      "dmg": {
+        "el": "ice",
+        "scaleBy": "atk",
+        "mult": [
+          1550.5,
+          3100.9
+        ]
+      },
+      "marks": {
+        "gain": {
+          "ice": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "el": "ice",
+          "stat": "vuln",
+          "mode": "flat",
+          "val": [
+            4.5,
+            4.5
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "서리 영역을 펼쳐 주변 적에게 공격력의 3100.9%만큼 얼음 속성 피해를 줘요. 맞은 적은 16초 동안 받는 얼음 속성 피해가 4.5% 늘어요. 아군 모두에게 얼음 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "에너지체",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신과 파트너의 에너지 회복 속도가 12% 올라요."
+      }
+    ]
+  },
+  "워터킹": {
+    "dexNo": "No.034",
+    "el": "water",
+    "stage": "성숙기 · 워터킹",
+    "stats": {
+      "hp": 16826,
+      "atk": 513,
+      "def": 468,
+      "mast": 298,
+      "cr": 30,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "파도의 물결",
+      "cd": 24,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "water": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "물결을 1번 일으켜 아군 모두의 HP를 이 키보 최대 HP의 6.8%만큼 회복해요. 함께 10초 동안 2초마다 자신의 최대 HP의 1.4%만큼 HP를 회복해요. 물 속성 아군은 16초 동안 받는 회복 효과가 4% 올라요. 아군 모두에게 물 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "자가 정화",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "20초마다 자신과 파트너의 약화 효과를 1개씩 없애요."
+      }
+    ]
+  },
+  "찌릿킹": {
+    "dexNo": "No.037",
+    "el": "thunder",
+    "stage": "성숙기 · 찌릿킹",
+    "stats": {
+      "hp": 10946,
+      "atk": 810,
+      "def": 292,
+      "mast": 336,
+      "cr": 42.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "전율의 번개고리",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "에너지체",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신과 파트너의 에너지 회복 속도가 12% 올라요."
+      }
+    ]
+  },
+  "하로": {
+    "dexNo": "No.038",
+    "el": "wind",
+    "stage": null,
+    "stats": {
+      "hp": 11333,
+      "atk": 844,
+      "def": 311,
+      "mast": 358,
+      "cr": 43.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "하로 돌진",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          1628.9,
+          3257.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "앞으로 빠르게 달려 들이받아 적에게 공격력의 최대 3257.8%만큼 바람 속성 피해를 줘요. 바람 각인 1개를 소모해 초월 피해를 1회 줄 수 있어요."
+    },
+    "passives": [
+      {
+        "name": "야성의 물어뜯기",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신이 준 피해의 7%만큼 HP를 회복해요."
+      }
+    ]
+  },
+  "리프 카멜": {
+    "dexNo": "No.039",
+    "el": "wood",
+    "stage": null,
+    "stats": {
+      "hp": 15597,
+      "atk": 435,
+      "def": 785,
+      "mast": 316,
+      "cr": 30.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "치유의 수호",
+      "cd": 24,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "주변의 적을 10초 동안 도발해요. 그 10초 동안 피해를 받을 때마다 자신의 최대 HP의 6.5%만큼 HP를 회복해요. 회복은 0.5초에 1회까지 일어나요."
+    },
+    "passives": [
+      {
+        "name": "두꺼운 털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신이 받는 불 · 번개 속성 피해가 6% 올라요. 그 밖의 속성 피해는 20% 덜 받아요."
+      }
+    ]
+  },
+  "윈드 플로렌": {
+    "dexNo": "No.042",
+    "el": "wind",
+    "stage": "성숙기 · 윈드 플로렌",
+    "stats": {
+      "hp": 18643,
+      "atk": 480,
+      "def": 585,
+      "mast": 316,
+      "cr": 30.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "솜털 날리기",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "el": "wind",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 0.5,
+          "sl": [
+            0.1,
+            0.3
+          ],
+          "cap": [
+            2.5,
+            5.0
+          ],
+          "dur": 10,
+          "stacks": 3
+        }
+      ],
+      "desc": "8초 동안 솜털이 날리는 바람 지대를 만들어요. 2초마다 그 안의 아군이 주는 바람 속성 피해가 0.5% 올라요. 이 키보의 초월 강도 100마다 0.3%씩 더 오르고, 최대 5%까지 올라요. 이 효과는 3중첩까지 쌓이고 4초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "꽃정령",
+        "trigger": "always",
+        "condText": "파트너 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "partner",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 13.0,
+            "dur": 999
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": -10,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 치명타 피해가 10% 내려요. 자신과 파트너의 초월 강도는 13% 올라요."
+      }
+    ]
+  },
+  "플로렌": {
+    "dexNo": "No.045",
+    "el": "wood",
+    "stage": "성숙기 · 플로렌",
+    "stats": {
+      "hp": 13526,
+      "atk": 790,
+      "def": 424,
+      "mast": 316,
+      "cr": 33.6,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "플로렌 에코",
+      "cd": 24,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "10초 동안 이어지는 나무 기운의 영역을 만들어요. 2초마다 범위 안의 아군이 이 키보 최대 HP의 2.3%만큼 HP를 회복해요. 범위 안의 아군은 이 키보 최대 HP의 26.1%만큼 보호막도 얻고, 보호막은 10초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "광합성 잎",
+        "trigger": "timeRamp",
+        "condText": "전투 경과 비례(초당+0.6%)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 0.6,
+            "max": 24
+          }
+        ],
+        "desc": "자신의 공격력과 방어력이 1초마다 0.6%씩, 최대 24%까지 올라요. 전투에서 물러나면 오른 값이 사라져요."
+      }
+    ]
+  },
+  "볼트 플로렌": {
+    "dexNo": "No.048",
+    "el": "thunder",
+    "stage": "성숙기 · 볼트 플로렌",
+    "stats": {
+      "hp": 14744,
+      "atk": 735,
+      "def": 511,
+      "mast": 316,
+      "cr": 33.6,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "천둥의 선율",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "thunder": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "thunder"
+        }
+      ],
+      "desc": "번개 소리를 연주해 자신을 뺀 아군이 주는 번개 속성 피해를 1.5% 올려요. 이 키보의 기본 초월 강도 100마다 0.9%씩 더 올라 15%까지 오르고, 16초 동안 이어져요. 아군 모두에게 번개 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "꽃정령",
+        "trigger": "always",
+        "condText": "파트너 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "partner",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 13.0,
+            "dur": 999
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": -10,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 치명타 피해가 10% 내려요. 자신과 파트너의 초월 강도는 13% 올라요."
+      }
+    ]
+  },
+  "화염매": {
+    "dexNo": "No.051",
+    "el": "fire",
+    "stage": "성숙기 · 화염매",
+    "stats": {
+      "hp": 8195,
+      "atk": 1183,
+      "def": 143,
+      "mast": 377,
+      "cr": 57.4,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "맹염 회오리",
+      "cd": 24,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          1628.9,
+          3257.8
+        ]
+      },
+      "marks": {
+        "gain": {
+          "fire": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "불 회오리를 일으키고 회오리와 함께 앞으로 나아가며 공격해, 적에게 공격력의 최대 3257.8%만큼 불 속성 피해를 줘요. 아군 모두에게 불 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "매의 눈",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 5.5,
+            "dur": 999
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 13,
+            "dur": 999
+          }
+        ],
+        "desc": "자신의 치명타율이 5.5%, 아머 파괴 효율이 13% 올라요."
+      }
+    ]
+  },
+  "스톰 호크": {
+    "dexNo": "No.054A",
+    "el": "wind",
+    "stage": "성숙기 · 스톰 호크",
+    "stats": {
+      "hp": 9768,
+      "atk": 1229,
+      "def": 151,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "질풍의 날갯짓",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          1464.2,
+          2928.5
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wind": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "힘을 모으며 16초 동안 아머 파괴 효율이 12.5% 올라요. 아군 모두에게 바람 각인을 1개 공급해요. 그 뒤 앞으로 빠르게 돌진해 자신의 공격력의 2928.5%만큼 바람 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "매의 눈",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 5.5,
+            "dur": 999
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 13,
+            "dur": 999
+          }
+        ],
+        "desc": "자신의 치명타율이 5.5%, 아머 파괴 효율이 13% 올라요."
+      }
+    ]
+  },
+  "게일 울프": {
+    "dexNo": "No.056",
+    "el": "wind",
+    "stage": "성숙기 · 게일 울프",
+    "stats": {
+      "hp": 8195,
+      "atk": 1183,
+      "def": 143,
+      "mast": 377,
+      "cr": 57.4,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "돌풍의 칼날",
+      "cd": 18,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          58.1,
+          116.3
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "꼬리를 휘둘러 나선 모양 바람 칼날 3개를 같은 적에게 날려요. 칼날 하나가 0.5초마다 공격력의 116.3%만큼 바람 속성 피해를 주고, 3초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "사냥꾼의 후각",
+        "trigger": "condHit",
+        "condText": "적 약화 보유 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 14,
+            "cond": "debuff"
+          }
+        ],
+        "desc": "약화 효과가 걸린 적에게 주는 피해가 14% 늘어요."
+      }
+    ]
+  },
+  "가두": {
+    "dexNo": "No.058",
+    "el": "earth",
+    "stage": "성숙기 · 가두",
+    "stats": {
+      "hp": 19281,
+      "atk": 499,
+      "def": 594,
+      "mast": 334,
+      "cr": 31,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "수호의 영역",
+      "cd": 24,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "earth": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "defPct",
+          "mode": "scale",
+          "by": "def",
+          "step": 100,
+          "base": 3.6,
+          "sl": [
+            2.05,
+            4.1
+          ],
+          "cap": [
+            18.0,
+            36.0
+          ],
+          "dur": 15
+        }
+      ],
+      "desc": "자신의 둘레에 15초 동안 이어지는 영역을 만들어요. 영역 안의 아군은 방어력이 3.6% 올라요. 이 키보의 방어력 100마다 4.1%씩 더 오르고, 최대 36%까지 올라요. 아군 모두에게 땅 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "두꺼운 털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신이 받는 불 · 번개 속성 피해가 6% 올라요. 그 밖의 속성 피해는 20% 덜 받아요."
+      }
+    ]
+  },
+  "실바디": {
+    "dexNo": "No.061A",
+    "el": "wood",
+    "stage": "성숙기 · 실바디",
+    "stats": {
+      "hp": 19920,
+      "atk": 519,
+      "def": 633,
+      "mast": 354,
+      "cr": 34.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "숲의 속박",
+      "cd": 18,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          35.6,
+          71.2
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wood": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party_el",
+          "stat": "atkPct",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 0.9,
+          "sl": [
+            0.15,
+            0.3
+          ],
+          "cap": [
+            4.5,
+            9.0
+          ],
+          "dur": 8,
+          "targetEl": "wood"
+        }
+      ],
+      "desc": "풀숲을 불러내 덩굴로 적에게 공격력의 35.6%만큼 나무 속성 피해를 2번 주고, 5초 동안 「속박」을 걸어요. 「속박」에 걸린 적은 움직이지 못해요. 나무 속성 아군의 공격력이 0.9% 올라요. 이 키보의 공격력 100마다 0.3%씩 더 올라 9%까지 오르고, 8초 동안 이어져요. 아군 모두에게 나무 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "숲의 축복",
+        "trigger": "onMarkGain",
+        "condText": "나무 각인 공급 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party_el",
+            "targetEl": "wood",
+            "stat": "ocr",
+            "mode": "flat",
+            "val": 7.0,
+            "dur": 20
+          }
+        ],
+        "desc": "나무 각인이 공급되면 20초 동안 나무 속성 아군의 초월 치명타율이 7% 올라요.",
+        "markEl": "wood"
+      }
+    ]
+  },
+  "악소로드": {
+    "dexNo": "No.062",
+    "el": "light",
+    "stage": null,
+    "stats": {
+      "hp": 15250,
+      "atk": 765,
+      "def": 514,
+      "mast": 334,
+      "cr": 34.3,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "지진의 메아리",
+      "cd": 24,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          157.2,
+          314.4
+        ]
+      },
+      "marks": {
+        "gain": {
+          "light": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "atkPct",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 0.9,
+          "sl": [
+            0.1,
+            0.2
+          ],
+          "cap": [
+            4.5,
+            9.0
+          ],
+          "dur": 8
+        }
+      ],
+      "desc": "땅을 밟아 주변 적에게 공격력의 최대 314.4%만큼 빛 속성 피해를 줘요. 아군 모두의 공격력이 0.9% 올라요. 이 키보의 최대 HP 1000마다 0.2%씩 더 올라 9%까지 오르고, 8초 동안 이어져요. 아군 모두에게 빛 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "광굴절 표피",
+        "trigger": "always",
+        "condText": "빛 초월 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "olEl",
+            "el": "light",
+            "mode": "flat",
+            "val": 22.0,
+            "dur": 999
+          }
+        ],
+        "desc": "아군 모두가 주는 빛 속성 초월 피해가 22% 올라요."
+      }
+    ]
+  },
+  "수정반디": {
+    "dexNo": "No.065",
+    "el": "light",
+    "stage": "성숙기 · 수정반디",
+    "stats": {
+      "hp": 15250,
+      "atk": 821,
+      "def": 448,
+      "mast": 334,
+      "cr": 34.3,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "수정반디의 춤",
+      "cd": 24,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "light": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "아군 모두에게 10초 동안 이 키보 최대 HP의 5%만큼 보호막을 줘요. 이어서 4초 동안 날아다니며 1초마다 아군 모두가 이 키보 최대 HP의 0.6%만큼 HP를 회복하고, 끝날 때 이 키보 최대 HP의 1%만큼 더 회복해요. 아군 모두에게 빛 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "치유의 미광",
+        "trigger": "utility",
+        "condText": "회복/상태이상 보조",
+        "effects": [],
+        "desc": "키보 스킬을 쓴 뒤 아군 모두가 자신 공격력의 27%만큼 HP를 회복해요."
+      }
+    ]
+  },
+  "그림자숭이": {
+    "dexNo": "No.068",
+    "el": "thunder",
+    "stage": "성숙기 · 그림자숭이",
+    "stats": {
+      "hp": 12111,
+      "atk": 914,
+      "def": 348,
+      "mast": 399,
+      "cr": 45.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "그림자숭이 연타",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          1628.5,
+          3257.1
+        ]
+      },
+      "marks": {
+        "gain": {
+          "thunder": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "cd",
+          "mode": "flat",
+          "val": [
+            4.5,
+            4.5
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "적을 잇달아 공격해 공격력의 최대 3257.1%만큼 번개 속성 피해를 줘요. 16초 동안 자신의 치명타 피해가 4.5% 올라요. 아군 모두에게 번개 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "강철 꼬리",
+        "trigger": "onCrit",
+        "condText": "치명타 시 「열상」 부여",
+        "effects": [
+          {
+            "kind": "status",
+            "target": "enemy",
+            "status": "lacerate",
+            "dur": 30
+          }
+        ],
+        "desc": "치명타 피해를 주면 적에게 「열상」을 걸어요. 열상은 30초 동안 1초마다 공격력의 2%만큼 무 속성 피해를 주고, 3중첩까지 쌓여요."
+      }
+    ]
+  },
+  "스모그개굴": {
+    "dexNo": "No.070",
+    "el": "dark",
+    "stage": "성숙기 · 스모그개굴",
+    "stats": {
+      "hp": 16132,
+      "atk": 499,
+      "def": 752,
+      "mast": 334,
+      "cr": 31,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "스모그개굴 핥기",
+      "cd": 18,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          986.5,
+          1973.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "vuln",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.25,
+            0.5
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "dark"
+        }
+      ],
+      "desc": "혀를 잇달아 내뻗어 적에게 공격력의 최대 1973%만큼 어둠 속성 피해를 줘요. 맞은 적은 16초 동안 받는 어둠 속성 피해가 1.5% 늘어요. 이 키보의 공격력 100마다 0.5%씩 더 늘고, 최대 15%까지 늘어요."
+    },
+    "passives": [
+      {
+        "name": "강산성 체액",
+        "trigger": "onQ",
+        "condText": "30% 확률 「저주」 부여",
+        "effects": [
+          {
+            "kind": "status",
+            "target": "enemy",
+            "status": "curse",
+            "dur": 10
+          }
+        ],
+        "desc": "피해를 줄 때 30% 확률로 적에게 「저주」를 걸어요. 저주는 10초 동안 2초마다 자신 공격력의 4%만큼 무 속성 피해를 주고, 10초 뒤에 자신 공격력의 12%만큼 피해를 1회 더 줘요. 저주는 한 적에게 1개까지 걸려요."
+      }
+    ]
+  },
+  "사운드킹개굴": {
+    "dexNo": "No.073",
+    "el": "wind",
+    "stage": "성숙기 · 사운드킹개굴",
+    "stats": {
+      "hp": 15430,
+      "atk": 795,
+      "def": 532,
+      "mast": 354,
+      "cr": 34.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "폭풍의 음역",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wind": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "5초 동안 곡을 연주해요. 1초마다 아군 모두가 이 키보 최대 HP의 0.5%만큼 HP를 회복하고, 바람 속성 아군은 에너지를 1.6% 회복해요. 연주가 끝날 때 아군 모두가 이 키보 최대 HP의 1%만큼 더 회복해요. 아군 모두에게 바람 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "연주가",
+        "trigger": "onQ",
+        "condText": "키보 Q 시전(×2)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 2.0,
+            "dur": 24,
+            "maxS": 2
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 24초 동안 전투에 나와 있는 아군 모두의 공격력이 2% 오르고, 최대 2중첩까지 쌓여요."
+      }
+    ]
+  },
+  "둥실딩": {
+    "dexNo": "No.075",
+    "el": "thunder",
+    "stage": "성숙기 · 둥실딩",
+    "stats": {
+      "hp": 16132,
+      "atk": 499,
+      "def": 752,
+      "mast": 334,
+      "cr": 31,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "둥실 씨앗",
+      "cd": 30,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          387.6,
+          775.2
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "vuln",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.25,
+            0.5
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "thunder"
+        }
+      ],
+      "desc": "씨앗을 쏴 적의 몸에 붙여요. 씨앗은 4초마다 적에게 공격력의 775.2%만큼 번개 속성 피해를 1번 주고, 최대 5번까지 줘요. 적이 받는 번개 속성 피해가 1.5% 올라요. 이 키보의 공격력 100마다 0.5%씩 더 올라 15%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "충전 변환 코어",
+        "trigger": "onQ",
+        "condText": "키보 Q(번개 아군)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party_el",
+            "targetEl": "thunder",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 22.0,
+            "dur": 16,
+            "maxS": 1
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 16초 동안 번개 속성 아군이 주는 치명타 피해가 22% 올라요."
+      }
+    ]
+  },
+  "몽실딩": {
+    "dexNo": "No.077",
+    "el": "none",
+    "stage": "성숙기 · 몽실딩",
+    "stats": {
+      "hp": 19920,
+      "atk": 579,
+      "def": 613,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "바람 몽실의 수호",
+      "cd": 24,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "회복을 3번 써요. 한 번마다 주변 아군이 이 키보 최대 HP의 4.7%만큼 HP를 회복해요. 주변 아군의 이동 속도가 16초 동안 10% 올라요."
+    },
+    "passives": [
+      {
+        "name": "따스한 솜털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "아군 모두가 받는 회복 효과가 14% 올라요."
+      }
+    ]
+  },
+  "왕뿔양": {
+    "dexNo": "No.080",
+    "el": "fire",
+    "stage": "성숙기 · 왕뿔양",
+    "stats": {
+      "hp": 9768,
+      "atk": 1229,
+      "def": 207,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "폭염 짓밟기",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          1080.5,
+          2161.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "mastPct",
+          "mode": "flat",
+          "val": [
+            4.5,
+            4.5
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "적을 밟고 폭발을 일으켜 공격력의 최대 2161%만큼 불 속성 피해를 줘요. 불 각인 1개를 소모해 초월 피해를 1회 줄 수 있어요. 16초 동안 자신의 초월 강도가 4.5% 올라요."
+    },
+    "passives": [
+      {
+        "name": "원소의 뿔",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 모든 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "프로스트 울프": {
+    "dexNo": "No.083B",
+    "el": "ice",
+    "stage": "성숙기 · 프로스트 울프",
+    "stats": {
+      "hp": 9117,
+      "atk": 1229,
+      "def": 207,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "서리칼날 휩쓸기",
+      "cd": 18,
+      "dmg": {
+        "el": "ice",
+        "scaleBy": "atk",
+        "mult": [
+          1152.3,
+          2304.6
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "앞쪽 범위를 휩쓸어 적에게 공격력의 최대 2304.6%만큼 얼음 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "기습의 송곳니",
+        "trigger": "combatStart",
+        "condText": "전투 시작 16s 한정",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 40,
+            "dur": 16
+          }
+        ],
+        "desc": "전투를 시작하면 16초 동안 방어 관통이 40% 올라요."
+      }
+    ]
+  },
+  "헤프티후프": {
+    "dexNo": "No.085",
+    "el": "earth",
+    "stage": "성숙기 · 헤프티후프",
+    "stats": {
+      "hp": 14975,
+      "atk": 638,
+      "def": 570,
+      "mast": 399,
+      "cr": 41.8,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "연속 지진 충격",
+      "cd": 18,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          976.2,
+          1952.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "enemyPoiseTaken",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16,
+          "el": "earth"
+        }
+      ],
+      "desc": "땅을 밟아 적을 쫓아가는 지진파 1개를 보내 적에게 공격력의 최대 1952.4%만큼 땅 속성 피해를 줘요. 맞히면 16초 동안 적이 받는 땅 속성 아머 파괴 효율이 25% 올라요."
+    },
+    "passives": [
+      {
+        "name": "철제 발굽",
+        "trigger": "onCrit",
+        "condText": "치명타 시 아머파괴+30%",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 30,
+            "dur": 5
+          }
+        ],
+        "desc": "치명타 피해를 주면 5초 동안 자신의 아머 파괴 효율이 30% 올라요."
+      }
+    ]
+  },
+  "에어볼": {
+    "dexNo": "No.086",
+    "el": "wind",
+    "stage": null,
+    "stats": {
+      "hp": 18966,
+      "atk": 499,
+      "def": 610,
+      "mast": 334,
+      "cr": 31,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "에어볼 고속 운송",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "mastPct",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "아군 모두가 이 키보 최대 HP의 8.4%만큼 HP를 회복해요. 아군 모두의 초월 강도가 1.5% 올라요. 이 키보의 초월 강도 100마다 0.9%씩 더 올라 15%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "풍압",
+        "trigger": "onQ",
+        "condText": "키보 Q 시전(바람)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "partner",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "flat",
+            "val": 9.0,
+            "dur": 8,
+            "maxS": 1
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 8초 동안 자신과 파트너가 주는 바람 속성 피해가 9% 올라요."
+      }
+    ]
+  },
+  "플레임 랩터": {
+    "dexNo": "No.087",
+    "el": "fire",
+    "stage": null,
+    "stats": {
+      "hp": 7380,
+      "atk": 1044,
+      "def": 120,
+      "mast": 315,
+      "cr": 52.8,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "화염깃 화살",
+      "cd": 24,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          232.7,
+          465.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "불 깃 7개를 흩어 쏴요. 깃마다 적에게 공격력의 465.4%만큼 불 속성 피해를 줘요. 가운데 깃이 적을 맞히면 불 각인 1개를 소모해 초월 피해를 1회 줄 수 있어요."
+    },
+    "passives": [
+      {
+        "name": "기습의 송곳니",
+        "trigger": "combatStart",
+        "condText": "전투 시작 16s 한정",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 40,
+            "dur": 16
+          }
+        ],
+        "desc": "전투를 시작하면 16초 동안 방어 관통이 40% 올라요."
+      }
+    ]
+  },
+  "편지새": {
+    "dexNo": "No.089",
+    "el": "wind",
+    "stage": "성숙기 · 편지새",
+    "stats": {
+      "hp": 18620,
+      "atk": 579,
+      "def": 557,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "의료 지원",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "파트너 가까이에 최대 10초 동안 남는 구급상자를 떨어뜨려요. 파트너가 닿으면 저절로 써서 5초 동안 1초마다 HP를 회복해요. 회복하는 양은 이 키보 최대 HP의 2.9%만큼이에요."
+    },
+    "passives": [
+      {
+        "name": "따스한 솜털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "아군 모두가 받는 회복 효과가 14% 올라요."
+      }
+    ]
+  },
+  "가을 파수꾼": {
+    "dexNo": "No.091",
+    "el": "earth",
+    "stage": "성숙기 · 가을 파수꾼",
+    "stats": {
+      "hp": 9768,
+      "atk": 1229,
+      "def": 151,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "낫춤의 폭풍",
+      "cd": 24,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          1791.8,
+          3583.7
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "el": "earth",
+          "stat": "vuln",
+          "mode": "flat",
+          "val": [
+            4.5,
+            4.5
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "적에게 계속 돌며 공격해 공격력의 최대 1954.8%만큼 땅 속성 피해를 줘요. 이어서 공중으로 뛰어올라 낫을 내리쳐 적에게 공격력의 최대 1628.9%만큼 땅 속성 피해를 줘요. 맞히면 16초 동안 적이 받는 땅 속성 피해가 4.5% 올라요."
+    },
+    "passives": [
+      {
+        "name": "심안",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 22.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 치명타 피해가 22% 올라요."
+      }
+    ]
+  },
+  "어둠 파수꾼": {
+    "dexNo": "No.093",
+    "el": "dark",
+    "stage": "성숙기 · 어둠 파수꾼",
+    "stats": {
+      "hp": 8467,
+      "atk": 1229,
+      "def": 151,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "어둠의 수확",
+      "cd": 24,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          780.0,
+          1560.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": {
+          "dark": 1
+        }
+      },
+      "effects": [],
+      "desc": "적에게 잇달아 돌며 돌진해 공격력의 최대 1027.5%만큼 어둠 속성 피해를 줘요. 이어서 뛰어올라 내리베기를 3번 잇달아 해요. 앞의 2번은 한 번마다 공격력의 최대 532.5%만큼, 마지막 1번은 공격력의 최대 614%만큼 어둠 속성 피해를 주고, 적이 잃은 HP의 32%만큼 어둠 속성 피해를 한 번 더 줘요(공격력의 488.6%까지). 어둠 각인을 1개 소모하면 초월 피해를 1번 줘요."
+    },
+    "passives": [
+      {
+        "name": "날카로운 기세",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 12.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신의 방어 관통이 12% 올라요."
+      }
+    ]
+  },
+  "미미믹": {
+    "dexNo": "No.094",
+    "el": "dark",
+    "stage": null,
+    "stats": {
+      "hp": 11408,
+      "atk": 1069,
+      "def": 363,
+      "mast": 334,
+      "cr": 47.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "자욱한 안개",
+      "cd": 24,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          224.4,
+          448.9
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "status",
+          "target": "enemy",
+          "status": "poison",
+          "dur": 30
+        },
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "vuln",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.25,
+            0.5
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 8,
+          "el": "dark"
+        }
+      ],
+      "desc": "앞으로 5초 동안 이어지는 안개를 내뿜어요. 0.5초마다 안개 속의 적에게 공격력의 152.5%만큼 어둠 속성 피해를 주고, 적이 받는 어둠 속성 피해가 1.5% 올라요. 이 키보의 공격력 100마다 0.5%씩 더 올라 15%까지 올라요. 함께 적에게 「중독」을 걸어요. 안개 속에 3초 넘게 계속 머문 적은 공격력의 296%만큼 어둠 속성 피해를 1번 더 받아요. 「중독」은 30초 동안 1초마다 건 쪽 공격력의 0.4%만큼 방어를 무시하는 무 속성 피해를 주고, 9중첩까지 쌓여요."
+    },
+    "passives": [
+      {
+        "name": "역방향 전환",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신에게 약화 효과가 걸리면 15초 동안 공격력이 10% 올라요."
+      }
+    ]
+  },
+  "롤리온": {
+    "dexNo": "No.097",
+    "el": "thunder",
+    "stage": "성숙기 · 롤리온",
+    "stats": {
+      "hp": 12762,
+      "atk": 914,
+      "def": 404,
+      "mast": 399,
+      "cr": 45.2,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "과부하 방전",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          1506.8,
+          3013.6
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": {
+          "thunder": 1
+        }
+      },
+      "effects": [],
+      "desc": "적에게 달려들어 번개의 힘을 터뜨려 공격력의 최대 1303.4%만큼 번개 속성 피해를 줘요. 이어서 떠도는 번개 구슬 5개를 내보내요. 구슬은 10초 동안 남아, 구슬 하나가 같은 적에게 모두 공격력의 최대 1710.2%만큼 번개 속성 피해를 줘요. 번개 각인을 1개 소모하면 초월 피해를 1번 줘요."
+    },
+    "passives": [
+      {
+        "name": "따뜻한 솜털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신의 기본 스킬이 주는 피해가 80% 올라요."
+      }
+    ]
+  },
+  "반갑수": {
+    "dexNo": "No.099",
+    "el": "earth",
+    "stage": "성숙기 · 반갑수",
+    "stats": {
+      "hp": 17122,
+      "atk": 519,
+      "def": 640,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 528
+    },
+    "q": {
+      "name": "갑옷 돌격",
+      "cd": 24,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          773.4,
+          1546.7
+        ]
+      },
+      "marks": {
+        "gain": {
+          "earth": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "breakEff",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "짧게 울부짖어 16초 동안 자신의 아머 파괴 효율을 25% 올려요. 그 뒤 적에게 부딪쳐 공격력의 464%만큼 땅 속성 피해를 줘요. 이 공격이 맞으면 아군 모두에게 땅 각인을 1개 공급하고, 한 번 더 부딪쳐 앞쪽 적에게 공격력의 1082.7%만큼 땅 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "반암 갑옷",
+        "trigger": "always",
+        "condText": "땅 아군 상시(방→공)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party_el",
+            "targetEl": "earth",
+            "stat": "atkFlat",
+            "mode": "transfer",
+            "by": "def",
+            "ratio": 0.3,
+            "dur": 999
+          }
+        ],
+        "desc": "땅 속성 아군의 공격력이 이 키보 방어력의 30%만큼 올라요."
+      }
+    ]
+  },
+  "용암구르미": {
+    "dexNo": "No.102",
+    "el": "fire",
+    "stage": "성숙기 · 용암구르미",
+    "stats": {
+      "hp": 17318,
+      "atk": 519,
+      "def": 773,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "불꽃 운석",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          487.9,
+          975.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "defPct",
+          "mode": "scale",
+          "by": "def",
+          "step": 100,
+          "base": 3.6,
+          "sl": [
+            2.05,
+            4.1
+          ],
+          "cap": [
+            18.0,
+            36.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "몸을 공처럼 말아 적에게 부딪쳐 공격력의 278.8%만큼 불 속성 피해를 3회 줘요. 16초 동안 아군 모두의 방어력이 3.6% 올라요. 이 키보의 방어력 100마다 4.1%씩 더 오르고, 최대 36%까지 올라요. 한 구역에 불을 붙여 10초 동안 1초마다 적에게 공격력의 139.4%만큼 불 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "점화 외피",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "마운틴 리자드": {
+    "dexNo": "No.105",
+    "el": "earth",
+    "stage": "성숙기 · 마운틴 리자드",
+    "stats": {
+      "hp": 16014,
+      "atk": 519,
+      "def": 739,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "마운틴 배시",
+      "cd": 18,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          261.4,
+          522.7
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "defPct",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 3.6,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            18.0,
+            36.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "단단한 머리 껍질로 앞으로 세게 들이받아 앞의 적에게 공격력의 522.7%만큼 땅 속성 피해를 네 번 줘요. 범위 안의 적을 8초 동안 도발해요. 16초 동안 아군 모두의 방어력이 3.6% 올라요. 이 키보의 최대 HP 1000마다 0.9%씩 더 오르고, 최대 36%까지 올라요."
+    },
+    "passives": [
+      {
+        "name": "적층 각질",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "HP가 80%보다 많을 때 받는 피해가 60% 내려요."
+      }
+    ]
+  },
+  "블레이즈칠라": {
+    "dexNo": "No.108",
+    "el": "fire",
+    "stage": "성숙기 · 블레이즈칠라",
+    "stats": {
+      "hp": 17318,
+      "atk": 519,
+      "def": 767,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "블레이즈 스트라이크",
+      "cd": 24,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          156.6,
+          313.2
+        ]
+      },
+      "marks": {
+        "gain": {
+          "fire": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party_el",
+          "stat": "mastPct",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 1.5,
+          "sl": [
+            0.2,
+            0.4
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "targetEl": "fire"
+        }
+      ],
+      "desc": "앞으로 불꽃 결정 조각 12개를 던져요. 조각 하나가 공격력의 313.2%만큼 불 속성 피해를 줘요. 불 속성 아군의 초월 강도가 1.5% 올라요. 이 키보의 최대 HP 1000마다 0.4%씩 더 올라 15%까지 오르고, 16초 동안 이어져요. 아군 모두에게 불 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "에너지 결정",
+        "trigger": "periodic",
+        "condText": "기본스킬 5s주기(×10)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 1.3,
+            "maxS": 10,
+            "interval": 5
+          }
+        ],
+        "desc": "기본 스킬을 쓸 때마다 30초 동안 아군 모두의 초월 강도가 1.3% 올라요. 10중첩까지 쌓여요."
+      }
+    ]
+  },
+  "사파이널": {
+    "dexNo": "No.111",
+    "el": "ice",
+    "stage": "성숙기 · 사파이널",
+    "stats": {
+      "hp": 15104,
+      "atk": 795,
+      "def": 570,
+      "mast": 354,
+      "cr": 34.9,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "사파이널 회전",
+      "cd": 24,
+      "dmg": {
+        "el": "ice",
+        "scaleBy": "atk",
+        "mult": [
+          679.4,
+          1358.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "앞으로 돌며 공격하고 얼음 가시를 던져, 맞힌 적에게 공격력의 최대 849.2%만큼 얼음 속성 피해를 줘요. 가장 먼 곳에 닿으면 터져 공격력의 242.7%만큼 얼음 속성 피해를 줘요. 얼음 가시는 땅에 5초 동안 남아, 닿은 적에게 공격력의 266.9%만큼 얼음 속성 피해를 주고 「푸른 결정」을 걸어요. 「푸른 결정」: 걸린 적의 공격력이 1.5% 내려가요. 건 키보의 기본 공격력 100마다 0.5%씩 더 내려가고, 최대 15%까지예요. 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "에너지 결정",
+        "trigger": "periodic",
+        "condText": "기본스킬 5s주기(×10)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 1.3,
+            "maxS": 10,
+            "interval": 5
+          }
+        ],
+        "desc": "기본 스킬을 쓸 때마다 30초 동안 아군 모두의 초월 강도가 1.3% 올라요. 10중첩까지 쌓여요."
+      }
+    ]
+  },
+  "스타 만타": {
+    "dexNo": "No.114",
+    "el": "water",
+    "stage": "성숙기 · 스타 만타",
+    "stats": {
+      "hp": 12111,
+      "atk": 914,
+      "def": 348,
+      "mast": 399,
+      "cr": 45.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "솟구치는 급류",
+      "cd": 24,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          1493.2,
+          2986.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "앞쪽 부채꼴 범위로 물기둥 8줄기를 잇달아 쏴요. 물기둥마다 공격력의 271.5%만큼 물 속성 피해를 줘요. 이어서 정면으로 큰 물기둥 3줄기를 쏴 적에게 공격력의 최대 2714.9%만큼 물 속성 피해를 줘요. 물 각인 1개를 소모해 초월 피해를 1회 줄 수 있어요."
+    },
+    "passives": [
+      {
+        "name": "물주머니",
+        "trigger": "always",
+        "condText": "자신 물 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "elemDmg",
+            "el": "water",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 물 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "루나냥": {
+    "dexNo": "No.116A",
+    "el": "light",
+    "stage": "성숙기 · 루나냥",
+    "stats": {
+      "hp": 8467,
+      "atk": 1229,
+      "def": 151,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "찬란한 별빛",
+      "cd": 18,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          529.4,
+          1058.7
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "모아 둔 별빛의 힘을 모두 풀어 별빛 탄환 6발을 적에게 쏴요. 탄환마다 공격력의 81.4%만큼 빛 속성 피해를 줘요. 마지막에 눈부신 빛 탄환 1발을 쏴 적에게 공격력의 977.3%만큼 빛 속성 피해를 줘요. 빛 각인 1개를 소모해 초월 피해를 1회 줄 수 있어요."
+    },
+    "passives": [
+      {
+        "name": "별빛",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "나이트 부엉": {
+    "dexNo": "No.118",
+    "el": "dark",
+    "stage": "성숙기 · 나이트 부엉",
+    "stats": {
+      "hp": 12241,
+      "atk": 1110,
+      "def": 250,
+      "mast": 354,
+      "cr": 48.6,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "그림자 짓누르기",
+      "cd": 24,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          1578.3,
+          3156.7
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy_el",
+          "stat": "vuln",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "el": "dark"
+        }
+      ],
+      "desc": "적에게 뛰어올라 3번 내리찍어요. 앞의 2번은 공격력의 최대 1515.2%만큼 어둠 속성 피해를, 마지막 1번은 공격력의 1641.5%만큼 어둠 속성 피해를 줘요. 적이 받는 어둠 속성 피해가 1.5% 올라요. 자신의 초월 강도 100마다 0.9%씩 더 올라 15%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "찢어발기는 발톱",
+        "trigger": "extraHit",
+        "condText": "적중 시 20% 추가타",
+        "effects": [],
+        "desc": "적을 맞히면 20% 확률로 공격력의 46%만큼 무 속성 피해를 한 번 더 줘요.",
+        "chance": 0.2,
+        "mult": 46
+      }
+    ]
+  },
+  "스마일뱃": {
+    "dexNo": "No.121",
+    "el": "dark",
+    "stage": "성숙기 · 스마일뱃",
+    "stats": {
+      "hp": 16993,
+      "atk": 519,
+      "def": 767,
+      "mast": 354,
+      "cr": 31.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "넘실대는 음파",
+      "cd": 18,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          147.3,
+          294.6
+        ]
+      },
+      "marks": {
+        "gain": {
+          "dark": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party_el",
+          "stat": "atkPct",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 0.9,
+          "sl": [
+            0.15,
+            0.3
+          ],
+          "cap": [
+            4.5,
+            9.0
+          ],
+          "dur": 16,
+          "targetEl": "dark"
+        }
+      ],
+      "desc": "음파를 내보내 앞쪽 적에게 공격력의 최대 294.6%만큼 어둠 속성 피해를 줘요. 어둠 속성 아군의 공격력이 0.9% 올라요. 이 키보의 공격력 100마다 0.3%씩 더 올라 9%까지 오르고, 16초 동안 이어져요. 아군 모두에게 어둠 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "강산성 체액",
+        "trigger": "onQ",
+        "condText": "30% 확률 「저주」 부여",
+        "effects": [
+          {
+            "kind": "status",
+            "target": "enemy",
+            "status": "curse",
+            "dur": 10
+          }
+        ],
+        "desc": "피해를 줄 때 30% 확률로 적에게 「저주」를 걸어요. 저주는 10초 동안 2초마다 자신 공격력의 4%만큼 무 속성 피해를 주고, 10초 뒤에 자신 공격력의 12%만큼 피해를 1회 더 줘요. 저주는 한 적에게 1개까지 걸려요."
+      }
+    ]
+  },
+  "흑백무안": {
+    "dexNo": "No.123",
+    "el": "dark",
+    "stage": "성숙기 · 흑백무안",
+    "stats": {
+      "hp": 15430,
+      "atk": 795,
+      "def": 577,
+      "mast": 354,
+      "cr": 34.9,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "영혼 흡수 영역",
+      "cd": 24,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          88.5,
+          177.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "dark": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "cd",
+          "mode": "scale",
+          "by": "cr",
+          "step": 10,
+          "base": 1.5,
+          "sl": [
+            0.95,
+            1.9
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "구역을 펼쳐 범위 안의 적에게 공격력의 최대 177%만큼 어둠 속성 피해를 줘요. 아군 모두가 주는 치명타 피해가 1.5% 올라요. 이 키보의 치명타율 10%마다 1.9%씩 더 올라 15%까지 오르고, 16초 동안 이어져요. 아군 모두에게 어둠 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "유령불",
+        "trigger": "always",
+        "condText": "상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 9.5,
+            "dur": 999
+          }
+        ],
+        "desc": "아군 모두의 치명타율이 9.5% 올라요."
+      }
+    ]
+  },
+  "염표": {
+    "dexNo": "No.126",
+    "el": "fire",
+    "stage": "성숙기 · 염표",
+    "stats": {
+      "hp": 8738,
+      "atk": 1275,
+      "def": 160,
+      "mast": 420,
+      "cr": 60.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "폭발 발톱",
+      "cd": 24,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          1628.7,
+          3257.3
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "앞으로 발톱을 세차게 휘둘러 적에게 공격력의 3257.3%만큼 불 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "인화성 체질",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "구름이": {
+    "dexNo": "No.127A",
+    "el": "water",
+    "stage": null,
+    "stats": {
+      "hp": 20560,
+      "atk": 600,
+      "def": 587,
+      "mast": 372,
+      "cr": 31.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "근원의 구름",
+      "cd": 24,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": {
+          "water": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "회복 구역을 불러내요. 10초 동안 2초마다 주변 아군이 이 키보 최대 HP의 0.9%만큼 HP를 회복해요. 아군 모두에게 물 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "따스한 솜털",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "아군 모두가 받는 회복 효과가 14% 올라요."
+      }
+    ]
+  },
+  "램울프": {
+    "dexNo": "No.130",
+    "el": "earth",
+    "stage": "성숙기 · 램울프",
+    "stats": {
+      "hp": 8467,
+      "atk": 1229,
+      "def": 151,
+      "mast": 399,
+      "cr": 58.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "십자 습격",
+      "cd": 24,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          1630.0,
+          3259.9
+        ]
+      },
+      "marks": {
+        "gain": {
+          "earth": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "status",
+          "target": "enemy",
+          "status": "lacerate",
+          "dur": 30
+        }
+      ],
+      "desc": "모래 먼지를 일으켜 앞쪽 적을 공격해 공격력의 최대 651.6%만큼 땅 속성 피해를 줘요. 이어서 기습해 적을 잇달아 공격해 공격력의 최대 2606.3%만큼 땅 속성 피해를 주고 「열상」을 걸어요. 아군 모두에게 땅 각인을 1개 공급해요. 「열상」은 30초 동안 1초마다 건 쪽 공격력의 2%만큼 무 속성 피해를 주고, 3중첩까지 쌓여요."
+    },
+    "passives": [
+      {
+        "name": "찢어발기는 발톱",
+        "trigger": "extraHit",
+        "condText": "적중 시 20% 추가타",
+        "effects": [],
+        "desc": "적을 맞히면 20% 확률로 공격력의 46%만큼 무 속성 피해를 한 번 더 줘요.",
+        "chance": 0.2,
+        "mult": 46
+      }
+    ]
+  },
+  "플레임 가드": {
+    "dexNo": "No.132",
+    "el": "fire",
+    "stage": "성숙기 · 플레임 가드",
+    "stats": {
+      "hp": 19887,
+      "atk": 488,
+      "def": 740,
+      "mast": 372,
+      "cr": 31.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "폭암 실드",
+      "cd": 24,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          486.2,
+          972.5
+        ]
+      },
+      "marks": {
+        "gain": {
+          "fire": 1
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "땅을 내리쳐 가까운 적에게 공격력의 최대 583.5%만큼 불 속성 피해를 주고, 피해를 막아 주는 보호막 1개를 펼쳐요. 적이 보호막에 닿으면 보호막이 반격으로 터져, 터진 범위 안의 적에게 이 키보 공격력의 389%만큼 불 속성 피해를 줘요. 아군 모두에게 불 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "암석 갑주",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신의 방어력이 28% 올라요."
+      }
+    ]
+  },
+  "아쿠아 가드": {
+    "dexNo": "No.134",
+    "el": "water",
+    "stage": "성숙기 · 아쿠아 가드",
+    "stats": {
+      "hp": 20560,
+      "atk": 539,
+      "def": 666,
+      "mast": 372,
+      "cr": 31.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "물결 분출",
+      "cd": 18,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          188.4,
+          376.8
+        ]
+      },
+      "marks": {
+        "gain": {
+          "water": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party_el",
+          "stat": "defPct",
+          "mode": "scale",
+          "by": "def",
+          "step": 100,
+          "base": 3.6,
+          "sl": [
+            2.05,
+            4.1
+          ],
+          "cap": [
+            18.0,
+            36.0
+          ],
+          "dur": 16,
+          "targetEl": "water"
+        }
+      ],
+      "desc": "앞으로 들이받아 맞은 적에게 공격력의 최대 376.8%만큼 물 속성 피해를 주고, 맞은 적을 10초 동안 도발해요. 16초 동안 물 속성 아군의 방어력이 3.6% 올라요. 이 키보의 방어력 100마다 4.1%씩 더 오르고, 최대 36%까지 올라요. 아군 모두에게 물 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "암석 갑주",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신의 방어력이 28% 올라요."
+      }
+    ]
+  },
+  "골든 아루비": {
+    "dexNo": "No.136",
+    "el": "light",
+    "stage": "성숙기 · 골든 아루비",
+    "stats": {
+      "hp": 11424,
+      "atk": 866,
+      "def": 306,
+      "mast": 420,
+      "cr": 42.6,
+      "cd": 150,
+      "poise": 528
+    },
+    "q": {
+      "name": "지혜로운 주먹",
+      "cd": 18,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "지혜로운 눈빛",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "블루 시그니": {
+    "dexNo": "No.138",
+    "el": "water",
+    "stage": "성숙기 · 블루 시그니",
+    "stats": {
+      "hp": 17067,
+      "atk": 825,
+      "def": 468,
+      "mast": 372,
+      "cr": 35.5,
+      "cd": 150,
+      "poise": 528
+    },
+    "q": {
+      "name": "깃털 선회격",
+      "cd": 24,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          1757.0,
+          3514.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "breakEff",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "춤을 추며 16초 동안 자신의 아머 파괴 효율을 25% 올려요. 앞으로 잇달아 공격해 적에게 공격력의 최대 3514%만큼 물 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "물보라",
+        "trigger": "onQ",
+        "condText": "키보 Q(물×10)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "water",
+            "mode": "flat",
+            "val": 2.9,
+            "dur": 24,
+            "maxS": 10
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 아군 모두가 주는 물 속성 피해가 2.9%씩, 최대 29%까지 올라요."
+      }
+    ]
+  },
+  "톨톨대왕": {
+    "dexNo": "No.141",
+    "el": "none",
+    "stage": "성숙기 · 톨톨대왕",
+    "stats": {
+      "hp": 19887,
+      "atk": 600,
+      "def": 623,
+      "mast": 372,
+      "cr": 31.9,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "파종의 계절",
+      "cd": 30,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "덜 익은 밀알 5개를 쏴요. 덜 익은 밀알을 주운 아군은 에너지를 2% 회복하고, 이 키보 최대 HP의 1.4%만큼 HP를 회복해요. 5초 뒤에 밀알이 익어요. 익은 밀알을 주운 아군은 에너지를 4% 회복하고, 이 키보 최대 HP의 1.9%만큼 HP를 회복해요."
+    },
+    "passives": [
+      {
+        "name": "활력의 곡물",
+        "trigger": "onQ",
+        "condText": "키보 Q(5s)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "partner",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 4.0,
+            "dur": 5
+          }
+        ],
+        "desc": "키보 스킬을 쓰면 자신과 파트너가 최대 HP의 15%만큼 HP를 회복하고, 5초 동안 치명타율이 4% 올라요."
+      }
+    ]
+  },
+  "칼날호치": {
+    "dexNo": "No.144",
+    "el": "ice",
+    "stage": "성숙기 · 칼날호치",
+    "stats": {
+      "hp": 8738,
+      "atk": 1275,
+      "def": 160,
+      "mast": 420,
+      "cr": 60.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "빙아 휩쓸기",
+      "cd": 18,
+      "dmg": {
+        "el": "ice",
+        "scaleBy": "atk",
+        "mult": [
+          1133.4,
+          2266.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "cr",
+          "mode": "flat",
+          "val": [
+            2.5,
+            2.5
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "16초 동안 자신의 치명타율이 2.5% 올라요. 적에게 공격력의 최대 2266.8%만큼 얼음 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "송곳니",
+        "trigger": "condHit",
+        "condText": "아머 파괴 적 공격 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 32,
+            "cond": "break"
+          }
+        ],
+        "desc": "아머가 깨진 적에게 피해를 줄 때 자신이 주는 치명타 피해가 32% 올라요."
+      }
+    ]
+  },
+  "라자킹": {
+    "dexNo": "No.147",
+    "el": "thunder",
+    "stage": "완전체 · 라자킹",
+    "stats": {
+      "hp": 11771,
+      "atk": 1168,
+      "def": 239,
+      "mast": 622,
+      "cr": 45.7,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "라자킹의 습격",
+      "cd": 18,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          1391.7,
+          2783.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 2.1,
+          "sl": [
+            0.65,
+            1.3
+          ],
+          "cap": [
+            10.5,
+            21.0
+          ],
+          "dur": 16,
+          "el": "thunder"
+        }
+      ],
+      "desc": "앞으로 번개 1줄기를 내보내 공격력의 463.9%만큼 번개 속성 피해를 줘요. 이어서 온몸에 번개를 두르고 앞으로 돌진해 적에게 공격력의 최대 2319.5%만큼 번개 속성 피해를 줘요. 아군 모두가 주는 번개 속성 피해가 2.1% 올라요. 이 키보의 초월 강도 100마다 1.3%씩 더 올라 21%까지 오르고, 16초 동안 이어져요."
+    },
+    "passives": [
+      {
+        "name": "원소의 뿔",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 모든 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "파워킹": {
+    "dexNo": "No.150",
+    "el": "fire",
+    "stage": "완전체 · 파워킹",
+    "stats": {
+      "hp": 13470,
+      "atk": 1168,
+      "def": 268,
+      "mast": 381,
+      "cr": 50.2,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "화염 구르기",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          1098.2,
+          2196.3
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy",
+          "stat": "enemyPoiseTaken",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "적에게 굴러서 돌진했다가 되돌아오며 0.2초마다 맞은 적에게 공격력의 549.1%만큼 불 속성 피해를 줘요. 마지막에 뛰어올라 내리찍어 그 범위의 적에게 공격력의 1647.2%만큼 불 속성 피해를 줘요. 맞은 적은 16초 동안 받는 아머 파괴 효율이 25% 올라요."
+    },
+    "passives": [
+      {
+        "name": "인화성 체질",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "폰그랑드": {
+    "dexNo": "No.153",
+    "el": "wood",
+    "stage": "성숙기 · 폰그랑드",
+    "stats": {
+      "hp": 11157,
+      "atk": 947,
+      "def": 366,
+      "mast": 895,
+      "cr": 37.3,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "가시 영역",
+      "cd": 24,
+      "dmg": {
+        "el": "wood",
+        "scaleBy": "atk",
+        "mult": [
+          71.2,
+          142.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": {
+          "wood": 1
+        }
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "cd",
+          "mode": "flat",
+          "val": [
+            9,
+            9
+          ],
+          "dur": 16,
+          "cond": "onConsume:wood"
+        }
+      ],
+      "desc": "나무 각인을 1개 소모하면 16초 동안 자신이 주는 치명타 피해가 9% 올라요. 그 뒤 하늘로 날아올라 적이 있는 자리로 씨앗 15개를 쏴요. 씨앗 하나가 적을 지나갈 때 공격력의 43.8%만큼 나무 속성 피해를 주고, 땅에 닿으면 가시가 자라 맞은 적에게 공격력의 98.6%만큼 나무 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "귀염둥이",
+        "trigger": "onEnter",
+        "condText": "전투 출전 16s",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          }
+        ],
+        "desc": "전투에 나올 때 16초 동안 자신의 공격력과 아머 파괴 효율이 14% 올라요."
+      }
+    ]
+  },
+  "패왕상어": {
+    "dexNo": "No.156",
+    "el": "none",
+    "stage": "성숙기 · 패왕상어",
+    "stats": {
+      "hp": 8738,
+      "atk": 1275,
+      "def": 160,
+      "mast": 420,
+      "cr": 60.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "패왕상어 잠행",
+      "cd": 16,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "충전 연소",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "지옥귀": {
+    "dexNo": "No.159",
+    "el": "none",
+    "stage": "성숙기 · 지옥귀",
+    "stats": {
+      "hp": 9075,
+      "atk": 1275,
+      "def": 189,
+      "mast": 420,
+      "cr": 60.5,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "지옥불 일섬",
+      "cd": 24,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "유령검",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "프레이자드": {
+    "dexNo": "No.162",
+    "el": "earth",
+    "stage": "완전체 · 프레이자드",
+    "stats": {
+      "hp": 7670,
+      "atk": 1329,
+      "def": 169,
+      "mast": 948,
+      "cr": 53,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "뿔의 충격",
+      "cd": 24,
+      "dmg": {
+        "el": "earth",
+        "scaleBy": "atk",
+        "mult": [
+          1995.3,
+          3990.6
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "el_partner",
+          "stat": "atkPct",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.25,
+            0.5
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "targetEl": "earth"
+        }
+      ],
+      "desc": "16초 동안 자신과 땅 속성인 파트너의 공격력이 1.5% 올라요. 이 키보의 기본 공격력 100마다 0.5%씩 더 오르고, 최대 15%까지 올라요. 이어서 적이 있는 자리를 내려찍어 가까운 적에게 공격력의 최대 3990.6%만큼 땅 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "노련한 사냥꾼",
+        "trigger": "condHit",
+        "condText": "아머 파괴 적 공격 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 15,
+            "cond": "break"
+          }
+        ],
+        "desc": "아머가 깨진 적을 공격할 때 자신의 공격력이 15% 올라요."
+      },
+      {
+        "name": "검투사",
+        "trigger": "always",
+        "condText": "보스 대상 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 10,
+            "dur": 999,
+            "cond": "boss"
+          }
+        ],
+        "desc": "보스에게 피해를 줄 때 자신의 공격력이 10% 올라요."
+      }
+    ]
+  },
+  "썬더야크": {
+    "dexNo": "No.164",
+    "el": "thunder",
+    "stage": "완전체 · 썬더야크",
+    "stats": {
+      "hp": 10206,
+      "atk": 1293,
+      "def": 193,
+      "mast": 429,
+      "cr": 61.1,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "썬더 파워",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          1197.2,
+          2394.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "두 발굽으로 땅을 세게 내리쳐 자신의 주변 적에게 공격력의 최대 1596.3%만큼 번개 속성 피해를 줘요. 함께 사방으로 번개 구슬이 튀고, 구슬마다 맞은 적에게 공격력의 798.1%만큼 번개 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "원소의 뿔",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 주는 모든 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "로일레": {
+    "dexNo": "No.165A",
+    "el": "light",
+    "stage": null,
+    "stats": {
+      "hp": 9409,
+      "atk": 1275,
+      "def": 219,
+      "mast": 420,
+      "cr": 60.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "빛의 연속 공격",
+      "cd": 24,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          412.4,
+          824.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": "적이 있는 곳으로 꿰뚫는 빛줄기 여러 줄기를 잇달아 쏴 적에게 공격력의 최대 824.8%만큼 빛 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "신성한 징벌",
+        "trigger": "onQ",
+        "condText": "키보 Q 적중(빛×10)",
+        "effects": [
+          {
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "light",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 1.4,
+            "dur": 24,
+            "maxS": 10
+          }
+        ],
+        "desc": "자신의 키보 스킬에 맞은 적은 24초 동안 받는 빛 속성 피해가 1.4% 올라요. 10중첩까지 쌓여요."
+      }
+    ]
+  },
+  "썬더페더": {
+    "dexNo": "No.167",
+    "el": "thunder",
+    "stage": "성숙기 · 썬더페더",
+    "stats": {
+      "hp": 11827,
+      "atk": 1151,
+      "def": 396,
+      "mast": 372,
+      "cr": 49.8,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "번개섬격",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          920.9,
+          1841.7
+        ]
+      },
+      "marks": {
+        "gain": {
+          "thunder": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "debuff",
+          "target": "enemy",
+          "stat": "vuln",
+          "mode": "flat",
+          "val": [
+            4.0,
+            4.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "번개로 변해 앞으로 3번 돌진하고, 한 번마다 적에게 공격력의 230.2%만큼 번개 속성 피해를 줘요. 이어서 번개를 이끌어 앞쪽을 공격해 적에게 공격력의 최대 1611.5%만큼 번개 속성 피해를 줘요. 적이 받는 피해가 16초 동안 4% 올라요. 아군 모두에게 번개 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "원소 친화",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 7.0,
+            "dur": 999
+          }
+        ],
+        "desc": "자신이 받는 모든 속성 피해가 7% 내리고, 주는 모든 속성 피해가 7% 올라요."
+      }
+    ]
+  },
+  "팬텀플라이": {
+    "dexNo": "No.171",
+    "el": "wind",
+    "stage": "완전체 · 팬텀플라이",
+    "stats": {
+      "hp": 16867,
+      "atk": 861,
+      "def": 636,
+      "mast": 396,
+      "cr": 36.3,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "미혹의 바람",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          1861.6,
+          3723.2
+        ]
+      },
+      "marks": {
+        "gain": {
+          "wind": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "el_partner",
+          "stat": "mastPct",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 2.7,
+          "sl": [
+            0.8,
+            1.6
+          ],
+          "cap": [
+            13.5,
+            27.0
+          ],
+          "dur": 16,
+          "targetEl": "wind"
+        }
+      ],
+      "desc": "꽃가루를 뿌려 바람 속성인 파트너의 초월 강도를 2.7% 올려요. 이 키보의 기본 초월 강도 100마다 1.6%씩 더 올라 27%까지 오르고, 16초 동안 이어져요. 파티에 바람 각인을 1개 공급해요. 이어서 홀리는 바람 2줄기를 일으켜 적을 계속 공격해 공격력의 최대 3723.2%만큼 바람 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "활성 비늘 가루",
+        "trigger": "onQ",
+        "condText": "키보 Q 시전(×6)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "partner",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 1.7,
+            "dur": 30,
+            "maxS": 6
+          }
+        ],
+        "desc": "키보 스킬을 쓴 뒤 자신과 파트너의 공격력이 1.7% 올라요. 30초 동안 이어지고 6중첩까지 쌓여요."
+      },
+      {
+        "name": "귀염둥이",
+        "trigger": "onEnter",
+        "condText": "전투 출전 16s",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          }
+        ],
+        "desc": "전투에 나올 때 16초 동안 자신의 공격력과 아머 파괴 효율이 14% 올라요."
+      }
+    ]
+  },
+  "나이트폴": {
+    "dexNo": "No.175",
+    "el": "dark",
+    "stage": "완전체 · 나이트폴",
+    "stats": {
+      "hp": 9063,
+      "atk": 1329,
+      "def": 169,
+      "mast": 445,
+      "cr": 62.3,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "어둠의 발톱",
+      "cd": 24,
+      "dmg": {
+        "el": "dark",
+        "scaleBy": "atk",
+        "mult": [
+          1004.2,
+          2008.4
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "status",
+          "target": "enemy",
+          "status": "lacerate",
+          "dur": 30
+        },
+        {
+          "kind": "buff",
+          "target": "el_partner",
+          "stat": "cr",
+          "mode": "scale",
+          "by": "atk",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.25,
+            0.5
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 16,
+          "targetEl": "dark"
+        }
+      ],
+      "desc": "16초 동안 자신과 어둠 속성인 파트너의 치명타율이 1.5% 올라요. 이 키보의 기본 공격력 100마다 0.5%씩 더 오르고, 최대 15%까지 올라요. 발톱으로 적을 할퀴어 공격력의 최대 1003.2%만큼 어둠 속성 피해를 줘요. 하늘로 날아올라 급강하해 공격력의 최대 1003.2%만큼 어둠 속성 피해를 줘요. 급강하가 맞으면 적에게 「열상」을 걸고, 자신의 HP를 공격력의 100%만큼 회복해요. 「열상」은 30초 동안 1초마다 건 쪽 공격력의 2%만큼 무 속성 피해를 주고, 3중첩까지 쌓여요."
+    },
+    "passives": [
+      {
+        "name": "야성의 물어뜯기",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "자신이 준 피해의 7%만큼 HP를 회복해요."
+      },
+      {
+        "name": "그림자 춤",
+        "trigger": "condHit",
+        "condText": "적 「열상」 보유 시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 22,
+            "cond": "lacerate"
+          }
+        ],
+        "desc": "「열상」에 걸린 적을 공격할 때 자신이 주는 치명타 피해가 22% 올라요."
+      }
+    ]
+  },
+  "체인맨티스": {
+    "dexNo": "No.177",
+    "el": "thunder",
+    "stage": "성숙기 · 체인맨티스",
+    "stats": {
+      "hp": 8954,
+      "atk": 1311,
+      "def": 166,
+      "mast": 437,
+      "cr": 61.7,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "폭뢰 돌풍",
+      "cd": 24,
+      "dmg": {
+        "el": "thunder",
+        "scaleBy": "atk",
+        "mult": [
+          1830.2,
+          3660.5
+        ]
+      },
+      "marks": {
+        "gain": {
+          "thunder": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "el_partner",
+          "stat": "ocr",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 1.5,
+          "sl": [
+            0.55,
+            1.1
+          ],
+          "cap": [
+            9.0,
+            18.0
+          ],
+          "dur": 16,
+          "targetEl": "thunder"
+        }
+      ],
+      "desc": "앞으로 잇달아 베어 적에게 공격력의 최대 3660.5%만큼 번개 속성 피해를 줘요. 16초 동안 번개 속성인 파트너의 초월 치명타율이 1.5% 올라요. 이 키보의 기본 초월 강도 100마다 1.1%씩 더 오르고, 최대 18%까지 올라요. 아군 모두에게 번개 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "전도체",
+        "trigger": "always",
+        "condText": "번개 아군 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "party_el",
+            "targetEl": "thunder",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 14.0,
+            "dur": 999
+          }
+        ],
+        "desc": "번개 속성 아군이 주는 번개 속성 피해가 14% 올라요."
+      }
+    ]
+  },
+  "번시클": {
+    "dexNo": "No.180",
+    "el": "ice",
+    "stage": "성숙기 · 번시클",
+    "stats": {
+      "hp": 16803,
+      "atk": 849,
+      "def": 488,
+      "mast": 387,
+      "cr": 36,
+      "cd": 150,
+      "poise": 528
+    },
+    "q": {
+      "name": "눈의 선율",
+      "cd": 24,
+      "dmg": {
+        "el": "ice",
+        "scaleBy": "atk",
+        "mult": [
+          57.7,
+          115.4
+        ]
+      },
+      "marks": {
+        "gain": {
+          "ice": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party_el",
+          "targetEl": "ice",
+          "stat": "breakEff",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "얼음 속성 아군은 16초 동안 아머 파괴 효율이 25% 올라요. 적에게 얼음 창 7개를 떨어뜨려 한 번마다 공격력의 115.4%만큼 얼음 속성 피해를 주고, 아군 모두에게 얼음 각인을 1개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "귀염둥이",
+        "trigger": "onEnter",
+        "condText": "전투 출전 16s",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          },
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 14,
+            "dur": 16
+          }
+        ],
+        "desc": "전투에 나올 때 16초 동안 자신의 공격력과 아머 파괴 효율이 14% 올라요."
+      }
+    ]
+  },
+  "몽화미호": {
+    "dexNo": "No.183",
+    "el": "fire",
+    "stage": "성숙기 · 몽화미호",
+    "stats": {
+      "hp": 16666,
+      "atk": 849,
+      "def": 625,
+      "mast": 387,
+      "cr": 36,
+      "cd": 150,
+      "poise": 396
+    },
+    "q": {
+      "name": "진홍의 불길",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          432.2,
+          864.4
+        ]
+      },
+      "marks": {
+        "gain": {
+          "fire": 1
+        },
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "el": "fire",
+          "mode": "scale",
+          "by": "mast",
+          "step": 100,
+          "base": 0.3,
+          "sl": [
+            0.2,
+            0.2
+          ],
+          "cap": [
+            3.0,
+            3.0
+          ],
+          "dur": 16,
+          "stacks": 3
+        }
+      ],
+      "desc": "불꽃 9개를 모아 적을 공격해요. 불꽃 하나가 맞힐 때마다 공격력의 361.8%만큼 불 속성 피해를 주고, 아군 모두에게 불 각인을 1개 공급해요. 아군 모두에게 「인연」을 3중첩 쌓아 줘요. 이미 「인연 결집」 상태면 강화된 여우불 3개를 더 쏴, 하나마다 범위 안의 적에게 공격력의 502.6%만큼 불 속성 피해를 줘요. 「인연」: 중첩마다 주는 불 속성 피해가 0.3% 올라요. 준 키보의 기본 초월 강도 100마다 0.2%씩 더 오르고, 최대 3%까지예요. 16초 동안 이어져요. 「인연 결집」: 「인연」이 9중첩 쌓이면 걸려요. 주는 불 속성 피해가 5% 더 올라요."
+    },
+    "passives": [
+      {
+        "name": "인연 결집",
+        "trigger": "none",
+        "condText": "데이터 미수록",
+        "effects": [],
+        "desc": ""
+      }
+    ]
+  },
+  "윙그리폰": {
+    "dexNo": "No.186",
+    "el": "wind",
+    "stage": "성숙기 · 윙그리폰",
+    "stats": {
+      "hp": 10333,
+      "atk": 1311,
+      "def": 198,
+      "mast": 437,
+      "cr": 61.7,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "질풍의 깃털",
+      "cd": 24,
+      "dmg": {
+        "el": "wind",
+        "scaleBy": "atk",
+        "mult": [
+          629.6,
+          1259.3
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "partner",
+          "stat": "cr",
+          "mode": "flat",
+          "val": [
+            5.0,
+            5.0
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "앞으로 깃털 9개를 쏴요. 깃털마다 적에게 공격력의 755.6%만큼 바람 속성 피해를 주고 그 자리에 남아요. 조금 뒤 힘을 터뜨려 자신과 파트너의 치명타율이 16초 동안 5% 올라요. 남아 있던 깃털도 함께 터져 깃털마다 공격력의 최대 503.7%만큼 바람 속성 피해를 줘요."
+    },
+    "passives": [
+      {
+        "name": "하늘의 군주",
+        "trigger": "onQ",
+        "condText": "키보 Q(자신 방관)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 18.0,
+            "dur": 16
+          }
+        ],
+        "desc": "키보 스킬을 쓰면 16초 동안 자신의 방어 관통이 18% 올라요."
+      }
+    ]
+  },
+  "쿠쿠르케": {
+    "dexNo": "No.189",
+    "el": "none",
+    "stage": "성숙기 · 쿠쿠르케",
+    "stats": {
+      "hp": 14186,
+      "atk": 975,
+      "def": 419,
+      "mast": 437,
+      "cr": 47,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "바람과 함께 춤을",
+      "cd": 30,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "에너지 문양",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "각인이 공급되면 자신의 에너지를 1 회복해요."
+      }
+    ]
+  },
+  "엘리뇽": {
+    "dexNo": "No.192",
+    "el": "water",
+    "stage": "성숙기 · 엘리뇽",
+    "stats": {
+      "hp": 9644,
+      "atk": 1311,
+      "def": 227,
+      "mast": 488,
+      "cr": 61.7,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "벽옥의 격류",
+      "cd": 24,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          1757.0,
+          3514.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "kibo_self",
+          "stat": "breakEff",
+          "mode": "flat",
+          "val": [
+            25.0,
+            25.0
+          ],
+          "dur": 16,
+          "cond": "hpHigh"
+        }
+      ],
+      "desc": "물줄기를 2번 잇달아 쏴 맞은 적에게 공격력의 최대 3514%만큼 물 속성 피해를 줘요. 자신의 HP가 80%보다 높으면 16초 동안 자신의 아머 파괴 효율이 25% 올라요."
+    },
+    "passives": [
+      {
+        "name": "용족 혈맥",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4.7,
+            "dur": 999
+          }
+        ],
+        "desc": "자신의 공격력 · 방어력 · HP가 4.7% 올라요."
+      }
+    ]
+  },
+  "활화룡": {
+    "dexNo": "No.195",
+    "el": "fire",
+    "stage": "성숙기 · 활화룡",
+    "stats": {
+      "hp": 7578,
+      "atk": 1311,
+      "def": 166,
+      "mast": 930,
+      "cr": 52.5,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "용염 강림",
+      "cd": 18,
+      "dmg": {
+        "el": "fire",
+        "scaleBy": "atk",
+        "mult": [
+          1357.4,
+          2714.8
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "el_partner",
+          "targetEl": "fire",
+          "stat": "cr",
+          "mode": "flat",
+          "val": [
+            8,
+            16
+          ],
+          "dur": 16
+        },
+        {
+          "kind": "buff",
+          "target": "el_partner",
+          "targetEl": "fire",
+          "stat": "cd",
+          "mode": "flat",
+          "val": [
+            15,
+            30
+          ],
+          "dur": 16
+        }
+      ],
+      "desc": "16초 동안 자신과 불 속성인 파트너의 치명타율이 16%, 치명타 피해가 30% 올라요. 하늘에서 떨어지며 적이 있는 범위를 내리쳐 공격력의 최대 814.3%만큼 불 속성 피해를 줘요. 이어서 뜨거운 숨결을 내뿜어 적에게 공격력의 최대 1086.1%만큼 불 속성 피해를 줘요. 숨결이 지나간 자리에는 불씨가 남고, 두 번째 훑기가 끝나면 터져 범위 안의 적에게 공격력의 최대 814.4%만큼 불 속성 피해를 더 줘요."
+    },
+    "passives": [
+      {
+        "name": "용의 화염",
+        "trigger": "dragonFlame",
+        "condText": "초반 +54% (사용당 -18%)",
+        "effects": [],
+        "desc": "전투를 시작하면 자신의 키보 스킬이 주는 피해가 54% 올라요. 키보 스킬을 쓸 때마다 그 피해가 18%씩 내리고, 3회까지만 내려요.",
+        "base": 54,
+        "step": 18,
+        "maxDrop": 3
+      }
+    ]
+  },
+  "크리샤": {
+    "dexNo": "No.196",
+    "el": "none",
+    "stage": null,
+    "stats": {
+      "hp": 21582,
+      "atk": 635,
+      "def": 696,
+      "mast": 402,
+      "cr": 32.7,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "풍요의 영역",
+      "cd": 24,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "atkPct",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 1.5,
+          "sl": [
+            0.2,
+            0.4
+          ],
+          "cap": [
+            7.5,
+            15.0
+          ],
+          "dur": 7.5
+        },
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "defPct",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 3.6,
+          "sl": [
+            0.45,
+            0.9
+          ],
+          "cap": [
+            18.0,
+            36.0
+          ],
+          "dur": 7.5
+        }
+      ],
+      "desc": "7.5초 동안 이어지는 풍요의 구역을 만들어요. 0.5초마다 구역 안의 아군이 이 키보 최대 HP의 1.1%만큼 HP를 회복해요. 구역 안의 아군은 공격력이 1.5% 올라요. 이 키보의 최대 HP 1000마다 0.4%씩 더 올라 15%까지 올라요. 구역 안의 아군은 방어력도 3.6% 올라요. 이 키보의 최대 HP 1000마다 0.9%씩 더 올라 36%까지 올라요."
+    },
+    "passives": [
+      {
+        "name": "광합성 잎",
+        "trigger": "timeRamp",
+        "condText": "전투 경과 비례(초당+0.6%)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 0.6,
+            "max": 24
+          }
+        ],
+        "desc": "자신의 공격력과 방어력이 1초마다 0.6%씩, 최대 24%까지 올라요. 전투에서 물러나면 오른 값이 사라져요."
+      }
+    ]
+  },
+  "아마르티아": {
+    "dexNo": "No.197",
+    "el": "water",
+    "stage": null,
+    "stats": {
+      "hp": 21582,
+      "atk": 570,
+      "def": 712,
+      "mast": 402,
+      "cr": 32.7,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "빛나는 샘",
+      "cd": 18,
+      "dmg": {
+        "el": "water",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0.0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 2.7,
+          "sl": [
+            0.35,
+            0.7
+          ],
+          "cap": [
+            13.5,
+            27.0
+          ],
+          "dur": 16,
+          "el": "water"
+        },
+        {
+          "kind": "buff",
+          "target": "party",
+          "stat": "elemDmg",
+          "mode": "scale",
+          "by": "hp",
+          "step": 1000,
+          "base": 2.7,
+          "sl": [
+            0.35,
+            0.7
+          ],
+          "cap": [
+            13.5,
+            27.0
+          ],
+          "dur": 16,
+          "el": "light"
+        }
+      ],
+      "desc": "맑게 울어 아군 모두가 주는 물 속성 피해와 빛 속성 피해를 2.7% 올려요. 이 키보의 최대 HP 1000마다 0.7%씩 더 올라 27%까지 오르고, 16초 동안 이어져요. 아군 모두가 자신 최대 HP의 7%만큼 HP를 회복해요."
+    },
+    "passives": [
+      {
+        "name": "고대의 혈통",
+        "trigger": "utility",
+        "condText": "생존/회복/에너지 보조",
+        "effects": [],
+        "desc": "아군 모두가 「열상」과 「중독」에 걸리지 않아요."
+      }
+    ]
+  },
+  "제이드래곤": {
+    "dexNo": "No.198",
+    "el": "ice",
+    "stage": null,
+    "stats": {
+      "hp": 20172,
+      "atk": 570,
+      "def": 681,
+      "mast": 402,
+      "cr": 32.7,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "난무하는 서리",
+      "cd": 24,
+      "dmg": {
+        "el": "ice",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "용족 혈맥",
+        "trigger": "always",
+        "condText": "자신 상시",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4.7,
+            "dur": 999
+          }
+        ],
+        "desc": "자신의 공격력 · 방어력 · HP가 4.7% 올라요."
+      }
+    ]
+  },
+  "네뷸라 이온": {
+    "dexNo": "No.199",
+    "el": "none",
+    "stage": null,
+    "stats": {
+      "hp": 11975,
+      "atk": 1168,
+      "def": 404,
+      "mast": 381,
+      "cr": 50.2,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "성운 연사",
+      "cd": 18,
+      "dmg": {
+        "el": "none",
+        "scaleBy": "atk",
+        "mult": [
+          0.0,
+          0
+        ]
+      },
+      "marks": {
+        "gain": null,
+        "cons": null
+      },
+      "effects": [],
+      "desc": ""
+    },
+    "passives": [
+      {
+        "name": "혼돈의 성운",
+        "trigger": "utility",
+        "condText": "회복/상태이상 보조",
+        "effects": [],
+        "desc": "키보 스킬을 쓴 뒤 20% 확률로 적에게 「중독」 · 「열상」 · 「빙결」 · 「마비」 가운데 하나를 걸어요."
+      }
+    ]
+  },
+  "보송 브리니": {
+    "dexNo": "No.200A",
+    "el": "light",
+    "stage": null,
+    "stats": {
+      "hp": 18367,
+      "atk": 671,
+      "def": 463,
+      "mast": 429,
+      "cr": 43,
+      "cd": 150,
+      "poise": 264
+    },
+    "q": {
+      "name": "보송 폭탄",
+      "cd": 24,
+      "dmg": {
+        "el": "light",
+        "scaleBy": "atk",
+        "mult": [
+          233.3,
+          466.7
+        ]
+      },
+      "marks": {
+        "gain": {
+          "light": 2
+        },
+        "cons": null
+      },
+      "effects": [],
+      "desc": "앞으로 폭탄을 많이 던져요. 폭탄 하나가 적에게 맞으면 공격력의 66.7%만큼 빛 속성 피해를 줘요. 마지막에 아주 큰 폭탄 1개를 적이 있는 자리로 던져 가까운 적에게 공격력의 최대 400%만큼 빛 속성 피해를 줘요. 아군 모두에게 빛 각인을 2개 공급해요."
+    },
+    "passives": [
+      {
+        "name": "통통 스위티",
+        "trigger": "onQ",
+        "condText": "키보 Q(자신 공×20)",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "kibo_self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 0.8,
+            "dur": 16,
+            "maxS": 20
+          }
+        ],
+        "desc": "자신의 키보 스킬이 피해를 1회 줄 때마다 16초 동안 자신의 공격력이 0.8% 올라요. 20중첩까지 쌓여요."
+      }
+    ]
+  }
+}

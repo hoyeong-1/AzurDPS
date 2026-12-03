@@ -1,0 +1,6868 @@
+{
+  "한요요": {
+    "els": [
+      "fire",
+      "wood"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 2904,
+      "atk": 635,
+      "def": 148,
+      "breakV": 375
+    },
+    "trait": "재밌는 거 하자!: 「불꽃」 폭발 후 24초간 자신의 불 속성 피해가 10% 증가한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(은밀한 지시): 한요요가 강공 시전 시 자신의 강인성이 1단계 강화된다. 「불꽃」이 폭발한 적이 받는 불 속성 피해가 24초간 12% 증가한다.",
+      "2돌(정밀 계산): 한요요의 액티브 스킬은 2회 충전할 수 있다. 액티브 스킬의 피해 배율이 8% 증가한다.",
+      "3돌(찰칵찰칵): 공격력이 40pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(돌아가는 톱니바퀴): 한요요가 액티브 스킬 시전 시 파티 전원이 「작열」 효과를 1회 중첩한다. 「작열」 효과가 지속되는 동안 5단 일반 공격 또는 정확한 방어가 적에게 명중할 때마다 자신의 궁극 에너지를 추가로 5pt 회복한다. 한요요의 궁극 스킬 피해 배율이 10% 증가한다.",
+      "5돌(풀리는 잠금장치): 방어력이 50pt 증가한다. HP가 600pt 증가한다.",
+      "6돌(보물 등장): 한요요의 궁극 스킬이 「불꽃」 상태인 적에게 명중하면 24초간 파티 전원의 불 속성 피해가 16% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 40.0
+      },
+      "5": {
+        "defFlat": 50.0,
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 솔개 그림자",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            380.0,
+            532.0,
+            760.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 솔개 그림자",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            15.0,
+            21.0,
+            30.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "hyy_m",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 2,
+            "dur": 24,
+            "label": "작열 초월+8%×2"
+          },
+          {
+            "key": "hyy_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "fire",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "label": "불꽃폭발 불+10%"
+          },
+          {
+            "key": "hyy_c1",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "fire",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 12,
+            "dur": 24,
+            "reqConst": 1,
+            "label": "요요1돌 불받피+12%"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 밤을 밝히는 꽃",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            105.0,
+            147.0,
+            210.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "hyy_m",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 2,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "작열 초월+8%×2"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 유성의 세례",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            390.0,
+            546.0,
+            780.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 3
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "hyy_m",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 2,
+            "addS": 2,
+            "dur": 24,
+            "label": "작열 초월+8%×2"
+          },
+          {
+            "key": "hyy_r",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 24,
+            "dur": 15,
+            "label": "유성 초월+24%"
+          },
+          {
+            "key": "hyy_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "fire",
+            "mode": "flat",
+            "val": 16,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "요요6돌 불+16%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 연기의 속박 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "wood"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            130.0,
+            182.0,
+            260.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "hyy_m",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 2,
+            "dur": 24,
+            "label": "작열 초월+8%×2"
+          }
+        ]
+      }
+    ]
+  },
+  "펭펭": {
+    "els": [
+      "fire",
+      "earth"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3585,
+      "atk": 731,
+      "def": 162,
+      "breakV": 375
+    },
+    "trait": "연속 펀치!: 4단 일반 공격이 적에게 명중하면 파티 전원의 강공 피해가 6% 증가한다(24초 지속, 최대 3회 중첩 가능).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(우왕좌왕): 펭펭이 4단 일반 공격 시전 시 자신의 강인성 효과가 1단계 강화된다. 펭펭이 4단 일반 공격의 패시브 버프를 획득하면 해당 중첩 수가 2배로 증가한다. 펭펭의 액티브 스킬 피해 배율이 8% 증가한다.",
+      "2돌(외강내유): 펭펭이 강화 액티브 스킬 시전 시 24초간 파티 전원의 불 속성 및 땅 속성 피해가 8% 증가한다.",
+      "3돌(허실을 감추고): 공격력이 40pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(차분하게): 펭펭의 4단 일반 공격이 적에게 명중할 때마다 적이 받는 땅 속성 및 불 속성 피해가 2% 증가한다(24초 지속, 8회 중첩 가능).",
+      "5돌(조화의 소리): 방어력이 50pt 증가한다. HP가 600pt 증가한다.",
+      "6돌(음양의 조화): 펭펭의 궁극 스킬 마지막 일격이 적에게 명중하면 땅 각인을 추가로 1개 획득하고, 24초간 자신의 공격력이 15% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 40.0
+      },
+      "5": {
+        "defFlat": 50.0,
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 펭식 절권",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            367.0,
+            514.0,
+            734.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pp_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 6,
+            "constAddS": {
+              "1": 2
+            },
+            "maxS": 3,
+            "dur": 24,
+            "label": "펭펭 강공+6%×3"
+          },
+          {
+            "key": "pp_c4_f",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "fire",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 2,
+            "maxS": 8,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "펭펭4돌 불받피+2%×8"
+          },
+          {
+            "key": "pp_c4_e",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "earth",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 2,
+            "maxS": 8,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "펭펭4돌 땅받피+2%×8"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 펭식 절권",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            170.0,
+            238.0,
+            340.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 용의 구슬",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire",
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            165.0,
+            231.0,
+            330.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 2
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pp_e_fire",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "fire",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "2": 18
+            },
+            "dur": 24,
+            "label": "펭펭E 불피증"
+          },
+          {
+            "key": "pp_e_earth",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "earth",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "2": 18
+            },
+            "dur": 24,
+            "label": "펭펭E 땅피증"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 호랑권",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire",
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            750.0,
+            1050.0,
+            1500.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 3
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pp_r_fire",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "fire",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "label": "펭펭R 불+20%"
+          },
+          {
+            "key": "pp_r_earth",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "earth",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "label": "펭펭R 땅+20%"
+          },
+          {
+            "key": "pp_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "펭펭6돌 공+15%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 때려 봐! (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            120.0,
+            168.0,
+            240.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      }
+    ]
+  },
+  "페페": {
+    "els": [
+      "earth",
+      "light"
+    ],
+    "role": "폭발",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3585,
+      "atk": 731,
+      "def": 157,
+      "breakV": 560
+    },
+    "trait": "협객 포스 뿜뿜: 각성 강공이 적에게 명중 시 자신의 방어 관통 +8% (15초 지속, 최대 3회 중첩 가능)",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(대나무 호흡법): 페페의 액티브 스킬로 적 명중 시 10초간 명중한 대상의 방어력이 20% 감소하고, 자신의 공격력이 20% 증가한다.",
+      "2돌(마음의 안정): 페페가 패시브 스킬 시전 시 「음양의 기운」 효과를 획득하고 10초간 자신의 치명타율이 20% 증가한다.",
+      "3돌(몸을 낮춰 수비): 공격력이 50pt 증가한다. 받는 피해가 5% 감소한다. 땅 속성 피해 증폭이 8% 증가한다.",
+      "4돌(단전 호흡법): 「음양의 기운」 효과가 있는 동안 페페의 방어력이 30%, 치명타 피해가 50% 증가한다.",
+      "5돌(한 기운, 두 빛깔): 공격력이 50pt 증가한다. 치명타율이 4% 증가한다. 빛 속성 피해 증폭이 8% 증가한다.",
+      "6돌(흑백의 조화): 페페의 각성 강공 피해 배율이 35% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "elemDmg": 0.08
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "cr": 0.04
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 페페 권법",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            322.0,
+            451.0,
+            644.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 페페 권법",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth",
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1445.0,
+            2023.0,
+            2890.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pepe_tr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 3,
+            "dur": 15,
+            "label": "협객 방관+8%×3"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 음양 취합",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth",
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            360.0,
+            504.0,
+            720.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pepe_c1_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 1,
+            "label": "페페1돌 방감-20%"
+          },
+          {
+            "key": "pepe_c1_atk",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 1,
+            "label": "페페1돌 공+20%"
+          },
+          {
+            "key": "pepe_c4_cd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 50,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "페페4돌 치피+50%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 페페 원기탄",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth",
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1325.0,
+            1855.0,
+            2650.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pepe_c4_cd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 50,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "페페4돌 치피+50%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 페페 장법 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            250.0,
+            350.0,
+            500.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "pepe_c2_cr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 2,
+            "label": "페페2돌 치확+20%"
+          },
+          {
+            "key": "pepe_c4_cd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 50,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "페페4돌 치피+50%"
+          }
+        ]
+      }
+    ]
+  },
+  "도산소옥": {
+    "els": [
+      "wind",
+      "light"
+    ],
+    "role": "맹공",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3752,
+      "atk": 795,
+      "def": 165,
+      "breakV": 375
+    },
+    "trait": "옥의 빛: 강공, 각성 강공, 특수 강공, 각성 특수 강공, 완벽 패링, 패시브 스킬, 궁극 스킬 시전 시 자신의 공격력 +4% (8초 지속, 최대 4회 중첩 가능)",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(강물에 비친 두 그림자): 도산소옥의 강공이 적에게 명중할 때마다 「인연도」를 추가로 3pt 획득한다. 「인연 맺기」 효과가 있는 동안 자신이 입히는 피해가 20% 증가한다.",
+      "2돌(마음속 수많은 인연): 도산소옥이 패시브 스킬 시전 시 패시브 버프를 최대 중첩으로 획득하고 바람 각인을 추가로 1개 획득한다. 특성 스킬이 제공하는 공격력 증폭이 12%로 증가한다.",
+      "3돌(붉은 소매를 스치고): 초월 강도가 50pt 증가한다. 입히는 피해가 3% 증가한다. 바람 속성 피해 증폭이 8% 증가한다.",
+      "4돌(꿈속의 사람): 「인연 맺기」 효과가 있는 동안 도산소옥은 초당 궁극 에너지를 3pt 회복한다. 궁극 스킬 시전 시 빛 각인을 1개 획득한다.",
+      "5돌(손가락의 붉은 실): 초월 강도가 50pt 증가한다. 초월 치명타율이 5% 증가한다. 빛 속성 피해 증폭이 8% 증가한다.",
+      "6돌(천 리 너머 보내는 그리움): 도산소옥이 특수 강공 또는 각성 특수 강공 시전 시 바람 각인을 최대 2개 소모할 수 있다. 바람 각인을 2개 소모하면 바람 각인을 1개 획득한다. 초월 피해를 입히면 15초간 자신의 초월 치명타율이 15% 증가한다. 「인연 맺기」 효과가 있는 동안 자신이 입히는 초월 피해가 30% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "mastFlat": 50.0,
+        "genDmg": 0.03,
+        "elemDmg": 0.08
+      },
+      "5": {
+        "mastFlat": 50.0,
+        "cr": 0.05,
+        "ocr": 0.05
+      }
+    },
+    "alwaysEffects": [
+      {
+        "key": "sook_bond_mast",
+        "kind": "buff",
+        "target": "self",
+        "stat": "mastPct",
+        "mode": "flat",
+        "val": 25,
+        "cond": "bond",
+        "label": "인연 초월+25%"
+      },
+      {
+        "key": "sook_c1_dmg",
+        "kind": "buff",
+        "target": "self",
+        "stat": "genDmg",
+        "mode": "flat",
+        "val": 20,
+        "reqConst": 1,
+        "cond": "bond",
+        "label": "소옥1돌 피증+20%"
+      },
+      {
+        "key": "sook_c6_ol",
+        "kind": "buff",
+        "target": "self",
+        "stat": "olDmg",
+        "mode": "flat",
+        "val": 30,
+        "reqConst": 6,
+        "cond": "bond",
+        "label": "소옥6돌 초월피+30%"
+      }
+    ],
+    "onConsumeEffects": [
+      {
+        "key": "sook_c6_ocr",
+        "kind": "buff",
+        "target": "self",
+        "stat": "ocr",
+        "mode": "flat",
+        "val": 15,
+        "dur": 15,
+        "reqConst": 6,
+        "label": "소옥6돌 초치확+15%"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 5단 · 부채에 그린 봄",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.6,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            358,
+            501,
+            716
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "normal_bond",
+        "name": "인연 3단 일반공격",
+        "short": "평3",
+        "tag": "normal",
+        "motion": {
+          "time": 2.4,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            380,
+            532,
+            760
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            145,
+            203,
+            290
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "sook_jade",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4,
+            "constVal": {
+              "2": 12
+            },
+            "maxS": 4,
+            "addS": 1,
+            "dur": 8,
+            "label": "옥의 빛"
+          }
+        ]
+      },
+      {
+        "id": "ca_awaken",
+        "name": "각성 강공",
+        "short": "각강",
+        "tag": "ca",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            135,
+            189,
+            270
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 2
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "sook_jade",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4,
+            "constVal": {
+              "2": 12
+            },
+            "maxS": 4,
+            "addS": 1,
+            "dur": 8,
+            "label": "옥의 빛"
+          }
+        ]
+      },
+      {
+        "id": "ca_sp",
+        "name": "특수 강공",
+        "short": "특강",
+        "tag": "ca",
+        "motion": {
+          "time": 1.4,
+          "cut": 0,
+          "poise": 40,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            160,
+            224,
+            320
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 1
+          },
+          "constCons": {
+            "6": {
+              "wind": 2,
+              "refundOnFull": {
+                "wind": 1
+              }
+            }
+          }
+        },
+        "effects": [
+          {
+            "key": "sook_jade",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4,
+            "constVal": {
+              "2": 12
+            },
+            "maxS": 4,
+            "addS": 1,
+            "dur": 8,
+            "label": "옥의 빛"
+          }
+        ]
+      },
+      {
+        "id": "ca_awaken_sp",
+        "name": "각성 특수 강공",
+        "short": "각특",
+        "tag": "ca",
+        "motion": {
+          "time": 1.6,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            216,
+            302,
+            432
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 1
+          },
+          "constCons": {
+            "6": {
+              "wind": 2,
+              "refundOnFull": {
+                "wind": 1
+              }
+            }
+          }
+        },
+        "effects": [
+          {
+            "key": "sook_jade",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4,
+            "constVal": {
+              "2": 12
+            },
+            "maxS": 4,
+            "addS": 1,
+            "dur": 8,
+            "label": "옥의 빛"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 낙화의 그림자",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 0.9,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            300,
+            420,
+            600
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "light": 1
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 세상의 인연",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.7,
+          "cut": 2.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            760,
+            1064,
+            1520
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 3,
+            "light": 3
+          },
+          "constGain": {
+            "4": {
+              "light": 1
+            }
+          }
+        },
+        "effects": [
+          {
+            "key": "sook_jade",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4,
+            "constVal": {
+              "2": 12
+            },
+            "maxS": 4,
+            "addS": 1,
+            "dur": 8,
+            "label": "옥의 빛"
+          }
+        ],
+        "flags": {
+          "grantsBond": true
+        }
+      },
+      {
+        "id": "passive",
+        "name": "P 신선의 바람 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.85,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            200,
+            280,
+            400
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 1
+          },
+          "constGain": {
+            "2": {
+              "wind": 1
+            }
+          }
+        },
+        "effects": [
+          {
+            "key": "sook_jade",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 4,
+            "constVal": {
+              "2": 12
+            },
+            "maxS": 4,
+            "addS": 1,
+            "constAddS": {
+              "2": 4
+            },
+            "dur": 8,
+            "label": "옥의 빛"
+          }
+        ]
+      }
+    ]
+  },
+  "난향자": {
+    "els": [
+      "ice",
+      "dark"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3752,
+      "atk": 820,
+      "def": 165,
+      "breakV": 375
+    },
+    "trait": "자아낸 용기: 목관을 소환하거나 강화할 때마다 파티 전원의 모든 속성 피해가 5% 증가하고, 난향자의 기본 초월 강도 240pt당 해당 버프가 추가로 1% 증가한다(최대 +10%, 24초 지속, 최대 3회 중첩).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(사악한 기운은 물러가라): 목관이 충격을 가할 때마다 파티 전원이 궁극 에너지를 2pt 회복한다. 난향자의 액티브 스킬 피해 배율이 10% 증가한다.",
+      "2돌(만독불침): 전장에 목관 소환 시 충격을 1회 발생시켜 자신 공격력의 150%에 해당하는 피해를 입힌다. 또한 24초간 파티 전원의 초월 치명타율이 15% 증가한다.",
+      "3돌(천지의 바른 기운): 공격력이 50pt 증가한다. 에너지 회복 증폭이 5% 증가한다. 얼음 속성 피해 증폭이 8% 증가한다.",
+      "4돌(빛의 가호): 난향자가 액티브 스킬 시전 시 목관 2형을 즉시 소환하고 얼음 각인을 추가로 1개 획득한다.",
+      "5돌(제자리로): 방어력이 60pt 증가한다. HP가 800pt 증가한다. 얼음 속성 피해 증폭이 8% 증가한다.",
+      "6돌(몸과 마음의 평안): 난향자의 특성 스킬이 제공하는 파티 전원의 모든 속성 피해 증폭이 추가로 10% 증가한다. 혼의 그림자가 적 명중 시 적의 방어력이 4% 감소한다(24초 지속, 3회 중첩 가능)."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "elemDmg": 0.08
+      },
+      "5": {
+        "defFlat": 60.0,
+        "hpFlat": 800.0,
+        "elemDmg": 0.08
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 멸혼",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "ice",
+          "hitEls": [
+            "ice"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            209.0,
+            293.0,
+            418.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 멸혼",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "ice",
+          "hitEls": [
+            "ice"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            60.0,
+            84.0,
+            120.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 차디찬 관",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "ice",
+          "hitEls": [
+            "ice",
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            135.0,
+            189.0,
+            270.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "ice": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "nhz_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "mode": "scale",
+            "by": "mast",
+            "step": 240,
+            "base": 5,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              10,
+              10,
+              10
+            ],
+            "constBase": {
+              "6": 15
+            },
+            "constCap": {
+              "6": 20
+            },
+            "maxS": 3,
+            "dur": 24,
+            "label": "난향자 모속피"
+          },
+          {
+            "key": "nhz_c2",
+            "kind": "buff",
+            "target": "party",
+            "stat": "ocr",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "난향자2돌 초치확+15%"
+          },
+          {
+            "key": "nhz_c6_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 3,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "난향자6돌 방감-4%×3"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 깊은 굴의 난초",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "ice",
+          "hitEls": [
+            "dark",
+            "ice"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            164.0,
+            230.0,
+            328.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "dark": 2
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "nhz_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "mode": "scale",
+            "by": "mast",
+            "step": 240,
+            "base": 5,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              10,
+              10,
+              10
+            ],
+            "constBase": {
+              "6": 15
+            },
+            "constCap": {
+              "6": 20
+            },
+            "maxS": 3,
+            "dur": 24,
+            "label": "난향자 모속피"
+          },
+          {
+            "key": "nhz_r",
+            "kind": "buff",
+            "target": "party",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": [
+              15,
+              21,
+              30
+            ],
+            "dur": 24,
+            "label": "난향자R 피증"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 그림자 부적 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "ice",
+          "hitEls": [
+            "ice"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            81.0,
+            113.0,
+            162.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "ice": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      }
+    ]
+  },
+  "릴리": {
+    "els": [
+      "wind"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3624,
+      "atk": 626,
+      "def": 175,
+      "breakV": 375
+    },
+    "trait": "정밀 타격: 「의지」 효과가 지속되는 동안 적에게 피격되면 「정확한 방어」나 「완벽 패링」을 자동으로 발동하고, 바람 각인을 2개 획득하며, 7초간 메인 캐릭터의 강인성 효과가 강화되고 「의지」 효과가 제거된다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(순례의 첫 맹세): 「의지」 효과가 영구 지속된다. 「의지」 효과로 정확한 방어 또는 완벽 패링 발동 시 15초간 적이 받는 바람 속성 피해가 15% 증가한다.",
+      "2돌(바람에 나부끼는 솜털): 릴리가 패시브 스킬 시전 시 15초간 파티 전원이 입히는 바람 속성 피해가 추가로 15% 증가한다.",
+      "3돌(굳센 마음): 공격력이 40pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(창공의 광휘): 「의지」 효과로 정확한 방어 또는 완벽 패링 발동 시 24초간 메인 캐릭터의 공격력이 10% 증가한다. 릴리의 액티브 스킬 피해 배율이 20% 증가한다.",
+      "5돌(왕가의 결의): 방어력이 50pt 증가한다. HP가 600pt 증가한다.",
+      "6돌(영원의 맹약): 「의지」 효과로 정확한 방어 또는 완벽 패링 발동 시 제공되는 버프가 강화되고 공격력이 15%로 증가한다. 릴리의 액티브 스킬 피해 배율이 20% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 40.0
+      },
+      "5": {
+        "defFlat": 50.0,
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 왕가의 창술",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            245.0,
+            343.0,
+            490.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 왕가의 창술",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            60.0,
+            84.0,
+            120.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 불굴의 심장",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            200.0,
+            280.0,
+            400.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "lily_e",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "label": "릴리 바람+20%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 절망의 장벽",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            400.0,
+            560.0,
+            800.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 3
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "passive",
+        "name": "P 기사의 수호 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "lily_c2",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "flat",
+            "val": 15,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "릴리2돌 바람+15%"
+          }
+        ]
+      }
+    ]
+  },
+  "루비": {
+    "els": [
+      "fire",
+      "thunder"
+    ],
+    "role": "맹공",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3765,
+      "atk": 820,
+      "def": 158,
+      "breakV": 560
+    },
+    "trait": "마음의 불씨: 강화 일반 공격을 시전할 때마다 「분노」 효과를 1회 중첩하여 자신의 치명타율이 4%, 일반 공격 피해가 4% 증가한다(22초 지속, 최대 6회 중첩 가능). 각인을 소모할 때마다 탄약을 12발 보충한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(새벽 전, 불꽃의 속삭임): 루비가 각인 소모 시 일정 시간 동안 강화 일반 공격 콤보가 7단부터 연계되며, 15초간 자신의 치명타 피해가 20% 증가한다.",
+      "2돌(빛과 그림자가 엮은 맹세): 루비 궁극 스킬의 마지막 일격이 적에게 명중하면 30초간 자신의 공격력이 10% 증가한다. 궁극 스킬로 소모되는 각 각인이 제공하는 무한 탄약 시간이 2초 증가한다.",
+      "3돌(꿈을 가르는 탄환): 공격력이 50pt 증가한다. 치명타 피해가 8% 증가한다. 불 속성 피해 증폭이 8% 증가한다.",
+      "4돌(밤빛과 함께 드는 잔): 궁극 스킬 시전 시 「분노」 효과를 추가로 3회 획득하고 최대 9회 중첩되며, 중첩당 자신이 입히는 피해가 추가로 2% 증가한다.",
+      "5돌(유리 숲을 가르는 유성): 공격력이 50pt 증가한다. 방어 관통이 4% 증가한다. 입히는 피해가 3% 증가한다.",
+      "6돌(끝나지 않은 주홍빛 시): 루비의 강화 일반 공격 피해 배율이 15% 증가한다. 이번 전투에서 루비가 강화 일반 공격을 시전할 때마다 자신의 방어 관통이 0.6% 증가한다(전투가 종료될 때까지 지속, 50회 중첩 가능)."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "cd": 0.08,
+        "elemDmg": 0.08
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "genDmg": 0.03,
+        "pctPen": 0.04
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [
+      {
+        "key": "ruby_c1",
+        "kind": "buff",
+        "target": "self",
+        "stat": "cd",
+        "mode": "flat",
+        "val": 20,
+        "dur": 15,
+        "reqConst": 1,
+        "label": "루비1돌 치피+20%"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 영감의 불꽃",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            90.0,
+            126.0,
+            180.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ruby_fury_cr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 치확+4%"
+          },
+          {
+            "key": "ruby_fury_nd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "normDmg",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 평타+4%"
+          },
+          {
+            "key": "ruby_c4_gd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 2,
+            "maxS": 9,
+            "dur": 22,
+            "reqConst": 4,
+            "label": "루비4돌 피증+2%"
+          },
+          {
+            "key": "ruby_c6_pen",
+            "kind": "buff",
+            "target": "self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 0.6,
+            "addS": 6,
+            "maxS": 50,
+            "dur": 999,
+            "reqConst": 6,
+            "label": "루비6돌 방관"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 영감의 불꽃",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 예술의 무곡",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            143.0,
+            200.0,
+            286.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "fire": 1
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 봉인, 해제!",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1212.0,
+            1697.0,
+            2424.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 1,
+            "fire": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "ruby_fury_cr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 4,
+            "addS": 6,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "constAddS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 치확+4%"
+          },
+          {
+            "key": "ruby_fury_nd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "normDmg",
+            "mode": "flat",
+            "val": 4,
+            "addS": 6,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "constAddS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 평타+4%"
+          },
+          {
+            "key": "ruby_c2_atk",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 10,
+            "dur": 30,
+            "reqConst": 2,
+            "label": "루비2돌 공+10%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 찰나의 열기 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            240.0,
+            336.0,
+            480.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 1
+          }
+        },
+        "effects": []
+      }
+    ]
+  },
+  "미나모토 치요": {
+    "els": [
+      "dark"
+    ],
+    "role": "폭발",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3650,
+      "atk": 760,
+      "def": 160,
+      "breakV": 560
+    },
+    "trait": "검심·명경: 어둠 각인 2개 이상 보유 시 「귀수」가 입히는 피해가 50% 증가한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌: 정보 없음",
+      "2돌: 정보 없음",
+      "3돌: 정보 없음",
+      "4돌: 정보 없음",
+      "5돌: 정보 없음",
+      "6돌: 정보 없음"
+    ],
+    "constStatic": {},
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 난도·경계 절단",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            591.0,
+            827.0,
+            1182.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 난도·경계 절단",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            265.0,
+            371.0,
+            530.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 백참·찰나 베기",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            370.0,
+            518.0,
+            740.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "dark": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 발도·오보로카게",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1200.0,
+            1680.0,
+            2400.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "dark": 2
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "passive",
+        "name": "P 유도·그림자 변화 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            128.0,
+            179.0,
+            256.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "chiyo_p_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": 5,
+            "dur": 5,
+            "label": "치요 방감-5%"
+          }
+        ]
+      }
+    ]
+  },
+  "심포리아": {
+    "els": [
+      "wind",
+      "wood"
+    ],
+    "role": "맹공",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3544,
+      "atk": 740,
+      "def": 153,
+      "breakV": 375
+    },
+    "trait": "루미한테 맡겨: 「루미」는 계속해서 심포리아를 따라다니며 다양한 행동에 맞춰 연계 공격을 펼친다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(돋아난 새싹): 심포리아가 입히는 초월 피해가 12% 증가한다. 액티브 스킬이 적에게 명중하면 바람 각인을 1개 획득한다.",
+      "2돌(뒤엉킨 나뭇가지): 심포리아가 일반 공격 중 이동 공격으로도 「바람의 속삭임」 효과를 중첩할 수 있다. 「바람의 숨결」 효과 획득 시 15초간 초월 강도가 150pt 증가한다.",
+      "3돌(숲의 속삭임): 초월 강도가 40pt 증가한다. 바람 속성 피해 증폭이 6% 증가한다.",
+      "4돌(빛 틈의 그림자): 심포리아가 궁극 스킬로 바람 각인을 소모하면 나무 각인을 1개 획득하고 범위 효과를 추가로 1회 발동한다. 해당 효과는 나무 각인 1개를 소모해 초월 피해를 1회 입힌다.",
+      "5돌(춤추는 나뭇잎): 초월 강도가 40pt 증가한다. 바람 속성 피해 증폭이 6% 증가한다.",
+      "6돌(바람의 노래): 심포리아의 강공이 적에게 명중할 때마다 초월 치명타율이 5% 증가한다(20초 지속, 4회 중첩 가능)."
+    ],
+    "constStatic": {
+      "3": {
+        "mastFlat": 40.0,
+        "elemDmg": 0.06
+      },
+      "5": {
+        "mastFlat": 40.0,
+        "elemDmg": 0.06
+      }
+    },
+    "alwaysEffects": [
+      {
+        "key": "symp_c1",
+        "kind": "buff",
+        "target": "self",
+        "stat": "olDmg",
+        "mode": "flat",
+        "val": 12,
+        "reqConst": 1,
+        "label": "심포1돌 초월피+12%"
+      }
+    ],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 질풍의 화살",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            111.0,
+            155.0,
+            222.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 질풍의 화살",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind",
+            "wood"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            80.0,
+            112.0,
+            160.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "symp_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "ocr",
+            "mode": "flat",
+            "val": 5,
+            "maxS": 4,
+            "dur": 20,
+            "reqConst": 6,
+            "label": "심포6돌 초치확+5%×4"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 관통의 춤사위",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wood",
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            155.0,
+            217.0,
+            310.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wood": 1
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 열풍의 선율",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            200.0,
+            280.0,
+            400.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 2,
+            "wood": 2
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "passive",
+        "name": "P 메아리의 자취 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            15.0,
+            21.0,
+            30.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wood": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      }
+    ]
+  },
+  "멧사": {
+    "els": [
+      "wood",
+      "wind"
+    ],
+    "role": "부여",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3975,
+      "atk": 747,
+      "def": 165,
+      "breakV": 375
+    },
+    "trait": "생장의 바람: 「나비의 씨앗」 또는 「영목의 씨앗」 을 획득할 때마다 파티 전원의 나무 속성 피해와 바람 속성 피해가 4% 증가하고, 멧사의 기본 최대 HP 4000pt당 해당 버프가 추가로 1% 증가한다(최대 +8%, 24초 지속, 최대 4회 중첩).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(어둠 속 웅크린 뿌리): 멧사가 4단 일반 공격, 강공 시전 시 적에게 「가시」 효과를 부여한다(2회 중첩 가능). 멧사가 강공 시전 시 자신의 강인성이 1단계 강화된다. 멧사의 궁극 스킬 피해 배율이 12% 증가한다.",
+      "2돌(갈망 속에 뻗어가는 가지): 멧사가 4단 일반 공격, 강공 또는 정확한 방어 반격 시전 시 24초간 적이 받는 나무 속성 및 바람 속성 피해가 15% 증가한다. 멧사는 궁극 스킬 시전 후 다음 강공을 빠르게 시전할 수 있다.",
+      "3돌(빛 속에서 움트는 새싹): HP가 800pt 증가한다. 치료 보너스가 12% 증가한다. 에너지 회복 증폭이 5% 증가한다.",
+      "4돌(바람에 나부끼는 잎사귀): 멧사의 액티브 스킬 피해 배율이 10% 증가한다. 멧사 궁극 스킬의 각인 소모로 인한 파티 전원의 나무 속성 및 바람 속성 피해 증폭이 추가로 16% 증가한다.",
+      "5돌(고요 속에 피어나는 꽃): 방어력이 60pt 증가한다. HP가 800pt 증가한다. 치료 보너스가 12% 증가한다.",
+      "6돌(열매는 세월 속에서 여물고): 멧사의 궁극 스킬 또는 패시브 스킬로 치료 효과가 발생할 때마다 파티 전원의 나무 속성 및 바람 속성 피해가 4% 증가한다(24초 지속, 6회 중첩 가능). 「영목의 씨앗」 획득 시 파티 전원이 회복하는 궁극 에너지가 2pt로 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "hpFlat": 800.0
+      },
+      "5": {
+        "defFlat": 60.0,
+        "hpFlat": 800.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 속삭임",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wood",
+          "hitEls": [
+            "wood"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            355.0,
+            497.0,
+            710.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ms_thorn",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": [
+              10,
+              14,
+              20
+            ],
+            "maxS": 1,
+            "constMaxS": {
+              "1": 2
+            },
+            "dur": 24,
+            "label": "가시 방감"
+          },
+          {
+            "key": "ms_c2_w",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "wood",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "멧사2돌 나무받피+15%"
+          },
+          {
+            "key": "ms_c2_wi",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "wind",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "멧사2돌 바람받피+15%"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "ca",
+        "name": "강공 속삭임",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wood",
+          "hitEls": [
+            "wood"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            105.0,
+            147.0,
+            210.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ms_thorn",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": [
+              10,
+              14,
+              20
+            ],
+            "maxS": 1,
+            "constMaxS": {
+              "1": 2
+            },
+            "dur": 24,
+            "label": "가시 방감"
+          },
+          {
+            "key": "ms_c2_w",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "wood",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "멧사2돌 나무받피+15%"
+          },
+          {
+            "key": "ms_c2_wi",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "wind",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "멧사2돌 바람받피+15%"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 부유초",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wood",
+          "hitEls": [
+            "wood"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            360.0,
+            504.0,
+            720.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 숲의 기도",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "wood",
+          "hitEls": [
+            "wood",
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            625.0,
+            875.0,
+            1250.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 1,
+            "wood": 1
+          },
+          "cons": {
+            "wood": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "ms_r_wind",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "scale",
+            "by": "hp",
+            "step": 1000,
+            "base": 16,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              32,
+              32,
+              32
+            ],
+            "constBase": {
+              "4": 32
+            },
+            "constCap": {
+              "4": 48
+            },
+            "dur": 24,
+            "label": "멧사R 바람피증"
+          },
+          {
+            "key": "ms_r_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "scale",
+            "by": "hp",
+            "step": 1000,
+            "base": 16,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              32,
+              32,
+              32
+            ],
+            "constBase": {
+              "4": 32
+            },
+            "constCap": {
+              "4": 48
+            },
+            "dur": 24,
+            "label": "멧사R 나무피증"
+          },
+          {
+            "key": "ms_c6_wind",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "flat",
+            "val": 4,
+            "addS": 5,
+            "maxS": 6,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "멧사6돌 바람+4%×6"
+          },
+          {
+            "key": "ms_c6_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "flat",
+            "val": 4,
+            "addS": 5,
+            "maxS": 6,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "멧사6돌 나무+4%×6"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "passive",
+        "name": "P 숲의 그림자 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wood",
+          "hitEls": [
+            "wood"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ms_c6_wind",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "flat",
+            "val": 4,
+            "addS": 4,
+            "maxS": 6,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "멧사6돌 바람+4%×6"
+          },
+          {
+            "key": "ms_c6_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "flat",
+            "val": 4,
+            "addS": 4,
+            "maxS": 6,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "멧사6돌 나무+4%×6"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      }
+    ]
+  },
+  "아비": {
+    "els": [
+      "water",
+      "wood"
+    ],
+    "role": "파괴",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3794,
+      "atk": 786,
+      "def": 168,
+      "breakV": 770
+    },
+    "trait": "신룡의 숨결: 강공으로 적에게 명중 시 24초간 적의 아머 파괴 취약성이 30% 증가한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(아비, 꼬르륵): 아비가 패시브 스킬 시전 시 8초간 자신의 강인성이 1단계 강화되고, 받는 피해가 80% 감소한다. 자신의 아머 파괴 효율이 20% 증가한다.",
+      "2돌(아비, 덮칠래): 아비가 초월 피해를 입히면 액티브 스킬의 쿨타임이 3초 감소한다. 15초 동안 최대 1회 발동하며, 10초간 자신이 입히는 피해가 12% 증가한다.",
+      "3돌(아비, 아삭아삭): 공격력이 50pt 증가한다. 강인성 파괴치가 50pt 증가한다. 아머 파괴 효율이 8% 증가한다.",
+      "4돌(아비의 통통한 배): 아비의 공격이 적에게 명중하면 자신의 궁극 에너지를 15pt 회복하며, 20초 동안 최대 1회 발동한다. 아비의 강공 피해 배율이 10% 증가한다.",
+      "5돌(아비, 배불러): 공격력이 50pt 증가한다. 에너지 회복 증폭이 5% 증가한다. 물 속성 피해 증폭이 8% 증가한다.",
+      "6돌(아비는 대식가): 아비가 강공 또는 궁극 스킬 시전 시 24초간 파티 전원의 강공 피해가 18% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "breakVal": 50.0,
+        "breakEff": 0.08
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "elemDmg": 0.08
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [
+      {
+        "key": "avi_c2",
+        "kind": "buff",
+        "target": "self",
+        "stat": "genDmg",
+        "mode": "flat",
+        "val": 12,
+        "dur": 10,
+        "reqConst": 2,
+        "label": "아비2돌 피증+12%"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 아비 고속타격",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            269.0,
+            377.0,
+            538.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 아비 고속타격",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            620.0,
+            868.0,
+            1240.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "water": 2
+          }
+        },
+        "effects": [
+          {
+            "key": "avi_tr",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "enemyPoiseTaken",
+            "mode": "flat",
+            "val": 30,
+            "dur": 24,
+            "label": "신룡 파괴취약+30%"
+          },
+          {
+            "key": "avi_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 18,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "아비6돌 강공+18%"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 아비 돌격",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            180.0,
+            252.0,
+            360.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "water": 2
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 굶주린 용의 숨결",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1170.0,
+            1638.0,
+            2340.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "water": 2
+          }
+        },
+        "effects": [
+          {
+            "key": "avi_r_v",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": [
+              15,
+              21,
+              30
+            ],
+            "dur": 20,
+            "label": "아비R 받피증"
+          },
+          {
+            "key": "avi_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 18,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "아비6돌 강공+18%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 아비의 포효 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            125.0,
+            175.0,
+            250.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "avi_c1",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 8,
+            "reqConst": 1,
+            "label": "아비1돌 파괴+20%"
+          }
+        ]
+      }
+    ]
+  },
+  "테라라": {
+    "els": [
+      "fire",
+      "wind"
+    ],
+    "role": "맹공",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3572,
+      "atk": 679,
+      "def": 157,
+      "breakV": 375
+    },
+    "trait": "최강 사냥꾼: 「타오르는 불길」 효과 획득 시 자신이 궁극 에너지를 3pt 회복하고, 「최강 사냥꾼」 효과를 획득하여 15초간 방어력이 30% 증가한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(평원의 바람): 테라라 자신의 HP가 최대 HP의 80% 이상일 시 자신의 공격력이 12% 증가한다.",
+      "2돌(숲의 숨결): 테라라가 액티브 스킬 시전 시 바람 각인을 추가로 1개 획득한다. 「타오르는 불길」 효과 획득 시 15초간 자신의 공격력이 8% 증가한다.",
+      "3돌(밀림의 그림자): 초월 강도가 40pt 증가한다. 불 속성 피해 증폭이 6% 증가한다.",
+      "4돌(산의 기세): 테라라 연계 강공의 연속 찌르기가 적에게 명중할 때마다 자신의 궁극 에너지를 추가로 1pt 회복한다. 마지막 공격이 적에게 명중하면 24초간 자신의 방어 관통이 20% 증가한다.",
+      "5돌(협곡의 포효): 초월 강도가 40pt 증가한다. 불 속성 피해 증폭이 6% 증가한다.",
+      "6돌(샤루루의 이빨): 테라라가 「타오르는 불길」 효과를 획득할 때마다 자신의 초월 강도가 4% 증가한다(24초 지속, 3회 중첩 가능)."
+    ],
+    "constStatic": {
+      "3": {
+        "mastFlat": 40.0,
+        "elemDmg": 0.06
+      },
+      "5": {
+        "mastFlat": 40.0,
+        "elemDmg": 0.06
+      }
+    },
+    "alwaysEffects": [
+      {
+        "key": "ter_c1",
+        "kind": "buff",
+        "target": "self",
+        "stat": "atkPct",
+        "mode": "flat",
+        "val": 12,
+        "reqConst": 1,
+        "label": "테라라1돌 공+12%"
+      }
+    ],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 늑대의 그림자",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            334.0,
+            468.0,
+            668.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "fire": 1
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 늑대의 그림자",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            360.0,
+            504.0,
+            720.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "fire": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "ter_c4",
+            "kind": "buff",
+            "target": "self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "테라라4돌 방관+20%"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "e",
+        "name": "E 도약 창술",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            144.0,
+            202.0,
+            288.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ter_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 8,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "테라라2돌 공+8%"
+          },
+          {
+            "key": "ter_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 3,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "테라라6돌 초월+4%×3"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 적염의 춤",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire",
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            210.0,
+            294.0,
+            420.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "fire": 2,
+            "wind": 2
+          }
+        },
+        "effects": [
+          {
+            "key": "ter_r_m",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 20,
+            "dur": 15,
+            "label": "적염 초월+20%"
+          },
+          {
+            "key": "ter_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 8,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "테라라2돌 공+8%"
+          },
+          {
+            "key": "ter_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 3,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "테라라6돌 초월+4%×3"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 질주하는 늑대 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            144.0,
+            202.0,
+            288.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ter_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 8,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "테라라2돌 공+8%"
+          },
+          {
+            "key": "ter_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 3,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "테라라6돌 초월+4%×3"
+          }
+        ]
+      }
+    ]
+  },
+  "루루카": {
+    "els": [
+      "water",
+      "ice"
+    ],
+    "role": "부여",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3947,
+      "atk": 750,
+      "def": 165,
+      "breakV": 375
+    },
+    "trait": "샤먼의 기도: 파티 전원이 루루카의 패시브 스킬로 치료를 받을 때마다 치명타 피해가 15% 증가하고, 루루카의 기본 최대 HP 1000pt당 해당 버프가 추가로 1% 증가한다(최대 +30%, 24초 지속).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(영령이시여, 응답해 주소서): 「지혜의 영혼」이 필드에 머무는 시간이 20초로 연장된다. 「지혜의 영혼」 소환 시 파티 전원의 치명타 피해가 24초간 20% 증가한다.",
+      "2돌(잠시 힘을 빌려주소서): 강공 시전 시 자신이 받는 피해가 70% 감소한다. 루루카의 패시브 스킬로 HP를 회복한 메인 캐릭터가 궁극 에너지를 5pt 획득한다.",
+      "3돌(그리움이 이끄는 길): HP가 800pt 증가한다. 치료 보너스가 12% 증가한다. 에너지 회복 증폭이 5% 증가한다.",
+      "4돌(이어진 영혼): 루루카가 궁극 스킬 시전 후 일정 시간 내에 3단계 충전 강공을 즉시 시전할 수 있다. 「활력의 영혼」이 치료할 때마다 루루카가 궁극 에너지를 추가로 1pt 회복한다.",
+      "5돌(만물의 축복을 바치며): 방어력이 60pt 증가한다. HP가 800pt 증가한다. 치료 보너스가 12% 증가한다.",
+      "6돌(모든 것이 평온해질 때까지): 「용기의 정령」의 최대 HP가 100% 증가한다. 공격하여 적 명중 시 적의 방어력이 6초간 20% 감소한다. 루루카의 특성 스킬이 제공하는 치명타 피해 증폭이 추가로 30% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "hpFlat": 800.0
+      },
+      "5": {
+        "defFlat": 60.0,
+        "hpFlat": 800.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 물결의 춤사위",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            142.0,
+            199.0,
+            284.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "water": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 물결의 춤사위",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            240.0,
+            336.0,
+            480.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "water": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "llk_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": [
+              10,
+              14,
+              20
+            ],
+            "dur": 24,
+            "label": "유수 방감"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 물길의 근원",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            160.0,
+            224.0,
+            320.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "water": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "llk_e",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cr",
+            "mode": "scale",
+            "by": "hp",
+            "step": 1600,
+            "base": 10,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              20,
+              20,
+              20
+            ],
+            "dur": 24,
+            "label": "루루카 치확+"
+          },
+          {
+            "key": "llk_c1",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "reqConst": 1,
+            "label": "루루카1돌 치피+20%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 정령의 서약",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water",
+            "ice"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            150.0,
+            210.0,
+            300.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "ice": 1
+          },
+          "cons": {
+            "water": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "llk_r_cr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cr",
+            "mode": "flat",
+            "val": [
+              10,
+              14,
+              20
+            ],
+            "dur": 24,
+            "label": "정령서약 치확+"
+          },
+          {
+            "key": "llk_c6_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": 20,
+            "dur": 6,
+            "reqConst": 6,
+            "label": "루루카6돌 방감-20%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 그윽한 파도의 소리 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "llk_p",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "scale",
+            "by": "hp",
+            "step": 1000,
+            "base": 15,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              30,
+              30,
+              30
+            ],
+            "constBase": {
+              "6": 45
+            },
+            "constCap": {
+              "6": 60
+            },
+            "dur": 24,
+            "label": "루루카 치피+"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      }
+    ]
+  },
+  "미티": {
+    "els": [
+      "thunder"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3572,
+      "atk": 635,
+      "def": 157,
+      "breakV": 375
+    },
+    "trait": "파공의 날개: 액티브 스킬 시전 후 10초간 파티 전원이 초당 궁극 에너지를 1pt 회복하고, 24초간 자신의 공격력이 10% 증가한다. 메인 캐릭터 교체 시 해당 효과를 계승할 수 있다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(날개에 스미는 산들바람): 「전기 충전」 효과가 있는 동안 3단계 충전 강공 시전 시 명중한 화살 1발마다 자신의 궁극 에너지를 추가로 2pt 회복한다. 미티의 액티브 스킬 피해 배율이 8% 증가한다.",
+      "2돌(콩닥콩닥): 미티의 패시브 스킬이 적에게 명중하면 24초간 적이 받는 번개 속성 피해가 15% 증가한다.",
+      "3돌(도약, 비상): 공격력이 40pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(안개 돌파): 미티가 궁극 스킬 시전 시 다음 강공의 충전 시간이 크게 감소한다. 다음 충전 강공 시전 시 24초간 파티 전원의 초월 강도가 15% 증가한다.",
+      "5돌(급강하): 방어력이 50pt 증가한다. HP가 600pt 증가한다.",
+      "6돌(하늘을 향해): 「전기 충전」 효과가 있는 동안 자신의 번개 속성 피해가 20% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 40.0
+      },
+      "5": {
+        "defFlat": 50.0,
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 파공의 화살",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            170.0,
+            238.0,
+            340.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 파공의 화살",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            140.0,
+            196.0,
+            280.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "thunder": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "miti_ca",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "thunder",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "label": "사냥 번개받피+6%×3"
+          },
+          {
+            "key": "miti_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "미티4돌 초월+15%"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 돌풍의 화살",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            210.0,
+            294.0,
+            420.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "thunder": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "miti_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "label": "파공 공+10%"
+          },
+          {
+            "key": "miti_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "미티6돌 번개+20%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 뇌전의 급습",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            340.0,
+            476.0,
+            680.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "thunder": 3
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "miti_r",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "label": "뇌전 번개+20%"
+          },
+          {
+            "key": "miti_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 20,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "미티6돌 번개+20%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 천둥의 화살 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            5.0,
+            7.0,
+            10.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "thunder": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "miti_c2",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "thunder",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "미티2돌 번개받피+15%"
+          }
+        ]
+      }
+    ]
+  },
+  "카타루": {
+    "els": [
+      "earth",
+      "fire"
+    ],
+    "role": "부여",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3614,
+      "atk": 618,
+      "def": 171,
+      "breakV": 375
+    },
+    "trait": "내가 앞에 설게: 자신의 강공, 정확한 방어나 궁극 스킬을 통해 실드 획득 시 파티 전원의 액티브 스킬 쿨타임이 1초 감소하며, 해당 효과는 10초 이내에 1회만 발동할 수 있다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(갓 돋은 굽은 뿔): 카타루의 스킬로 획득한 실드가 영구 지속된다. 카타루의 스킬로 획득한 실드가 유지되는 동안 아머 파괴 효율이 10% 증가한다.",
+      "2돌(살며시 찍힌 발굽 자국): 카타루의 스킬로 획득한 실드가 있는 동안 메인 캐릭터의 피해가 10% 증가한다.",
+      "3돌(떨리는 꼬리 끝): 방어력이 50pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(쫑긋 세운 귀): 카타루의 스킬로 획득한 실드가 있는 동안 메인 캐릭터가 받는 피해가 20% 감소한다.",
+      "5돌(꼿꼿이 세운 등): 방어력이 50pt 증가한다. HP가 600pt 증가한다.",
+      "6돌(반짝이는 눈망울): 액티브 스킬이 제공하는 적의 받는 피해 증가 효과가 20%로 증가한다. 패시브 스킬이 제공하는 공격력 증폭이 카타루 기본 방어력의 40%로 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "defFlat": 50.0
+      },
+      "5": {
+        "defFlat": 50.0,
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 방패 난타",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "fire",
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            147.0,
+            206.0,
+            294.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 방패 난타",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            200.0,
+            200.0,
+            200.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [],
+        "flags": {
+          "shield": true
+        }
+      },
+      {
+        "id": "e",
+        "name": "E 엄호 돌진",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "def",
+          "mult": [
+            325.0,
+            455.0,
+            650.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": {
+            "fire": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "kat_e",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "6": 20
+            },
+            "dur": 24,
+            "label": "엄호 받피증"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 굽은 뿔의 의지",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "def",
+          "mult": [
+            550.0,
+            770.0,
+            1100.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "kat_c1",
+            "kind": "buff",
+            "target": "party",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 1,
+            "label": "카타루1돌 파괴+10%"
+          },
+          {
+            "key": "kat_c2",
+            "kind": "buff",
+            "target": "party",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "카타루2돌 피증+10%"
+          }
+        ],
+        "flags": {
+          "shield": true
+        }
+      },
+      {
+        "id": "passive",
+        "name": "P 불굴자 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "def",
+          "mult": [
+            150.0,
+            210.0,
+            300.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "kat_p_atk",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkFlat",
+            "mode": "transfer",
+            "by": "def",
+            "ratio": 0.2,
+            "constRatio": {
+              "6": 0.4
+            },
+            "dur": 24,
+            "label": "불굴자 방→공"
+          }
+        ]
+      }
+    ]
+  },
+  "모르윈": {
+    "els": [
+      "thunder",
+      "wind"
+    ],
+    "role": "맹공",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3780,
+      "atk": 823,
+      "def": 165,
+      "breakV": 375
+    },
+    "trait": "할콘의 빛: 자신의 최종 초월 피해가 20% 증가한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(표식): 모르윈이 입히는 번개 속성 피해가 25% 증가한다. 4단 또는 5단 일반 공격 시전 중 자신의 강인성이 강화된다.",
+      "2돌(절단): 모르윈이 초월 피해를 입히면 15초간 자신의 초월 강도가 20% 증가하고 궁극 에너지를 3pt 회복한다.",
+      "3돌(톱질): 초월 강도가 50pt 증가한다. 초월 치명타율이 5% 증가한다. 번개 속성 피해 증폭이 8% 증가한다.",
+      "4돌(완성): 모르윈이 바람 각인 또는 번개 각인을 소모하면 10초간 해당 속성 피해 증폭이 20% 증가한다.",
+      "5돌(연마): 초월 강도가 50pt 증가한다. 받는 피해가 5% 감소한다. 바람 속성 피해 증폭이 8% 증가한다.",
+      "6돌(시선 강탈): 모르윈이 번개 각인을 소모하면 12초간 초월 치명타율이 20% 증가한다. 「찬란」 효과 획득 시 자신의 초월 강도가 10% 증가하며(8초 지속, 3회 중첩 가능), 궁극 스킬 시전 시 해당 버프의 중첩을 제거한다."
+    ],
+    "constStatic": {
+      "3": {
+        "mastFlat": 50.0,
+        "cr": 0.05,
+        "ocr": 0.05,
+        "elemDmg": 0.08
+      },
+      "5": {
+        "mastFlat": 50.0
+      }
+    },
+    "alwaysEffects": [
+      {
+        "key": "mor_tr",
+        "kind": "buff",
+        "target": "self",
+        "stat": "olDmg",
+        "mode": "flat",
+        "val": 20,
+        "label": "할콘 초월피+20%"
+      },
+      {
+        "key": "mor_c1",
+        "kind": "buff",
+        "target": "self",
+        "stat": "elemDmg",
+        "el": "thunder",
+        "mode": "flat",
+        "val": 25,
+        "reqConst": 1,
+        "label": "모르윈1돌 번개+25%"
+      }
+    ],
+    "onConsumeEffects": [
+      {
+        "key": "mor_c2",
+        "kind": "buff",
+        "target": "self",
+        "stat": "mastPct",
+        "mode": "flat",
+        "val": 20,
+        "dur": 15,
+        "reqConst": 2,
+        "label": "모르윈2돌 초월+20%"
+      },
+      {
+        "key": "mor_c4",
+        "kind": "buff",
+        "target": "self",
+        "stat": "elemDmg",
+        "el": "thunder",
+        "mode": "flat",
+        "val": 20,
+        "dur": 10,
+        "reqConst": 4,
+        "label": "모르윈4돌 속피+20%"
+      },
+      {
+        "key": "mor_c6_ocr",
+        "kind": "buff",
+        "target": "self",
+        "stat": "ocr",
+        "mode": "flat",
+        "val": 20,
+        "dur": 12,
+        "reqConst": 6,
+        "label": "모르윈6돌 초치확+20%"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 할콘의 검무",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder",
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            566.0,
+            792.0,
+            1132.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "thunder": 1
+          },
+          "cons": {
+            "thunder": 1
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 할콘의 검무",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            189.0,
+            265.0,
+            378.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 번개의 도약",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            144.0,
+            202.0,
+            288.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "mor_c6_m",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 10,
+            "maxS": 3,
+            "dur": 8,
+            "reqConst": 6,
+            "label": "모르윈6돌 초월+10%×3"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 꽃피는 장의 춤",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            684.0,
+            958.0,
+            1368.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 2,
+            "wind": 2
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "passive",
+        "name": "P 응축된 폭풍의 회전 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            180.0,
+            252.0,
+            360.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "mor_c6_m",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 10,
+            "maxS": 3,
+            "dur": 8,
+            "reqConst": 6,
+            "label": "모르윈6돌 초월+10%×3"
+          }
+        ]
+      }
+    ]
+  },
+  "샬레": {
+    "els": [
+      "water",
+      "light"
+    ],
+    "role": "폭발",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3821,
+      "atk": 862,
+      "def": 172,
+      "breakV": 560
+    },
+    "trait": "페가수스 기사: 액티브 스킬의 마지막 일격으로 적 명중 시 자신의 공격력 +20% (16초 지속)",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(맹세 아래): 샬레가 강공 2형 시전 시 마지막 공격에 콤보 1회가 추가되어 공격력의 200%에 해당하는 피해를 입힌다. 자신의 강공 치명타율이 10% 증가한다.",
+      "2돌(충성의 관을 쓰고): 샬레가 「용맹」 효과를 획득할 때 15초간 자신의 빛 속성 피해 증폭이 10% 증가한다. 강공 2형의 피해 배율이 15% 증가한다.",
+      "3돌(두려움에 맞서는 칼날): 공격력이 50pt 증가한다. 치명타율이 4% 증가한다. 빛 속성 피해 증폭이 8% 증가한다.",
+      "4돌(욕망을 다스리고): 샬레가 강공 2형을 시전하면 궁극 에너지를 3pt 회복하고 액티브 스킬의 쿨타임이 1초 감소하며, 10초 동안 최대 1회 발동한다. 샬레의 강공 피해가 10% 증가한다.",
+      "5돌(약자를 지킬 책임): 공격력이 50pt 증가한다. 치명타 피해가 8% 증가한다. 받는 피해가 5% 감소한다.",
+      "6돌(영광의 이름으로): 샬레가 입히는 피해가 20% 증가한다. 아머가 파괴된 적을 공격하면 자신이 입히는 피해가 추가로 20% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "cr": 0.04
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "cd": 0.08
+      }
+    },
+    "alwaysEffects": [
+      {
+        "key": "cha_c1_cr",
+        "kind": "buff",
+        "target": "self",
+        "stat": "caCr",
+        "mode": "flat",
+        "val": 10,
+        "reqConst": 1,
+        "label": "샬레1돌 강공치확+10%"
+      },
+      {
+        "key": "cha_c4_ca",
+        "kind": "buff",
+        "target": "self",
+        "stat": "caDmg",
+        "mode": "flat",
+        "val": 10,
+        "reqConst": 4,
+        "label": "샬레4돌 강공+10%"
+      },
+      {
+        "key": "cha_c6",
+        "kind": "buff",
+        "target": "self",
+        "stat": "genDmg",
+        "mode": "flat",
+        "val": 20,
+        "reqConst": 6,
+        "label": "샬레6돌 피증+20%"
+      },
+      {
+        "key": "cha_c6_brk",
+        "kind": "buff",
+        "target": "self",
+        "stat": "genDmg",
+        "mode": "flat",
+        "val": 20,
+        "reqConst": 6,
+        "cond": "break",
+        "label": "샬레6돌 파괴피증+20%"
+      }
+    ],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 의지의 힘",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            441.0,
+            617.0,
+            882.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "water": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 의지의 힘",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            350.0,
+            490.0,
+            700.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 빛의 선회",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            460.0,
+            644.0,
+            920.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "cha_tr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 20,
+            "dur": 16,
+            "label": "페가수스 공+20%"
+          },
+          {
+            "key": "cha_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 10,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "샬레2돌 빛+10%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 영원의 창",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1540.0,
+            2022.0,
+            2888.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "light": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "cha_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 10,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "샬레2돌 빛+10%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 파도타기 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            260.0,
+            364.0,
+            520.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      }
+    ]
+  },
+  "파란타": {
+    "els": [
+      "wind",
+      "thunder"
+    ],
+    "role": "파괴",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3780,
+      "atk": 789,
+      "def": 168,
+      "breakV": 770
+    },
+    "trait": "날개 펼치기: 추가 공격 발동 시 메인 캐릭터의 치명타 피해가 8% 증가한다(24초 지속, 최대 6회 중첩 가능).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(바람이 불면, 날개를 펴고): 파란타가 궁극 스킬 또는 액티브 스킬 시전 시 20초간 반드시 추가 공격을 발동하며, 최대 6회 발동한다. 파란타의 추가 공격 피해 배율이 20% 증가한다.",
+      "2돌(협곡을 가르는 외로운 매): 파란타의 추가 공격이 적에게 명중하면 HP의 10%에 해당하는 실드를 획득한다. 10초 동안 최대 1회 발동하며, 다시 획득하면 실드 수치가 갱신된다. 실드가 있는 동안 파란타의 아머 파괴 효율이 20% 증가한다.",
+      "3돌(밤빛 아래 잠긴 생각): 공격력이 50pt 증가한다. 강인성 파괴치가 50pt 증가한다. 아머 파괴 효율이 8% 증가한다.",
+      "4돌(바람이 벼린 칼날): 파란타의 궁극 스킬이 적에게 명중하면 24초간 적이 받는 피해가 15% 증가한다.",
+      "5돌(침묵의 맹세): 공격력이 50pt 증가한다. 방어 관통이 4% 증가한다. 바람 속성 피해 증폭이 8% 증가한다.",
+      "6돌(호크가르의 결의): 파란타가 초월 피해를 입히면 적이 받는 해당 속성 피해가 4% 증가한다(20초 지속, 5회 중첩 가능). 각 중첩의 지속 시간은 별도로 계산된다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "breakVal": 50.0,
+        "breakEff": 0.08
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "pctPen": 0.04,
+        "elemDmg": 0.08
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [
+      {
+        "key": "par_c6",
+        "kind": "debuff",
+        "target": "enemy_el",
+        "el": "wind",
+        "stat": "vuln",
+        "mode": "flat",
+        "val": 4,
+        "maxS": 5,
+        "dur": 20,
+        "reqConst": 6,
+        "label": "파란타6돌 받피+4%×5"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 질풍의 투척",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            263.0,
+            368.0,
+            526.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "par_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 6,
+            "dur": 24,
+            "label": "날개 치피+8%×6"
+          },
+          {
+            "key": "par_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 2,
+            "label": "파란타2돌 파괴+20%"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 질풍의 투척",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            100.0,
+            140.0,
+            200.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e",
+        "name": "E 찢어진 하늘",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            225.0,
+            315.0,
+            450.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 2
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 폭풍 재림",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1110.0,
+            1554.0,
+            2220.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 2
+          }
+        },
+        "effects": [
+          {
+            "key": "par_r_b",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": [
+              20,
+              28,
+              40
+            ],
+            "dur": 15,
+            "label": "폭풍 파괴+"
+          },
+          {
+            "key": "par_c4",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "파란타4돌 받피+15%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 사냥의 날개 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            185.0,
+            259.0,
+            370.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      }
+    ]
+  },
+  "캐시벨": {
+    "els": [
+      "thunder",
+      "dark"
+    ],
+    "role": "파괴",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3600,
+      "atk": 655,
+      "def": 160,
+      "breakV": 770
+    },
+    "trait": "메이드의 묘책: 최대 충전 강공 2/3형이 적에게 명중 시 액티브 스킬 쿨타임이 3초 감소한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(인사드립니다): 패시브 스킬 시전 시 15초간 자신의 아머 파괴 효율이 20% 증가한다. 액티브 스킬 시전 시 공격 버튼을 길게 눌러 강공을 시전하면 강공 3형이 발동한다.",
+      "2돌(무엇을 도와드릴까요?): 캐시벨의 패시브 스킬, 완벽 패링, 액티브 스킬 또는 연계 강공이 적에게 명중하면 자신의 번개 속성 피해가 9% 증가하고 받는 피해가 25% 감소한다(15초 지속, 3회 중첩 가능).",
+      "3돌(더 필요하신 건?): 공격력이 50pt 증가한다. 강인성 파괴치가 50pt 증가한다. 아머 파괴 효율이 8% 증가한다.",
+      "4돌(뒷일을 맡겠습니다): 캐시벨이 초월 피해를 입힐 때마다 명중한 적의 아머 파괴 취약성이 6% 증가한다(24초 지속, 3회 중첩 가능).",
+      "5돌(뜻대로 하겠습니다): 공격력이 50pt 증가한다. 받는 피해가 5% 감소한다. 번개 속성 피해 증폭이 8% 증가한다.",
+      "6돌(식사 하십시오): 캐시벨이 궁극 스킬로 각인을 소모하면 24초간 파티 전원의 치명타율이 8%, 치명타 피해가 16% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "breakVal": 50.0,
+        "breakEff": 0.08
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "elemDmg": 0.08
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [
+      {
+        "key": "cas_c4",
+        "kind": "debuff",
+        "target": "enemy",
+        "stat": "enemyPoiseTaken",
+        "mode": "flat",
+        "val": 6,
+        "maxS": 3,
+        "dur": 24,
+        "reqConst": 4,
+        "label": "캐시벨4돌 파괴취약+6%×3"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 메이드의 청소",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            381.0,
+            533.0,
+            762.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 메이드의 청소",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            290.0,
+            406.0,
+            580.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "cas_ca_b",
+            "kind": "buff",
+            "target": "party",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 30,
+            "dur": 12,
+            "label": "괴력 파괴+30%"
+          },
+          {
+            "key": "cas_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 9,
+            "maxS": 3,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "캐시벨2돌 번개+9%×3"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 메이드의 인사",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            310.0,
+            434.0,
+            620.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "dark": 1,
+            "thunder": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "cas_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 9,
+            "maxS": 3,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "캐시벨2돌 번개+9%×3"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 메이드의 추방권",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1060.0,
+            1484.0,
+            2120.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 2
+          }
+        },
+        "effects": [
+          {
+            "key": "cas_c6_cr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 8,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "캐시벨6돌 치확+8%"
+          },
+          {
+            "key": "cas_c6_cd",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 16,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "캐시벨6돌 치피+16%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 메이드의 노하우 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            258.0,
+            361.0,
+            516.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "cas_c1",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 15,
+            "reqConst": 1,
+            "label": "캐시벨1돌 파괴+20%"
+          },
+          {
+            "key": "cas_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 9,
+            "maxS": 3,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "캐시벨2돌 번개+9%×3"
+          }
+        ]
+      }
+    ]
+  },
+  "애니스": {
+    "els": [
+      "light",
+      "earth"
+    ],
+    "role": "부여",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3730,
+      "atk": 632,
+      "def": 160,
+      "breakV": 375
+    },
+    "trait": "난 무섭지 않아: HP가 50% 미만인 캐릭터가 치료를 받으면 치료 효과가 30% 증가한다.",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(구름이와 램울피): 애니스의 액티브 스킬 쿨타임이 16% 감소하고, 자신의 액티브 스킬이 제공하는 파티 전원의 공격력 증폭이 16%로 증가한다.",
+      "2돌(시그니 탐정): 애니스가 액티브 스킬 시전 시 강공 2형으로 연계할 수 있다. 이 방식으로 발동한 연계 강공이 적에게 명중하면 24초간 적이 받는 빛 속성 피해가 8% 증가한다.",
+      "3돌(멜로디 세 마리): 치료 보너스가 10% 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(대초원의 루비칠라): 애니스의 스킬로 치료 효과 발생 시 24초간 파티 전원의 강공 피해가 10% 증가한다.",
+      "5돌(내 파파이 캔디가...!): HP가 600pt 증가한다. 치료 보너스가 10% 증가한다.",
+      "6돌(엄마를 찾는 작은 울새): 애니스의 궁극 스킬로 초월 피해 발동 시 제공하는 파티 전원 강공 피해 증폭이 30%로 증가하고, 파티 전원이 각각 궁극 에너지를 8pt 회복한다."
+    ],
+    "constStatic": {
+      "5": {
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 자애로운 징벌",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            139.0,
+            195.0,
+            278.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "ca",
+        "name": "강공 자애로운 징벌",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            224.0,
+            314.0,
+            448.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ani_c2",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "light",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 8,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "애니스2돌 빛받피+8%"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "e",
+        "name": "E 장난은 여기까지",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            136.0,
+            190.0,
+            272.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "light": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ani_e",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 8,
+            "constVal": {
+              "1": 16
+            },
+            "dur": 24,
+            "label": "애니스 공+"
+          },
+          {
+            "key": "ani_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "애니스4돌 강공+10%"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "r",
+        "name": "R 치료 시간",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            280.0,
+            392.0,
+            560.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "light": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "ani_r",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 15,
+            "constVal": {
+              "6": 30
+            },
+            "dur": 24,
+            "label": "애니스 강공+"
+          },
+          {
+            "key": "ani_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "애니스4돌 강공+10%"
+          }
+        ],
+        "flags": {
+          "heal": true
+        }
+      },
+      {
+        "id": "passive",
+        "name": "P 후방 지원 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ani_p",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 8,
+            "dur": 24,
+            "label": "애니스P 공+8%"
+          }
+        ]
+      }
+    ]
+  },
+  "성림자 (여)": {
+    "els": [
+      "none"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3572,
+      "atk": 646,
+      "def": 155,
+      "breakV": 375
+    },
+    "trait": "별의 메아리: 시전한 액티브 스킬이 적에게 명중 시 적이 받는 모든 속성 피해를 10% 증가시킨다(24초 지속).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(공명하는 분광): 액티브 스킬 또는 연계 강공이 적에게 명중할 때마다 자신의 궁극 에너지를 1pt 회복한다. 궁극 스킬의 피해 배율이 10% 증가한다.",
+      "2돌(고요한 바다의 파도): 전투 시작 시 5초마다 궁극 에너지를 2pt 회복한다. 액티브 스킬 시전 시 자신은 「성림의 순간」 효과를 획득하며, 24초간 모든 속성 피해가 15% 증가한다.",
+      "3돌(은빛 잔영): 공격력이 50pt 증가한다. 방어력이 60pt 증가한다. HP가 800pt 증가한다.",
+      "4돌(불꽃의 흔적): 특성 스킬이 제공하는 모든 속성 피해 증폭이 20%로 증가한다. 「광채」 효과로 얻는 파티 전원의 방어 관통 효과가 15%로 증가한다.",
+      "5돌(티 없이 흩날리는 솜): 공격력이 50pt 증가한다. 방어력이 60pt 증가한다. HP가 800pt 증가한다.",
+      "6돌(희미한 별빛의 질서): 궁극 스킬 시전 시 파티 전원이 「성림의 순간」 효과를 획득하며, 24초간 모든 속성 피해가 15% 증가한다. 궁극 스킬 첫 공격이 적 명중 시 궁극 에너지를 5pt 회복한다. 궁극 스킬의 피해 배율이 15% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "defFlat": 60.0,
+        "hpFlat": 800.0
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "defFlat": 60.0,
+        "hpFlat": 800.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 5단 · 도약의 별",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.4,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            202,
+            283,
+            404
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "연계 강공",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 8
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            141,
+            197,
+            282
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "star_pen",
+            "kind": "buff",
+            "target": "party",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "4": 15
+            },
+            "dur": 24,
+            "label": "광채 방관"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 찬란한 빛",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 0.85,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            150,
+            210,
+            300
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null,
+          "rep": 1
+        },
+        "effects": [
+          {
+            "key": "star_pen",
+            "kind": "buff",
+            "target": "party",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "4": 15
+            },
+            "dur": 24,
+            "label": "광채 방관"
+          },
+          {
+            "key": "star_echo",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "4": 20
+            },
+            "dur": 24,
+            "label": "별의메아리 받피"
+          },
+          {
+            "key": "star_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "성림2돌 모속피+15%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 별바다의 귀환",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.15,
+          "cut": 2.0,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            390,
+            546,
+            780
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null,
+          "rep": 1
+        },
+        "effects": [
+          {
+            "key": "star_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "성림6돌 모속피+15%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 성휘의 고리 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.4,
+          "cut": 0,
+          "poise": 0,
+          "en": 0
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null,
+          "rep": 1
+        },
+        "effects": [
+          {
+            "key": "star_p_atk",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": [
+              5,
+              7,
+              10
+            ],
+            "dur": 24,
+            "label": "성휘 공+"
+          }
+        ]
+      }
+    ]
+  },
+  "성림자 (남)": {
+    "els": [
+      "none"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3572,
+      "atk": 646,
+      "def": 155,
+      "breakV": 375
+    },
+    "trait": "별의 메아리: 시전한 액티브 스킬이 적에게 명중 시 적이 받는 모든 속성 피해를 10% 증가시킨다(24초 지속).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(공명하는 분광): 액티브 스킬 또는 연계 강공이 적에게 명중할 때마다 자신의 궁극 에너지를 1pt 회복한다. 궁극 스킬의 피해 배율이 10% 증가한다.",
+      "2돌(고요한 바다의 파도): 전투 시작 시 5초마다 궁극 에너지를 2pt 회복한다. 액티브 스킬 시전 시 자신은 「성림의 순간」 효과를 획득하며, 24초간 모든 속성 피해가 15% 증가한다.",
+      "3돌(은빛 잔영): 공격력이 50pt 증가한다. 방어력이 60pt 증가한다. HP가 800pt 증가한다.",
+      "4돌(불꽃의 흔적): 특성 스킬이 제공하는 모든 속성 피해 증폭이 20%로 증가한다. 「광채」 효과로 얻는 파티 전원의 방어 관통 효과가 15%로 증가한다.",
+      "5돌(티 없이 흩날리는 솜): 공격력이 50pt 증가한다. 방어력이 60pt 증가한다. HP가 800pt 증가한다.",
+      "6돌(희미한 별빛의 질서): 궁극 스킬 시전 시 파티 전원이 「성림의 순간」 효과를 획득하며, 24초간 모든 속성 피해가 15% 증가한다. 궁극 스킬 첫 공격이 적 명중 시 궁극 에너지를 5pt 회복한다. 궁극 스킬의 피해 배율이 15% 증가한다."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 50.0,
+        "defFlat": 60.0,
+        "hpFlat": 800.0
+      },
+      "5": {
+        "atkFlat": 50.0,
+        "defFlat": 60.0,
+        "hpFlat": 800.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 5단 · 도약의 별",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.4,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            202,
+            283,
+            404
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "연계 강공",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 8
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            141,
+            197,
+            282
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "star_pen",
+            "kind": "buff",
+            "target": "party",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "4": 15
+            },
+            "dur": 24,
+            "label": "광채 방관"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 찬란한 빛",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 0.85,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            150,
+            210,
+            300
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null,
+          "rep": 1
+        },
+        "effects": [
+          {
+            "key": "star_pen",
+            "kind": "buff",
+            "target": "party",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "4": 15
+            },
+            "dur": 24,
+            "label": "광채 방관"
+          },
+          {
+            "key": "star_echo",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "4": 20
+            },
+            "dur": 24,
+            "label": "별의메아리 받피"
+          },
+          {
+            "key": "star_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "성림2돌 모속피+15%"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 별바다의 귀환",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.15,
+          "cut": 2.0,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            390,
+            546,
+            780
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null,
+          "rep": 1
+        },
+        "effects": [
+          {
+            "key": "star_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "성림6돌 모속피+15%"
+          }
+        ]
+      },
+      {
+        "id": "passive",
+        "name": "P 성휘의 고리 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.4,
+          "cut": 0,
+          "poise": 0,
+          "en": 0
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null,
+          "rep": 1
+        },
+        "effects": [
+          {
+            "key": "star_p_atk",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": [
+              5,
+              7,
+              10
+            ],
+            "dur": 24,
+            "label": "성휘 공+"
+          }
+        ]
+      }
+    ]
+  },
+  "노노": {
+    "els": [
+      "earth"
+    ],
+    "role": "파괴",
+    "passiveType": "entry",
+    "stats": {
+      "hp": 3655,
+      "atk": 655,
+      "def": 162,
+      "breakV": 770
+    },
+    "trait": "땡땡땡: 강공 3단계 충전 공격으로 적 명중 시 파티 전원의 공격력 +15% (24초 지속)",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(단단하게): 노노가 강공 충전 중 및 강공 시전 시 자신이 받는 피해가 20% 감소한다. 강공의 피해 배율이 20% 증가한다.",
+      "2돌(묵직하게): 노노가 패시브 스킬 시전 시 땅 각인을 2개 획득하고, 15초간 자신의 아머 파괴 효율이 20% 증가한다.",
+      "3돌(번쩍번쩍): 강인성 파괴치가 40pt 증가한다. 아머 파괴 효율이 6% 증가한다.",
+      "4돌(반짝반짝): 노노가 3단계 충전 강공 시전 시 액티브 스킬의 쿨타임이 1초 감소하고, 15초간 강공 피해가 15% 증가한다.",
+      "5돌(샛노랗게): 공격력이 40pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "6돌(금빛 찬란하게): 노노가 초월 피해를 1회 입히면 파티 전원의 공격력이 5% 증가한다(24초 지속, 3회 중첩 가능)."
+    ],
+    "constStatic": {
+      "3": {
+        "breakVal": 40.0,
+        "breakEff": 0.06
+      },
+      "5": {
+        "atkFlat": 40.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [
+      {
+        "key": "nono_c6",
+        "kind": "buff",
+        "target": "party",
+        "stat": "atkPct",
+        "mode": "flat",
+        "val": 5,
+        "maxS": 3,
+        "dur": 24,
+        "reqConst": 6,
+        "label": "노노6돌 공+5%×3"
+      }
+    ],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 영차 영차",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.5,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            336.0,
+            470.0,
+            672.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 영차 영차",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            195.0,
+            273.0,
+            390.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "earth": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "nono_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "label": "땡땡땡 공+15%"
+          },
+          {
+            "key": "nono_c4",
+            "kind": "buff",
+            "target": "self",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 15,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "노노4돌 강공+15%"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "name": "E 쿠구구궁 쾅",
+        "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            210.0,
+            294.0,
+            420.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "r",
+        "name": "R 휘리릭 망치",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.25,
+          "cut": 1.8,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            700.0,
+            980.0,
+            1400.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "earth": 3
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "passive",
+        "name": "P 우당탕 망치 (등장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            115.0,
+            161.0,
+            230.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "nono_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "노노2돌 파괴+20%"
+          }
+        ]
+      }
+    ]
+  },
+  "메이플": {
+    "els": [
+      "light",
+      "wood"
+    ],
+    "role": "증폭",
+    "passiveType": "exit",
+    "stats": {
+      "hp": 3655,
+      "atk": 726,
+      "def": 162,
+      "breakV": 375
+    },
+    "trait": "냐옹이의 투지: 「냥냥 콤보」 효과 획득 후 액티브 스킬 또는 궁극 스킬을 시전하면 파티 전원의 빛 속성 피해와 나무 속성 피해가 6% 증가한다(24초 지속, 최대 3회 중첩 가능).",
+    "consts": [
+      "기본 상태 (0돌)",
+      "1돌(환호! 여정의 시작): 「냥냥 콤보」 효과의 지속 시간이 24초로 연장되며, 메인 캐릭터 교체 시 해당 효과가 계승된다. 「냥냥 콤보」 효과로 입히는 고정 피해가 50% 증가한다.",
+      "2돌(두근두근! 꿈의 무대): 「냥냥 콤보」 효과를 획득한 캐릭터의 공격력이 메이플 공격력의 8%만큼 증가한다. 적이 「냥냥 콤보」 효과로 고정 피해를 받으면 메이플 공격력의 250%에 해당하는 고정 피해를 추가로 1회 받는다. 10초 동안 최대 1회 발동한다.",
+      "3돌(빙글빙글! 대전의 리본): 공격력이 40pt 증가한다. 에너지 회복 증폭이 4% 증가한다.",
+      "4돌(야옹! 꼬리 끝의 선율): 메이플의 패시브 스킬이 적에게 명중하면 24초간 적이 받는 빛 속성 피해가 8% 증가한다.",
+      "5돌(반짝! 눈빛의 도약): 방어력이 50pt 증가한다. HP가 600pt 증가한다.",
+      "6돌(꽉 잡아! 별들의 연결): 메이플이 액티브 스킬을 시전할 때마다 파티 전원의 초월 강도가 6% 증가한다(20초 지속, 2회 중첩 가능)."
+    ],
+    "constStatic": {
+      "3": {
+        "atkFlat": 40.0
+      },
+      "5": {
+        "defFlat": 50.0,
+        "hpFlat": 600.0
+      }
+    },
+    "alwaysEffects": [],
+    "onConsumeEffects": [],
+    "skills": [
+      {
+        "id": "normal",
+        "name": "일반 4단 · 스타냥 스텝",
+        "short": "평타",
+        "tag": "normal",
+        "motion": {
+          "time": 2.2,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            186,
+            260,
+            372
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 (냥냥 콤보)",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 0.65,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            30,
+            42,
+            60
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "maple_c2_atk",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkFlat",
+            "mode": "transfer",
+            "by": "atk",
+            "ratio": 0.08,
+            "dur": 10,
+            "constDur": {
+              "1": 24
+            },
+            "reqConst": 2,
+            "label": "메이플2돌 공+"
+          }
+        ],
+        "flags": {
+          "grantsNyang": true
+        }
+      },
+      {
+        "id": "e1",
+        "name": "E1 반짝반짝 회오리",
+        "short": "E1",
+        "tag": "e",
+        "motion": {
+          "time": 0.55,
+          "cut": 0,
+          "poise": 10,
+          "en": 6
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            0,
+            0,
+            0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "light": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "maple_e1",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 5,
+            "dur": 24,
+            "label": "메이플E1 공+5%"
+          },
+          {
+            "key": "maple_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 2,
+            "dur": 20,
+            "reqConst": 6,
+            "label": "메이플6돌 초월+6%×2"
+          },
+          {
+            "key": "maple_tr_light",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "cond": "nyang",
+            "label": "냐옹이 빛+6%×3"
+          },
+          {
+            "key": "maple_tr_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "cond": "nyang",
+            "label": "냐옹이 나무+6%×3"
+          }
+        ]
+      },
+      {
+        "id": "e2",
+        "name": "E2 반짝반짝 회오리 2단",
+        "short": "E2",
+        "tag": "e",
+        "motion": {
+          "time": 2.65,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            245,
+            343,
+            490
+          ]
+        },
+        "marks": {
+          "gain": {
+            "light": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "maple_e2",
+            "kind": "buff",
+            "target": "party",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 5,
+            "dur": 24,
+            "label": "메이플E2 피증+5%"
+          },
+          {
+            "key": "maple_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 2,
+            "dur": 20,
+            "reqConst": 6,
+            "label": "메이플6돌 초월+6%×2"
+          },
+          {
+            "key": "maple_tr_light",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "cond": "nyang",
+            "label": "냐옹이 빛+6%×3"
+          },
+          {
+            "key": "maple_tr_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "cond": "nyang",
+            "label": "냐옹이 나무+6%×3"
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "name": "R 말랑콩떡 젤리 (+마법진)",
+        "short": "R",
+        "tag": "r",
+        "motion": {
+          "time": 1.0,
+          "cut": 1.95,
+          "poise": 70,
+          "en": 0
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            480,
+            592,
+            760
+          ]
+        },
+        "marks": {
+          "gain": {
+            "light": 2,
+            "wood": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "maple_r_m",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 6,
+            "dur": 20,
+            "label": "젤리 초월+6%"
+          },
+          {
+            "key": "maple_c2_atk",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkFlat",
+            "mode": "transfer",
+            "by": "atk",
+            "ratio": 0.08,
+            "dur": 10,
+            "constDur": {
+              "1": 24
+            },
+            "reqConst": 2,
+            "label": "메이플2돌 공+"
+          },
+          {
+            "key": "maple_tr_light",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "cond": "nyang",
+            "label": "냐옹이 빛+6%×3"
+          },
+          {
+            "key": "maple_tr_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "cond": "nyang",
+            "label": "냐옹이 나무+6%×3"
+          }
+        ],
+        "flags": {
+          "grantsNyang": true
+        }
+      },
+      {
+        "id": "passive",
+        "name": "P 활력 충전 (퇴장)",
+        "short": "P",
+        "tag": "passive",
+        "motion": {
+          "time": 0.5,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            50,
+            70,
+            100
+          ]
+        },
+        "marks": {
+          "gain": {
+            "light": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "maple_c4",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "light",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 8,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "메이플4돌 빛받피+8%"
+          }
+        ]
+      }
+    ]
+  }
+}
