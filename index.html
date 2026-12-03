@@ -1681,6 +1681,8 @@ st.bondEnd = startT + 10.0;
 recordGantt('sook_bond', { cat:'self', label:'도산소옥 인연 맺기 (초월+25%)', color:'#059669', scope:'self', slot:si, stat:'mastPct' }, { start:startT, end:st.bondEnd, val:25, stacks:1 });
 }
 const isSookBond = p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6;
+const stepTags = sk.isKiboQ ? ['kibo_q'] : (sk.tag === 'ca' ? ['normal', 'ca'] : [sk.tag]);
+const hasTag = (t) => stepTags.includes(t);
 if (breakEnd > 0 && startT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
 const isBreak = hitT < breakEnd;
 
@@ -1745,7 +1747,7 @@ sigTrig[si].hits++;
 };
 if (curSigEff.custom === 'flower_dance') {
 const v = curSigEff.v1 * curSigMul;
-if (sk.tag === 'normal') { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무 초치확', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:1, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
+if (hasTag('normal')) { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무 초치확', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:1, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
 else if (sk.tag === 'e' || sk.tag === 'r') { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무×3', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:3, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'peaceful_day') {
 if (sk.tag === 'e') { st.sigPeacefulEnd[si] = hitT + 15; addBuff({ key:'sig_pda', cat:'gear', label:'평온 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
@@ -1753,19 +1755,19 @@ else if (sk.tag === 'r' && hitT <= st.sigPeacefulEnd[si]) { addBuff({ key:'sig_p
 } else if (curSigEff.custom === 'owl_whisper' && sk.tag === 'r' && st.sigOwlStacks[si] > 0) {
 addBuff({ key:'sig_owl', cat:'gear', label:`직감×${st.sigOwlStacks[si]}`, scope:'party', stat:'ocr', val:curSigEff.v0*curSigMul*st.sigOwlStacks[si], start:hitT, end:hitT+24, color:'#7c3aed' });
 st.sigOwlStacks[si] = 0; sigTrig[si].hits++;
-} else if (curSigEff.custom === 'origami_heart' && ['normal','ca','e','r'].includes(sk.tag)) {
-st.sigOrigamiExp[si][sk.tag] = hitT + 20;
+} else if (curSigEff.custom === 'origami_heart' && stepTags.some(t => ['normal','ca','e','r'].includes(t))) {
+stepTags.forEach(t => { if (['normal','ca','e','r'].includes(t)) st.sigOrigamiExp[si][t] = hitT + 20; });
 const cnt = Object.values(st.sigOrigamiExp[si]).filter(exp => exp >= hitT - 1e-6).length;
 addBuff({ key:`sig_oh_${si}`, cat:'gear', label:`부채바람×${cnt}`, scope:'self', slot:si, el:'wind', stat:'elemDmg', val:curSigEff.v0*curSigMul*cnt, start:hitT, end:hitT+20, color:'#059669' });
 sigTrig[si].hits++;
-} else if (curSigEff.custom === 'sharp_blade' && ['normal','ca','e','r'].includes(sk.tag)) {
-st.sigBladeTags[si].add(sk.tag);
+} else if (curSigEff.custom === 'sharp_blade' && stepTags.some(t => ['normal','ca','e','r'].includes(t))) {
+stepTags.forEach(t => { if (['normal','ca','e','r'].includes(t)) st.sigBladeTags[si].add(t); });
 if (st.sigBladeTags[si].size >= 4) { addBuff({ key:`sig_sb_${si}`, cat:'gear', label:'표식 피증', scope:'self', slot:si, stat:'genDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+24, color:'#d97706' }); st.sigBladeTags[si].clear(); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'new_life' && sk.tag === 'ca') {
 if ((st.lastMarkGainT.wood != null && hitT <= st.lastMarkGainT.wood + 6) || (st.lastMarkGainT.wind != null && hitT <= st.lastMarkGainT.wind + 6)) {
 addBuff({ key:'sig_nl', cat:'gear', label:'새로운삶 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+20, color:'#16a34a' }); sigTrig[si].hits++;
 }
-} else if (curSigEff.custom === 'under_sky' && sk.tag === 'normal') {
+} else if (curSigEff.custom === 'under_sky' && hasTag('normal')) {
 st.sigUnderSkyStacks[si] = Math.min(2, (hitT <= st.sigUnderSkyEnd[si] ? st.sigUnderSkyStacks[si] : 0) + 1);
 st.sigUnderSkyEnd[si] = hitT + 3;
 addBuff({ key:`sig_usp_${si}`, cat:'gear', label:`위세×${st.sigUnderSkyStacks[si]}`, scope:'self', slot:si, stat:'breakEff', val:curSigEff.v0*curSigMul*st.sigUnderSkyStacks[si], start:hitT, end:hitT+3, color:'#d97706' });
@@ -1774,14 +1776,14 @@ sigTrig[si].hits++;
 addBuff({ key:`sig_ctp_${si}`, cat:'gear', label:'충전시간 강공파괴+', scope:'self', slot:si, stat:'caPoiseEff', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+6, color:'#0284c7' }); sigTrig[si].hits++;
 } else if (curSigEff.custom === 'star_seed' && sk.tag === 'e') {
 addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+8, color:'#dc2626' }); sigTrig[si].hits++;
-} else if (curSigEff.custom === 'moon_mystery' && sk.tag === 'normal') {
+} else if (curSigEff.custom === 'moon_mystery' && hasTag('normal')) {
 addBuff({ key:`sig_mmcd_${si}`, cat:'gear', label:'달아래 평치피', scope:'self', slot:si, stat:'normCd', perStack:curSigEff.v1*curSigMul, maxS:5, addS:1, start:hitT, end:hitT+5, color:'#7c3aed' }); sigTrig[si].hits++;
 }
-if (curSigEff.onSkill && curSigEff.onSkill.tag === sk.tag) {
+if (curSigEff.onSkill && hasTag(curSigEff.onSkill.tag)) {
 const o = curSigEff.onSkill;
 if ((!o.reqPassiveType || h.passiveType === o.reqPassiveType) && (!o.reqMarkEl || (marks[o.reqMarkEl]||0) >= (o.reqMarkMin||1))) trig(o, 'sk');
 }
-if (curSigEff.onHeal && sk.flags?.heal && (!curSigEff.onHeal.reqTag || curSigEff.onHeal.reqTag === sk.tag)) trig(curSigEff.onHeal, 'hl');
+if (curSigEff.onHeal && sk.flags?.heal && (!curSigEff.onHeal.reqTag || hasTag(curSigEff.onHeal.reqTag))) trig(curSigEff.onHeal, 'hl');
 if (curSigEff.onShield && sk.flags?.shield) trig(curSigEff.onShield, 'sh');
 }
 if (p.set === 'haengryeo' && sk.tag === 'e') addBuff({ key:'set_hr', cat:'gear', label:'방랑의 칼날 모속피+25%', scope:'party', stat:'elemDmg', val:25, start:hitT, end:hitT+30, color:'#0284c7' });
@@ -1868,7 +1870,7 @@ if (st.sigUrgentCons[si] >= 2) { st.sigUrgentCons[si] -= 2; addBuff({ key:`sig_u
 }
 if (curSigEff.onConsEl?.els?.some(e => cEls.includes(e))) { const o = curSigEff.onConsEl; addBuff({ key:scopedKey(`sig_ce_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
 if (curSigEff.onConsAny) { const o = curSigEff.onConsAny; addBuff({ key:scopedKey(`sig_ca_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#0284c7' }); sigTrig[si].hits++; }
-if (curSigEff.onConsTagEl && curSigEff.onConsTagEl.tag === sk.tag && curSigEff.onConsTagEl.els.some(e => cEls.includes(e))) { const o = curSigEff.onConsTagEl; addBuff({ key:scopedKey(`sig_cte_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
+if (curSigEff.onConsTagEl && hasTag(curSigEff.onConsTagEl.tag) && curSigEff.onConsTagEl.els.some(e => cEls.includes(e))) { const o = curSigEff.onConsTagEl; addBuff({ key:scopedKey(`sig_cte_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
 }
 }
 
@@ -1976,8 +1978,10 @@ const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
 if (multPct > 0) {
 const baseStat = sk.dmg?.scaleBy === 'def' ? s3Def : s3Atk;
 directDmg = roundBanker(Math.max(1, baseStat * (multPct/100) * defM * elM * genM * (1 + s3Mast/4000) * critM * rM) * brkM);
-const hitEls = sk.dmg?.hitEls || [dmgEl];
-if (p.set === 'jangbong' && env.critMode !== 'nocrit') addBuff({ key:`set_jb_${si}`, cat:'gear', label:'숨겨진 칼날 치피+3.5%×10', scope:'self', slot:si, stat:'cd', perStack:3.5, maxS:10, addS:(sk.tag==='normal'||sk.tag==='r')?3:2, start:hitT, end:hitT+15, color:'#059669' });
+const baseHitEls = sk.dmg?.hitEls || [dmgEl];
+const normFirstEl = sk.tag === 'ca' ? h.skills.find(x => x.tag === 'normal')?.dmg?.el : null;
+const hitEls = (normFirstEl && normFirstEl !== 'none' && !baseHitEls.includes(normFirstEl)) ? [...baseHitEls, normFirstEl] : baseHitEls;
+if (p.set === 'jangbong' && env.critMode !== 'nocrit') addBuff({ key:`set_jb_${si}`, cat:'gear', label:'숨겨진 칼날 치피+3.5%×10', scope:'self', slot:si, stat:'cd', perStack:3.5, maxS:10, addS:(hasTag('normal')||sk.tag==='r')?3:2, start:hitT, end:hitT+15, color:'#059669' });
 if (p.set === 'angyang' && isBreak) addBuff({ key:`set_ayb_${si}`, cat:'gear', label:'고양된 순례 파괴공+8%', scope:'self', slot:si, stat:'atkPct', val:8, start:hitT, end:hitT+15, color:'#d97706' });
 if (curSigOn && curSigEff.custom === 'in_training') {
 if (hitEls.includes('earth')) { addBuff({ key:`sig_it1_${si}`, cat:'gear', label:'수행중 빛피+', scope:'self', slot:si, el:'light', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+5, color:'#d97706' }); sigTrig[si].hits++; }
