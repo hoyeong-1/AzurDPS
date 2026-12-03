@@ -448,6 +448,13 @@ box-shadow: 0 1px 2px rgba(28,25,23,0.04); transition: transform .12s, border-co
 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
 <input type="checkbox" id="chkBossEnemy" checked onchange="runAll()" />보스 판정
 </label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+<input type="checkbox" id="chkSetAccEl" checked onchange="runAll()" />세트 부위 속성 반영
+</label>
+</div>
+<div class="f-grid-2" style="margin-bottom:7px;">
+<div class="field"><label>세트 장식 속피 (부위당% · ×2)</label><input type="number" id="setAccElVal" value="18" min="0" max="50" step="1" oninput="runAll()" /></div>
+<div class="field"><label>2부위 일치 보너스</label><input type="text" id="setAccElTotal" value="+36%" readonly style="background:var(--surface-2);color:var(--accent);font-weight:800;" /></div>
 </div>
 <details>
 <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent);">초기 원소 각인</summary>
@@ -638,16 +645,26 @@ box-shadow: 0 1px 2px rgba(28,25,23,0.04); transition: transform .12s, border-co
 </div>
 
 <div id="tab-sets" class="tab-panel">
-<div class="f-grid-2" style="align-items:start;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+<div class="seg" id="setSlotSeg">
+<button class="active" onclick="setSetSlot(0)">1P 세트 추천</button>
+<button onclick="setSetSlot(1)">2P 세트 추천</button>
+<button onclick="setSetSlot(2)">3P 세트 추천</button>
+</div>
+<span id="setAccRuleHint" class="status-pill num">머리·팔 장식 2부위 속성 일치 시 +36% 반영</span>
+</div>
+<div style="display:grid;grid-template-columns:1.45fr 1fr;gap:12px;align-items:start;">
 <div class="box">
-<div class="box-hd"><span>1P 장비 4세트 효율 비교</span></div>
+<div class="box-hd"><span id="setRankTitle">1P 장비 4세트 추천 · 효율 비교</span><span id="setRankSub" style="font-size:10.5px;color:var(--muted);font-weight:600;"></span></div>
+<div style="overflow-x:auto;">
 <table class="tbl num">
-<thead><tr><th>세트</th><th class="tr">사이클 DPS</th><th class="tr">최고 대비</th></tr></thead>
+<thead><tr><th>세트 · 드랍 속성 · 효과</th><th class="tr">사이클 DPS</th><th class="tr">최고 대비</th></tr></thead>
 <tbody id="set1pBody"></tbody>
 </table>
 </div>
+</div>
 <div class="box">
-<div class="box-hd"><span>1P 부옵션 민감도 (1단위 추가 시 DPS 상승률)</span></div>
+<div class="box-hd"><span id="sensTitle">1P 부옵션 민감도 (1단위 추가 시 DPS 상승률)</span></div>
 <table class="tbl num">
 <thead><tr><th>부옵션 단위</th><th class="tr">상승률</th><th class="tr">변경 DPS</th></tr></thead>
 <tbody id="sensBody"></tbody>
@@ -655,7 +672,7 @@ box-shadow: 0 1px 2px rgba(28,25,23,0.04); transition: transform .12s, border-co
 </div>
 </div>
 <div class="box" style="margin-top:12px;">
-<div class="box-hd"><span>2P × 3P 서폿 장비 4세트 조합 매트릭스 (사이클 DPS)</span></div>
+<div class="box-hd"><span>2P × 3P 서폿 장비 4세트 조합 매트릭스 (부위 속성 반영 · 사이클 DPS)</span><span style="font-size:10.5px;color:var(--muted);font-weight:600;">동일 파티 4세트는 중복 미적용 · 클릭 시 즉시 장착</span></div>
 <div id="supMatrixWrap" style="overflow-x:auto;"></div>
 </div>
 </div>
@@ -755,18 +772,44 @@ const RESTR_WIN = { fire:['ice','wood'], water:['fire','earth'], ice:['wood','th
 const RESTR_LOSE = { fire:['water','earth'], water:['wood','thunder'], ice:['fire','wind'], wind:['wood','thunder'], wood:['fire','ice'], earth:['water','wind'], thunder:['ice','earth'], light:[], dark:[], none:[] };
 const restraintMult = (a, d) => (!a || a==='none' || !d || d==='none') ? 1 : (RESTR_WIN[a]?.includes(d) ? 1.25 : (RESTR_LOSE[a]?.includes(d) ? 0.75 : 1));
 const SETS = {
-none:{name:'없음',short:'없음',p2:{}},
-changgong:{name:'창공의 협주 (초월+120 / 각인소모 초월피+8%×3)',short:'창공',p2:{mastFlat:120}},
-seongwol:{name:'별과 달의 소리 (초치확+8% / 등장 초월+16%, 방관+8%)',short:'별달',p2:{ocr:0.08}},
-jangbong:{name:'장봉파세 (치확+8% / 치명 시 치피+3.5%×10)',short:'장봉',p2:{cr:0.08}},
-angyang:{name:'고양된 순례 (공+10% / 등장 공+12%, 파괴 공+8%)',short:'순례',p2:{atkPct:0.10}},
-haengryeo:{name:'방랑의 칼날 (공+10% / E 시 파티 모속피+25%)',short:'방랑',p2:{atkPct:0.10}},
-hamjin:{name:'돌격의 패기 (초월+120 / R 시 파티 초월피+20%)',short:'돌격',p2:{mastFlat:120}},
-choebong:{name:'파쇄의 칼날 (아머파괴+15% / 평·강공 파티피+2.5%×6)',short:'파쇄',p2:{breakEff:0.15}},
-geukgan:{name:'틈새의 그림자 (아머파괴+15% / E·강공 적 파괴취약+35%)',short:'틈새',p2:{breakEff:0.15}},
-yusang:{name:'자비로운 치유 (치료+20% / 치유 시 파티 공+15%)',short:'자비',p2:{}},
-bokju:{name:'재연주의 장 (에회+10% / E 시 파티 에회+20%)',short:'재연주',p2:{er:0.10}}
+none:{full:'없음',name:'없음',desc:'세트 효과 없음',els:[],p2:{}},
+changgong:{full:'창공의 협주',name:'창공의 협주 (초월+120 / 각인소모 초월피+8%×3)',desc:'초월+120 / 각인소모 초월피+8%×3',els:['wind','fire'],p2:{mastFlat:120}},
+seongwol:{full:'별과 달의 소리',name:'별과 달의 소리 (초치확+8% / 등장 초월+16%, 방관+8%)',desc:'초치확+8% / 등장 초월+16%, 방관+8%',els:['wind','ice','thunder'],p2:{ocr:0.08}},
+jangbong:{full:'숨겨진 칼날',name:'숨겨진 칼날 (치확+8% / 치명 시 치피+3.5%×10)',desc:'치확+8% / 치명 시 치피+3.5%×10',els:['light','dark','fire'],p2:{cr:0.08}},
+angyang:{full:'고양된 순례',name:'고양된 순례 (공+10% / 등장 공+12%, 파괴 공+8%)',desc:'공+10% / 등장 공+12%, 파괴 공+8%',els:['thunder','dark','earth'],p2:{atkPct:0.10}},
+haengryeo:{full:'방랑의 칼날',name:'방랑의 칼날 (공+10% / E 시 파티 모속피+25%)',desc:'공+10% / E 시 파티 모속피+25%',els:['water','earth'],p2:{atkPct:0.10}},
+hamjin:{full:'돌격의 패기',name:'돌격의 패기 (초월+120 / R 시 파티 초월피+20%)',desc:'초월+120 / R 시 파티 초월피+20%',els:['wind','light','fire','ice','thunder','none'],p2:{mastFlat:120}},
+choebong:{full:'파쇄의 칼날',name:'파쇄의 칼날 (아머파괴+15% / 평·강공 파티피+2.5%×6)',desc:'아머파괴+15% / 평·강공 파티피+2.5%×6',els:['wind','thunder','dark'],p2:{breakEff:0.15}},
+geukgan:{full:'틈새의 그림자',name:'틈새의 그림자 (아머파괴+15% / E·강공 적 파괴취약+35%)',desc:'아머파괴+15% / E·강공 적 파괴취약+35%',els:['earth','water','fire'],p2:{breakEff:0.15}},
+yusang:{full:'자비로운 치유',name:'자비로운 치유 (치료+20% / 치유 시 파티 공+15%)',desc:'치료+20% / 치유 시 파티 공+15%',els:['light','wood','water'],p2:{}},
+bokju:{full:'재연주의 장',name:'재연주의 장 (에회+10% / E 시 파티 에회+20%)',desc:'에회+10% / E 시 파티 에회+20%',els:['light','wood'],p2:{er:0.10}}
 };
+function fmtSetEls(setKey) {
+const els = SETS[setKey]?.els || [];
+return els.length ? els.map(e => e === 'none' ? '무속' : (ELEM_META[e]?.n || e)).join('·') : '-';
+}
+function getSetAccMatch(hero, setKey, perPiecePct = 18, enabled = true) {
+const setObj = SETS[setKey];
+if (!hero || !setObj || !setObj.els?.length) return { type:'none', el:null, pieces:0, bonusPct:0 };
+const hEls = hero.els || [];
+const val2 = enabled ? (Math.max(0, perPiecePct) * 2) : 0;
+if (hEls[0] && setObj.els.includes(hEls[0])) return { type:'main', el:hEls[0], pieces:2, bonusPct:val2 };
+if (hEls[1] && setObj.els.includes(hEls[1])) return { type:'sub', el:hEls[1], pieces:2, bonusPct:val2 };
+return { type:'none', el:null, pieces:0, bonusPct:0 };
+}
+function fmtSetAccBadge(match, setKey, enabled = true) {
+if (!setKey || setKey === 'none') return '';
+if (!enabled) return `<span class="cbadge dim">부위 속피 OFF (${fmtSetEls(setKey)})</span>`;
+if (match.type === 'main') {
+const en = match.el === 'none' ? '무속' : (ELEM_META[match.el]?.n || '');
+return `<span class="cbadge ok">✓ ${en} ×2부위 (+${fmtCleanNum(match.bonusPct)}%)</span>`;
+}
+if (match.type === 'sub') {
+const en = match.el === 'none' ? '무속' : (ELEM_META[match.el]?.n || '');
+return `<span class="cbadge part">◐ 부속성 ${en} ×2부위 (+${fmtCleanNum(match.bonusPct)}%)</span>`;
+}
+return `<span class="cbadge off">✕ 속성 불일치 (+0%)</span>`;
+}
 const STAT_LABEL = {
 atkPct:'공%', atkFlat:'공격력', defPct:'방%', mastPct:'초월%', mastFlat:'초월',
 cr:'치확', cd:'치피', normCr:'평치확', normCd:'평치피', caCr:'강공치확', caCd:'강공치피',
@@ -950,7 +993,7 @@ SIGIL_LIST.push(obj);
 });
 }
 
-let activeSlot = 0, effSlot = 0;
+let activeSlot = 0, effSlot = 0, setSlot = 0;
 let heroModalSlot = 0, heroModalElem = 'all';
 let sigilModalSlot = 0, sigilModalStar = 'all';
 let kiboModalSlot = 0, kiboModalElem = 'all';
@@ -963,9 +1006,9 @@ const initMarks = {};
 ALL_ELEMS.forEach(e => { initMarks[e] = 0; });
 
 let party = [
-{ id:'도산소옥', constLv:0, sigil:'꽃의 춤사위', sigilLv:1, kibo:'팬텀플라이', set:'changgong', s1Mast:812, pAtk:45, fAtk:0, pMast:0, fMast:280, cr:65, cd:210, ocr:35, elemDmg:36, genDmg:15, olDmg:0, pctPen:0 },
-{ id:'성림자 (남)', constLv:0, sigil:'평온한 하루', sigilLv:5, kibo:'에어볼', set:'haengryeo', s1Mast:400, pAtk:35, fAtk:0, pMast:0, fMast:100, cr:50, cd:180, ocr:15, elemDmg:15, genDmg:10, olDmg:0, pctPen:0 },
-{ id:'메이플', constLv:0, sigil:'미래의 스타', sigilLv:5, kibo:'악소로드', set:'hamjin', s1Mast:450, pAtk:35, fAtk:0, pMast:0, fMast:120, cr:50, cd:180, ocr:15, elemDmg:20, genDmg:10, olDmg:0, pctPen:0 }
+{ id:'도산소옥', constLv:0, sigil:'꽃의 춤사위', sigilLv:1, kibo:'팬텀플라이', set:'changgong', s1Mast:812, pAtk:45, fAtk:0, pMast:0, fMast:280, cr:65, cd:210, ocr:35, elemDmg:18, genDmg:15, olDmg:0, pctPen:0 },
+{ id:'성림자 (남)', constLv:0, sigil:'평온한 하루', sigilLv:5, kibo:'에어볼', set:'haengryeo', s1Mast:400, pAtk:35, fAtk:0, pMast:0, fMast:100, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 },
+{ id:'메이플', constLv:0, sigil:'미래의 스타', sigilLv:5, kibo:'악소로드', set:'hamjin', s1Mast:450, pAtk:35, fAtk:0, pMast:0, fMast:120, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 }
 ];
 let cycle = [];
 
@@ -1005,7 +1048,9 @@ enemyElem: document.getElementById('enemyElem').value,
 initLastMark: document.getElementById('initLastMark').value,
 kiboPassiveOn: document.getElementById('chkKiboPassive').checked,
 cutsceneStop: document.getElementById('chkCutsceneStop').checked,
-isBoss: document.getElementById('chkBossEnemy')?.checked ?? true
+isBoss: document.getElementById('chkBossEnemy')?.checked ?? true,
+setAccOn: document.getElementById('chkSetAccEl')?.checked ?? true,
+setAccVal: Math.max(0, +document.getElementById('setAccElVal')?.value || 0)
 };
 }
 
@@ -1017,10 +1062,11 @@ if (cLv >= +step) Object.entries(b).forEach(([k, v]) => { if (out[k] !== undefin
 return out;
 }
 
-function calcHeroStage2(p) {
+function calcHeroStage2(p, env) {
 const h = HERO_DB[p.id], hs = h.stats, sig = resolveSigil(p.sigil), ss = sig.stats || {};
 const hasKb = (KIBOS[p.kibo || 'none'] || KIBOS.none).id !== 'none';
 const setP2 = SETS[p.set]?.p2 || {};
+const setAccEl = getSetAccMatch(h, p.set, env?.setAccVal ?? 18, env?.setAccOn ?? true);
 const cs = sumConstStatic(h, p.constLv || 0);
 const s1Atk = f32(hs.atk + 120 + 232 + (ss.atk || 0) + cs.atkFlat);
 const s1Def = f32(hs.def + 30 + 82 + (ss.def || 0) + cs.defFlat);
@@ -1039,7 +1085,8 @@ genDmg: (p.genDmg||0)/100 + cs.genDmg,
 olDmg: (p.olDmg||0)/100,
 pctPen: (p.pctPen||0)/100 + cs.pctPen,
 breakVal: (hs.breakV || 375) + (ss.poise || 0) + cs.breakVal,
-breakEff: (setP2.breakEff || 0) + cs.breakEff
+breakEff: (setP2.breakEff || 0) + cs.breakEff,
+setAccEl
 };
 }
 
@@ -1079,7 +1126,7 @@ return res;
 }
 
 function simulate(partyIn, env) {
-const s2List = partyIn.map(p => calcHeroStage2(p));
+const s2List = partyIn.map(p => calcHeroStage2(p, env));
 const kbS2List = partyIn.map((p, i) => calcKiboStage2(KIBOS[p.kibo || 'none'] || KIBOS.none, s2List[i], env));
 const marks = {};
 ALL_ELEMS.forEach(e => { marks[e] = clamp(initMarks[e] || 0, 0, 5); });
@@ -1137,7 +1184,7 @@ return { id:kb.id, qHits:0, qCondMiss:false, qBuffs:[], passives:(kb.passives||[
 
 const st = {
 clock:0, realClock:0, bondPending:false, bondEnd:-1, nyangEnd:-1, nyangMapleIdx:-1, nyangC2Cd:0, lastSlot:-1,
-enemyLacerateEnd:-1, enemyPoisonEnd:-1, enemyCurseEnd:-1, lastMarkGainT:{},
+enemyLacerateEnd:-1, enemyPoisonEnd:-1, enemyCurseEnd:-1, lastMarkGainT:{}, lightAuraIcd:-99,
 kiboQCasts:[0,0,0], sigOwlStacks:[0,0,0], sigOrigamiExp:[{},{},{}], sigBladeTags:[new Set(),new Set(),new Set()],
 sigUrgentCons:[0,0,0], sigFierceDropEnd:[-1,-1,-1], sigSlotStartT:[0,0,0],
 sigUnderSkyStacks:[0,0,0], sigUnderSkyEnd:[-1,-1,-1], sigDmgElIcd:[-99,-99,-99], sigEntryIcd:[-99,-99,-99]
@@ -1349,6 +1396,18 @@ if (m[b.stat] !== undefined) m[b.stat] += b.val;
 return m;
 }
 
+function applyOverlimitSideEffects(consMap, si, hitT) {
+Object.entries(consMap).forEach(([el, cnt]) => {
+if (cnt <= 0) return;
+if (el === 'water') addBuff({ key:'ol_drown', cat:'debuff', label:`물 초월·침수 방감-${(0.5*cnt).toFixed(1)}%`, scope:'enemy', stat:'defShred', val:0.5*cnt, start:hitT, end:hitT+15, color:'#0284c7' });
+else if (el === 'ice') recordGantt('ol_freeze', { cat:'debuff', label:`얼음 초월·이쇄 빙결 (${(0.5*cnt).toFixed(1)}s)`, color:'#0891b2', scope:'enemy' }, { start:hitT, end:hitT+0.5*cnt, val:cnt, stacks:1 });
+else if (el === 'wood') addBuff({ key:'ol_bloom', cat:'party', label:`나무 초월·성방 초월+${(0.6*cnt).toFixed(1)}%`, scope:'party', stat:'mastPct', val:0.6*cnt, start:hitT, end:hitT+15, color:'#16a34a' });
+else if (el === 'earth') addBuff({ key:'ol_excess', cat:'debuff', label:`땅 초월·초중 파괴취약+${(0.2*cnt).toFixed(1)}%`, scope:'enemy', stat:'enemyPoiseTaken', val:0.2*cnt, start:hitT, end:hitT+15, color:'#b45309' });
+else if (el === 'thunder') addBuff({ key:`ol_shock_${si}`, cat:'self', label:`번개 초월·뇌폭 방관+${(0.3*cnt).toFixed(1)}%`, scope:'self', slot:si, stat:'pctPen', val:0.3*cnt, start:hitT, end:hitT+15, color:'#7c3aed' });
+else if (el === 'dark') addBuff({ key:'ol_shatter', cat:'debuff', label:`어둠 초월·붕괴 내성-${(0.4*cnt).toFixed(1)}%`, scope:'enemy', stat:'vuln', val:0.4*cnt, start:hitT, end:hitT+15, color:'#4f46e5' });
+});
+}
+
 for (let stepIdx = 0; stepIdx < cycle.length; stepIdx++) {
 const step = cycle[stepIdx], si = step.s, p = partyIn[si];
 if (!p || !HERO_DB[p.id]) continue;
@@ -1387,8 +1446,8 @@ if (curSigEff.onEntry && (!curSigEff.onEntry.icd || startT >= st.sigEntryIcd[si]
 addBuff({ key:`sig_ent_${si}`, cat:'gear', label:curSig.short, scope:'self', slot:si, stat:curSigEff.onEntry.stat, val:curSigEff.onEntry.v*curSigMul, start:startT, end:startT+curSigEff.onEntry.dur, color:'#2563eb' });
 st.sigEntryIcd[si] = startT; sigTrig[si].hits++;
 }
-if (p.set === 'seongwol') addBuff({ key:`set_sw_${si}`, cat:'gear', label:'별달 초월+16%', scope:'self', slot:si, stat:'mastPct', val:16, start:startT, end:startT+30, color:'#7c3aed' });
-if (p.set === 'angyang') addBuff({ key:`set_ay_${si}`, cat:'gear', label:'순례 공+12%', scope:'self', slot:si, stat:'atkPct', val:12, start:startT, end:startT+30, color:'#d97706' });
+if (p.set === 'seongwol') addBuff({ key:`set_sw_${si}`, cat:'gear', label:'별과 달의 소리 초월+16%', scope:'self', slot:si, stat:'mastPct', val:16, start:startT, end:startT+30, color:'#7c3aed' });
+if (p.set === 'angyang') addBuff({ key:`set_ay_${si}`, cat:'gear', label:'고양된 순례 공+12%', scope:'self', slot:si, stat:'atkPct', val:12, start:startT, end:startT+30, color:'#d97706' });
 if (env.kiboPassiveOn && kb.id !== 'none') {
 (kb.passives || []).forEach((r, ri) => {
 if (r.trigger === 'onEnter') {
@@ -1476,11 +1535,11 @@ if ((!o.reqPassiveType || h.passiveType === o.reqPassiveType) && (!o.reqMarkEl |
 if (curSigEff.onHeal && sk.flags?.heal && (!curSigEff.onHeal.reqTag || curSigEff.onHeal.reqTag === sk.tag)) trig(curSigEff.onHeal, 'hl');
 if (curSigEff.onShield && sk.flags?.shield) trig(curSigEff.onShield, 'sh');
 }
-if (p.set === 'haengryeo' && sk.tag === 'e') addBuff({ key:'set_hr', cat:'gear', label:'방랑 모속피+25%', scope:'party', stat:'elemDmg', val:25, start:hitT, end:hitT+30, color:'#0284c7' });
-if (p.set === 'hamjin' && sk.tag === 'r') addBuff({ key:'set_hj', cat:'gear', label:'돌격 초월피+20%', scope:'party', stat:'olDmg', val:20, start:hitT, end:hitT+30, color:'#7c3aed' });
-if (p.set === 'choebong' && (sk.tag === 'normal' || sk.tag === 'ca')) addBuff({ key:'set_cb', cat:'gear', label:'파쇄 파티피+2.5%×6', scope:'party', stat:'genDmg', perStack:2.5, maxS:6, addS:1, start:hitT, end:hitT+30, color:'#d97706' });
-if (p.set === 'geukgan' && (sk.tag === 'e' || sk.tag === 'ca')) addBuff({ key:'set_gg', cat:'debuff', label:'틈새 파괴취약+35%', scope:'enemy', stat:'enemyPoiseTaken', val:35, start:hitT, end:hitT+30, color:'#dc2626' });
-if (p.set === 'yusang' && sk.flags?.heal) addBuff({ key:'set_ys', cat:'gear', label:'자비 공+15%', scope:'party', stat:'atkPct', val:15, start:hitT, end:hitT+30, color:'#16a34a' });
+if (p.set === 'haengryeo' && sk.tag === 'e') addBuff({ key:'set_hr', cat:'gear', label:'방랑의 칼날 모속피+25%', scope:'party', stat:'elemDmg', val:25, start:hitT, end:hitT+30, color:'#0284c7' });
+if (p.set === 'hamjin' && sk.tag === 'r') addBuff({ key:'set_hj', cat:'gear', label:'돌격의 패기 초월피+20%', scope:'party', stat:'olDmg', val:20, start:hitT, end:hitT+30, color:'#7c3aed' });
+if (p.set === 'choebong' && (sk.tag === 'normal' || sk.tag === 'ca')) addBuff({ key:'set_cb', cat:'gear', label:'파쇄의 칼날 파티피+2.5%×6', scope:'party', stat:'genDmg', perStack:2.5, maxS:6, addS:1, start:hitT, end:hitT+30, color:'#d97706' });
+if (p.set === 'geukgan' && (sk.tag === 'e' || sk.tag === 'ca')) addBuff({ key:'set_gg', cat:'debuff', label:'틈새의 그림자 파괴취약+35%', scope:'enemy', stat:'enemyPoiseTaken', val:35, start:hitT, end:hitT+30, color:'#dc2626' });
+if (p.set === 'yusang' && sk.flags?.heal) addBuff({ key:'set_ys', cat:'gear', label:'자비로운 치유 공+15%', scope:'party', stat:'atkPct', val:15, start:hitT, end:hitT+30, color:'#16a34a' });
 }
 
 // Mark consumption
@@ -1533,8 +1592,8 @@ kbTrig[si].passives[ri].hits++;
 // On-consume triggers (Hero, Set, Sigil)
 if (totalCons > 0 && !sk.isKiboQ) {
 (h.onConsumeEffects || []).forEach((ef, ei) => applyEffect(ef, { si, t:hitT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:'self', keyPrefix:`h_oc_${si}_${ei}` }));
-if (p.set === 'changgong') addBuff({ key:`set_cg_${si}`, cat:'gear', label:'창공 초월+8%×3', scope:'self', slot:si, stat:'olDmg', perStack:8, maxS:3, addS:Math.max(1, Object.keys(consMap).length), start:hitT, end:hitT+15, color:'#7c3aed' });
-if (p.set === 'seongwol') addBuff({ key:`set_swp_${si}`, cat:'gear', label:'별달 방관+8%', scope:'self', slot:si, stat:'pctPen', val:8, start:hitT, end:hitT+15, color:'#7c3aed' });
+if (p.set === 'changgong') addBuff({ key:`set_cg_${si}`, cat:'gear', label:'창공의 협주 초월피+8%×3', scope:'self', slot:si, stat:'olDmg', perStack:8, maxS:3, addS:Math.max(1, Object.keys(consMap).length), start:hitT, end:hitT+15, color:'#7c3aed' });
+if (p.set === 'seongwol') addBuff({ key:`set_swp_${si}`, cat:'gear', label:'별과 달의 소리 방관+8%', scope:'self', slot:si, stat:'pctPen', val:8, start:hitT, end:hitT+15, color:'#7c3aed' });
 if (curSigOn) {
 const cEls = Object.keys(consMap);
 if (curSigEff.custom === 'flower_dance' && (consMap.wind || consMap.light)) { addBuff({ key:`sig_fdm_${si}`, cat:'gear', label:'꽃춤 초월+', scope:'self', slot:si, stat:'mastPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+8, color:'#7c3aed' }); sigTrig[si].hits++; }
@@ -1600,7 +1659,23 @@ if (qM > 0) {
 directDmg = roundBanker(Math.max(1, kAtk * (qM/100) * defM * elM * genM * (1 + kMast/4000) * critM * rM) * brkM);
 if (extraHitMult > 0) directDmg += roundBanker(Math.max(1, kAtk * (extraHitMult/100) * defM * genM * (1 + kMast/4000) * critM) * brkM);
 }
-if (totalCons > 0) olDmg = roundBanker(Math.max(1, kAtk * 0.40 * totalCons * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rM) * brkM);
+if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + 5.0 - 1e-6) {
+const lElM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+olDmg += roundBanker(Math.max(1, kAtk * 0.01 * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * brkM);
+st.lightAuraIcd = hitT;
+}
+if (totalCons > 0) {
+Object.entries(consMap).forEach(([el, cnt]) => {
+const rEl = restraintMult(el, env.enemyElem);
+olDmg += roundBanker(Math.max(1, kAtk * 0.40 * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM);
+if (el === 'fire') {
+olDmg += roundBanker(Math.max(1, kAtk * 0.10 * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM) * 6;
+recordGantt('ol_blast_dot', { cat:'debuff', label:`불 초월·열염 화상 (${10*cnt}%×6틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+6.1, val:10*cnt, stacks:cnt });
+}
+if (el === 'light') trueDmg += roundBanker(kAtk * 0.30 * cnt * (1 + kMast/4000) * brkM);
+});
+applyOverlimitSideEffects(consMap, si, hitT);
+}
 bd = { atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM };
 } else {
 const multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
@@ -1628,7 +1703,9 @@ const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
 const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
 const defM = lvBase / (lvBase + effDef);
-const elM = Math.max(0, 1 + s2.elemDmg + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const hitElsCheck = sk.dmg?.hitEls || [dmgEl];
+const accElAdd = (s2.setAccEl?.el && (s2.setAccEl.el === dmgEl || (s2.setAccEl.type === 'sub' && hitElsCheck.length === 1 && hitElsCheck[0] === s2.setAccEl.el))) ? (s2.setAccEl.bonusPct / 100) : 0;
+const elM = Math.max(0, 1 + s2.elemDmg + accElAdd + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
 const tagAdd = (sk.tag === 'ca' ? mods.caDmg/100 : 0) + (sk.tag === 'normal' ? mods.normDmg/100 : 0);
 const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
 const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
@@ -1639,8 +1716,8 @@ if (multPct > 0) {
 const baseStat = sk.dmg?.scaleBy === 'def' ? s3Def : s3Atk;
 directDmg = roundBanker(Math.max(1, baseStat * (multPct/100) * defM * elM * genM * (1 + s3Mast/4000) * critM * rM) * brkM);
 const hitEls = sk.dmg?.hitEls || [dmgEl];
-if (p.set === 'jangbong' && env.critMode !== 'nocrit') addBuff({ key:`set_jb_${si}`, cat:'gear', label:'장봉 치피+3.5%×10', scope:'self', slot:si, stat:'cd', perStack:3.5, maxS:10, addS:(sk.tag==='normal'||sk.tag==='r')?3:2, start:hitT, end:hitT+15, color:'#059669' });
-if (p.set === 'angyang' && isBreak) addBuff({ key:`set_ayb_${si}`, cat:'gear', label:'순례 파괴공+8%', scope:'self', slot:si, stat:'atkPct', val:8, start:hitT, end:hitT+15, color:'#d97706' });
+if (p.set === 'jangbong' && env.critMode !== 'nocrit') addBuff({ key:`set_jb_${si}`, cat:'gear', label:'숨겨진 칼날 치피+3.5%×10', scope:'self', slot:si, stat:'cd', perStack:3.5, maxS:10, addS:(sk.tag==='normal'||sk.tag==='r')?3:2, start:hitT, end:hitT+15, color:'#059669' });
+if (p.set === 'angyang' && isBreak) addBuff({ key:`set_ayb_${si}`, cat:'gear', label:'고양된 순례 파괴공+8%', scope:'self', slot:si, stat:'atkPct', val:8, start:hitT, end:hitT+15, color:'#d97706' });
 if (curSigOn && curSigEff.custom === 'in_training') {
 if (hitEls.includes('earth')) { addBuff({ key:`sig_it1_${si}`, cat:'gear', label:'수행중 빛피+', scope:'self', slot:si, el:'light', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+5, color:'#d97706' }); sigTrig[si].hits++; }
 if (hitEls.includes('light')) { addBuff({ key:`sig_it2_${si}`, cat:'gear', label:'수행중 강공+', scope:'self', slot:si, stat:'caDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+5, color:'#d97706' }); sigTrig[si].hits++; }
@@ -1656,12 +1733,28 @@ st.sigDmgElIcd[si] = hitT; sigTrig[si].hits++;
 }
 }
 }
+if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + 5.0 - 1e-6) {
+const lAccAdd = (s2.setAccEl?.el === 'light') ? (s2.setAccEl.bonusPct / 100) : 0;
+const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + lAccAdd + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl.light||0))/100);
+olDmg += roundBanker(Math.max(1, s3Atk * 0.01 * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM);
+st.lightAuraIcd = hitT;
+}
+if (totalCons > 0) {
 Object.entries(consMap).forEach(([el, cnt]) => {
-const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const olAccAdd = (s2.setAccEl?.el === el) ? (s2.setAccEl.bonusPct / 100) : 0;
+const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + olAccAdd + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
 const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl[el]||0))/100);
-olDmg += roundBanker(Math.max(1, s3Atk * 0.40 * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * restraintMult(el, env.enemyElem)) * brkM) * cnt;
-if (el === 'light') trueDmg += roundBanker(s3Atk * 0.30 * (1 + s3Mast/4000) * brkM) * cnt;
+const rEl = restraintMult(el, env.enemyElem);
+olDmg += roundBanker(Math.max(1, s3Atk * 0.40 * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM);
+if (el === 'fire') {
+olDmg += roundBanker(Math.max(1, s3Atk * 0.10 * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM) * 6;
+recordGantt('ol_blast_dot', { cat:'debuff', label:`불 초월·열염 화상 (${10*cnt}%×6틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+6.1, val:10*cnt, stacks:cnt });
+}
+if (el === 'light') trueDmg += roundBanker(s3Atk * 0.30 * cnt * (1 + s3Mast/4000) * brkM);
 });
+applyOverlimitSideEffects(consMap, si, hitT);
+}
 if (directDmg > 0 && hitT <= st.nyangEnd && st.nyangMapleIdx >= 0) {
 const mp = partyIn[st.nyangMapleIdx], mAtk = s2List[st.nyangMapleIdx].atk;
 trueDmg += roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * (1 + s3Mast/4000) * brkM);
@@ -1727,7 +1820,10 @@ return parts.join(' ');
 
 function runAll() {
 if (!HERO_LIST.length) return;
-const sim = simulate(party, readEnv());
+const env = readEnv();
+const totElInp = document.getElementById('setAccElTotal');
+if (totElInp) totElInp.value = env.setAccOn ? `+${fmtCleanNum(env.setAccVal * 2)}%` : '미적용';
+const sim = simulate(party, env);
 lastSim = sim;
 renderPartyCards(sim); renderSlotEditor(sim); renderKPIs(sim); renderTimeline(sim); renderLogs(sim); renderCycleBoard();
 const activeTab = document.querySelector('.tab-panel.active')?.id;
@@ -1745,7 +1841,7 @@ return `<div class="p-card ${i===activeSlot?'active':''}" onclick="activeSlot=${
 <div class="p-info">
 <div class="p-name"><span class="nw">${escHtml(p.id)} <span style="font-size:10px;color:var(--muted);font-weight:700;">${h.role}</span></span><span class="num" style="font-size:10.5px;color:var(--ol);">${p.constLv}돌</span></div>
 <div class="p-sub">${h.els.map(e=>ELEM_META[e]?.n||'무').join('·')} · ${escHtml(sig.short)} R${p.sigilLv}${!sigOk?' (역할불일치)':''}</div>
-<div class="p-sub">${kb.id==='none'?'키보 미장착':`Q ${escHtml(kb.name)}`} · ${SETS[p.set]?.short||'없음'}</div>
+<div class="p-sub">${kb.id==='none'?'키보 미장착':`Q ${escHtml(kb.name)}`} · ${SETS[p.set]?.full||'없음'}</div>
 <div class="p-dps-row num"><span class="p-dps" style="color:${cols[i]}">${fmt(dps)}</span><span class="p-share" style="color:${cols[i]}">${share.toFixed(1)}%</span></div>
 <div class="p-bar-bg"><div class="p-bar-fg" style="width:${share.toFixed(1)}%;background:${cols[i]}"></div></div>
 <div class="p-foot num"><span>공 ${fmt(sim.s2List[i].atk)}</span><span>초월 ${fmt(sim.s2List[i].mast)}</span></div>
@@ -1758,7 +1854,9 @@ const p = party[activeSlot], h = HERO_DB[p.id], kb = KIBOS[p.kibo || 'none'] || 
 const sig = resolveSigil(p.sigil), sigOk = isSigilActive(sig, h.role);
 const sStat = sim.sigStatus?.[activeSlot], kStat = sim.kbStatus?.[activeSlot];
 const passiveOn = document.getElementById('chkKiboPassive')?.checked ?? true;
-const setOpts = Object.entries(SETS).map(([k,v]) => `<option value="${k}" ${p.set===k?'selected':''}>${v.name}</option>`).join('');
+const setOpts = Object.entries(SETS).map(([k,v]) => `<option value="${k}" ${p.set===k?'selected':''}>${v.full}${v.els.length?` [${fmtSetEls(k)}]`:''} — ${v.desc}</option>`).join('');
+const envNow = readEnv();
+const curSetMatch = getSetAccMatch(h, p.set, envNow.setAccVal, envNow.setAccOn);
 const cOpts = h.consts.map((_, lv) => `<option value="${lv}" ${p.constLv===lv?'selected':''}>${lv}돌</option>`).join('');
 const kbPassivesHtml = kb.id === 'none' ? '' : (kb.passives || []).map((r, ri) => {
 const pt = kStat?.passives?.[ri];
@@ -1775,6 +1873,9 @@ document.getElementById('slotEditorBox').innerHTML = `
 <div class="f-grid-2" style="margin-bottom:6px;">
 <div class="field"><label>돌파</label><select onchange="party[${activeSlot}].constLv=+this.value;runAll()">${cOpts}</select></div>
 <div class="field"><label>장비 4세트</label><select onchange="party[${activeSlot}].set=this.value;runAll()">${setOpts}</select></div>
+</div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
+<b>${escHtml(SETS[p.set]?.full||'없음')}</b> ${fmtSetAccBadge(curSetMatch, p.set, envNow.setAccOn)}${SETS[p.set]?.els?.length?`<span style="color:var(--subtle);">(${fmtSetEls(p.set)})</span>`:''}
 </div>
 <div style="font-size:10px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 7px;margin-bottom:7px;line-height:1.35;">
 <b>특성:</b> ${escHtml(h.trait||'-')}<br/><b>${p.constLv}돌:</b> ${escHtml(h.consts[p.constLv]||'-')}
@@ -1797,7 +1898,7 @@ ${kbPassivesHtml}
 </div>
 <details><summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent);">세부 스탯 조정</summary>
 <div class="f-grid-3" style="margin-top:6px;">
-${[['pAtk','공%'],['fAtk','고정공'],['fMast','초월고정'],['cr','치확%'],['cd','치피%'],['ocr','초치확%'],['elemDmg','속피%'],['genDmg','범용%'],['pctPen','방관%']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="number" value="${p[k]}" oninput="party[${activeSlot}].${k}=+this.value||0;runAll()" /></div>`).join('')}
+${[['pAtk','공%'],['fAtk','고정공'],['fMast','초월고정'],['cr','치확%'],['cd','치피%'],['ocr','초치확%'],['elemDmg','세트외 속피%'],['genDmg','범용%'],['pctPen','방관%']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="number" value="${p[k]}" oninput="party[${activeSlot}].${k}=+this.value||0;runAll()" /></div>`).join('')}
 </div></details>`;
 }
 
@@ -2039,21 +2140,54 @@ return `<tr class="eff-row ${r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}"
 }).join('');
 }
 
+function setSetSlot(i) { setSlot = i; document.querySelectorAll('#setSlotSeg button').forEach((b,idx)=>b.classList.toggle('active',idx===i)); renderSetsTab(); }
 function renderSetsTab() {
 const env = readEnv(), baseDps = lastSim?.dps || 1;
-const s1 = Object.keys(SETS).map(k => ({ k, name:SETS[k].name, dps:simulate(clonePartyPatch(0, { set:k }), env).dps })).sort((a,b) => b.dps - a.dps);
-const top1 = Math.max(1, s1[0].dps);
-document.getElementById('set1pBody').innerHTML = s1.map(r => `<tr class="eff-row ${r.k===party[0].set?'is-cur':''}" onclick="party[0].set='${r.k}';runAll()"><td style="font-family:var(--sans);font-weight:700;">${SETS[r.k].short} <span style="font-size:10px;color:var(--muted);font-weight:400;">${r.name.split('(')[1]?.replace(')','')||''}</span></td><td class="tr" style="font-weight:800;">${fmt(r.dps)}</td><td class="tr" style="color:var(--accent);">${(r.dps/top1*100).toFixed(1)}%</td></tr>`).join('');
+const curP = party[setSlot], curH = HERO_DB[curP.id];
+const hintEl = document.getElementById('setAccRuleHint');
+if (hintEl) hintEl.textContent = env.setAccOn ? `머리·팔 장식 2부위 속성 일치 시 +${fmtCleanNum(env.setAccVal * 2)}% (부위당 ${fmtCleanNum(env.setAccVal)}%)` : '세트 부위 속성 피해 미반영';
+document.getElementById('setRankTitle').textContent = `${setSlot+1}P ${curP.id} 장비 4세트 추천 · 효율 비교`;
+document.getElementById('setRankSub').textContent = `캐릭터 속성: ${curH.els.map(e=>e==='none'?'무속':(ELEM_META[e]?.n||e)).join('·')} · 현재 ${SETS[curP.set]?.full||'없음'}`;
+document.getElementById('sensTitle').textContent = `${setSlot+1}P ${curP.id} 부옵션 민감도 (1단위 추가 시)`;
 
-const sens = [['공격력 +10%',{pAtk:party[0].pAtk+10}],['초월 강도 +100pt',{fMast:party[0].fMast+100}],['초월 치명타율 +10%',{ocr:party[0].ocr+10}],['치명타율 +10%',{cr:party[0].cr+10}],['치명타 피해 +20%',{cd:party[0].cd+20}],['속성 피증 +15%',{elemDmg:party[0].elemDmg+15}],['방어 관통 +10%',{pctPen:party[0].pctPen+10}]].map(([lbl, patch]) => {
-const d = simulate(clonePartyPatch(0, patch), env).dps; return { lbl, dps:d, gain:((d/baseDps)-1)*100 };
+const sRows = Object.keys(SETS).map(k => {
+const match = getSetAccMatch(curH, k, env.setAccVal, env.setAccOn);
+const dps = simulate(clonePartyPatch(setSlot, { set:k }), env).dps;
+return { k, match, dps };
+}).sort((a,b) => b.dps - a.dps);
+const top1 = Math.max(1, sRows[0].dps);
+document.getElementById('set1pBody').innerHTML = sRows.map((r, idx) => {
+const sObj = SETS[r.k], isCur = r.k === curP.set, isRec = idx === 0 && r.k !== 'none';
+return `<tr class="eff-row ${isCur?'is-cur':''}" onclick="party[${setSlot}].set='${r.k}';runAll();toast('${setSlot+1}P 세트 → ${escTip(sObj.full)}')">
+<td style="font-family:var(--sans);">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
+<span style="font-weight:800;font-size:12px;">${escHtml(sObj.full)}</span>
+${isRec?'<span class="cbadge ok">★ 추천</span>':''}
+${fmtSetAccBadge(r.match, r.k, env.setAccOn)}
+${isCur?'<span class="cur-pill">장착중</span>':''}
+</div>
+<div style="font-size:10px;color:var(--muted);margin-top:2px;">${sObj.els.length?`<b>머리·팔 속성:</b> ${fmtSetEls(r.k)} · `:''}${escHtml(sObj.desc)}</div>
+</td>
+<td class="tr" style="font-weight:800;">${fmt(r.dps)}</td>
+<td class="tr" style="color:${isRec?'var(--wind)':'var(--accent)'};font-weight:700;">${(r.dps/top1*100).toFixed(1)}%</td>
+</tr>`;
+}).join('');
+
+const sens = [['공격력 +10%',{pAtk:curP.pAtk+10}],['초월 강도 +100pt',{fMast:curP.fMast+100}],['초월 치명타율 +10%',{ocr:curP.ocr+10}],['치명타율 +10%',{cr:curP.cr+10}],['치명타 피해 +20%',{cd:curP.cd+20}],['속성 피증 +15%',{elemDmg:curP.elemDmg+15}],['방어 관통 +10%',{pctPen:curP.pctPen+10}]].map(([lbl, patch]) => {
+const d = simulate(clonePartyPatch(setSlot, patch), env).dps; return { lbl, dps:d, gain:((d/baseDps)-1)*100 };
 }).sort((a,b) => b.gain - a.gain);
 document.getElementById('sensBody').innerHTML = sens.map(s => `<tr><td style="font-family:var(--sans);font-weight:700;">${s.lbl}</td><td class="tr" style="color:var(--wind);font-weight:800;">+${s.gain.toFixed(2)}%</td><td class="tr">${fmt(s.dps)}</td></tr>`).join('');
 
-const supSets = ['none','haengryeo','hamjin','choebong','geukgan','yusang'];
+const supSets = ['none','haengryeo','hamjin','choebong','geukgan','yusang','bokju'];
+const h2 = HERO_DB[party[1].id], h3 = HERO_DB[party[2].id];
+const mIco = (h, k) => {
+if (k === 'none' || !env.setAccOn) return '';
+const m = getSetAccMatch(h, k, env.setAccVal, env.setAccOn);
+return m.type === 'main' ? ' <span style="color:var(--wind);font-weight:800;" title="주속성 2부위 일치">✓</span>' : (m.type === 'sub' ? ' <span style="color:var(--maple);font-weight:800;" title="부속성 2부위 일치">◐</span>' : ' <span style="color:var(--subtle);" title="속성 불일치">✕</span>');
+};
 let bestD = 0;
 const mat = supSets.map(s2 => supSets.map(s3 => { const d = simulate(party.map((p,i)=>i===1?{...p,set:s2}:(i===2?{...p,set:s3}:{...p})), env).dps; if (d > bestD) bestD = d; return d; }));
-document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th>2P \\ 3P</th>${supSets.map(k=>`<th class="tr">${SETS[k].short}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td style="font-family:var(--sans);font-weight:700;">${SETS[s2].short}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5;return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};" onclick="party[1].set='${s2}';party[2].set='${s3}';runAll()">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th class="nw">2P (${escHtml(party[1].id)}) \ 3P (${escHtml(party[2].id)})</th>${supSets.map(k=>`<th class="tr nw">${escHtml(SETS[k].full)}${mIco(h3,k)}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td class="nw" style="font-family:var(--sans);font-weight:700;">${escHtml(SETS[s2].full)}${mIco(h2,s2)}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5,isCur=party[1].set===s2&&party[2].set===s3;return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};${isCur?'outline:1.5px solid var(--accent);outline-offset:-2px;':''}" onclick="party[1].set='${s2}';party[2].set='${s3}';runAll();toast('2P ${escTip(SETS[s2].full)} · 3P ${escTip(SETS[s3].full)}')">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 function switchTab(id) { document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-tab,.pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id)); if (id==='tab-eff') renderEfficiencyTab(); if (id==='tab-sets') renderSetsTab(); }
