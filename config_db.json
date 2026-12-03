@@ -1,5 +1,5 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "sets": {
     "none": {
       "full": "없음",
@@ -492,216 +492,6 @@
           {
             "s": 0,
             "k": "ca"
-          }
-        ],
-        "initMarks": {
-          "wind": 0,
-          "light": 0,
-          "wood": 0,
-          "fire": 0,
-          "water": 0,
-          "thunder": 0,
-          "earth": 0,
-          "ice": 0,
-          "dark": 0
-        },
-        "skillTimingOverrides": {},
-        "build": {
-          "heroLv": 100,
-          "sigilLvNum": 100,
-          "kiboLv": 100,
-          "gearEnh": 15,
-          "gearGrade": "legend",
-          "heroSkillLv": "lv11",
-          "kiboSkillLv": "lv5",
-          "kiboPot": "SSS",
-          "kiboBuildMode": "full",
-          "critMode": "expected",
-          "enemyLv": 100,
-          "enemyDef": 1150,
-          "enemyRes": 0,
-          "enemyPoise": 20000,
-          "enemyElem": "none",
-          "initLastMark": "none",
-          "chkKiboPassive": true,
-          "chkCutsceneStop": true,
-          "chkBossEnemy": true,
-          "chkSetAccEl": true,
-          "setAccElVal": 18
-        }
-      }
-    },
-    {
-      "id": "cfg_pepe_abi_luluka",
-      "name": "페페·아비·루루카",
-      "heroes": [
-        "페페",
-        "아비",
-        "루루카"
-      ],
-      "data": {
-        "party": [
-          {
-            "id": "페페",
-            "constLv": 0,
-            "sigil": "수행 중",
-            "sigilLv": 1,
-            "kibo": "프레이자드",
-            "set": "angyang",
-            "s1Mast": 550,
-            "pAtk": 45,
-            "fAtk": 0,
-            "pMast": 0,
-            "fMast": 150,
-            "cr": 65,
-            "cd": 210,
-            "ocr": 25,
-            "elemDmg": 18,
-            "genDmg": 15,
-            "olDmg": 0,
-            "pctPen": 0
-          },
-          {
-            "id": "아비",
-            "constLv": 0,
-            "sigil": "충전 시간",
-            "sigilLv": 1,
-            "kibo": "블루 시그니",
-            "set": "geukgan",
-            "s1Mast": 450,
-            "pAtk": 35,
-            "fAtk": 0,
-            "pMast": 0,
-            "fMast": 100,
-            "cr": 55,
-            "cd": 185,
-            "ocr": 15,
-            "elemDmg": 18,
-            "genDmg": 10,
-            "olDmg": 0,
-            "pctPen": 0
-          },
-          {
-            "id": "루루카",
-            "constLv": 0,
-            "sigil": "영령 소환",
-            "sigilLv": 1,
-            "kibo": "아마르티아",
-            "set": "yusang",
-            "s1Mast": 450,
-            "pAtk": 35,
-            "fAtk": 0,
-            "pMast": 0,
-            "fMast": 120,
-            "cr": 50,
-            "cd": 180,
-            "ocr": 15,
-            "elemDmg": 18,
-            "genDmg": 10,
-            "olDmg": 0,
-            "pctPen": 0
-          }
-        ],
-        "cycle": [
-          {
-            "s": 1,
-            "k": "kibo_q"
-          },
-          {
-            "s": 1,
-            "k": "e"
-          },
-          {
-            "s": 1,
-            "k": "ca2"
-          },
-          {
-            "s": 0,
-            "k": "passive"
-          },
-          {
-            "s": 0,
-            "k": "e"
-          },
-          {
-            "s": 0,
-            "k": "normal"
-          },
-          {
-            "s": 2,
-            "k": "e"
-          },
-          {
-            "s": 2,
-            "k": "r"
-          },
-          {
-            "s": 2,
-            "k": "kibo_q"
-          },
-          {
-            "s": 2,
-            "k": "passive"
-          },
-          {
-            "s": 1,
-            "k": "passive"
-          },
-          {
-            "s": 1,
-            "k": "ca"
-          },
-          {
-            "s": 1,
-            "k": "e"
-          },
-          {
-            "s": 1,
-            "k": "normal2"
-          },
-          {
-            "s": 1,
-            "k": "ca2"
-          },
-          {
-            "s": 1,
-            "k": "r"
-          },
-          {
-            "s": 1,
-            "k": "kibo_q"
-          },
-          {
-            "s": 1,
-            "k": "normal"
-          },
-          {
-            "s": 1,
-            "k": "ca"
-          },
-          {
-            "s": 0,
-            "k": "passive"
-          },
-          {
-            "s": 0,
-            "k": "kibo_q"
-          },
-          {
-            "s": 0,
-            "k": "r"
-          },
-          {
-            "s": 0,
-            "k": "e"
-          },
-          {
-            "s": 0,
-            "k": "ca"
-          },
-          {
-            "s": 0,
-            "k": "ca"
           },
           {
             "s": 0,
@@ -747,7 +537,7 @@
     },
     {
       "id": "cfg_chale_abi_luluka",
-      "name": "샬레·아비·루루카 (실전)",
+      "name": "샬레·아비·루루카",
       "heroes": [
         "샬레",
         "아비",
@@ -758,9 +548,9 @@
           {
             "id": "샬레",
             "constLv": 0,
-            "sigil": "밤의 그리움",
+            "sigil": "푸른 물결",
             "sigilLv": 1,
-            "kibo": "아마르티아",
+            "kibo": "프레이자드",
             "set": "jangbong",
             "s1Mast": 550,
             "pAtk": 45,
@@ -778,10 +568,10 @@
           {
             "id": "아비",
             "constLv": 0,
-            "sigil": "충전 시간",
-            "sigilLv": 1,
-            "kibo": "왕관 여우",
-            "set": "geukgan",
+            "sigil": "평온한 하루",
+            "sigilLv": 5,
+            "kibo": "프레이자드",
+            "set": "haengryeo",
             "s1Mast": 450,
             "pAtk": 35,
             "fAtk": 0,
@@ -800,198 +590,7 @@
             "constLv": 0,
             "sigil": "영령 소환",
             "sigilLv": 1,
-            "kibo": "블루 시그니",
-            "set": "yusang",
-            "s1Mast": 450,
-            "pAtk": 35,
-            "fAtk": 0,
-            "pMast": 0,
-            "fMast": 120,
-            "cr": 50,
-            "cd": 180,
-            "ocr": 15,
-            "elemDmg": 18,
-            "genDmg": 10,
-            "olDmg": 0,
-            "pctPen": 0
-          }
-        ],
-        "cycle": [
-          {
-            "s": 1,
-            "k": "e"
-          },
-          {
-            "s": 1,
-            "k": "ca2"
-          },
-          {
-            "s": 1,
-            "k": "r"
-          },
-          {
-            "s": 2,
-            "k": "r"
-          },
-          {
-            "s": 2,
-            "k": "e"
-          },
-          {
-            "s": 2,
-            "k": "ca"
-          },
-          {
-            "s": 2,
-            "k": "passive"
-          },
-          {
-            "s": 0,
-            "k": "passive"
-          },
-          {
-            "s": 0,
-            "k": "e"
-          },
-          {
-            "s": 0,
-            "k": "normal56"
-          },
-          {
-            "s": 0,
-            "k": "ca2_enh",
-            "tOv": 2.63
-          },
-          {
-            "s": 0,
-            "k": "r"
-          },
-          {
-            "s": 0,
-            "k": "normal56"
-          },
-          {
-            "s": 0,
-            "k": "ca2_enh"
-          },
-          {
-            "s": 0,
-            "k": "normal56"
-          },
-          {
-            "s": 0,
-            "k": "ca"
-          },
-          {
-            "s": 0,
-            "k": "normal56"
-          },
-          {
-            "s": 0,
-            "k": "ca"
-          },
-          {
-            "s": 0,
-            "k": "normal56"
-          },
-          {
-            "s": 0,
-            "k": "ca"
-          }
-        ],
-        "initMarks": {
-          "wind": 0,
-          "light": 0,
-          "wood": 0,
-          "fire": 0,
-          "water": 0,
-          "thunder": 0,
-          "earth": 0,
-          "ice": 0,
-          "dark": 0
-        },
-        "skillTimingOverrides": {},
-        "build": {
-          "heroLv": 100,
-          "sigilLvNum": 100,
-          "kiboLv": 100,
-          "gearEnh": 15,
-          "gearGrade": "legend",
-          "heroSkillLv": "lv11",
-          "kiboSkillLv": "lv5",
-          "kiboPot": "SSS",
-          "kiboBuildMode": "full",
-          "critMode": "expected",
-          "enemyLv": 100,
-          "enemyDef": 1150,
-          "enemyRes": 0,
-          "enemyPoise": 20000,
-          "enemyElem": "none",
-          "initLastMark": "none",
-          "chkKiboPassive": true,
-          "chkCutsceneStop": true,
-          "chkBossEnemy": true,
-          "chkSetAccEl": true,
-          "setAccElVal": 18
-        }
-      }
-    },
-    {
-      "id": "cfg_chale_abi_luluka_opt",
-      "name": "샬레·아비·루루카 (강2특×4)",
-      "heroes": [
-        "샬레",
-        "아비",
-        "루루카"
-      ],
-      "data": {
-        "party": [
-          {
-            "id": "샬레",
-            "constLv": 0,
-            "sigil": "밤의 그리움",
-            "sigilLv": 1,
             "kibo": "아마르티아",
-            "set": "jangbong",
-            "s1Mast": 550,
-            "pAtk": 45,
-            "fAtk": 0,
-            "pMast": 0,
-            "fMast": 150,
-            "cr": 65,
-            "cd": 210,
-            "ocr": 25,
-            "elemDmg": 18,
-            "genDmg": 15,
-            "olDmg": 0,
-            "pctPen": 0
-          },
-          {
-            "id": "아비",
-            "constLv": 0,
-            "sigil": "충전 시간",
-            "sigilLv": 1,
-            "kibo": "왕관 여우",
-            "set": "geukgan",
-            "s1Mast": 450,
-            "pAtk": 35,
-            "fAtk": 0,
-            "pMast": 0,
-            "fMast": 100,
-            "cr": 55,
-            "cd": 185,
-            "ocr": 15,
-            "elemDmg": 18,
-            "genDmg": 10,
-            "olDmg": 0,
-            "pctPen": 0
-          },
-          {
-            "id": "루루카",
-            "constLv": 0,
-            "sigil": "영령 소환",
-            "sigilLv": 1,
-            "kibo": "블루 시그니",
             "set": "yusang",
             "s1Mast": 450,
             "pAtk": 35,
@@ -1009,18 +608,6 @@
         ],
         "cycle": [
           {
-            "s": 1,
-            "k": "e"
-          },
-          {
-            "s": 1,
-            "k": "ca2"
-          },
-          {
-            "s": 1,
-            "k": "r"
-          },
-          {
             "s": 2,
             "k": "r"
           },
@@ -1034,15 +621,35 @@
           },
           {
             "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
             "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
           },
           {
             "s": 0,
             "k": "passive"
-          },
-          {
-            "s": 0,
-            "k": "normal56"
           },
           {
             "s": 0,
@@ -1050,7 +657,7 @@
           },
           {
             "s": 0,
-            "k": "ca2_enh"
+            "k": "kibo_q"
           },
           {
             "s": 0,
@@ -1058,12 +665,15 @@
           },
           {
             "s": 0,
-            "k": "ca2_enh",
-            "tOv": 2.63
+            "k": "ca2_enh"
           },
           {
             "s": 0,
             "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal56"
           },
           {
             "s": 0,
