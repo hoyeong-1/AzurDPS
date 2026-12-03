@@ -1366,23 +1366,34 @@ if (prev.end <= prev.start + 1e-4) tr.segments.pop();
 tr.segments.push({ start:seg.start, end:seg.end, val:seg.val, stacks });
 }
 
+const isSharedScope = (sc) => sc === 'party' || sc === 'party_el' || sc === 'enemy' || sc === 'enemy_el';
+const scopedKey = (base, sc, slot) => isSharedScope(sc) ? base : `${base}_${slot}`;
 function addBuff(b) {
 let ex = buffs.find(x => x.key === b.key);
 let stacks = 1, val = b.val || 0;
+const active = !!(ex && b.start <= ex.end + 1e-6);
+let keepOldLbl = false;
 if (b.perStack && b.maxS > 1) {
-const active = ex && b.start <= ex.end + 1e-6;
+const unitVal = active ? Math.max(ex.perStack || b.perStack, b.perStack) : b.perStack;
 stacks = Math.min(b.maxS, (active ? (ex.stacks || 1) : 0) + (b.addS || 1));
-val = b.perStack * stacks;
+val = unitVal * stacks;
+b.perStack = unitVal;
+} else if (active && ex.val > val + 1e-6) {
+val = ex.val;
+keepOldLbl = true;
 }
+const newEnd = active ? Math.max(ex.end, b.end) : b.end;
 if (ex) {
-ex.start = b.start; ex.end = b.end; ex.val = val; ex.stacks = stacks;
-if (b.label) ex.label = b.label;
+ex.start = active ? Math.min(ex.start, b.start) : b.start;
+ex.end = newEnd; ex.val = val; ex.stacks = stacks;
+if (b.perStack) ex.perStack = b.perStack;
+if (b.label && !keepOldLbl) ex.label = b.label;
 } else {
-ex = { key:b.key, cat:b.cat, label:b.label||b.key, scope:b.scope||'party', slot:b.slot!=null?b.slot:-1, el:b.el||null, targetEl:b.targetEl||null, stat:b.stat, val, stacks, start:b.start, end:b.end, color:b.color };
+ex = { key:b.key, cat:b.cat, label:b.label||b.key, scope:b.scope||'party', slot:b.slot!=null?b.slot:-1, el:b.el||null, targetEl:b.targetEl||null, stat:b.stat, val, perStack:b.perStack||null, stacks, start:b.start, end:newEnd, color:b.color };
 buffs.push(ex);
 }
 const cat = b.cat || ((b.scope==='enemy'||b.scope==='enemy_el') ? 'debuff' : ((b.scope==='party'||b.scope==='party_el') ? 'party' : 'self'));
-recordGantt(b.key, { cat, label:b.label||b.key, color:b.color||TL_CAT_META[cat].color, scope:b.scope, slot:b.slot!=null?b.slot:-1, stat:b.stat, el:b.el||null, isAlways:!!b.isAlways, maxS:b.maxS||1 }, { start:b.start, end:b.end, val, stacks });
+recordGantt(b.key, { cat, label:ex.label||b.label||b.key, color:b.color||TL_CAT_META[cat].color, scope:b.scope, slot:b.slot!=null?b.slot:-1, stat:b.stat, el:b.el||null, isAlways:!!b.isAlways, maxS:b.maxS||1 }, { start:b.start, end:newEnd, val, stacks });
 }
 
 const sigTrig = partyIn.map(p => {
@@ -1391,7 +1402,7 @@ return { id:sig.id, activeRole:isSigilActive(sig, h.role), hits:0, alwaysOn:fals
 });
 const kbTrig = partyIn.map(p => {
 const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
-return { id:kb.id, qHits:0, qCondMiss:false, qBuffs:[], passives:(kb.passives||[]).map(r => ({ name:r.name, trigger:r.trigger, condText:r.condText||'', hits:0, alwaysOn:false })) };
+return { id:kb.id, qHits:0, qCondMiss:false, qMissReasons:[], qSelfOnly:false, qBuffs:[], passives:(kb.passives||[]).map(r => ({ name:r.name, trigger:r.trigger, condText:r.condText||'', hits:0, alwaysOn:false })) };
 });
 
 const st = {
@@ -1399,7 +1410,7 @@ clock:0, realClock:0, bondPending:false, bondEnd:-1, nyangEnd:-1, nyangMapleIdx:
 enemyLacerateEnd:-1, enemyPoisonEnd:-1, enemyCurseEnd:-1, lastMarkGainT:{}, lightAuraIcd:-99,
 kiboQCasts:[0,0,0], sigOwlStacks:[0,0,0], sigOrigamiExp:[{},{},{}], sigBladeTags:[new Set(),new Set(),new Set()],
 sigUrgentCons:[0,0,0], sigFierceDropEnd:[-1,-1,-1], sigSlotStartT:[0,0,0],
-sigUnderSkyStacks:[0,0,0], sigUnderSkyEnd:[-1,-1,-1], sigDmgElIcd:[-99,-99,-99], sigEntryIcd:[-99,-99,-99]
+sigUnderSkyStacks:[0,0,0], sigUnderSkyEnd:[-1,-1,-1], sigDmgElIcd:[-99,-99,-99], sigEntryIcd:[-99,-99,-99], sigPeacefulEnd:[-1,-1,-1]
 };
 
 // Unified effect applier for Heroes & Kibos
@@ -1443,15 +1454,35 @@ val = Array.isArray(vSrc) ? (vSrc[lvIdx] ?? vSrc[vSrc.length - 1]) : (vSrc || 0)
 const dur = resolveConstMap(ef.constDur, cLv, ef.dur || 16);
 const maxS = resolveConstMap(ef.constMaxS, cLv, ef.maxS || 1);
 const addS = resolveConstMap(ef.constAddS, cLv, ef.addS || 1);
-const scope = ef.target || 'party';
-const key = ef.key ? (scope === 'self' || scope === 'kibo_self' || scope === 'partner' || scope === 'el_partner' ? `${ef.key}_${si}` : ef.key) : `${keyPrefix}_${ef.stat}_${ef.el||''}`;
-const lbl = ef.label || `${labelPrefix} ${fmtBuffVal(ef.stat, val, ef.el)}`.trim();
+let scope = ef.target || 'party';
+const reqEl = ef.targetEl || ef.el;
 const isAlways = dur >= 900;
+const effColor = color || (ef.kind === 'debuff' ? '#dc2626' : (cat === 'kibo' ? '#0284c7' : '#059669'));
+if (scope === 'el_partner' && reqEl) {
+const partnerHasEl = (HERO_DB[partyIn[si]?.id]?.els || []).includes(reqEl);
+const includesSelf = isKibo && /자신과/.test(ctx.desc || '');
+if (!partnerHasEl) {
+const missText = `파트너 ${ELEM_META[reqEl]?.n || reqEl} 불일치`;
+if (includesSelf) {
+const selfKey = `${keyPrefix}_kself_${ef.stat}_${ef.el||''}`;
+const selfLbl = ef.label || `${labelPrefix}(자신) ${fmtBuffVal(ef.stat, val, ef.el)}`.trim();
+addBuff({ key:selfKey, cat:ef.kind==='debuff'?'debuff':cat, label:selfLbl, scope:'kibo_self', slot:si, el:ef.el||null, targetEl:null, stat:ef.stat, val, perStack:maxS>1?val:null, maxS:maxS>1?maxS:null, addS, start:t, end:t+dur, color:effColor, isAlways });
+return { condMiss:true, selfOnly:true, missText, stat:ef.stat, val, el:ef.el, scope:'kibo_self' };
+}
+return { condMiss:true, missText };
+}
+if (isKibo && !includesSelf) scope = 'self';
+} else if (scope === 'party_el' && reqEl) {
+const partyHasEl = partyIn.some(mp => (HERO_DB[mp.id]?.els || []).includes(reqEl));
+if (!partyHasEl) return { condMiss:true, missText:`파티 ${ELEM_META[reqEl]?.n || reqEl} 없음` };
+}
+const key = ef.key ? scopedKey(ef.key, scope, si) : `${(isSharedScope(scope) && ctx.sharedKey) ? ctx.sharedKey : keyPrefix}_${ef.stat}_${ef.el||''}`;
+const lbl = ef.label || `${labelPrefix} ${fmtBuffVal(ef.stat, val, ef.el)}`.trim();
 addBuff({
 key, cat: ef.kind === 'debuff' ? 'debuff' : cat, label: lbl, scope, slot: si,
 el: ef.el || null, targetEl: ef.targetEl || null, stat: ef.stat,
 val, perStack: maxS > 1 ? val : null, maxS: maxS > 1 ? maxS : null, addS,
-start: t, end: t + dur, color: color || (ef.kind === 'debuff' ? '#dc2626' : (cat === 'kibo' ? '#0284c7' : '#059669')), isAlways
+start: t, end: t + dur, color: effColor, isAlways
 });
 return { stat: ef.stat, val, el: ef.el, scope };
 }
@@ -1470,8 +1501,8 @@ const pt = kbTrig[si].passives[ri];
 if (r.trigger === 'always' || r.trigger === 'combatStart') {
 let applied = false;
 (r.effects || []).forEach((ef, ei) => {
-const res = applyEffect(ef, { si, t:0, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_aw_${si}_${ri}_${ei}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488' });
-if (res && res !== 'cond_miss') applied = true;
+const res = applyEffect(ef, { si, t:0, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_aw_${si}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488', desc:r.desc });
+if (res && res !== 'cond_miss' && !res.condMiss) applied = true;
 });
 if (applied) {
 const elReq = r.effects?.[0]?.targetEl;
@@ -1526,13 +1557,13 @@ const msig = resolveSigil(mp.sigil);
 if (isSigilActive(msig, HERO_DB[mp.id].role)) {
 const eff = msig.eff || {}, sm = sigilScale(mp.sigilLv || 1);
 if (eff.custom === 'rising_heat') {
-addBuff({ key:`sig_rh_${mi}_${el}`, cat:'gear', label:`치솟는열기(${ELEM_META[el].s})`, scope:'party', stat:'atkPct', val:eff.v0*sm, start:st.clock, end:st.clock+24, color:'#ea580c' });
+addBuff({ key:`sig_rh_${el}`, cat:'gear', label:`치솟는열기(${ELEM_META[el].s})`, scope:'party', stat:'atkPct', val:eff.v0*sm, start:st.clock, end:st.clock+24, color:'#ea580c' });
 sigTrig[mi].hits++;
 }
 if (mi === actorIdx) {
 if (eff.custom === 'owl_whisper') st.sigOwlStacks[mi] = Math.min(5, st.sigOwlStacks[mi] + 1);
 if (eff.onGainEl?.els?.includes(el)) {
-addBuff({ key:`sig_ge_${mi}`, cat:'gear', label:msig.short, scope:eff.onGainEl.target, slot:mi, stat:eff.onGainEl.stat, val:eff.onGainEl.v*sm, start:st.clock, end:st.clock+eff.onGainEl.dur, color:'#ea580c' });
+addBuff({ key:scopedKey(`sig_ge_${msig.id}`, eff.onGainEl.target, mi), cat:'gear', label:msig.short, scope:eff.onGainEl.target, slot:mi, stat:eff.onGainEl.stat, val:eff.onGainEl.v*sm, start:st.clock, end:st.clock+eff.onGainEl.dur, color:'#ea580c' });
 sigTrig[mi].hits++;
 }
 }
@@ -1541,8 +1572,9 @@ if (env.kiboPassiveOn) {
 const mkb = KIBOS[mp.kibo || 'none'] || KIBOS.none;
 (mkb.passives || []).forEach((r, ri) => {
 if (r.trigger === 'onMarkGain' && r.markEl === el) {
-(r.effects || []).forEach((ef, ei) => applyEffect(ef, { si:mi, t:st.clock, lvIdx:env.kiboLvIdx, srcStats:kbS2List[mi], isKibo:true, cat:'kibo', keyPrefix:`kb_mg_${mi}_${ri}_${ei}`, labelPrefix:`${mkb.name}(${r.name})`, color:'#0d9488' }));
-kbTrig[mi].passives[ri].hits++;
+let hitOk = false;
+(r.effects || []).forEach((ef, ei) => { const res = applyEffect(ef, { si:mi, t:st.clock, lvIdx:env.kiboLvIdx, srcStats:kbS2List[mi], isKibo:true, cat:'kibo', keyPrefix:`kb_mg_${mi}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${mkb.name}(${r.name})`, color:'#0d9488', desc:r.desc }); if (res && res !== 'cond_miss' && !res.condMiss) hitOk = true; });
+if (hitOk) kbTrig[mi].passives[ri].hits++;
 }
 });
 }
@@ -1566,8 +1598,9 @@ if (ef.cond === 'break' && !isBreak) return;
 if (m[ef.stat] !== undefined) m[ef.stat] += ef.val;
 });
 }
-// Periodic Kibo basic-skill party passives
+// Periodic Kibo basic-skill party passives (deduplicated by passive name, capped at maxS)
 if (env.kiboPassiveOn && t > 0) {
+const perPool = new Map();
 partyIn.forEach((mp, mi) => {
 const mkb = KIBOS[mp.kibo || 'none'] || KIBOS.none;
 (mkb.passives || []).forEach((r, ri) => {
@@ -1575,13 +1608,18 @@ if (r.trigger === 'periodic') {
 (r.effects || []).forEach(ef => {
 const stks = Math.min(ef.maxS || 10, Math.floor(t / (ef.interval || 5)) + 1);
 if (stks > 0 && m[ef.stat] !== undefined) {
-m[ef.stat] += ef.val * stks;
+const pk = `${r.name}_${ef.stat}_${ef.el||''}`;
+const prev = perPool.get(pk);
+const maxS = ef.maxS || 10;
+const nextStks = Math.min(maxS, (prev ? prev.stks : 0) + stks);
+perPool.set(pk, { stat:ef.stat, val:Math.max(prev ? prev.val : 0, ef.val), stks:nextStks });
 kbTrig[mi].passives[ri].hits = Math.max(kbTrig[mi].passives[ri].hits, stks);
 }
 });
 }
 });
 });
+perPool.forEach(item => { m[item.stat] += item.val * item.stks; });
 }
 for (const b of buffs) {
 if (t < b.start - 1e-6 || t > b.end + 1e-6) continue;
@@ -1662,7 +1700,7 @@ if (p.set === 'angyang') addBuff({ key:`set_ay_${si}`, cat:'gear', label:'고양
 if (env.kiboPassiveOn && kb.id !== 'none') {
 (kb.passives || []).forEach((r, ri) => {
 if (r.trigger === 'onEnter') {
-(r.effects || []).forEach((ef, ei) => applyEffect(ef, { si, t:startT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_ent_${si}_${ri}_${ei}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488' }));
+(r.effects || []).forEach((ef, ei) => applyEffect(ef, { si, t:startT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_ent_${si}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488' }));
 kbTrig[si].passives[ri].hits++;
 }
 });
@@ -1702,7 +1740,7 @@ if (sk.marks?.rep && lastMark) addMark(lastMark, sk.marks.rep, markNotes, true, 
 
 if (curSigOn) {
 const trig = (o, suf) => {
-addBuff({ key:`sig_${si}_${suf}`, cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, perStack:o.maxS?o.v*curSigMul:null, maxS:o.maxS||null, addS:1, start:hitT, end:hitT+o.dur, color:'#7c3aed' });
+addBuff({ key:scopedKey(`sig_${curSig.id}_${suf}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, perStack:o.maxS?o.v*curSigMul:null, maxS:o.maxS||null, addS:1, start:hitT, end:hitT+o.dur, color:'#7c3aed' });
 sigTrig[si].hits++;
 };
 if (curSigEff.custom === 'flower_dance') {
@@ -1710,10 +1748,10 @@ const v = curSigEff.v1 * curSigMul;
 if (sk.tag === 'normal') { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무 초치확', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:1, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
 else if (sk.tag === 'e' || sk.tag === 'r') { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무×3', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:3, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'peaceful_day') {
-if (sk.tag === 'e') { addBuff({ key:`sig_pda_${si}`, cat:'gear', label:'평온 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
-else if (sk.tag === 'r' && buffs.some(b => b.key === `sig_pda_${si}` && hitT <= b.end)) { addBuff({ key:`sig_pdd_${si}`, cat:'gear', label:'평온 피해+', scope:'party', stat:'genDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
+if (sk.tag === 'e') { st.sigPeacefulEnd[si] = hitT + 15; addBuff({ key:'sig_pda', cat:'gear', label:'평온 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
+else if (sk.tag === 'r' && hitT <= st.sigPeacefulEnd[si]) { addBuff({ key:'sig_pdd', cat:'gear', label:'평온 피해+', scope:'party', stat:'genDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'owl_whisper' && sk.tag === 'r' && st.sigOwlStacks[si] > 0) {
-addBuff({ key:`sig_owl_${si}`, cat:'gear', label:`직감×${st.sigOwlStacks[si]}`, scope:'party', stat:'ocr', val:curSigEff.v0*curSigMul*st.sigOwlStacks[si], start:hitT, end:hitT+24, color:'#7c3aed' });
+addBuff({ key:'sig_owl', cat:'gear', label:`직감×${st.sigOwlStacks[si]}`, scope:'party', stat:'ocr', val:curSigEff.v0*curSigMul*st.sigOwlStacks[si], start:hitT, end:hitT+24, color:'#7c3aed' });
 st.sigOwlStacks[si] = 0; sigTrig[si].hits++;
 } else if (curSigEff.custom === 'origami_heart' && ['normal','ca','e','r'].includes(sk.tag)) {
 st.sigOrigamiExp[si][sk.tag] = hitT + 20;
@@ -1725,7 +1763,7 @@ st.sigBladeTags[si].add(sk.tag);
 if (st.sigBladeTags[si].size >= 4) { addBuff({ key:`sig_sb_${si}`, cat:'gear', label:'표식 피증', scope:'self', slot:si, stat:'genDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+24, color:'#d97706' }); st.sigBladeTags[si].clear(); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'new_life' && sk.tag === 'ca') {
 if ((st.lastMarkGainT.wood != null && hitT <= st.lastMarkGainT.wood + 6) || (st.lastMarkGainT.wind != null && hitT <= st.lastMarkGainT.wind + 6)) {
-addBuff({ key:`sig_nl_${si}`, cat:'gear', label:'새로운삶 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+20, color:'#16a34a' }); sigTrig[si].hits++;
+addBuff({ key:'sig_nl', cat:'gear', label:'새로운삶 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+20, color:'#16a34a' }); sigTrig[si].hits++;
 }
 } else if (curSigEff.custom === 'under_sky' && sk.tag === 'normal') {
 st.sigUnderSkyStacks[si] = Math.min(2, (hitT <= st.sigUnderSkyEnd[si] ? st.sigUnderSkyStacks[si] : 0) + 1);
@@ -1782,10 +1820,15 @@ if (sk.isKiboQ) {
 kbTrig[si].qHits++;
 const qLabels = [];
 (sk.effects || []).forEach((ef, ei) => {
-const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_q_${si}_${ei}`, labelPrefix:kb.name, color:'#0284c7', consMap });
-if (res === 'cond_miss') kbTrig[si].qCondMiss = true;
-else if (res && res.stat && (res.scope !== 'kibo_self' || ef.cond)) {
-const pfx = (res.scope === 'party' || res.scope === 'party_el') ? '파티 ' : (res.scope === 'enemy_el' || res.scope === 'enemy' ? '적 ' : '');
+const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_q_${si}_${ei}`, sharedKey:`kb_q_${kb.q.name}`, labelPrefix:kb.name, color:'#0284c7', consMap, desc:kb.q.desc });
+if (res === 'cond_miss') {
+kbTrig[si].qCondMiss = true;
+} else if (res && res.condMiss) {
+kbTrig[si].qCondMiss = true;
+if (res.selfOnly) kbTrig[si].qSelfOnly = true;
+if (res.missText && !kbTrig[si].qMissReasons.includes(res.missText)) kbTrig[si].qMissReasons.push(res.missText);
+} else if (res && res.stat && (res.scope !== 'kibo_self' || ef.cond)) {
+const pfx = (res.scope === 'party' || res.scope === 'party_el') ? '파티 ' : (res.scope === 'enemy_el' || res.scope === 'enemy' ? '적 ' : (ef.target === 'el_partner' || ef.target === 'partner' ? '파트너 ' : ''));
 qLabels.push(`${pfx}${fmtBuffVal(res.stat, res.val, res.el)}`);
 }
 });
@@ -1793,8 +1836,12 @@ if (qLabels.length) kbTrig[si].qBuffs = qLabels;
 if (env.kiboPassiveOn) {
 (kb.passives || []).forEach((r, ri) => {
 if (r.trigger === 'onQ' || (r.trigger === 'onCrit' && env.critMode !== 'nocrit')) {
-(r.effects || []).forEach((ef, ei) => applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_p_${si}_${ri}_${ei}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488' }));
-kbTrig[si].passives[ri].hits++;
+let hitOk = !(r.effects || []).length;
+(r.effects || []).forEach((ef, ei) => {
+const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_p_${si}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488', desc:r.desc });
+if (res && res !== 'cond_miss' && !res.condMiss) hitOk = true;
+});
+if (hitOk) kbTrig[si].passives[ri].hits++;
 }
 });
 }
@@ -1809,19 +1856,19 @@ if (curSigOn) {
 const cEls = Object.keys(consMap);
 if (curSigEff.custom === 'flower_dance' && (consMap.wind || consMap.light)) { addBuff({ key:`sig_fdm_${si}`, cat:'gear', label:'꽃춤 초월+', scope:'self', slot:si, stat:'mastPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+8, color:'#7c3aed' }); sigTrig[si].hits++; }
 if (curSigEff.custom === 'moon_mystery' && consMap.fire) { addBuff({ key:`sig_mmcr_${si}`, cat:'gear', label:'달아래 평치확', scope:'self', slot:si, stat:'normCr', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+20, color:'#7c3aed' }); sigTrig[si].hits++; }
-if (curSigEff.custom === 'under_sky' && consMap.wind && hitT <= st.sigUnderSkyEnd[si] && st.sigUnderSkyStacks[si] >= 2) { st.sigUnderSkyStacks[si] = 0; addBuff({ key:`sig_usa_${si}`, cat:'gear', label:'하늘아래 공+', scope:'party', stat:'atkPct', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+24, color:'#059669' }); sigTrig[si].hits++; }
-if (curSigEff.custom === 'charge_time' && (consMap.water || consMap.wood)) { addBuff({ key:`sig_ctc_${si}`, cat:'gear', label:'충전시간 강공+', scope:'party', stat:'caDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+24, color:'#0284c7' }); sigTrig[si].hits++; }
+if (curSigEff.custom === 'under_sky' && consMap.wind && hitT <= st.sigUnderSkyEnd[si] && st.sigUnderSkyStacks[si] >= 2) { st.sigUnderSkyStacks[si] = 0; addBuff({ key:'sig_usa', cat:'gear', label:'하늘아래 공+', scope:'party', stat:'atkPct', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+24, color:'#059669' }); sigTrig[si].hits++; }
+if (curSigEff.custom === 'charge_time' && (consMap.water || consMap.wood)) { addBuff({ key:'sig_ctc', cat:'gear', label:'충전시간 강공+', scope:'party', stat:'caDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+24, color:'#0284c7' }); sigTrig[si].hits++; }
 if (curSigEff.custom === 'clean_all' && (consMap.thunder || consMap.dark)) {
 if (sk.tag === 'ca') { addBuff({ key:`sig_cap_${si}`, cat:'gear', label:'전부정리 파괴+', scope:'self', slot:si, stat:'breakEff', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+24, color:'#7c3aed' }); sigTrig[si].hits++; }
-if (sk.tag === 'r') { addBuff({ key:`sig_car_${si}`, cat:'gear', label:'전부정리 치확+', scope:'party', stat:'cr', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+24, color:'#7c3aed' }); sigTrig[si].hits++; }
+if (sk.tag === 'r') { addBuff({ key:'sig_car', cat:'gear', label:'전부정리 치확+', scope:'party', stat:'cr', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+24, color:'#7c3aed' }); sigTrig[si].hits++; }
 }
 if (curSigEff.custom === 'urgent_heart') {
 st.sigUrgentCons[si] += totalCons;
 if (st.sigUrgentCons[si] >= 2) { st.sigUrgentCons[si] -= 2; addBuff({ key:`sig_uh_${si}`, cat:'gear', label:'다급한마음 초월+', scope:'self', slot:si, stat:'mastPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+15, color:'#7c3aed' }); sigTrig[si].hits++; }
 }
-if (curSigEff.onConsEl?.els?.some(e => cEls.includes(e))) { const o = curSigEff.onConsEl; addBuff({ key:`sig_ce_${si}`, cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
-if (curSigEff.onConsAny) { const o = curSigEff.onConsAny; addBuff({ key:`sig_ca_${si}`, cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#0284c7' }); sigTrig[si].hits++; }
-if (curSigEff.onConsTagEl && curSigEff.onConsTagEl.tag === sk.tag && curSigEff.onConsTagEl.els.some(e => cEls.includes(e))) { const o = curSigEff.onConsTagEl; addBuff({ key:`sig_cte_${si}`, cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
+if (curSigEff.onConsEl?.els?.some(e => cEls.includes(e))) { const o = curSigEff.onConsEl; addBuff({ key:scopedKey(`sig_ce_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
+if (curSigEff.onConsAny) { const o = curSigEff.onConsAny; addBuff({ key:scopedKey(`sig_ca_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#0284c7' }); sigTrig[si].hits++; }
+if (curSigEff.onConsTagEl && curSigEff.onConsTagEl.tag === sk.tag && curSigEff.onConsTagEl.els.some(e => cEls.includes(e))) { const o = curSigEff.onConsTagEl; addBuff({ key:scopedKey(`sig_cte_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
 }
 }
 
@@ -1942,7 +1989,7 @@ addBuff({ key:`sig_oh_${si}`, cat:'gear', label:curSig.short, scope:'self', slot
 if (curSigOn && curSigEff.onDmgEl && hitEls.includes(curSigEff.onDmgEl.el)) {
 const o = curSigEff.onDmgEl;
 if (!o.icd || hitT >= st.sigDmgElIcd[si] + o.icd - 1e-6) {
-addBuff({ key:`sig_de_${si}`, cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, perStack:o.maxS>1?o.v*curSigMul:null, val:o.v*curSigMul, maxS:o.maxS||1, addS:1, start:hitT, end:hitT+o.dur, color:'#7c3aed' });
+addBuff({ key:scopedKey(`sig_de_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, perStack:o.maxS>1?o.v*curSigMul:null, val:o.v*curSigMul, maxS:o.maxS||1, addS:1, start:hitT, end:hitT+o.dur, color:'#7c3aed' });
 st.sigDmgElIcd[si] = hitT; sigTrig[si].hits++;
 }
 }
@@ -1992,7 +2039,7 @@ if (curPoise <= 0) {
 breakCount++; breakEnd = hitT + 11;
 recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:hitT, end:breakEnd, val:50, stacks:1 });
 if (curSigOn && curSigEff.onBreak) {
-addBuff({ key:`sig_brk_${si}`, cat:'gear', label:curSig.short, scope:'party', stat:curSigEff.onBreak.stat, val:curSigEff.onBreak.v*curSigMul, start:hitT, end:hitT+curSigEff.onBreak.dur, color:'#d97706' }); sigTrig[si].hits++;
+addBuff({ key:`sig_brk_${curSig.id}`, cat:'gear', label:curSig.short, scope:'party', stat:curSigEff.onBreak.stat, val:curSigEff.onBreak.v*curSigMul, start:hitT, end:hitT+curSigEff.onBreak.dur, color:'#d97706' }); sigTrig[si].hits++;
 }
 }
 }
@@ -2023,6 +2070,10 @@ function fmtKiboPassiveBadge(kst, passiveOn) {
 if (!kst || kst.id === 'none') return '';
 const parts = [];
 if (kst.qBuffs?.length) parts.push(`<span class="cbadge ok">✓ Q ${escHtml(kst.qBuffs.join(' · '))}</span>`);
+if (kst.qCondMiss) {
+const missTxt = kst.qMissReasons?.length ? kst.qMissReasons.join(' · ') : '조건부 미충족';
+parts.push(kst.qSelfOnly ? `<span class="cbadge part">◐ Q 자신만 (${escHtml(missTxt)})</span>` : `<span class="cbadge off">✕ Q ${escHtml(missTxt)}</span>`);
+}
 if (!passiveOn) { parts.push('<span class="cbadge dim">패시브 OFF</span>'); return parts.join(' '); }
 const ps = (kst.passives || []).filter(p => p.trigger !== 'none');
 if (!ps.length) { parts.push('<span class="cbadge dim">패시브 미수록</span>'); return parts.join(' '); }
@@ -2115,7 +2166,7 @@ ${sigOk ? escHtml(fmtSigilDesc(sig.desc, p.sigilLv||1)) : `⚠ [${sig.role}] 전
 <label>동반 키보</label>
 <button class="pick-btn" onclick="openKiboModal(${activeSlot})"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${kb.id==='none'?'미장착':`${kb.dexNo} ${escHtml(kb.name)} (${ELEM_META[kb.el]?.n||'무'})`}</span><span style="color:var(--accent);font-size:10px;">변경 ▾</span></button>
 <div style="font-size:10px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 7px;margin-top:4px;line-height:1.35;">
-<div><b>Q·${escHtml(kb.q.name)}</b> ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?'<span class="cbadge part">◐ 조건부 미충족</span>':''}<div style="color:var(--muted);" title="${escHtml(kb.q.desc || '')}">${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div></div>
+<div><b>Q·${escHtml(kb.q.name)}</b> ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?(kStat.qSelfOnly?`<span class="cbadge part">◐ 자신만 (${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')})</span>`:`<span class="cbadge off">✕ ${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')}</span>`):''}<div style="color:var(--muted);" title="${escHtml(kb.q.desc || '')}">${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div></div>
 ${kbPassivesHtml}
 </div>
 </div>
