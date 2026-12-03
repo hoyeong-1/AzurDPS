@@ -782,7 +782,7 @@ const nm = STAT_LABEL[stat] || stat;
 if (stat === 'atkFlat' || stat === 'mastFlat') return `${pre}${nm} +${Math.round(val)}`;
 return `${pre}${nm} ${stat==='defShred'?'-':'+'}${Number(val).toFixed(1).replace(/\.0$/,'')}%`;
 }
-function portraitUrl(heroId) { return HERO_DB[heroId]?.portrait || `${GH_RAW}/${encodeURIComponent(heroId.replace(/\s+\(/g,'('))}.webp`; }/${encodeURIComponent(heroId.replace(/\s+\(/g,'('))}.webp`; }
+function portraitUrl(heroId) { return HERO_DB[heroId]?.portrait || `${GH_RAW}/${encodeURIComponent(heroId.replace(/\s+\(/g,'('))}.webp`; }
 function avatarHtml(heroId, overlay = '') {
 const col = ELEM_META[HERO_DB[heroId]?.els?.[0] || 'none']?.c || '#64748b';
 return `<img src="${portraitUrl(heroId)}" alt="${escHtml(heroId)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="av-fallback" style="display:none;background:${col}">${escHtml((heroId||'?').slice(0,1))}</div>${overlay}`;
