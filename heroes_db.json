@@ -36,8 +36,8 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 솔개 그림자",
-        "short": "평타",
+        "name": "일반 5단 · 솔개 그림자",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -52,9 +52,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            380.0,
-            532.0,
-            760.0
+            380,
+            532,
+            760
           ]
         },
         "marks": {
@@ -64,12 +64,72 @@
         "effects": []
       },
       {
-        "id": "ca",
-        "name": "강공 솔개 그림자",
-        "short": "강공",
+        "id": "ca1",
+        "name": "강공 1단계 (4타)",
+        "short": "강1",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.85,
+          "cut": 0,
+          "poise": 25,
+          "en": 6
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            60,
+            84,
+            120
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca2",
+        "name": "강공 2단계 (6타 · E후 +각인)",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 1.15,
+          "cut": 0,
+          "poise": 40,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            90,
+            126,
+            180
+          ]
+        },
+        "marks": {
+          "gain": {
+            "fire": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 2단계 + 불꽃 폭발 (11타)",
+        "short": "강2폭",
+        "tag": "ca",
+        "motion": {
+          "time": 1.2,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -81,9 +141,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            15.0,
-            21.0,
-            30.0
+            165,
+            231,
+            330
           ]
         },
         "marks": {
@@ -251,7 +311,7 @@
           "en": 8
         },
         "dmg": {
-          "el": "fire",
+          "el": "wood",
           "hitEls": [
             "wood"
           ],
@@ -322,11 +382,11 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 펭식 절권",
-        "short": "평타",
+        "name": "일반 4단 · 펭식 절권",
+        "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 2.3,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -391,15 +451,15 @@
         ]
       },
       {
-        "id": "ca",
-        "name": "강공 펭식 절권",
+        "id": "ca1",
+        "name": "강공 · 펭식 절권 (단독)",
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.75,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 25,
+          "en": 6
         },
         "dmg": {
           "el": "fire",
@@ -408,9 +468,38 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            170.0,
-            238.0,
-            340.0
+            60,
+            84,
+            120
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "연계 강공 (4단 연계 · E강화)",
+        "short": "연강",
+        "tag": "ca",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 45,
+          "en": 12
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            170,
+            238,
+            340
           ]
         },
         "marks": {
@@ -421,8 +510,40 @@
       },
       {
         "id": "e",
-        "name": "E 용의 구슬",
+        "name": "E 용의 구슬 (일반 · +1각인)",
         "short": "E",
+        "tag": "e",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 10
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire",
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            165.0,
+            231.0,
+            330.0
+          ]
+        },
+        "marks": {
+          "gain": {
+            "earth": 1
+          },
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e_enh",
+        "name": "강화 E 용의 구슬 (연강 후 · +2각인)",
+        "short": "강E",
         "tag": "e",
         "motion": {
           "time": 1.0,
@@ -508,7 +629,12 @@
           "gain": {
             "earth": 3
           },
-          "cons": null
+          "cons": null,
+          "constGain": {
+            "6": {
+              "earth": 1
+            }
+          }
         },
         "effects": [
           {
@@ -618,11 +744,11 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 페페 권법",
-        "short": "평타",
+        "name": "일반 4단 · 페페 권법",
+        "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 2.3,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -634,9 +760,38 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            322.0,
-            451.0,
-            644.0
+            322,
+            451,
+            644
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca1",
+        "name": "강공 · 페페 권법 (단독)",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 6
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            60,
+            84,
+            120
           ]
         },
         "marks": {
@@ -647,8 +802,8 @@
       },
       {
         "id": "ca",
-        "name": "강공 페페 권법",
-        "short": "강공",
+        "name": "각성 강공 (4단계 · 음양)",
+        "short": "각강",
         "tag": "ca",
         "motion": {
           "time": 1.05,
@@ -664,9 +819,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            1445.0,
-            2023.0,
-            2890.0
+            1445,
+            2023,
+            2890
           ]
         },
         "marks": {
@@ -940,7 +1095,7 @@
       {
         "id": "normal",
         "name": "일반 5단 · 부채에 그린 봄",
-        "short": "평타",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.6,
@@ -1383,11 +1538,11 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 멸혼",
-        "short": "평타",
+        "name": "일반 4단 · 멸혼 (목관 +1강화)",
+        "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 2.3,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -1399,27 +1554,57 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            209.0,
-            293.0,
-            418.0
+            209,
+            293,
+            418
           ]
         },
         "marks": {
           "gain": null,
           "cons": null
         },
-        "effects": []
+        "effects": [
+          {
+            "key": "nhz_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "mode": "scale",
+            "by": "mast",
+            "step": 240,
+            "base": 5,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              10,
+              10,
+              10
+            ],
+            "constBase": {
+              "6": 15
+            },
+            "constCap": {
+              "6": 20
+            },
+            "maxS": 3,
+            "dur": 24,
+            "label": "난향자 모속피"
+          }
+        ]
       },
       {
         "id": "ca",
-        "name": "강공 멸혼",
+        "name": "강공 · 멸혼",
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.9,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 35,
+          "en": 8
         },
         "dmg": {
           "el": "ice",
@@ -1428,9 +1613,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            60.0,
-            84.0,
-            120.0
+            60,
+            84,
+            120
           ]
         },
         "marks": {
@@ -1467,7 +1652,12 @@
           "gain": {
             "ice": 1
           },
-          "cons": null
+          "cons": null,
+          "constGain": {
+            "4": {
+              "ice": 1
+            }
+          }
         },
         "effects": [
           {
@@ -1525,8 +1715,51 @@
         ]
       },
       {
+        "id": "coffin3",
+        "name": "목관 3형 1회 타격 (3초 주기)",
+        "short": "관3",
+        "tag": "e",
+        "motion": {
+          "time": 0.0,
+          "cut": 0,
+          "poise": 15,
+          "en": 0
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark",
+            "ice"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            101,
+            141,
+            202
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "nhz_c6_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 3,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "난향자6돌 방감-4%×3"
+          }
+        ]
+      },
+      {
         "id": "r",
-        "name": "R 깊은 굴의 난초",
+        "name": "R 깊은 굴의 난초 (+목관 2단강화)",
         "short": "R",
         "tag": "r",
         "motion": {
@@ -1543,9 +1776,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            164.0,
-            230.0,
-            328.0
+            314,
+            440,
+            628
           ]
         },
         "marks": {
@@ -1670,8 +1903,8 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 왕가의 창술",
-        "short": "평타",
+        "name": "일반 5단 · 왕가의 창술",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -1686,9 +1919,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            245.0,
-            343.0,
-            490.0
+            245,
+            343,
+            490
           ]
         },
         "marks": {
@@ -1699,14 +1932,14 @@
       },
       {
         "id": "ca",
-        "name": "강공 왕가의 창술",
+        "name": "강공 · 왕가의 창술",
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.9,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 35,
+          "en": 8
         },
         "dmg": {
           "el": "wind",
@@ -1715,9 +1948,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            60.0,
-            84.0,
-            120.0
+            60,
+            84,
+            120
           ]
         },
         "marks": {
@@ -1841,6 +2074,64 @@
             "label": "릴리2돌 바람+15%"
           }
         ]
+      },
+      {
+        "id": "guard",
+        "name": "정확한 방어 · 반격 (의지 발동)",
+        "short": "방어",
+        "tag": "passive",
+        "motion": {
+          "time": 0.6,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            110,
+            154,
+            220
+          ]
+        },
+        "marks": {
+          "gain": {
+            "wind": 2
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "lily_c1",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "wind",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 15,
+            "dur": 15,
+            "reqConst": 1,
+            "label": "릴리1돌 바람받피+15%"
+          },
+          {
+            "key": "lily_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 10,
+            "constVal": {
+              "6": 15
+            },
+            "dur": 24,
+            "reqConst": 4,
+            "label": "릴리4/6돌 공+"
+          }
+        ]
       }
     ],
     "portrait": "data:image/webp;base64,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"
@@ -1897,13 +2188,214 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 영감의 불꽃",
-        "short": "평타",
+        "name": "일반 3단 · 영감의 불꽃",
+        "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.4,
+          "cut": 0,
+          "poise": 25,
+          "en": 8
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            90,
+            126,
+            180
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "normal_enh6",
+        "name": "강화 일반공격 6단 (7~12단 연계)",
+        "short": "강평6",
+        "tag": "normal",
+        "motion": {
+          "time": 2.1,
           "cut": 0,
           "poise": 35,
+          "en": 12
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            460,
+            644,
+            920
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ruby_fury_cr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 치확+4%",
+            "addS": 6
+          },
+          {
+            "key": "ruby_fury_nd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "normDmg",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 평타+4%",
+            "addS": 6
+          },
+          {
+            "key": "ruby_c4_gd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 2,
+            "maxS": 9,
+            "dur": 22,
+            "reqConst": 4,
+            "label": "루비4돌 피증+2%",
+            "addS": 6
+          },
+          {
+            "key": "ruby_c6_pen",
+            "kind": "buff",
+            "target": "self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 0.6,
+            "addS": 6,
+            "maxS": 50,
+            "dur": 999,
+            "reqConst": 6,
+            "label": "루비6돌 방관"
+          }
+        ]
+      },
+      {
+        "id": "normal_enh",
+        "name": "강화 일반공격 12단 (풀탄약)",
+        "short": "강평12",
+        "tag": "normal",
+        "motion": {
+          "time": 4.2,
+          "cut": 0,
+          "poise": 60,
+          "en": 20
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            920,
+            1288,
+            1840
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "ruby_fury_cr",
+            "kind": "buff",
+            "target": "self",
+            "stat": "cr",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 치확+4%",
+            "addS": 12
+          },
+          {
+            "key": "ruby_fury_nd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "normDmg",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 6,
+            "constMaxS": {
+              "4": 9
+            },
+            "dur": 22,
+            "label": "분노 평타+4%",
+            "addS": 12
+          },
+          {
+            "key": "ruby_c4_gd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 2,
+            "maxS": 9,
+            "dur": 22,
+            "reqConst": 4,
+            "label": "루비4돌 피증+2%",
+            "addS": 12
+          },
+          {
+            "key": "ruby_c6_pen",
+            "kind": "buff",
+            "target": "self",
+            "stat": "pctPen",
+            "mode": "flat",
+            "val": 0.6,
+            "addS": 12,
+            "maxS": 50,
+            "dur": 999,
+            "reqConst": 6,
+            "label": "루비6돌 방관"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 (탄약+1 · 분노+1 · 불각인+1)",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 0.7,
+          "cut": 0,
+          "poise": 45,
           "en": 10
         },
         "dmg": {
@@ -1913,13 +2405,15 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            90.0,
-            126.0,
-            180.0
+            0,
+            0,
+            0
           ]
         },
         "marks": {
-          "gain": null,
+          "gain": {
+            "fire": 1
+          },
           "cons": null
         },
         "effects": [
@@ -1950,64 +2444,8 @@
             },
             "dur": 22,
             "label": "분노 평타+4%"
-          },
-          {
-            "key": "ruby_c4_gd",
-            "kind": "buff",
-            "target": "self",
-            "stat": "genDmg",
-            "mode": "flat",
-            "val": 2,
-            "maxS": 9,
-            "dur": 22,
-            "reqConst": 4,
-            "label": "루비4돌 피증+2%"
-          },
-          {
-            "key": "ruby_c6_pen",
-            "kind": "buff",
-            "target": "self",
-            "stat": "pctPen",
-            "mode": "flat",
-            "val": 0.6,
-            "addS": 6,
-            "maxS": 50,
-            "dur": 999,
-            "reqConst": 6,
-            "label": "루비6돌 방관"
           }
         ]
-      },
-      {
-        "id": "ca",
-        "name": "강공 영감의 불꽃",
-        "short": "강공",
-        "tag": "ca",
-        "motion": {
-          "time": 1.1,
-          "cut": 0,
-          "poise": 45,
-          "en": 10
-        },
-        "dmg": {
-          "el": "fire",
-          "hitEls": [
-            "fire"
-          ],
-          "scaleBy": "atk",
-          "mult": [
-            0,
-            0,
-            0
-          ]
-        },
-        "marks": {
-          "gain": {
-            "fire": 1
-          },
-          "cons": null
-        },
-        "effects": []
       },
       {
         "id": "e",
@@ -2182,8 +2620,8 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 난도·경계 절단",
-        "short": "평타",
+        "name": "일반 5단 · 난도·경계 절단",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -2198,9 +2636,67 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            591.0,
-            827.0,
-            1182.0
+            591,
+            827,
+            1182
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "normal_kisu",
+        "name": "일반 5단 + 귀수 협동 6회 (업화 6소모)",
+        "short": "평5귀",
+        "tag": "normal",
+        "motion": {
+          "time": 3.2,
+          "cut": 0,
+          "poise": 50,
+          "en": 12
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            1131,
+            1583,
+            2262
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca1",
+        "name": "강공 1단계",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 6
+        },
+        "dmg": {
+          "el": "dark",
+          "hitEls": [
+            "dark"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            90,
+            126,
+            180
           ]
         },
         "marks": {
@@ -2211,8 +2707,8 @@
       },
       {
         "id": "ca",
-        "name": "강공 난도·경계 절단",
-        "short": "강공",
+        "name": "강공 2단계 (업화 +3)",
+        "short": "강2",
         "tag": "ca",
         "motion": {
           "time": 1.1,
@@ -2227,9 +2723,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            265.0,
-            371.0,
-            530.0
+            265,
+            371,
+            530
           ]
         },
         "marks": {
@@ -2391,14 +2887,14 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 질풍의 화살",
-        "short": "평타",
+        "name": "일반 3단 · 질풍의 화살",
+        "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.6,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 25,
+          "en": 8
         },
         "dmg": {
           "el": "wind",
@@ -2407,9 +2903,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            111.0,
-            155.0,
-            222.0
+            111,
+            155,
+            222
           ]
         },
         "marks": {
@@ -2419,9 +2915,80 @@
         "effects": []
       },
       {
-        "id": "ca",
-        "name": "강공 질풍의 화살",
+        "id": "normal_move",
+        "name": "이동 연계 공격",
+        "short": "이공",
+        "tag": "normal",
+        "motion": {
+          "time": 0.6,
+          "cut": 0,
+          "poise": 12,
+          "en": 4
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            32,
+            45,
+            64
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca1",
+        "name": "강공 · 질풍의 화살 (+루미)",
         "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 0.85,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            73,
+            102,
+            146
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "symp_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "ocr",
+            "mode": "flat",
+            "val": 5,
+            "maxS": 4,
+            "dur": 20,
+            "reqConst": 6,
+            "label": "심포6돌 초치확+5%×4"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 · 개화 4중첩 폭발 (+루미)",
+        "short": "강개화",
         "tag": "ca",
         "motion": {
           "time": 1.1,
@@ -2437,9 +3004,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            80.0,
-            112.0,
-            160.0
+            153,
+            214,
+            306
           ]
         },
         "marks": {
@@ -2465,7 +3032,7 @@
       },
       {
         "id": "e",
-        "name": "E 관통의 춤사위",
+        "name": "E 관통의 춤사위 (+루미 연계)",
         "short": "E",
         "tag": "e",
         "motion": {
@@ -2482,15 +3049,20 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            155.0,
-            217.0,
-            310.0
+            275,
+            385,
+            550
           ]
         },
         "marks": {
           "gain": null,
           "cons": {
             "wood": 1
+          },
+          "constGain": {
+            "1": {
+              "wind": 1
+            }
           }
         },
         "effects": []
@@ -2545,9 +3117,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            15.0,
-            21.0,
-            30.0
+            35,
+            49,
+            70
           ]
         },
         "marks": {
@@ -2598,11 +3170,11 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 속삭임",
-        "short": "평타",
+        "name": "일반 4단 · 속삭임 (나비씨앗·가시)",
+        "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 2.3,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -2673,11 +3245,11 @@
       },
       {
         "id": "ca",
-        "name": "강공 속삭임",
+        "name": "강공 · 속삭임 (끌어당김·가시)",
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.0,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -3013,12 +3585,41 @@
     ],
     "skills": [
       {
-        "id": "normal",
-        "name": "일반 아비 고속타격",
-        "short": "평타",
+        "id": "normal2",
+        "name": "일반 2단 (강공 2형 연계용)",
+        "short": "평2",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.1,
+          "cut": 0,
+          "poise": 18,
+          "en": 5
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            120,
+            168,
+            240
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "normal",
+        "name": "일반 4단 · 아비 고속타격",
+        "short": "평4",
+        "tag": "normal",
+        "motion": {
+          "time": 2.2,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -3030,9 +3631,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            269.0,
-            377.0,
-            538.0
+            269,
+            377,
+            538
           ]
         },
         "marks": {
@@ -3042,15 +3643,15 @@
         "effects": []
       },
       {
-        "id": "ca",
-        "name": "강공 아비 고속타격",
-        "short": "강공",
+        "id": "ca1",
+        "name": "강공 1형 (단독)",
+        "short": "강1",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.85,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 30,
+          "en": 8
         },
         "dmg": {
           "el": "water",
@@ -3059,9 +3660,111 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            620.0,
-            868.0,
-            1240.0
+            120,
+            168,
+            240
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "avi_tr",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "enemyPoiseTaken",
+            "mode": "flat",
+            "val": 30,
+            "dur": 24,
+            "label": "신룡 파괴취약+30%"
+          },
+          {
+            "key": "avi_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 18,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "아비6돌 강공+18%"
+          }
+        ]
+      },
+      {
+        "id": "ca2",
+        "name": "강공 2형 (2단·E 연계 · 에너지+3)",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 0.95,
+          "cut": 0,
+          "poise": 40,
+          "en": 11
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            160,
+            224,
+            320
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "avi_tr",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "enemyPoiseTaken",
+            "mode": "flat",
+            "val": 30,
+            "dur": 24,
+            "label": "신룡 파괴취약+30%"
+          },
+          {
+            "key": "avi_c6",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 18,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "아비6돌 강공+18%"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 3형 (3·4단/P 연계 · 3단계 풀차지)",
+        "short": "강3",
+        "tag": "ca",
+        "motion": {
+          "time": 1.3,
+          "cut": 0,
+          "poise": 65,
+          "en": 12
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            620,
+            868,
+            1240
           ]
         },
         "marks": {
@@ -3275,8 +3978,8 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 늑대의 그림자",
-        "short": "평타",
+        "name": "일반 5단 · 늑대의 그림자 (불길)",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -3291,9 +3994,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            334.0,
-            468.0,
-            668.0
+            334,
+            468,
+            668
           ]
         },
         "marks": {
@@ -3302,15 +4005,68 @@
             "fire": 1
           }
         },
+        "effects": [
+          {
+            "key": "ter_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "atkPct",
+            "mode": "flat",
+            "val": 8,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "테라라2돌 공+8%"
+          },
+          {
+            "key": "ter_c6",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 4,
+            "maxS": 3,
+            "dur": 24,
+            "reqConst": 6,
+            "label": "테라라6돌 초월+4%×3"
+          }
+        ]
+      },
+      {
+        "id": "ca1",
+        "name": "강공 · 늑대의 그림자 (단독)",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 0.9,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "fire",
+          "hitEls": [
+            "fire"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            140,
+            196,
+            280
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
         "effects": []
       },
       {
         "id": "ca",
-        "name": "강공 늑대의 그림자",
-        "short": "강공",
+        "name": "연계 강공 (타오르는 불길 · 풀지속)",
+        "short": "연강",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.35,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -3322,9 +4078,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            360.0,
-            504.0,
-            720.0
+            360,
+            504,
+            720
           ]
         },
         "marks": {
@@ -3377,7 +4133,12 @@
           "gain": {
             "fire": 1
           },
-          "cons": null
+          "cons": null,
+          "constGain": {
+            "2": {
+              "wind": 1
+            }
+          }
         },
         "effects": [
           {
@@ -3567,14 +4328,14 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 물결의 춤사위",
-        "short": "평타",
+        "name": "일반 3단 · 물결의 춤사위",
+        "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.6,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 25,
+          "en": 8
         },
         "dmg": {
           "el": "water",
@@ -3583,9 +4344,67 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            142.0,
-            199.0,
-            284.0
+            142,
+            199,
+            284
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca1",
+        "name": "강공 1단계 (3단)",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.65,
+          "cut": 0,
+          "poise": 15,
+          "en": 4
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            25,
+            35,
+            50
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca2",
+        "name": "강공 2단계 (4단 · 유수 방감)",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 0.95,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            130,
+            182,
+            260
           ]
         },
         "marks": {
@@ -3594,15 +4413,30 @@
           },
           "cons": null
         },
-        "effects": []
+        "effects": [
+          {
+            "key": "llk_def",
+            "kind": "debuff",
+            "target": "enemy",
+            "stat": "defShred",
+            "mode": "flat",
+            "val": [
+              10,
+              14,
+              20
+            ],
+            "dur": 24,
+            "label": "유수 방감"
+          }
+        ]
       },
       {
         "id": "ca",
-        "name": "강공 물결의 춤사위",
-        "short": "강공",
+        "name": "강공 3단계 (9단 · 유수 방감)",
+        "short": "강3",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.25,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -3614,9 +4448,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            240.0,
-            336.0,
-            480.0
+            240,
+            336,
+            480
           ]
         },
         "marks": {
@@ -3709,7 +4543,7 @@
       },
       {
         "id": "r",
-        "name": "R 정령의 서약",
+        "name": "R 정령의 서약 (+용기의 정령 강림)",
         "short": "R",
         "tag": "r",
         "motion": {
@@ -3726,9 +4560,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            150.0,
-            210.0,
-            300.0
+            320,
+            448,
+            640
           ]
         },
         "marks": {
@@ -3867,14 +4701,14 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 파공의 화살",
-        "short": "평타",
+        "name": "일반 3단 · 파공의 화살 (2/3/4발)",
+        "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.6,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 25,
+          "en": 8
         },
         "dmg": {
           "el": "thunder",
@@ -3883,9 +4717,67 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            170.0,
-            238.0,
-            340.0
+            170,
+            238,
+            340
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca1",
+        "name": "강공 1단계",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.6,
+          "cut": 0,
+          "poise": 15,
+          "en": 4
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            25,
+            35,
+            50
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca2",
+        "name": "강공 2단계 (+번개구슬 6회)",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 0.95,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            68,
+            95,
+            136
           ]
         },
         "marks": {
@@ -3896,11 +4788,11 @@
       },
       {
         "id": "ca",
-        "name": "강공 파공의 화살",
-        "short": "강공",
+        "name": "강공 3단계 (+번개구슬 12회)",
+        "short": "강3",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.25,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -3912,9 +4804,62 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            140.0,
-            196.0,
-            280.0
+            236,
+            330,
+            472
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "miti_ca",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "thunder",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 6,
+            "maxS": 3,
+            "dur": 24,
+            "label": "사냥 번개받피+6%×3"
+          },
+          {
+            "key": "miti_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "mastPct",
+            "mode": "flat",
+            "val": 15,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "미티4돌 초월+15%"
+          }
+        ]
+      },
+      {
+        "id": "ca3_elec",
+        "name": "전기충전 강공 3단계 (+2발·사냥×3·각인+1)",
+        "short": "강3전",
+        "tag": "ca",
+        "motion": {
+          "time": 1.3,
+          "cut": 0,
+          "poise": 50,
+          "en": 12
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            236,
+            330,
+            472
           ]
         },
         "marks": {
@@ -3934,7 +4879,8 @@
             "val": 6,
             "maxS": 3,
             "dur": 24,
-            "label": "사냥 번개받피+6%×3"
+            "label": "사냥 번개받피+6%×3",
+            "addS": 3
           },
           {
             "key": "miti_c4",
@@ -4060,7 +5006,7 @@
       },
       {
         "id": "passive",
-        "name": "P 천둥의 화살 (퇴장)",
+        "name": "P 천둥의 화살 (11회 · 퇴장)",
         "short": "P",
         "tag": "passive",
         "motion": {
@@ -4076,9 +5022,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            5.0,
-            7.0,
-            10.0
+            55,
+            77,
+            110
           ]
         },
         "marks": {
@@ -4142,14 +5088,14 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 방패 난타",
-        "short": "평타",
+        "name": "일반 3단 · 방패 난타",
+        "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.6,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 30,
+          "en": 8
         },
         "dmg": {
           "el": "earth",
@@ -4159,9 +5105,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            147.0,
-            206.0,
-            294.0
+            147,
+            206,
+            294
           ]
         },
         "marks": {
@@ -4172,32 +5118,55 @@
       },
       {
         "id": "ca",
-        "name": "강공 방패 난타",
+        "name": "강공 · 방어 반격 (실드)",
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.2,
           "cut": 0,
-          "poise": 45,
+          "poise": 40,
           "en": 10
         },
         "dmg": {
-          "el": "earth",
+          "el": "fire",
           "hitEls": [
             "fire"
           ],
           "scaleBy": "atk",
           "mult": [
-            200.0,
-            200.0,
-            200.0
+            94,
+            132,
+            188
           ]
         },
         "marks": {
           "gain": null,
           "cons": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "key": "kat_c1",
+            "kind": "buff",
+            "target": "party",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 1,
+            "label": "카타루1돌 파괴+10%"
+          },
+          {
+            "key": "kat_c2",
+            "kind": "buff",
+            "target": "party",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 2,
+            "label": "카타루2돌 피증+10%"
+          }
+        ],
         "flags": {
           "shield": true
         }
@@ -4448,8 +5417,8 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 할콘의 검무",
-        "short": "평타",
+        "name": "일반 5단 · 할콘의 검무",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -4465,9 +5434,43 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            566.0,
-            792.0,
-            1132.0
+            566,
+            792,
+            1132
+          ]
+        },
+        "marks": {
+          "gain": {
+            "thunder": 1
+          },
+          "cons": {
+            "thunder": 1
+          }
+        },
+        "effects": []
+      },
+      {
+        "id": "normal45",
+        "name": "연계 4~5단 일반공격 (E·P추 후)",
+        "short": "평45",
+        "tag": "normal",
+        "motion": {
+          "time": 1.2,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder",
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            310,
+            434,
+            620
           ]
         },
         "marks": {
@@ -4482,14 +5485,14 @@
       },
       {
         "id": "ca",
-        "name": "강공 할콘의 검무",
+        "name": "강공 · 할콘의 검무",
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.0,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 40,
+          "en": 12
         },
         "dmg": {
           "el": "thunder",
@@ -4498,9 +5501,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            189.0,
-            265.0,
-            378.0
+            189,
+            265,
+            378
           ]
         },
         "marks": {
@@ -4511,11 +5514,11 @@
       },
       {
         "id": "e",
-        "name": "E 번개의 도약",
+        "name": "E 번개의 도약 (1타)",
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 0.85,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -4530,6 +5533,35 @@
             144.0,
             202.0,
             288.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "e_add",
+        "name": "E 추가 공격 (찬란 · 각인 소모)",
+        "short": "E추",
+        "tag": "e",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 6
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            126,
+            176,
+            252
           ]
         },
         "marks": {
@@ -4606,6 +5638,35 @@
             180.0,
             252.0,
             360.0
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "p_add",
+        "name": "P 추가 공격 (찬란 · 각인 소모)",
+        "short": "P추",
+        "tag": "passive",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 25,
+          "en": 6
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            126,
+            176,
+            252
           ]
         },
         "marks": {
@@ -4712,14 +5773,14 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 의지의 힘",
-        "short": "평타",
+        "name": "일반 6단 · 의지의 힘 (용맹)",
+        "short": "평6",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 2.7,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 40,
+          "en": 12
         },
         "dmg": {
           "el": "water",
@@ -4728,9 +5789,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            441.0,
-            617.0,
-            882.0
+            441,
+            617,
+            882
           ]
         },
         "marks": {
@@ -4739,12 +5800,98 @@
           },
           "cons": null
         },
+        "effects": [
+          {
+            "key": "cha_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 10,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "샬레2돌 빛+10%"
+          }
+        ]
+      },
+      {
+        "id": "normal56",
+        "name": "연계 5~6단 일반공격 (강공2·P 후)",
+        "short": "평56",
+        "tag": "normal",
+        "motion": {
+          "time": 1.1,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "water",
+          "hitEls": [
+            "water"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            198,
+            277,
+            396
+          ]
+        },
+        "marks": {
+          "gain": {
+            "water": 1
+          },
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "cha_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "light",
+            "mode": "flat",
+            "val": 10,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "샬레2돌 빛+10%"
+          }
+        ]
+      },
+      {
+        "id": "ca1",
+        "name": "강공 1형 · 충전 돌진",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.9,
+          "cut": 0,
+          "poise": 30,
+          "en": 8
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            100,
+            140,
+            200
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
         "effects": []
       },
       {
         "id": "ca",
-        "name": "강공 의지의 힘",
-        "short": "강공",
+        "name": "강공 2형 · 투창 (용맹)",
+        "short": "강2",
         "tag": "ca",
         "motion": {
           "time": 1.2,
@@ -4753,15 +5900,44 @@
           "en": 10
         },
         "dmg": {
-          "el": "water",
+          "el": "light",
           "hitEls": [
             "light"
           ],
           "scaleBy": "atk",
           "mult": [
-            350.0,
-            490.0,
-            700.0
+            350,
+            490,
+            700
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca2_enh",
+        "name": "강화 강공 2형 · 투창 (E/R후 각인 2+)",
+        "short": "강2특",
+        "tag": "ca",
+        "motion": {
+          "time": 1.7,
+          "cut": 0,
+          "poise": 55,
+          "en": 10
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            650,
+            910,
+            1300
           ]
         },
         "marks": {
@@ -4782,7 +5958,7 @@
           "en": 10
         },
         "dmg": {
-          "el": "water",
+          "el": "light",
           "hitEls": [
             "light"
           ],
@@ -4834,7 +6010,7 @@
           "en": 0
         },
         "dmg": {
-          "el": "water",
+          "el": "light",
           "hitEls": [
             "light"
           ],
@@ -4878,7 +6054,7 @@
           "en": 8
         },
         "dmg": {
-          "el": "water",
+          "el": "light",
           "hitEls": [
             "light"
           ],
@@ -4952,11 +6128,11 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 질풍의 투척",
-        "short": "평타",
+        "name": "일반 4단 · 질풍의 투척",
+        "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 2.3,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -4968,9 +6144,90 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            263.0,
-            368.0,
-            526.0
+            263,
+            368,
+            526
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "add1",
+        "name": "추가 공격 1단",
+        "short": "추1",
+        "tag": "normal",
+        "motion": {
+          "time": 0.6,
+          "cut": 0,
+          "poise": 25,
+          "en": 5
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            105,
+            147,
+            210
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": [
+          {
+            "key": "par_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 6,
+            "dur": 24,
+            "label": "날개 치피+8%×6"
+          },
+          {
+            "key": "par_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 2,
+            "label": "파란타2돌 파괴+20%"
+          }
+        ]
+      },
+      {
+        "id": "add2",
+        "name": "추가 공격 2단 (각인 소모)",
+        "short": "추2",
+        "tag": "normal",
+        "motion": {
+          "time": 0.65,
+          "cut": 0,
+          "poise": 45,
+          "en": 6
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            150,
+            210,
+            300
           ]
         },
         "marks": {
@@ -5005,15 +6262,15 @@
         ]
       },
       {
-        "id": "ca",
-        "name": "강공 질풍의 투척",
-        "short": "강공",
-        "tag": "ca",
+        "id": "add3",
+        "name": "추가 공격 3단 (각인 소모)",
+        "short": "추3",
+        "tag": "normal",
         "motion": {
-          "time": 1.1,
+          "time": 0.75,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 55,
+          "en": 7
         },
         "dmg": {
           "el": "wind",
@@ -5022,9 +6279,118 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            100.0,
-            140.0,
-            200.0
+            180,
+            252,
+            360
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "par_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 6,
+            "dur": 24,
+            "label": "날개 치피+8%×6"
+          },
+          {
+            "key": "par_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 2,
+            "label": "파란타2돌 파괴+20%"
+          }
+        ]
+      },
+      {
+        "id": "add_full",
+        "name": "추가 공격 1~3단 풀연계",
+        "short": "추3연",
+        "tag": "normal",
+        "motion": {
+          "time": 1.8,
+          "cut": 0,
+          "poise": 110,
+          "en": 15
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            435,
+            609,
+            870
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "wind": 2
+          }
+        },
+        "effects": [
+          {
+            "key": "par_tr",
+            "kind": "buff",
+            "target": "party",
+            "stat": "cd",
+            "mode": "flat",
+            "val": 8,
+            "maxS": 6,
+            "dur": 24,
+            "label": "날개 치피+8%×6",
+            "addS": 3
+          },
+          {
+            "key": "par_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 20,
+            "dur": 10,
+            "reqConst": 2,
+            "label": "파란타2돌 파괴+20%"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 · 질풍의 투척 (6타)",
+        "short": "강공",
+        "tag": "ca",
+        "motion": {
+          "time": 1.0,
+          "cut": 0,
+          "poise": 35,
+          "en": 8
+        },
+        "dmg": {
+          "el": "wind",
+          "hitEls": [
+            "wind"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            100,
+            140,
+            200
           ]
         },
         "marks": {
@@ -5204,9 +6570,38 @@
     ],
     "skills": [
       {
+        "id": "normal23",
+        "name": "일반 2~3단 (강공 2형 연계용)",
+        "short": "평23",
+        "tag": "normal",
+        "motion": {
+          "time": 1.3,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            190,
+            266,
+            381
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
         "id": "normal",
-        "name": "일반 메이드의 청소",
-        "short": "평타",
+        "name": "일반 5단 · 메이드의 청소",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -5221,9 +6616,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            381.0,
-            533.0,
-            762.0
+            381,
+            533,
+            762
           ]
         },
         "marks": {
@@ -5233,14 +6628,43 @@
         "effects": []
       },
       {
-        "id": "ca",
-        "name": "강공 메이드의 청소",
-        "short": "강공",
+        "id": "ca1",
+        "name": "강공 1형 (단독 · 미충전)",
+        "short": "강1",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.7,
           "cut": 0,
-          "poise": 45,
+          "poise": 20,
+          "en": 5
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            61,
+            85,
+            122
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca2",
+        "name": "강공 2형 · 풀충전 (2·3단/E/P 연계)",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 1.05,
+          "cut": 0,
+          "poise": 50,
           "en": 10
         },
         "dmg": {
@@ -5250,15 +6674,70 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            290.0,
-            406.0,
-            580.0
+            195,
+            273,
+            390
           ]
         },
         "marks": {
           "gain": null,
           "cons": {
             "thunder": 1
+          }
+        },
+        "effects": [
+          {
+            "key": "cas_ca_b",
+            "kind": "buff",
+            "target": "party",
+            "stat": "breakEff",
+            "mode": "flat",
+            "val": 30,
+            "dur": 12,
+            "label": "괴력 파괴+30%"
+          },
+          {
+            "key": "cas_c2",
+            "kind": "buff",
+            "target": "self",
+            "stat": "elemDmg",
+            "el": "thunder",
+            "mode": "flat",
+            "val": 9,
+            "maxS": 3,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "캐시벨2돌 번개+9%×3"
+          }
+        ]
+      },
+      {
+        "id": "ca",
+        "name": "강공 3형 · 풀충전 (4·5단/R 연계)",
+        "short": "강3",
+        "tag": "ca",
+        "motion": {
+          "time": 1.25,
+          "cut": 0,
+          "poise": 65,
+          "en": 12
+        },
+        "dmg": {
+          "el": "thunder",
+          "hitEls": [
+            "thunder"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            290,
+            406,
+            580
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": {
+            "thunder": 2
           }
         },
         "effects": [
@@ -5477,14 +6956,14 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 자애로운 징벌",
-        "short": "평타",
+        "name": "일반 3단 · 자애로운 징벌 (치유)",
+        "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 1.6,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 25,
+          "en": 8
         },
         "dmg": {
           "el": "light",
@@ -5493,27 +6972,68 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            139.0,
-            195.0,
-            278.0
+            139,
+            195,
+            278
           ]
         },
         "marks": {
           "gain": null,
           "cons": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "key": "ani_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "애니스4돌 강공+10%"
+          }
+        ],
         "flags": {
           "heal": true
         }
       },
       {
-        "id": "ca",
-        "name": "강공 자애로운 징벌",
-        "short": "강공",
+        "id": "ca1",
+        "name": "강공 1형 (단독)",
+        "short": "강1",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.8,
+          "cut": 0,
+          "poise": 25,
+          "en": 6
+        },
+        "dmg": {
+          "el": "light",
+          "hitEls": [
+            "light"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            66,
+            92,
+            132
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca",
+        "name": "강공 2형 (3단·방어·2돌E 연계 · 치유)",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 1.15,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -5525,9 +7045,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            224.0,
-            314.0,
-            448.0
+            224,
+            314,
+            448
           ]
         },
         "marks": {
@@ -5546,6 +7066,17 @@
             "dur": 24,
             "reqConst": 2,
             "label": "애니스2돌 빛받피+8%"
+          },
+          {
+            "key": "ani_c4",
+            "kind": "buff",
+            "target": "party",
+            "stat": "caDmg",
+            "mode": "flat",
+            "val": 10,
+            "dur": 24,
+            "reqConst": 4,
+            "label": "애니스4돌 강공+10%"
           }
         ],
         "flags": {
@@ -5753,7 +7284,7 @@
       {
         "id": "normal",
         "name": "일반 5단 · 도약의 별",
-        "short": "평타",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.4,
@@ -5780,9 +7311,38 @@
         "effects": []
       },
       {
+        "id": "ca1",
+        "name": "강공 (단독 충전)",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.8,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            40,
+            56,
+            80
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
         "id": "ca",
-        "name": "연계 강공",
-        "short": "강공",
+        "name": "연계 강공 (+돌진 · 4·5단 연계)",
+        "short": "연강",
         "tag": "ca",
         "motion": {
           "time": 1.0,
@@ -6020,7 +7580,7 @@
       {
         "id": "normal",
         "name": "일반 5단 · 도약의 별",
-        "short": "평타",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.4,
@@ -6047,9 +7607,38 @@
         "effects": []
       },
       {
+        "id": "ca1",
+        "name": "강공 (단독 충전)",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.8,
+          "cut": 0,
+          "poise": 20,
+          "en": 6
+        },
+        "dmg": {
+          "el": "none",
+          "hitEls": [
+            "none"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            40,
+            56,
+            80
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
         "id": "ca",
-        "name": "연계 강공",
-        "short": "강공",
+        "name": "연계 강공 (+돌진 · 4·5단 연계)",
+        "short": "연강",
         "tag": "ca",
         "motion": {
           "time": 1.0,
@@ -6296,8 +7885,8 @@
     "skills": [
       {
         "id": "normal",
-        "name": "일반 영차 영차",
-        "short": "평타",
+        "name": "일반 5단 · 영차 영차",
+        "short": "평5",
         "tag": "normal",
         "motion": {
           "time": 2.5,
@@ -6312,9 +7901,67 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            336.0,
-            470.0,
-            672.0
+            336,
+            470,
+            672
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca1",
+        "name": "강공 1단계",
+        "short": "강1",
+        "tag": "ca",
+        "motion": {
+          "time": 0.75,
+          "cut": 0,
+          "poise": 30,
+          "en": 6
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            75,
+            105,
+            150
+          ]
+        },
+        "marks": {
+          "gain": null,
+          "cons": null
+        },
+        "effects": []
+      },
+      {
+        "id": "ca2",
+        "name": "강공 2단계",
+        "short": "강2",
+        "tag": "ca",
+        "motion": {
+          "time": 0.95,
+          "cut": 0,
+          "poise": 40,
+          "en": 8
+        },
+        "dmg": {
+          "el": "earth",
+          "hitEls": [
+            "earth"
+          ],
+          "scaleBy": "atk",
+          "mult": [
+            120,
+            168,
+            240
           ]
         },
         "marks": {
@@ -6325,14 +7972,14 @@
       },
       {
         "id": "ca",
-        "name": "강공 영차 영차",
-        "short": "강공",
+        "name": "강공 3단계 (풀충전 · E/R 연계)",
+        "short": "강3",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 1.25,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 60,
+          "en": 12
         },
         "dmg": {
           "el": "earth",
@@ -6341,9 +7988,9 @@
           ],
           "scaleBy": "atk",
           "mult": [
-            195.0,
-            273.0,
-            390.0
+            195,
+            273,
+            390
           ]
         },
         "marks": {
@@ -6463,7 +8110,12 @@
         },
         "marks": {
           "gain": null,
-          "cons": null
+          "cons": null,
+          "constGain": {
+            "2": {
+              "earth": 2
+            }
+          }
         },
         "effects": [
           {
@@ -6520,7 +8172,7 @@
       {
         "id": "normal",
         "name": "일반 4단 · 스타냥 스텝",
-        "short": "평타",
+        "short": "평4",
         "tag": "normal",
         "motion": {
           "time": 2.2,
