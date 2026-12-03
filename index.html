@@ -4,6 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>아주르 프로밀리아 3인 파티 DPS 시뮬레이터</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" />
 <style>
 :root {
 --bg: #f6f4ef;
@@ -26,11 +31,11 @@
 --ol: #7c3aed;
 --debuff: #dc2626;
 --shadow: 0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.025);
---sans: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+--sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Malgun Gothic', sans-serif;
 --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 12.5px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 13px; line-height: 1.48; letter-spacing: -0.012em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 button, select, input { font-family: inherit; font-size: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -77,9 +82,9 @@ transition: background .15s, color .15s;
 display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
 gap: 12px; margin-bottom: 12px; padding: 2px 2px 0;
 }
-.hero-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2px; }
+.hero-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #c2410c; margin-bottom: 3px; }
 .hero-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.hero-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); }
+.hero-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #161a1d; }
 .status-pill {
 display: inline-flex; align-items: center; gap: 5px;
 padding: 3px 10px; border-radius: 999px; background: var(--surface);
@@ -798,6 +803,119 @@ if (mul === 1 || !raw) return raw || '';
 return raw.replace(/(\d+(?:\.\d+)?)%/g, (_, n) => `${Math.round(parseFloat(n) * mul * 10) / 10}%`);
 }
 
+const KB_STAT_N = {
+atkPct:'공격력', atkFlat:'공격력', defPct:'방어력', mastPct:'초월 강도', mastFlat:'초월 강도',
+cr:'치명타율', cd:'치명타 피해', ocr:'초월 치명타율', elemDmg:'속성 피해', genDmg:'피해',
+olDmg:'초월 피해', olEl:'초월 피해', caDmg:'강공 피해', normDmg:'평타 피해', pctPen:'방어 관통',
+breakEff:'아머 파괴', defShred:'방어력', vuln:'받는 피해', enemyPoiseTaken:'아머 파괴 취약'
+};
+const KB_BY_N = { atk:'공격력', def:'방어력', hp:'최대 HP', mast:'초월 강도', cr:'치명타율' };
+const KB_STATUS_N = { lacerate:'열상', poison:'중독', curse:'저주', freeze:'빙결', paralyze:'마비' };
+function fmtCleanNum(v) {
+const n = Number(v) || 0;
+if (Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n));
+return n.toFixed(1).replace(/\.0$/, '');
+}
+function fmtKiboEff(ef, lvIdx = 1) {
+if (!ef) return '';
+if (ef.kind === 'status') return `적 「${KB_STATUS_N[ef.status] || ef.status}」 (${ef.dur || 30}초)`;
+const tgt = ef.target || 'party', tEl = ef.targetEl, el = ef.el, stat = ef.stat;
+let pfx = '';
+if (tgt === 'el_partner' && tEl) pfx = `${ELEM_META[tEl]?.n || ''} 파트너 `;
+else if (tgt === 'party_el' && tEl) pfx = `${ELEM_META[tEl]?.n || ''} 파티 `;
+else if (tgt === 'party') pfx = '파티 ';
+else if (tgt === 'partner') pfx = '파트너 ';
+else if (tgt === 'kibo_self' || tgt === 'self') pfx = '자신 ';
+else if (tgt === 'enemy' || tgt === 'enemy_el') pfx = '적 ';
+let sLbl = KB_STAT_N[stat] || stat || '';
+if (stat === 'elemDmg' && el) sLbl = `${ELEM_META[el]?.n || ''} 속성 피해`;
+else if (stat === 'olEl' && el) sLbl = `${ELEM_META[el]?.n || ''} 초월 피해`;
+else if (stat === 'vuln' && el) sLbl = `받는 ${ELEM_META[el]?.n || ''} 속성 피해`;
+const unit = (stat === 'atkFlat' || stat === 'mastFlat') ? '' : '%';
+const fmtSigned = (val) => stat === 'defShred' ? `-${fmtCleanNum(Math.abs(val))}${unit}` : `${val >= 0 ? '+' : '-'}${fmtCleanNum(Math.abs(val))}${unit}`;
+let valStr = '';
+if (ef.mode === 'scale') {
+const cap = Array.isArray(ef.cap) ? (ef.cap[lvIdx] ?? ef.cap[ef.cap.length - 1]) : (ef.cap || 0);
+valStr = `최대 ${fmtSigned(cap * (ef.stacks || 1))}`;
+} else if (ef.mode === 'transfer') {
+valStr = `+${KB_BY_N[ef.by] || ef.by}의 ${fmtCleanNum((ef.ratio || 0) * 100)}%`;
+} else {
+const v = Array.isArray(ef.val) ? (ef.val[lvIdx] ?? ef.val[ef.val.length - 1]) : (ef.val || 0);
+valStr = fmtSigned(v);
+}
+const ex = [];
+if ((ef.maxS || 1) > 1) ex.push(`최대 ${ef.maxS}중첩`);
+if (ef.dur && ef.dur < 900) ex.push(`${fmtCleanNum(ef.dur)}초`);
+let cPfx = '';
+if (ef.cond?.startsWith('onConsume:')) cPfx = `${ELEM_META[ef.cond.split(':')[1]]?.n || ''} 각인 소모 시 `;
+else if (ef.cond === 'break') cPfx = '아머 파괴 시 ';
+else if (ef.cond === 'debuff') cPfx = '약화 적 대상 ';
+else if (ef.cond === 'lacerate') cPfx = '열상 적 대상 ';
+else if (ef.cond === 'boss') cPfx = '보스 대상 ';
+return `${cPfx}${pfx}${sLbl} ${valStr}${ex.length ? ` (${ex.join(', ')})` : ''}`.trim();
+}
+function fmtKiboQShort(k, lvIdx = 1) {
+if (!k || k.id === 'none') return '키보 미장착';
+const q = k.q || {}, parts = [];
+const mults = q.dmg?.mult || [0, 0];
+const m = mults[lvIdx] ?? mults[mults.length - 1] ?? 0;
+if (m > 0) parts.push(`${fmtCleanNum(m)}% ${ELEM_META[q.dmg?.el || k.el || 'none']?.n || '무'} 속성 피해`);
+if (q.marks?.gain) Object.entries(q.marks.gain).forEach(([el, cnt]) => parts.push(`${ELEM_META[el]?.n || ''} 각인 +${cnt}`));
+if (q.marks?.cons) Object.entries(q.marks.cons).forEach(([el, cnt]) => parts.push(`${ELEM_META[el]?.n || ''} 각인 -${cnt}`));
+(q.effects || []).forEach(ef => parts.push(fmtKiboEff(ef, lvIdx)));
+const desc = q.desc || '';
+if (!parts.length && !desc) return '스킬 정보 미수록';
+if (/보호막|실드/.test(desc)) {
+const sm = desc.match(/최대 HP의 ([\d.]+)%만큼 보호막/);
+parts.push(sm ? `보호막(최대 HP ${sm[1]}%)` : '보호막 부여');
+}
+if (/HP를.*회복/.test(desc)) {
+const hm = desc.match(/(?:최대 HP|공격력)의 ([\d.]+)%만큼 HP를 회복/) || desc.match(/이 키보 (?:최대 HP|공격력)의 ([\d.]+)%만큼/);
+parts.push(hm ? `HP 회복(${hm[1]}%)` : 'HP 회복');
+}
+if (/에너지.*회복/.test(desc)) {
+const em = desc.match(/에너지를 ([\d.]+%?)/);
+parts.push(em ? `에너지 회복 ${em[1]}` : '에너지 회복');
+}
+return parts.length ? parts.join(', ') : desc;
+}
+function fmtKiboPassiveShort(p, lvIdx = 1) {
+if (!p) return '-';
+const tr = p.trigger, desc = p.desc || '';
+if (tr === 'none' && !desc) return '정보 미수록';
+if (tr === 'dragonFlame') return `키보 스킬 피해 +${p.base || 54}% (사용마다 -${p.step || 18}%, 최대 ${p.maxDrop || 3}회)`;
+if (tr === 'extraHit') return `적중 시 ${Math.round((p.chance || 0.2) * 100)}% 확률로 ${fmtCleanNum(p.mult || 46)}% 무 속성 추가 피해`;
+if (tr === 'timeRamp') {
+const ef = (p.effects || [])[0] || {};
+return `자신 공격력·방어력 초당 +${fmtCleanNum(ef.val || 0.6)}% (최대 +${fmtCleanNum(ef.max || 24)}%)`;
+}
+if (tr === 'periodic') {
+const ef = (p.effects || [])[0];
+return `기본 스킬 시 ${fmtKiboEff(ef, lvIdx)}`;
+}
+if (p.effects?.length) {
+const pfxMap = { onQ:'Q 시전 시 ', onEnter:'출전 시 ', onCrit:'치명타 시 ', combatStart:'전투 시작 시 ', onMarkGain:`${ELEM_META[p.markEl]?.n || ''} 각인 공급 시 ` };
+return (pfxMap[tr] || '') + p.effects.map(ef => fmtKiboEff(ef, lvIdx)).join(', ');
+}
+const rules = [
+[/자신과 파트너의 에너지 회복 속도가 ([\d.]+)% 올라요/, '자신·파트너 에너지 회복 +$1%'],
+[/아군 모두가 받는 회복 효과가 ([\d.]+)% 올라요/, '파티 받는 회복 +$1%'],
+[/자신이 준 피해의 ([\d.]+)%만큼 HP를 회복해요/, '준 피해의 $1% HP 회복'],
+[/각인이 공급되면 자신의 에너지를 (\d+) 회복해요/, '각인 공급 시 자신 에너지 +$1'],
+[/(\d+)초마다 자신과 파트너의 약화 효과를 (\d+)개씩 없애요/, '$1초마다 자신·파트너 디버프 $2개 해제'],
+[/자신의 방어력이 ([\d.]+)% 올라요/, '자신 방어력 +$1%'],
+[/자신의 기본 스킬이 주는 피해가 ([\d.]+)% 올라요/, '자신 기본 스킬 피해 +$1%'],
+[/키보 스킬을 쓴 뒤 아군 모두가 자신 공격력의 ([\d.]+)%만큼 HP를 회복해요/, 'Q 시전 시 파티 HP 회복(공격력 $1%)'],
+[/HP가 (\d+)%보다 많을 때 받는 피해가 (\d+)% 내려요/, 'HP $1% 초과 시 받는 피해 -$2%'],
+[/자신이 받는 불 · 번개 속성 피해가 ([\d.]+)% 올라요\. 그 밖의 속성 피해는 ([\d.]+)% 덜 받아요/, '불·번개 받피 +$1%, 그 외 속피 -$2%'],
+[/자신에게 약화 효과가 걸리면 (\d+)초 동안 공격력이 ([\d.]+)% 올라요/, '약화 피격 시 자신 공격력 +$2% ($1초)'],
+[/아군 모두가 「열상」과 「중독」에 걸리지 않아요/, '파티 열상·중독 면역'],
+[/키보 스킬을 쓴 뒤 (\d+)% 확률로 적에게 「중독」 · 「열상」 · 「빙결」 · 「마비」 가운데 하나를 걸어요/, 'Q 시전 시 $1% 확률로 상태이상 부여']
+];
+for (const [rx, rep] of rules) { if (rx.test(desc)) return desc.replace(rx, rep).replace(/\.$/, ''); }
+return desc || '정보 미수록';
+}
+const getCurKiboLvIdx = () => document.getElementById('kiboSkillLv')?.value === 'lv1' ? 0 : 1;
 function loadStructuredDBs(heroesJson, kibosJson, soulsJson) {
 HERO_DB = {}; HERO_LIST = [];
 Object.entries(heroesJson || {}).forEach(([id, h]) => {
@@ -1649,7 +1767,7 @@ let bHtml = !passiveOn ? '<span class="cbadge dim">OFF</span>'
 : pt?.alwaysOn ? '<span class="cbadge ok">✓ 상시</span>'
 : pt?.hits > 0 ? `<span class="cbadge ok">✓ ${pt.hits}회</span>`
 : `<span class="cbadge off">✕ 미충족 (${escHtml(r.condText)})</span>`;
-return `<div style="margin-top:3px;"><b>P·${escHtml(r.name)}</b> ${bHtml}<div style="color:var(--muted);">${escHtml(r.desc || '설명 미수록')}</div></div>`;
+return `<div style="margin-top:3px;"><b>P·${escHtml(r.name)}</b> ${bHtml}<div style="color:var(--muted);" title="${escHtml(r.desc || '')}">${escHtml(fmtKiboPassiveShort(r, getCurKiboLvIdx()))}</div></div>`;
 }).join('');
 
 document.getElementById('slotEditorBox').innerHTML = `
@@ -1673,7 +1791,7 @@ ${sigOk ? escHtml(fmtSigilDesc(sig.desc, p.sigilLv||1)) : `⚠ [${sig.role}] 전
 <label>동반 키보</label>
 <button class="pick-btn" onclick="openKiboModal(${activeSlot})"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${kb.id==='none'?'미장착':`${kb.dexNo} ${escHtml(kb.name)} (${ELEM_META[kb.el]?.n||'무'})`}</span><span style="color:var(--accent);font-size:10px;">변경 ▾</span></button>
 <div style="font-size:10px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 7px;margin-top:4px;line-height:1.35;">
-<div><b>Q·${escHtml(kb.q.name)}</b> ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?'<span class="cbadge part">◐ 조건부 미충족</span>':''}<div style="color:var(--muted);">${escHtml(kb.qSummary)}</div></div>
+<div><b>Q·${escHtml(kb.q.name)}</b> ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?'<span class="cbadge part">◐ 조건부 미충족</span>':''}<div style="color:var(--muted);" title="${escHtml(kb.q.desc || '')}">${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div></div>
 ${kbPassivesHtml}
 </div>
 </div>
@@ -1904,15 +2022,18 @@ return `<tr class="eff-row ${r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}"
 
 function renderKiboEffRows() {
 const q = (document.getElementById('kiboEffSearch')?.value || '').trim().toLowerCase(), top = Math.max(1, cachedKiboRows[0]?.dps || 1);
-const passiveOn = document.getElementById('chkKiboPassive')?.checked ?? true;
-let list = cachedKiboRows.filter(r => (kiboEffElem==='all' || r.kb.id==='none' || r.kb.el===kiboEffElem) && (!q || `${r.kb.name} ${r.kb.q.name} ${r.kb.pName} ${r.kb.qSummary} ${r.kb.pSummary}`.toLowerCase().includes(q)));
+const passiveOn = document.getElementById('chkKiboPassive')?.checked ?? true, lvIdx = getCurKiboLvIdx();
+let list = cachedKiboRows.filter(r => (kiboEffElem==='all' || r.kb.id==='none' || r.kb.el===kiboEffElem) && (!q || `${r.kb.name} ${r.kb.q.name} ${r.kb.pName} ${fmtKiboQShort(r.kb, lvIdx)} ${r.kb.qSummary} ${r.kb.pSummary}`.toLowerCase().includes(q)));
 if (kiboShowMode === 'top15' && !q) list = list.slice(0, 15);
 document.getElementById('kiboEffBody').innerHTML = list.map(r => {
 const k = r.kb, pct = (r.dps/top)*100, w = Math.min(100, pct*0.86), em = ELEM_META[k.el] || ELEM_META.none;
+const qTxt = fmtKiboQShort(k, lvIdx);
+const pList = (k.passives || []).filter(p => p.trigger !== 'none' || p.desc);
+const pHtml = k.id !== 'none' && pList.length ? pList.map(p => ` <span style="color:var(--subtle);">|</span> <b>P(${escHtml(p.name)}):</b> ${escHtml(fmtKiboPassiveShort(p, lvIdx))}`).join('') : '';
 return `<tr class="eff-row ${r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}" onclick="party[${effSlot}].kibo='${escTip(k.id)}';runAll();toast('${effSlot+1}P 키보 → ${escTip(k.name)}')">
 <td><div class="item-cell"><div class="item-ico" style="background:${em.c}18;color:${em.c};border-color:${em.c}44;">${em.s}</div><div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span class="item-name">${escHtml(k.name)}</span><span class="item-meta">${k.dexNo} · Q ${escHtml(k.q.name)}</span>${fmtKiboPassiveBadge(r.kbStatus, passiveOn)}${r.isCur?'<span class="cur-pill">장착중</span>':''}</div>
-<div class="item-desc"><b>Q:</b> ${escHtml(k.qSummary)}${k.id!=='none'&&k.pSummary!=='패시브 미수록'?` <span style="color:var(--text);">|</span> <b>P(${escHtml(k.pName)}):</b> ${escHtml(k.pSummary)}`:''}</div></div></div></td>
+<div class="item-desc" title="${escHtml(k.q.desc || '')}"><b>Q:</b> ${escHtml(qTxt)}${pHtml}</div></div></div></td>
 <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%"></div><div class="bar-tick"></div></div><span class="bar-pct num">${pct.toFixed(1)}%</span></div></td>
 <td class="tr num" style="font-weight:800;">${fmt(r.dps)}</td></tr>`;
 }).join('');
@@ -1990,7 +2111,7 @@ const em = ELEM_META[k.el] || ELEM_META.none;
 return `<div class="pick-row ${k.id===curId?'cur':''}" onclick="party[${kiboModalSlot}].kibo='${escTip(k.id)}';closeKiboModal();runAll();toast('${kiboModalSlot+1}P 키보 → ${escTip(k.name)}')">
 <div class="item-ico" style="background:${em.c}18;color:${em.c};border-color:${em.c}44;">${em.s}</div><div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">${escHtml(k.name)} <span class="item-meta">${k.dexNo} · Q ${escHtml(k.q.name)}</span></span><span class="num" style="font-size:10.5px;color:var(--muted);">공 ${k.stats.atk||0} · 초월 ${k.stats.mast||0} · HP ${fmt(k.stats.hp)}</span></div>
-<div class="item-desc">${escHtml(k.qSummary)}</div></div></div>`;
+<div class="item-desc" title="${escHtml(k.q.desc || '')}"><b>Q:</b> ${escHtml(fmtKiboQShort(k, getCurKiboLvIdx()))}${k.id!=='none'&&(k.passives||[]).length?` <span style="color:var(--subtle);">|</span> <b>P:</b> ${escHtml((k.passives||[]).map(p=>`${p.name}(${fmtKiboPassiveShort(p, getCurKiboLvIdx())})`).join(' · '))}`:''}</div></div></div>`;
 }).join('');
 }
 function closeKiboModal() { document.getElementById('kiboModal').classList.remove('open'); }
