@@ -3699,7 +3699,7 @@
         "short": "강2",
         "tag": "ca",
         "motion": {
-          "time": 1.5,
+          "time": 1.4,
           "cut": 0,
           "poise": 40,
           "en": 11
@@ -3803,7 +3803,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.25,
+          "time": 1.23,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -3834,8 +3834,8 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 2.25,
-          "cut": 2.5,
+          "time": 2.3,
+          "cut": 2.57,
           "poise": 70,
           "en": 0
         },
@@ -4436,7 +4436,7 @@
         "short": "강3",
         "tag": "ca",
         "motion": {
-          "time": 3.0,
+          "time": 3.6,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -4482,7 +4482,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.25,
+          "time": 0.67,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -4547,8 +4547,8 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.45,
-          "cut": 2.75,
+          "time": 1.6,
+          "cut": 2.73,
           "poise": 70,
           "en": 0
         },
@@ -5777,7 +5777,7 @@
         "short": "평6",
         "tag": "normal",
         "motion": {
-          "time": 2.7,
+          "time": 3.9,
           "cut": 0,
           "poise": 40,
           "en": 12
@@ -5821,7 +5821,7 @@
         "short": "평56",
         "tag": "normal",
         "motion": {
-          "time": 1.35,
+          "time": 1.65,
           "cut": 0,
           "poise": 20,
           "en": 6
@@ -5865,7 +5865,7 @@
         "short": "강1",
         "tag": "ca",
         "motion": {
-          "time": 0.9,
+          "time": 1.88,
           "cut": 0,
           "poise": 30,
           "en": 8
@@ -5894,7 +5894,7 @@
         "short": "강2",
         "tag": "ca",
         "motion": {
-          "time": 1.75,
+          "time": 3.05,
           "cut": 0,
           "poise": 45,
           "en": 10
@@ -5923,7 +5923,7 @@
         "short": "강2특",
         "tag": "ca",
         "motion": {
-          "time": 2.25,
+          "time": 3.03,
           "cut": 0,
           "poise": 55,
           "en": 10
@@ -5952,7 +5952,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 0.83,
           "cut": 0,
           "poise": 35,
           "en": 10
@@ -6004,8 +6004,8 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.5,
-          "cut": 2.15,
+          "time": 1.23,
+          "cut": 2.17,
           "poise": 70,
           "en": 0
         },
@@ -6048,7 +6048,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 1.4,
+          "time": 1.73,
           "cut": 0,
           "poise": 25,
           "en": 8
