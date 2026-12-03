@@ -930,7 +930,14 @@ return `<img src="${portraitUrl(heroId)}" alt="${escHtml(heroId)}" onerror="this
 
 let HERO_DB = {}, HERO_LIST = [], KIBOS = {}, KIBO_LIST = [], SIGILS = {}, SIGIL_LIST = [];
 const sigilScale = (lv) => 1 + (clamp(lv || 1, 1, 5) - 1) * 0.25;
-const resolveSigil = (id) => SIGILS[id] || SIGILS.none;
+const findSigilId = (id) => {
+if (!id || id === 'none') return 'none';
+if (SIGILS[id]) return id;
+const q = String(id).trim();
+const hit = SIGIL_LIST.find(s => s.id.startsWith(q) || s.short.trim() === q);
+return hit ? hit.id : 'none';
+};
+const resolveSigil = (id) => SIGILS[findSigilId(id)] || SIGILS.none;
 const isSigilActive = (sig, role) => !sig || sig.id === 'none' || sig.role === '공통' || sig.role === role;
 function fmtSigilDesc(raw, lv) {
 const mul = sigilScale(lv);
@@ -1132,7 +1139,15 @@ return [
 {s:2,k:'r'},{s:2,k:'e1'},{s:2,k:'e2'},{s:2,k:'kibo_q'},{s:2,k:'passive'},
 {s:0,k:'passive'},{s:0,k:'ca'},{s:0,k:'kibo_q'},{s:0,k:'r'},
 {s:0,k:'ca_awaken_sp'},{s:0,k:'e'},{s:0,k:'ca_awaken_sp'},{s:0,k:'normal_bond'},
-{s:0,k:'ca_awaken_sp'},{s:0,k:'normal_bond'},{s:0,k:'ca_sp'},{s:0,k:'ca'},{s:0,k:'ca'}
+{s:0,k:'ca_awaken_sp'},{s:0,k:'normal_bond'},{s:0,k:'ca_sp'},{s:0,k:'ca'},{s:0,k:'ca'},{s:0,k:'ca'}
+];
+}
+if (pArr[0]?.id === '샬레' && pArr[1]?.id === '아비' && pArr[2]?.id === '루루카') {
+return [
+{s:2,k:'r'},{s:2,k:'e'},{s:2,k:'ca'},{s:2,k:'kibo_q'},{s:2,k:'passive'},
+{s:1,k:'passive'},{s:1,k:'ca'},{s:1,k:'e'},{s:1,k:'r'},{s:1,k:'kibo_q'},
+{s:0,k:'passive'},{s:0,k:'e'},{s:0,k:'kibo_q'},{s:0,k:'normal56'},{s:0,k:'ca2_enh'},
+{s:0,k:'r'},{s:0,k:'normal56'},{s:0,k:'ca2_enh'},{s:0,k:'normal56'},{s:0,k:'ca2_enh'}
 ];
 }
 const seq = [];
@@ -2498,7 +2513,7 @@ party = JSON.parse(JSON.stringify(snap.party));
 party.forEach(p => {
 if (!HERO_DB[p.id] && HERO_LIST.length) p.id = HERO_LIST[0].id;
 if (!KIBOS[p.kibo]) p.kibo = 'none';
-if (!SIGILS[p.sigil]) p.sigil = 'none';
+p.sigil = findSigilId(p.sigil);
 if (!SETS[p.set]) p.set = 'none';
 });
 }
@@ -2896,7 +2911,7 @@ if (!forceRefresh) restoreAutoSave();
 party.forEach(p => {
 if (!HERO_DB[p.id] && HERO_LIST.length) p.id = HERO_LIST[0].id;
 if (!KIBOS[p.kibo]) p.kibo = 'none';
-if (!SIGILS[p.sigil]) p.sigil = 'none';
+p.sigil = findSigilId(p.sigil);
 if (!SETS[p.set]) p.set = 'none';
 });
 if (!cycle.length) cycle = buildDefaultCycle(party);
