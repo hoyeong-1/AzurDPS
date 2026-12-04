@@ -631,6 +631,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <div class="env-quick-toggles">
 <label><input type="checkbox" id="chkKiboPassive" checked onchange="runAll()" />키보 패시브</label>
 <label title="파트너 출전 중에만 자동 시전 (쿨타임은 대기 중에도 계속 진행)"><input type="checkbox" id="chkKiboNormal" checked onchange="runAll()" />키보 일반스킬</label>
+<label title="다단 히트 · 잔류 지속 스킬을 실측 타격 시점별로 분산 계산 (버프 · 아머 파괴 시점 반영)"><input type="checkbox" id="chkMultiHit" checked onchange="runAll()" />분산 타격</label>
 <label><input type="checkbox" id="chkBossEnemy" checked onchange="runAll()" />보스</label>
 <button class="btn sm" id="envToggleBtn" onclick="toggleEnvPanel()">전투 환경 · 육성 설정 ▾</button>
 </div>
@@ -1621,33 +1622,29 @@ const initMarks = {};
 ALL_ELEMS.forEach(e => { initMarks[e] = 0; });
 
 let party = [
-{ id:'도산소옥', constLv:0, sigil:'꽃의 춤사위', sigilLv:1, kibo:'팬텀플라이', set:'changgong', s1Mast:928, pAtk:45, fAtk:0, pMast:0, fMast:280, cr:65, cd:210, ocr:35, elemDmg:18, genDmg:15, olDmg:0, pctPen:0 },
-{ id:'성림자 (남)', constLv:0, sigil:'평온한 하루', sigilLv:5, kibo:'에어볼', set:'haengryeo', s1Mast:703, pAtk:35, fAtk:0, pMast:0, fMast:100, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 },
-{ id:'메이플', constLv:0, sigil:'미래의 스타', sigilLv:5, kibo:'악소로드', set:'hamjin', s1Mast:696, pAtk:35, fAtk:0, pMast:0, fMast:120, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 }
+{"id": "루비", "constLv": 0, "sigil": "달 아래의 미스터리", "sigilLv": 1, "kibo": "활화룡", "set": "jangbong", "s1Mast": 444, "pAtk": 45, "fAtk": 0, "pMast": 0, "fMast": 150, "cr": 65, "cd": 210, "ocr": 15, "elemDmg": 18, "genDmg": 15, "olDmg": 0, "pctPen": 0},
+{"id": "노노", "constLv": 6, "sigil": "파괴의 제왕", "sigilLv": 1, "kibo": "몽화미호", "set": "choebong", "s1Mast": 194, "pAtk": 35, "fAtk": 0, "pMast": 0, "fMast": 100, "cr": 50, "cd": 180, "ocr": 15, "elemDmg": 18, "genDmg": 10, "olDmg": 0, "pctPen": 0},
+{"id": "난향자", "constLv": 0, "sigil": "천 시카의 꿈", "sigilLv": 1, "kibo": "썬더페더", "set": "haengryeo", "s1Mast": 704, "pAtk": 35, "fAtk": 0, "pMast": 0, "fMast": 100, "cr": 50, "cd": 180, "ocr": 15, "elemDmg": 18, "genDmg": 10, "olDmg": 0, "pctPen": 0}
 ];
 let cycle = [];
 
+const VIDEO_2M_CYCLES = [{"heroes":["루비","노노","난향자"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"ca"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["루비","노노","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"ca"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["미나모토 치요","캐시벨","난향자"],"seq":[[0,"e"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca"],[0,"normal_kisu"],[0,"ca"],[0,"normal"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"]]},{"heroes":["루비","노노","루루카"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["샬레","노노","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"]]},{"heroes":["테라라","성림자","카타루"],"seq":[[1,"r"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"r"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"]]},{"heroes":["테라라","한요요","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"r"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"r"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"]]},{"heroes":["테라라","노노","성림자"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"]]},{"heroes":["루비","캐시벨","난향자"],"seq":[[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"ca2"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"ca2"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[0,"ca"]]},{"heroes":["샬레","아비","루루카"],"seq":[[2,"r"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"ca"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"r"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"ca"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"]]}];
+function normHeroKey(id) { return String(id || '').startsWith('성림자') ? '성림자' : String(id || ''); }
 function buildDefaultCycle(pArr) {
-if (pArr[0]?.id === '도산소옥' && pArr[1]?.id?.startsWith('성림자') && pArr[2]?.id === '메이플') {
-return [
-{s:1,k:'kibo_q'},{s:1,k:'e'},{s:1,k:'r'},{s:1,k:'passive'},
-{s:2,k:'r'},{s:2,k:'e1'},{s:2,k:'e2'},{s:2,k:'kibo_q'},{s:2,k:'passive'},
-{s:0,k:'passive'},{s:0,k:'ca'},{s:0,k:'kibo_q'},{s:0,k:'r'},
-{s:0,k:'ca_awaken_sp'},{s:0,k:'e'},{s:0,k:'ca_awaken_sp'},{s:0,k:'normal_bond'},
-{s:0,k:'ca_awaken_sp'},{s:0,k:'normal_bond'},{s:0,k:'ca_sp'},{s:0,k:'ca'},{s:0,k:'ca'},{s:0,k:'ca'}
-];
+const normSlots = (pArr || []).map(p => normHeroKey(p?.id));
+for (const entry of VIDEO_2M_CYCLES) {
+const used = new Set(), mapIdx = [];
+let ok = true;
+for (const reqH of entry.heroes) {
+const idx = normSlots.findIndex((nm, i) => nm === reqH && !used.has(i));
+if (idx < 0) { ok = false; break; }
+used.add(idx); mapIdx.push(idx);
 }
-if (pArr[0]?.id === '샬레' && pArr[1]?.id === '아비' && pArr[2]?.id === '루루카') {
-return [
-{s:2,k:'r'},{s:2,k:'e'},{s:2,k:'ca'},{s:2,k:'kibo_q'},{s:2,k:'passive'},
-{s:1,k:'passive'},{s:1,k:'ca'},{s:1,k:'e'},{s:1,k:'r'},{s:1,k:'kibo_q'},
-{s:0,k:'passive'},{s:0,k:'e'},{s:0,k:'kibo_q'},{s:0,k:'normal56'},{s:0,k:'ca2_enh'},
-{s:0,k:'r'},{s:0,k:'normal56'},{s:0,k:'ca2_enh'},{s:0,k:'normal56'},{s:0,k:'ca2_enh'}
-];
+if (ok) return entry.seq.map(([origS, k]) => ({ s: mapIdx[origS], k }));
 }
 const seq = [];
 [1, 2].forEach(si => {
-const sks = HERO_DB[pArr[si].id]?.skills || [];
+const sks = HERO_DB[pArr[si]?.id]?.skills || [];
 if (sks.some(x => x.id === 'e1')) seq.push({s:si,k:'r'},{s:si,k:'e1'},{s:si,k:'e2'});
 else seq.push({s:si,k:'e'},{s:si,k:'r'});
 seq.push({s:si,k:'kibo_q'},{s:si,k:'passive'});
@@ -1762,6 +1759,7 @@ enemyElem: document.getElementById('enemyElem').value,
 initLastMark: document.getElementById('initLastMark').value,
 kiboPassiveOn: document.getElementById('chkKiboPassive').checked,
 kiboNormalOn: document.getElementById('chkKiboNormal')?.checked ?? true,
+multiHitOn: document.getElementById('chkMultiHit')?.checked ?? true,
 isBoss: document.getElementById('chkBossEnemy')?.checked ?? true
 };
 }
@@ -2415,6 +2413,129 @@ agg.lastBd = { atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:nsMult }
 }
 }
 
+const pendingHits = [];
+function executeHeroHitTick(item) {
+const { si, t, w, multPct, skPoise, sk, dmgEl, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef, isFirst, catName, srcLabel } = item;
+const p = partyIn[si], h = HERO_DB[p.id], s2 = s2List[si];
+if (breakEnd > 0 && t >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+const isBrk = t < breakEnd;
+const isSookBondNow = p.id === '도산소옥' && t <= st.bondEnd + 1e-6;
+const stepTags = sk.tag === 'ca' ? ['normal', 'ca'] : [sk.tag];
+const hasTag = (tg) => stepTags.includes(tg);
+const mods = collectMods(si, dmgEl, t, false, isBrk, isSookBondNow);
+if (curSigOn && curSigEff.custom === 'fierce_battle') {
+const totM = ALL_ELEMS.reduce((a, e) => a + marks[e], 0);
+if (totM >= 3 || t <= st.sigFierceDropEnd[si]) {
+if (totM >= 3) st.sigFierceDropEnd[si] = t + 8;
+mods.mastPct += curSigEff.v0 * curSigMul;
+if (isFirst) {
+recordGantt(`sig_fb_${si}`, { cat:'gear', label:'맹공대전 초월+', color:'#7c3aed', scope:'self', slot:si, stat:'mastPct' }, { start:item.stepStartT, end:item.stepEndT, val:curSigEff.v0*curSigMul, stacks:1 });
+sigTrig[si].hits++;
+}
+}
+}
+if (curSigOn && curSigEff.condMarks?.els?.some(e => marks[e] >= curSigEff.condMarks.min)) {
+if (sk.tag === 'ca' && (curSigEff.condMarks.caCr || curSigEff.condMarks.caDmg)) { mods.caCr += (curSigEff.condMarks.caCr||0)*curSigMul; mods.caDmg += (curSigEff.condMarks.caDmg||0)*curSigMul; if (isFirst) sigTrig[si].hits++; }
+if ((sk.tag === 'e' || sk.tag === 'r') && curSigEff.condMarks.erDmg) { mods.genDmg += curSigEff.condMarks.erDmg*curSigMul; if (isFirst) sigTrig[si].hits++; }
+}
+const extraCr = (sk.tag === 'ca' ? mods.caCr : 0) + (sk.tag === 'normal' ? mods.normCr : 0);
+const extraCd = (sk.tag === 'ca' ? mods.caCd : 0) + (sk.tag === 'normal' ? mods.normCd : 0);
+const s3Atk = f32(f32(s2.atk * f32(1 + mods.atkPct/100)) + mods.atkFlat);
+const s3Def = f32(s2.def * f32(1 + mods.defPct/100));
+const s3Mast = f32(f32(s2.mast * f32(1 + mods.mastPct/100)) + mods.mastFlat);
+const s3Cr = clamp(s2.cr + (mods.cr + extraCr)/100, 0, 1);
+const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
+const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
+const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
+const defM = 1000 / (1000 + effDef);
+const elM = Math.max(0, 1 + s2.elemDmg + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const tagAdd = (sk.tag === 'ca' ? mods.caDmg/100 : 0) + (sk.tag === 'normal' ? mods.normDmg/100 : 0);
+const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
+const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
+const oCritM = env.critMode === 'expected' ? (1 + s3Ocr) : (env.critMode === 'crit' ? 2.0 : 1);
+const brkM = isBrk ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
+
+let tickDirect = 0, tickOl = 0, tickTrue = 0;
+const tickElMap = {};
+const addTickEl = (ek, v) => { if (v > 0) tickElMap[ek || 'none'] = (tickElMap[ek || 'none'] || 0) + v; };
+if (multPct > 0 && w > 0) {
+const baseStat = sk.dmg?.scaleBy === 'def' ? s3Def : s3Atk;
+tickDirect = roundBanker(Math.max(1, baseStat * ((multPct * w)/100) * defM * elM * genM * (1 + s3Mast/4000) * critM * rM) * brkM);
+addTickEl(dmgEl, tickDirect);
+if (isFirst) {
+if (p.set === 'jangbong' && env.critMode !== 'nocrit') addBuff({ key:`set_jb_${si}`, cat:'gear', label:'숨겨진 칼날 치피+3.5%×10', scope:'self', slot:si, stat:'cd', perStack:3.5, maxS:10, addS:(hasTag('normal')||sk.tag==='r')?3:2, start:t, end:t+15, color:'#059669' });
+if (curSigOn && curSigEff.custom === 'in_training') {
+if (hitEls.includes('earth')) { addBuff({ key:`sig_it1_${si}`, cat:'gear', label:'수행중 빛피+', scope:'self', slot:si, el:'light', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:t, end:t+5, color:'#d97706' }); sigTrig[si].hits++; }
+if (hitEls.includes('light')) { addBuff({ key:`sig_it2_${si}`, cat:'gear', label:'수행중 강공+', scope:'self', slot:si, stat:'caDmg', val:curSigEff.v1*curSigMul, start:t, end:t+5, color:'#d97706' }); sigTrig[si].hits++; }
+}
+if (curSigOn && curSigEff.onHit && env.critMode !== 'nocrit') {
+addBuff({ key:`sig_oh_${si}`, cat:'gear', label:curSig.short, scope:'self', slot:si, stat:curSigEff.onHit.stat, perStack:curSigEff.onHit.v*curSigMul, maxS:curSigEff.onHit.maxS, addS:1, start:t, end:t+curSigEff.onHit.dur, color:'#0284c7' }); sigTrig[si].hits++;
+}
+if (curSigOn && curSigEff.onDmgEl && hitEls.includes(curSigEff.onDmgEl.el)) {
+const o = curSigEff.onDmgEl;
+if (!o.icd || t >= st.sigDmgElIcd[si] + o.icd - 1e-6) {
+addBuff({ key:scopedKey(`sig_de_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, perStack:o.maxS>1?o.v*curSigMul:null, val:o.v*curSigMul, maxS:o.maxS||1, addS:1, start:t, end:t+o.dur, color:'#7c3aed' });
+st.sigDmgElIcd[si] = t; sigTrig[si].hits++;
+}
+}
+}
+if (p.set === 'angyang' && isBrk) addBuff({ key:`set_ayb_${si}`, cat:'gear', label:'고양된 순례 파괴공+8%', scope:'self', slot:si, stat:'atkPct', val:8, start:t, end:t+15, color:'#d97706' });
+}
+const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
+if (tickDirect > 0 && marks.light > 0 && t >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
+const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.light || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl.light||0))/100);
+const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM);
+tickOl += lhD; addTickEl('light', lhD);
+st.lightAuraIcd = t;
+}
+if (tickDirect > 0 && t <= st.nyangEnd && st.nyangMapleIdx >= 0) {
+const mp = partyIn[st.nyangMapleIdx], mAtk = s2List[st.nyangMapleIdx].atk;
+const ny1 = roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * w * (1 + s3Mast/4000) * brkM);
+tickTrue += ny1; addTickEl('light', ny1);
+if (mp.constLv >= 2 && t >= st.nyangC2Cd) {
+const ny2 = roundBanker(mAtk * 2.50 * (1 + s3Mast/4000) * brkM);
+tickTrue += ny2; addTickEl('light', ny2); st.nyangC2Cd = t + 10;
+}
+}
+let tickPoise = 0;
+if (!isBrk && skPoise > 0 && w > 0) {
+const tagP = (sk.tag==='ca'?mods.caPoiseEff:0) + (sk.tag==='normal'?mods.normPoiseEff:0);
+tickPoise = roundBanker(((skPoise * w)/100) * s2.breakVal * (1 + s2.breakEff + (mods.breakEff + tagP)/100) * (1 + mods.enemyPoiseTaken/100));
+curPoise = Math.max(0, curPoise - tickPoise);
+if (curPoise <= 0) {
+breakCount++; breakEnd = t + 11;
+recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:t, end:breakEnd, val:50, stacks:1 });
+if (curSigOn && curSigEff.onBreak) {
+addBuff({ key:`sig_brk_${curSig.id}`, cat:'gear', label:curSig.short, scope:'party', stat:curSigEff.onBreak.stat, val:curSigEff.onBreak.v*curSigMul, start:t, end:t+curSigEff.onBreak.dur, color:'#d97706' }); sigTrig[si].hits++;
+}
+}
+}
+const tickTot = tickDirect + tickOl + tickTrue;
+slotDmg[si] += tickTot; sumT1 += tickDirect; sumT2 += tickOl; sumT3 += tickTrue;
+logRef.directDmg += tickDirect; logRef.olDmg += tickOl; logRef.trueDmg += tickTrue; logRef.total += tickTot; logRef.poiseDealt += tickPoise;
+if (isBrk) { logRef.isBreak = true; logRef.breakTicks++; }
+logRef.hitEndT = Math.max(logRef.hitEndT, t);
+logRef.tickDetails.push({ t, w, dmg:tickDirect, ol:tickOl, tr:tickTrue, poise:tickPoise, isBrk, atk:s3Atk, mast:s3Mast, defM, elM, genM, critM, brkM });
+logRef._wSum += w;
+logRef.bd.atk += s3Atk * w; logRef.bd.mast += s3Mast * w; logRef.bd.defM += defM * w;
+logRef.bd.elM += elM * w; logRef.bd.genM += genM * w; logRef.bd.critM += critM * w;
+logRef.bd.oCritM += oCritM * w; logRef.bd.brkM += brkM * w;
+recAnalytics(si, false, catName, srcLabel, tickTot, tickPoise, tickElMap, t);
+}
+
+function flushPendingHitsUpTo(limitT) {
+while (pendingHits.length) {
+let minIdx = -1, minT = Infinity;
+for (let i = 0; i < pendingHits.length; i++) {
+if (pendingHits[i].t <= limitT + 1e-6 && pendingHits[i].t < minT) { minT = pendingHits[i].t; minIdx = i; }
+}
+if (minIdx < 0) break;
+const [item] = pendingHits.splice(minIdx, 1);
+executeHeroHitTick(item);
+}
+}
+
 for (let stepIdx = 0; stepIdx < cycle.length; stepIdx++) {
 const step = cycle[stepIdx], si = step.s, p = partyIn[si];
 if (!p || !HERO_DB[p.id]) continue;
@@ -2424,14 +2545,19 @@ const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
 let sk;
 if (step.k === 'kibo_q') {
 if (kb.id === 'none') continue;
-sk = { id:'kibo_q', name:`Q ${kb.q.name}`, short:'Q', tag:'kibo_q', isKiboQ:true, motion:{time:0,cut:0,poise:(kb.stats.poise||264)*0.35,en:0}, dmg:kb.q.dmg, marks:kb.q.marks, effects:kb.q.effects };
+sk = { id:'kibo_q', name:`Q ${kb.q.name}`, short:'Q', tag:'kibo_q', isKiboQ:true, motion:{time:0,poise:(kb.stats.poise||264)*0.35,en:0}, dmg:kb.q.dmg, marks:kb.q.marks, effects:kb.q.effects };
 } else {
 sk = h.skills.find(x => x.id === step.k) || h.skills[0];
 }
 
 const _tm = getEffectiveTiming(p.id, step.k, step);
 const dur = _tm.time;
-const startT = st.clock, hitT = startT + dur * 0.5, endT = startT + dur;
+const startT = st.clock, endT = startT + dur;
+const rawHits = (!sk.isKiboQ && env.multiHitOn && Array.isArray(sk.dmg?.hits) && sk.dmg.hits.length > 0) ? sk.dmg.hits : null;
+const hitT = rawHits ? (startT + (sk.marks?.consT != null ? sk.marks.consT : rawHits[Math.floor(rawHits.length / 2)][0])) : (startT + dur * 0.5);
+const castT = rawHits ? Math.min(hitT, startT + Math.min(rawHits[0][0], dur * 0.5)) : hitT;
+
+flushPendingHitsUpTo(startT);
 
 if (st.bondPending && !sk.isKiboQ && p.id === '도산소옥') {
 st.bondPending = false;
@@ -2441,9 +2567,8 @@ recordGantt('sook_bond', { cat:'self', label:'도산소옥 인연 맺기 (초월
 const isSookBond = p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6;
 const stepTags = sk.isKiboQ ? ['kibo_q'] : (sk.tag === 'ca' ? ['normal', 'ca'] : [sk.tag]);
 const hasTag = (t) => stepTags.includes(t);
-if (dur > 0) processKiboNormalSkillsWindow(si, startT, hitT);
+if (dur > 0) processKiboNormalSkillsWindow(si, startT, Math.min(endT, hitT));
 if (breakEnd > 0 && startT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
-const isBreak = hitT < breakEnd;
 
 const markNotes = [];
 const curSig = resolveSigil(p.sigil), curSigOn = isSigilActive(curSig, h.role), curSigMul = sigilScale(p.sigilLv || 1);
@@ -2473,10 +2598,10 @@ addBuff({ key:`sig_ss_${si}`, cat:'gear', label:`축적×${sec}`, scope:'self', 
 sigTrig[si].hits++;
 }
 
-// On-cast flags, hero effects, mark gains, sigil & set triggers
+// On-cast flags, hero effects, mark gains, sigil & set triggers (at castT so skill's own ticks benefit)
 if (sk.isKiboQ) {
 if (curSigOn && curSigEff.custom === 'star_seed') {
-addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+8, color:'#dc2626' });
+addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:castT, end:castT+8, color:'#dc2626' });
 sigTrig[si].hits++;
 }
 if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
@@ -2484,12 +2609,12 @@ if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark
 if (sk.flags?.grantsBond) st.bondPending = true;
 if (sk.flags?.grantsNyang) {
 const nyDur = cLv >= 1 ? 24 : 10;
-st.nyangEnd = hitT + nyDur; st.nyangMapleIdx = si;
-recordGantt('maple_nyang', { cat:'self', label:`메이플 냥냥 콤보 (${cLv>=1?'계승':'고정피해'})`, color:'#d97706', scope:cLv>=1?'party':'self', slot:si }, { start:hitT, end:st.nyangEnd, val:cLv>=1?3:2, stacks:1 });
+st.nyangEnd = castT + nyDur; st.nyangMapleIdx = si;
+recordGantt('maple_nyang', { cat:'self', label:`메이플 냥냥 콤보 (${cLv>=1?'계승':'고정피해'})`, color:'#d97706', scope:cLv>=1?'party':'self', slot:si }, { start:castT, end:st.nyangEnd, val:cLv>=1?3:2, stacks:1 });
 }
-const isNyang = hitT <= st.nyangEnd;
+const isNyang = castT <= st.nyangEnd;
 (sk.effects || []).forEach((ef, ei) => {
-applyEffect(ef, { si, t:hitT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:ef.target==='self'?'self':'party', keyPrefix:`h_${si}_${sk.id}_${ei}`, isBond:isSookBond, isNyang });
+applyEffect(ef, { si, t:castT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:ef.target==='self'?'self':'party', keyPrefix:`h_${si}_${sk.id}_${ei}`, isBond:isSookBond, isNyang });
 });
 if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
 if (sk.marks?.constGain) {
@@ -2501,42 +2626,42 @@ if (sk.marks?.rep && lastMark) addMark(lastMark, sk.marks.rep, markNotes, true, 
 
 if (curSigOn) {
 const trig = (o, suf) => {
-addBuff({ key:scopedKey(`sig_${curSig.id}_${suf}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, perStack:o.maxS?o.v*curSigMul:null, maxS:o.maxS||null, addS:1, start:hitT, end:hitT+o.dur, color:'#7c3aed' });
+addBuff({ key:scopedKey(`sig_${curSig.id}_${suf}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, el:o.el, stat:o.stat, val:o.v*curSigMul, perStack:o.maxS?o.v*curSigMul:null, maxS:o.maxS||null, addS:1, start:castT, end:castT+o.dur, color:'#7c3aed' });
 sigTrig[si].hits++;
 };
 if (curSigEff.custom === 'flower_dance') {
 const v = curSigEff.v1 * curSigMul;
-if (hasTag('normal')) { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무 초치확', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:1, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
-else if (sk.tag === 'e' || sk.tag === 'r') { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무×3', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:3, start:hitT, end:hitT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
+if (hasTag('normal')) { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무 초치확', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:1, start:castT, end:castT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
+else if (sk.tag === 'e' || sk.tag === 'r') { addBuff({ key:`sig_fd_${si}`, cat:'gear', label:'화무×3', scope:'self', slot:si, stat:'ocr', perStack:v, maxS:3, addS:3, start:castT, end:castT+4, color:'#7c3aed' }); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'peaceful_day') {
-if (sk.tag === 'e') { st.sigPeacefulEnd[si] = hitT + 15; addBuff({ key:'sig_pda', cat:'gear', label:'평온 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
-else if (sk.tag === 'r' && hitT <= st.sigPeacefulEnd[si]) { addBuff({ key:'sig_pdd', cat:'gear', label:'평온 피해+', scope:'party', stat:'genDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+15, color:'#0284c7' }); sigTrig[si].hits++; }
+if (sk.tag === 'e') { st.sigPeacefulEnd[si] = castT + 15; addBuff({ key:'sig_pda', cat:'gear', label:'평온 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:castT, end:castT+15, color:'#0284c7' }); sigTrig[si].hits++; }
+else if (sk.tag === 'r' && castT <= st.sigPeacefulEnd[si]) { addBuff({ key:'sig_pdd', cat:'gear', label:'평온 피해+', scope:'party', stat:'genDmg', val:curSigEff.v1*curSigMul, start:castT, end:castT+15, color:'#0284c7' }); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'owl_whisper' && sk.tag === 'r' && st.sigOwlStacks[si] > 0) {
-addBuff({ key:'sig_owl', cat:'gear', label:`직감×${st.sigOwlStacks[si]}`, scope:'party', stat:'ocr', val:curSigEff.v0*curSigMul*st.sigOwlStacks[si], start:hitT, end:hitT+24, color:'#7c3aed' });
+addBuff({ key:'sig_owl', cat:'gear', label:`직감×${st.sigOwlStacks[si]}`, scope:'party', stat:'ocr', val:curSigEff.v0*curSigMul*st.sigOwlStacks[si], start:castT, end:castT+24, color:'#7c3aed' });
 st.sigOwlStacks[si] = 0; sigTrig[si].hits++;
 } else if (curSigEff.custom === 'origami_heart' && stepTags.some(t => ['normal','ca','e','r'].includes(t))) {
-stepTags.forEach(t => { if (['normal','ca','e','r'].includes(t)) st.sigOrigamiExp[si][t] = hitT + 20; });
-const cnt = Object.values(st.sigOrigamiExp[si]).filter(exp => exp >= hitT - 1e-6).length;
-addBuff({ key:`sig_oh_${si}`, cat:'gear', label:`부채바람×${cnt}`, scope:'self', slot:si, el:'wind', stat:'elemDmg', val:curSigEff.v0*curSigMul*cnt, start:hitT, end:hitT+20, color:'#059669' });
+stepTags.forEach(t => { if (['normal','ca','e','r'].includes(t)) st.sigOrigamiExp[si][t] = castT + 20; });
+const cnt = Object.values(st.sigOrigamiExp[si]).filter(exp => exp >= castT - 1e-6).length;
+addBuff({ key:`sig_oh_${si}`, cat:'gear', label:`부채바람×${cnt}`, scope:'self', slot:si, el:'wind', stat:'elemDmg', val:curSigEff.v0*curSigMul*cnt, start:castT, end:castT+20, color:'#059669' });
 sigTrig[si].hits++;
 } else if (curSigEff.custom === 'sharp_blade' && stepTags.some(t => ['normal','ca','e','r'].includes(t))) {
 stepTags.forEach(t => { if (['normal','ca','e','r'].includes(t)) st.sigBladeTags[si].add(t); });
-if (st.sigBladeTags[si].size >= 4) { addBuff({ key:`sig_sb_${si}`, cat:'gear', label:'표식 피증', scope:'self', slot:si, stat:'genDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+24, color:'#d97706' }); st.sigBladeTags[si].clear(); sigTrig[si].hits++; }
+if (st.sigBladeTags[si].size >= 4) { addBuff({ key:`sig_sb_${si}`, cat:'gear', label:'표식 피증', scope:'self', slot:si, stat:'genDmg', val:curSigEff.v0*curSigMul, start:castT, end:castT+24, color:'#d97706' }); st.sigBladeTags[si].clear(); sigTrig[si].hits++; }
 } else if (curSigEff.custom === 'new_life' && sk.tag === 'ca') {
-if ((st.lastMarkGainT.wood != null && hitT <= st.lastMarkGainT.wood + 6) || (st.lastMarkGainT.wind != null && hitT <= st.lastMarkGainT.wind + 6)) {
-addBuff({ key:'sig_nl', cat:'gear', label:'새로운삶 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+20, color:'#16a34a' }); sigTrig[si].hits++;
+if ((st.lastMarkGainT.wood != null && castT <= st.lastMarkGainT.wood + 6) || (st.lastMarkGainT.wind != null && castT <= st.lastMarkGainT.wind + 6)) {
+addBuff({ key:'sig_nl', cat:'gear', label:'새로운삶 공+', scope:'party', stat:'atkPct', val:curSigEff.v0*curSigMul, start:castT, end:castT+20, color:'#16a34a' }); sigTrig[si].hits++;
 }
 } else if (curSigEff.custom === 'under_sky' && hasTag('normal')) {
-st.sigUnderSkyStacks[si] = Math.min(2, (hitT <= st.sigUnderSkyEnd[si] ? st.sigUnderSkyStacks[si] : 0) + 1);
-st.sigUnderSkyEnd[si] = hitT + 3;
-addBuff({ key:`sig_usp_${si}`, cat:'gear', label:`위세×${st.sigUnderSkyStacks[si]}`, scope:'self', slot:si, stat:'breakEff', val:curSigEff.v0*curSigMul*st.sigUnderSkyStacks[si], start:hitT, end:hitT+3, color:'#d97706' });
+st.sigUnderSkyStacks[si] = Math.min(2, (castT <= st.sigUnderSkyEnd[si] ? st.sigUnderSkyStacks[si] : 0) + 1);
+st.sigUnderSkyEnd[si] = castT + 3;
+addBuff({ key:`sig_usp_${si}`, cat:'gear', label:`위세×${st.sigUnderSkyStacks[si]}`, scope:'self', slot:si, stat:'breakEff', val:curSigEff.v0*curSigMul*st.sigUnderSkyStacks[si], start:castT, end:castT+3, color:'#d97706' });
 sigTrig[si].hits++;
 } else if (curSigEff.custom === 'charge_time' && sk.tag === 'passive' && h.passiveType === 'entry') {
-addBuff({ key:`sig_ctp_${si}`, cat:'gear', label:'충전시간 강공파괴+', scope:'self', slot:si, stat:'caPoiseEff', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+6, color:'#0284c7' }); sigTrig[si].hits++;
+addBuff({ key:`sig_ctp_${si}`, cat:'gear', label:'충전시간 강공파괴+', scope:'self', slot:si, stat:'caPoiseEff', val:curSigEff.v0*curSigMul, start:castT, end:castT+6, color:'#0284c7' }); sigTrig[si].hits++;
 } else if (curSigEff.custom === 'star_seed' && sk.tag === 'e') {
-addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+8, color:'#dc2626' }); sigTrig[si].hits++;
+addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:castT, end:castT+8, color:'#dc2626' }); sigTrig[si].hits++;
 } else if (curSigEff.custom === 'moon_mystery' && hasTag('normal')) {
-addBuff({ key:`sig_mmcd_${si}`, cat:'gear', label:'달아래 평치피', scope:'self', slot:si, stat:'normCd', perStack:curSigEff.v1*curSigMul, maxS:5, addS:1, start:hitT, end:hitT+5, color:'#7c3aed' }); sigTrig[si].hits++;
+addBuff({ key:`sig_mmcd_${si}`, cat:'gear', label:'달아래 평치피', scope:'self', slot:si, stat:'normCd', perStack:curSigEff.v1*curSigMul, maxS:5, addS:1, start:castT, end:castT+5, color:'#7c3aed' }); sigTrig[si].hits++;
 }
 if (curSigEff.onSkill && hasTag(curSigEff.onSkill.tag)) {
 const o = curSigEff.onSkill;
@@ -2545,14 +2670,166 @@ if ((!o.reqPassiveType || h.passiveType === o.reqPassiveType) && (!o.reqMarkEl |
 if (curSigEff.onHeal && sk.flags?.heal && (!curSigEff.onHeal.reqTag || hasTag(curSigEff.onHeal.reqTag))) trig(curSigEff.onHeal, 'hl');
 if (curSigEff.onShield && sk.flags?.shield) trig(curSigEff.onShield, 'sh');
 }
-if (p.set === 'haengryeo' && sk.tag === 'e') addBuff({ key:'set_hr', cat:'gear', label:'방랑의 칼날 모속피+25%', scope:'party', stat:'elemDmg', val:25, start:hitT, end:hitT+30, color:'#0284c7' });
-if (p.set === 'hamjin' && sk.tag === 'r') addBuff({ key:'set_hj', cat:'gear', label:'돌격의 패기 초월피+20%', scope:'party', stat:'olDmg', val:20, start:hitT, end:hitT+30, color:'#7c3aed' });
-if (p.set === 'choebong' && (sk.tag === 'normal' || sk.tag === 'ca')) addBuff({ key:'set_cb', cat:'gear', label:'파쇄의 칼날 파티피+2.5%×6', scope:'party', stat:'genDmg', perStack:2.5, maxS:6, addS:1, start:hitT, end:hitT+30, color:'#d97706' });
-if (p.set === 'geukgan' && (sk.tag === 'e' || sk.tag === 'ca')) addBuff({ key:'set_gg', cat:'debuff', label:'틈새의 그림자 파괴취약+35%', scope:'enemy', stat:'enemyPoiseTaken', val:35, start:hitT, end:hitT+30, color:'#dc2626' });
-if (p.set === 'yusang' && sk.flags?.heal) addBuff({ key:'set_ys', cat:'gear', label:'자비로운 치유 공+15%', scope:'party', stat:'atkPct', val:15, start:hitT, end:hitT+30, color:'#16a34a' });
+if (p.set === 'haengryeo' && sk.tag === 'e') addBuff({ key:'set_hr', cat:'gear', label:'방랑의 칼날 모속피+25%', scope:'party', stat:'elemDmg', val:25, start:castT, end:castT+30, color:'#0284c7' });
+if (p.set === 'hamjin' && sk.tag === 'r') addBuff({ key:'set_hj', cat:'gear', label:'돌격의 패기 초월피+20%', scope:'party', stat:'olDmg', val:20, start:castT, end:castT+30, color:'#7c3aed' });
+if (p.set === 'choebong' && (sk.tag === 'normal' || sk.tag === 'ca')) addBuff({ key:'set_cb', cat:'gear', label:'파쇄의 칼날 파티피+2.5%×6', scope:'party', stat:'genDmg', perStack:2.5, maxS:6, addS:1, start:castT, end:castT+30, color:'#d97706' });
+if (p.set === 'geukgan' && (sk.tag === 'e' || sk.tag === 'ca')) addBuff({ key:'set_gg', cat:'debuff', label:'틈새의 그림자 파괴취약+35%', scope:'enemy', stat:'enemyPoiseTaken', val:35, start:castT, end:castT+30, color:'#dc2626' });
+if (p.set === 'yusang' && sk.flags?.heal) addBuff({ key:'set_ys', cat:'gear', label:'자비로운 치유 공+15%', scope:'party', stat:'atkPct', val:15, start:castT, end:castT+30, color:'#16a34a' });
 }
 
-// Mark consumption
+const lvBase = 1000, dmgEl = sk.dmg?.el || 'none';
+const skPoise = sk.motion?.poise || 0;
+const catName = tagToCat(sk.tag, !!sk.isKiboQ);
+const srcLabel = sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${sk.name}`;
+
+if (sk.isKiboQ) {
+// Mark consumption for Kibo Q
+const consMap = {};
+let totalCons = 0;
+if (sk.marks?.cons) {
+Object.entries(sk.marks.cons).forEach(([el, req]) => {
+const take = Math.min(marks[el] || 0, req);
+if (take > 0) { marks[el] -= take; consMap[el] = take; totalCons += take; totConsMarks += take; markNotes.push(`-${ELEM_META[el].s}${take}`); }
+});
+}
+kbTrig[si].qHits++;
+const qLabels = [];
+(sk.effects || []).forEach((ef, ei) => {
+const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_q_${si}_${ei}`, sharedKey:`kb_q_${kb.q.name}`, labelPrefix:kb.name, color:'#0284c7', consMap, desc:kb.q.desc });
+if (res === 'cond_miss') kbTrig[si].qCondMiss = true;
+else if (res && res.condMiss) {
+kbTrig[si].qCondMiss = true;
+if (res.selfOnly) kbTrig[si].qSelfOnly = true;
+if (res.missText && !kbTrig[si].qMissReasons.includes(res.missText)) kbTrig[si].qMissReasons.push(res.missText);
+} else if (res && res.stat && (res.scope !== 'kibo_self' || ef.cond)) {
+const pfx = (res.scope === 'party' || res.scope === 'party_el') ? '파티 ' : (res.scope === 'enemy_el' || res.scope === 'enemy' ? '적 ' : (ef.target === 'el_partner' || ef.target === 'partner' ? '파트너 ' : ''));
+qLabels.push(`${pfx}${fmtBuffVal(res.stat, res.val, res.el)}`);
+}
+});
+if (qLabels.length) kbTrig[si].qBuffs = qLabels;
+if (env.kiboPassiveOn) {
+(kb.passives || []).forEach((r, ri) => {
+if (r.trigger === 'onQ' || (r.trigger === 'onCrit' && env.critMode !== 'nocrit')) {
+let hitOk = !(r.effects || []).length;
+(r.effects || []).forEach((ef, ei) => {
+const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_p_${si}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488', desc:r.desc });
+if (res && res !== 'cond_miss' && !res.condMiss) hitOk = true;
+});
+if (hitOk) kbTrig[si].passives[ri].hits++;
+}
+});
+}
+applyKiboGeneCombatTriggers(si, hitT, true, kb);
+const isBreak = hitT < breakEnd;
+const qM = sk.dmg?.mult?.[env.kiboLvIdx] || 0;
+const mods = collectMods(si, dmgEl, hitT, true, isBreak, false);
+addKiboGeneLocalMods(mods, si, dmgEl, true, isBreak, hitT);
+if (curSigOn && curSigEff.kiboDmg) mods.genDmg += curSigEff.kiboDmg * curSigMul;
+let extraHitMult = 0;
+if (env.kiboPassiveOn) {
+const hasDebuff = hitT <= st.enemyLacerateEnd || hitT <= st.enemyPoisonEnd || hitT <= st.enemyCurseEnd || buffs.some(b => (b.scope === 'enemy' || b.scope === 'enemy_el') && hitT >= b.start - 1e-6 && hitT <= b.end + 1e-6);
+(kb.passives || []).forEach((r, ri) => {
+if (r.trigger === 'condHit') {
+(r.effects || []).forEach(ef => {
+if ((ef.cond === 'break' && isBreak) || (ef.cond === 'debuff' && hasDebuff) || (ef.cond === 'lacerate' && hitT <= st.enemyLacerateEnd)) { mods[ef.stat] += ef.val; kbTrig[si].passives[ri].hits++; }
+});
+} else if (r.trigger === 'timeRamp') {
+(r.effects || []).forEach(ef => { const rv = Math.min(ef.max || 24, hitT * ef.val); if (rv > 0) { mods[ef.stat] += rv; kbTrig[si].passives[ri].hits++; } });
+} else if (r.trigger === 'dragonFlame') {
+const bonus = Math.max(0, r.base - Math.min(r.maxDrop, st.kiboQCasts[si]) * r.step);
+if (bonus > 0) { mods.genDmg += bonus; kbTrig[si].passives[ri].hits++; }
+} else if (r.trigger === 'extraHit') {
+extraHitMult += r.chance * r.mult; kbTrig[si].passives[ri].hits++;
+}
+});
+}
+st.kiboQCasts[si]++;
+const kAtk = f32(f32(kbS2List[si].atk * f32(1 + mods.atkPct/100)) + mods.atkFlat);
+const kMast = f32(kbS2List[si].mast * f32(1 + mods.mastPct/100));
+const kCr = clamp(kbS2List[si].cr + mods.cr/100, 0, 1);
+const kCd = Math.max(1, kbS2List[si].cd + mods.cd/100);
+const kOcr = clamp((kbS2List[si].ocr || 0) + mods.ocr/100, 0, 1);
+const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
+const defM = lvBase / (lvBase + effDef);
+const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const genM = Math.max(0, 1 + mods.genDmg/100);
+const critM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
+const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'crit' ? 2.0 : 1);
+const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
+let directDmg = 0, olDmg = 0, trueDmg = 0;
+const stepElDmg = {};
+const addStepEl = (ek, v) => { if (v > 0) stepElDmg[ek || 'none'] = (stepElDmg[ek || 'none'] || 0) + v; };
+if (qM > 0) {
+directDmg = roundBanker(Math.max(1, kAtk * (qM/100) * defM * elM * genM * (1 + kMast/4000) * critM * rM) * brkM);
+addStepEl(dmgEl, directDmg);
+if (extraHitMult > 0) { const exD = roundBanker(Math.max(1, kAtk * (extraHitMult/100) * defM * genM * (1 + kMast/4000) * critM) * brkM); directDmg += exD; addStepEl('none', exD); }
+}
+const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
+if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
+const lElM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const lqD = roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * brkM); olDmg += lqD; addStepEl('light', lqD);
+st.lightAuraIcd = hitT;
+}
+if (totalCons > 0) {
+const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
+Object.entries(consMap).forEach(([el, cnt]) => {
+const rEl = restraintMult(el, env.enemyElem);
+const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM); olDmg += kOl; addStepEl(el, kOl);
+if (el === 'fire' && olRx.fire) {
+const fRx = olRx.fire;
+const kFd = roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM) * fRx.ticks;
+olDmg += kFd; addStepEl('fire', kFd);
+recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
+}
+if (el === 'light' && olRx.light) { const kLt = roundBanker(kAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + kMast/4000) * brkM); trueDmg += kLt; addStepEl('light', kLt); }
+});
+applyOverlimitSideEffects(consMap, si, hitT);
+}
+let poiseDealt = 0;
+if (!isBreak && skPoise > 0) {
+const pMods = collectMods(si, dmgEl, hitT, true, isBreak, false);
+poiseDealt = roundBanker((skPoise/100) * (kbS2List[si].poise||264) * (1 + s2.breakEff + pMods.breakEff/100) * (1 + pMods.enemyPoiseTaken/100));
+curPoise = Math.max(0, curPoise - poiseDealt);
+if (curPoise <= 0) {
+breakCount++; breakEnd = hitT + 11;
+recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:hitT, end:breakEnd, val:50, stacks:1 });
+if (curSigOn && curSigEff.onBreak) {
+addBuff({ key:`sig_brk_${curSig.id}`, cat:'gear', label:curSig.short, scope:'party', stat:curSigEff.onBreak.stat, val:curSigEff.onBreak.v*curSigMul, start:hitT, end:hitT+curSigEff.onBreak.dur, color:'#d97706' }); sigTrig[si].hits++;
+}
+}
+}
+const total = directDmg + olDmg + trueDmg;
+slotDmg[si] += total; sumT1 += directDmg; sumT2 += olDmg; sumT3 += trueDmg;
+recAnalytics(si, true, catName, srcLabel, total, poiseDealt, stepElDmg, hitT);
+logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, startT, endT, hitEndT:endT, dur, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, breakTicks:isBreak?1:0, tickDetails:[], bd:{ atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM } });
+} else {
+// Hero skill: compute total multPct & enqueue distributed direct hits
+let multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
+if (multPct > 0 && sk.dmg?.constMultPct) {
+let bonusPct = 0;
+Object.entries(sk.dmg.constMultPct).forEach(([reqC, v]) => { if (cLv >= +reqC) bonusPct += v; });
+if (bonusPct) multPct = multPct * (1 + bonusPct / 100);
+}
+if (sk.dmg?.constFlatMult) {
+Object.entries(sk.dmg.constFlatMult).forEach(([reqC, v]) => { if (cLv >= +reqC) multPct += v; });
+}
+const baseHitEls = sk.dmg?.hitEls || [dmgEl];
+const normFirstEl = sk.tag === 'ca' ? h.skills.find(x => x.tag === 'normal')?.dmg?.el : null;
+const hitEls = (normFirstEl && normFirstEl !== 'none' && !baseHitEls.includes(normFirstEl)) ? [...baseHitEls, normFirstEl] : baseHitEls;
+const logEntry = { idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, startT, endT, hitEndT:endT, dur, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:false, breakTicks:0, tickDetails:[], _wSum:0, bd:{ atk:0, mast:0, defM:0, elM:0, genM:0, critM:0, oCritM:0, brkM:0, mult:multPct } };
+logs.push(logEntry);
+
+const hitList = rawHits || [[dur * 0.5, 1.0]];
+if (multPct > 0 || skPoise > 0) {
+hitList.forEach(([tOff, w], hi) => {
+pendingHits.push({ si, t:startT + tOff, w, multPct, skPoise, sk, dmgEl, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef:logEntry, isFirst:hi === 0, catName, srcLabel, stepStartT:startT, stepEndT:endT });
+});
+}
+
+// Flush hits occurring up to hitT (mark consumption / Overlimit time)
+flushPendingHitsUpTo(hitT - 1e-5);
+
+// Mark consumption & Overlimit burst at hitT
 const consMap = {};
 let totalCons = 0;
 let reqCons = sk.marks?.cons ? { ...sk.marks.cons } : null;
@@ -2575,41 +2852,7 @@ if (refundOnFull && take === req) Object.entries(refundOnFull).forEach(([reEl, r
 }
 });
 }
-
-// Apply Kibo Q effects & onQ passives
-if (sk.isKiboQ) {
-kbTrig[si].qHits++;
-const qLabels = [];
-(sk.effects || []).forEach((ef, ei) => {
-const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_q_${si}_${ei}`, sharedKey:`kb_q_${kb.q.name}`, labelPrefix:kb.name, color:'#0284c7', consMap, desc:kb.q.desc });
-if (res === 'cond_miss') {
-kbTrig[si].qCondMiss = true;
-} else if (res && res.condMiss) {
-kbTrig[si].qCondMiss = true;
-if (res.selfOnly) kbTrig[si].qSelfOnly = true;
-if (res.missText && !kbTrig[si].qMissReasons.includes(res.missText)) kbTrig[si].qMissReasons.push(res.missText);
-} else if (res && res.stat && (res.scope !== 'kibo_self' || ef.cond)) {
-const pfx = (res.scope === 'party' || res.scope === 'party_el') ? '파티 ' : (res.scope === 'enemy_el' || res.scope === 'enemy' ? '적 ' : (ef.target === 'el_partner' || ef.target === 'partner' ? '파트너 ' : ''));
-qLabels.push(`${pfx}${fmtBuffVal(res.stat, res.val, res.el)}`);
-}
-});
-if (qLabels.length) kbTrig[si].qBuffs = qLabels;
-if (env.kiboPassiveOn) {
-(kb.passives || []).forEach((r, ri) => {
-if (r.trigger === 'onQ' || (r.trigger === 'onCrit' && env.critMode !== 'nocrit')) {
-let hitOk = !(r.effects || []).length;
-(r.effects || []).forEach((ef, ei) => {
-const res = applyEffect(ef, { si, t:hitT, lvIdx:env.kiboLvIdx, srcStats:kbS2List[si], isKibo:true, cat:'kibo', keyPrefix:`kb_p_${si}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${kb.name}(${r.name})`, color:'#0d9488', desc:r.desc });
-if (res && res !== 'cond_miss' && !res.condMiss) hitOk = true;
-});
-if (hitOk) kbTrig[si].passives[ri].hits++;
-}
-});
-}
-}
-
-// On-consume triggers (Hero, Set, Sigil)
-if (totalCons > 0 && !sk.isKiboQ) {
+if (totalCons > 0) {
 (h.onConsumeEffects || []).forEach((ef, ei) => {
 if (ef.matchConsEl) {
 Object.keys(consMap).forEach(cEl => {
@@ -2640,202 +2883,67 @@ if (curSigEff.onConsEl?.els?.some(e => cEls.includes(e))) { const o = curSigEff.
 if (curSigEff.onConsAny) { const o = curSigEff.onConsAny; addBuff({ key:scopedKey(`sig_ca_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#0284c7' }); sigTrig[si].hits++; }
 if (curSigEff.onConsTagEl && hasTag(curSigEff.onConsTagEl.tag) && curSigEff.onConsTagEl.els.some(e => cEls.includes(e))) { const o = curSigEff.onConsTagEl; addBuff({ key:scopedKey(`sig_cte_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
 }
-}
-
-// 3-Track Damage Calculation
-let directDmg = 0, olDmg = 0, trueDmg = 0, bd = {};
-const stepElDmg = {};
-const addStepEl = (ek, v) => { if (v > 0) stepElDmg[ek || 'none'] = (stepElDmg[ek || 'none'] || 0) + v; };
-const lvBase = 1000, dmgEl = sk.dmg?.el || 'none';
-
-if (sk.isKiboQ) {
-applyKiboGeneCombatTriggers(si, hitT, true, kb);
-const qM = sk.dmg?.mult?.[env.kiboLvIdx] || 0;
-const mods = collectMods(si, dmgEl, hitT, true, isBreak, false);
-addKiboGeneLocalMods(mods, si, dmgEl, true, isBreak, hitT);
-if (curSigOn && curSigEff.kiboDmg) mods.genDmg += curSigEff.kiboDmg * curSigMul;
-let extraHitMult = 0;
-if (env.kiboPassiveOn) {
-const hasDebuff = hitT <= st.enemyLacerateEnd || hitT <= st.enemyPoisonEnd || hitT <= st.enemyCurseEnd || buffs.some(b => (b.scope === 'enemy' || b.scope === 'enemy_el') && hitT >= b.start - 1e-6 && hitT <= b.end + 1e-6);
-(kb.passives || []).forEach((r, ri) => {
-if (r.trigger === 'condHit') {
-(r.effects || []).forEach(ef => {
-if ((ef.cond === 'break' && isBreak) || (ef.cond === 'debuff' && hasDebuff) || (ef.cond === 'lacerate' && hitT <= st.enemyLacerateEnd)) {
-mods[ef.stat] += ef.val; kbTrig[si].passives[ri].hits++;
-}
-});
-} else if (r.trigger === 'timeRamp') {
-(r.effects || []).forEach(ef => { const rv = Math.min(ef.max || 24, hitT * ef.val); if (rv > 0) { mods[ef.stat] += rv; kbTrig[si].passives[ri].hits++; } });
-} else if (r.trigger === 'dragonFlame') {
-const bonus = Math.max(0, r.base - Math.min(r.maxDrop, st.kiboQCasts[si]) * r.step);
-if (bonus > 0) { mods.genDmg += bonus; kbTrig[si].passives[ri].hits++; }
-} else if (r.trigger === 'extraHit') {
-extraHitMult += r.chance * r.mult; kbTrig[si].passives[ri].hits++;
-}
-});
-}
-st.kiboQCasts[si]++;
-const kAtk = f32(f32(kbS2List[si].atk * f32(1 + mods.atkPct/100)) + mods.atkFlat);
-const kMast = f32(kbS2List[si].mast * f32(1 + mods.mastPct/100));
-const kCr = clamp(kbS2List[si].cr + mods.cr/100, 0, 1);
-const kCd = Math.max(1, kbS2List[si].cd + mods.cd/100);
-const kOcr = clamp((kbS2List[si].ocr || 0) + mods.ocr/100, 0, 1);
-const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
-const defM = lvBase / (lvBase + effDef);
-const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const genM = Math.max(0, 1 + mods.genDmg/100);
-const critM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
-const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'crit' ? 2.0 : 1);
-const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
-if (qM > 0) {
-directDmg = roundBanker(Math.max(1, kAtk * (qM/100) * defM * elM * genM * (1 + kMast/4000) * critM * rM) * brkM);
-addStepEl(dmgEl, directDmg);
-if (extraHitMult > 0) { const exD = roundBanker(Math.max(1, kAtk * (extraHitMult/100) * defM * genM * (1 + kMast/4000) * critM) * brkM); directDmg += exD; addStepEl('none', exD); }
-}
-const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
-if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
-const lElM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const lqD = roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * brkM); olDmg += lqD; addStepEl('light', lqD);
-st.lightAuraIcd = hitT;
-}
-if (totalCons > 0) {
-const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
-Object.entries(consMap).forEach(([el, cnt]) => {
-const rEl = restraintMult(el, env.enemyElem);
-const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM); olDmg += kOl; addStepEl(el, kOl);
-if (el === 'fire' && olRx.fire) {
-const fRx = olRx.fire;
-const kFd = roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM) * fRx.ticks;
-olDmg += kFd; addStepEl('fire', kFd);
-recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
-}
-if (el === 'light' && olRx.light) { const kLt = roundBanker(kAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + kMast/4000) * brkM); trueDmg += kLt; addStepEl('light', kLt); }
-});
-applyOverlimitSideEffects(consMap, si, hitT);
-}
-bd = { atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM };
-} else {
-let multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
-if (multPct > 0 && sk.dmg?.constMultPct) {
-let bonusPct = 0;
-Object.entries(sk.dmg.constMultPct).forEach(([reqC, v]) => { if (cLv >= +reqC) bonusPct += v; });
-if (bonusPct) multPct = multPct * (1 + bonusPct / 100);
-}
-if (sk.dmg?.constFlatMult) {
-Object.entries(sk.dmg.constFlatMult).forEach(([reqC, v]) => { if (cLv >= +reqC) multPct += v; });
-}
-const mods = collectMods(si, dmgEl, hitT, false, isBreak, isSookBond);
+if (breakEnd > 0 && hitT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+const isOlBrk = hitT < breakEnd;
+const olMods = collectMods(si, dmgEl, hitT, false, isOlBrk, p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6);
 if (curSigOn && curSigEff.custom === 'fierce_battle') {
 const totM = ALL_ELEMS.reduce((a, e) => a + marks[e], 0);
-if (totM >= 3 || hitT <= st.sigFierceDropEnd[si]) {
-if (totM >= 3) st.sigFierceDropEnd[si] = hitT + 8;
-mods.mastPct += curSigEff.v0 * curSigMul;
-recordGantt(`sig_fb_${si}`, { cat:'gear', label:'맹공대전 초월+', color:'#7c3aed', scope:'self', slot:si, stat:'mastPct' }, { start:startT, end:endT, val:curSigEff.v0*curSigMul, stacks:1 });
-sigTrig[si].hits++;
+if (totM >= 3 || hitT <= st.sigFierceDropEnd[si]) olMods.mastPct += curSigEff.v0 * curSigMul;
 }
-}
-if (curSigOn && curSigEff.condMarks?.els?.some(e => marks[e] >= curSigEff.condMarks.min)) {
-if (sk.tag === 'ca' && (curSigEff.condMarks.caCr || curSigEff.condMarks.caDmg)) { mods.caCr += (curSigEff.condMarks.caCr||0)*curSigMul; mods.caDmg += (curSigEff.condMarks.caDmg||0)*curSigMul; sigTrig[si].hits++; }
-if ((sk.tag === 'e' || sk.tag === 'r') && curSigEff.condMarks.erDmg) { mods.genDmg += curSigEff.condMarks.erDmg*curSigMul; sigTrig[si].hits++; }
-}
-const extraCr = (sk.tag === 'ca' ? mods.caCr : 0) + (sk.tag === 'normal' ? mods.normCr : 0);
-const extraCd = (sk.tag === 'ca' ? mods.caCd : 0) + (sk.tag === 'normal' ? mods.normCd : 0);
-const s3Atk = f32(f32(s2.atk * f32(1 + mods.atkPct/100)) + mods.atkFlat);
-const s3Def = f32(s2.def * f32(1 + mods.defPct/100));
-const s3Mast = f32(f32(s2.mast * f32(1 + mods.mastPct/100)) + mods.mastFlat);
-const s3Cr = clamp(s2.cr + (mods.cr + extraCr)/100, 0, 1);
-const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
-const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
-const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
-const defM = lvBase / (lvBase + effDef);
-const elM = Math.max(0, 1 + s2.elemDmg + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const tagAdd = (sk.tag === 'ca' ? mods.caDmg/100 : 0) + (sk.tag === 'normal' ? mods.normDmg/100 : 0);
-const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
-const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
-const oCritM = env.critMode === 'expected' ? (1 + s3Ocr) : (env.critMode === 'crit' ? 2.0 : 1);
-const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
-
-if (multPct > 0) {
-const baseStat = sk.dmg?.scaleBy === 'def' ? s3Def : s3Atk;
-directDmg = roundBanker(Math.max(1, baseStat * (multPct/100) * defM * elM * genM * (1 + s3Mast/4000) * critM * rM) * brkM);
-addStepEl(dmgEl, directDmg);
-const baseHitEls = sk.dmg?.hitEls || [dmgEl];
-const normFirstEl = sk.tag === 'ca' ? h.skills.find(x => x.tag === 'normal')?.dmg?.el : null;
-const hitEls = (normFirstEl && normFirstEl !== 'none' && !baseHitEls.includes(normFirstEl)) ? [...baseHitEls, normFirstEl] : baseHitEls;
-if (p.set === 'jangbong' && env.critMode !== 'nocrit') addBuff({ key:`set_jb_${si}`, cat:'gear', label:'숨겨진 칼날 치피+3.5%×10', scope:'self', slot:si, stat:'cd', perStack:3.5, maxS:10, addS:(hasTag('normal')||sk.tag==='r')?3:2, start:hitT, end:hitT+15, color:'#059669' });
-if (p.set === 'angyang' && isBreak) addBuff({ key:`set_ayb_${si}`, cat:'gear', label:'고양된 순례 파괴공+8%', scope:'self', slot:si, stat:'atkPct', val:8, start:hitT, end:hitT+15, color:'#d97706' });
-if (curSigOn && curSigEff.custom === 'in_training') {
-if (hitEls.includes('earth')) { addBuff({ key:`sig_it1_${si}`, cat:'gear', label:'수행중 빛피+', scope:'self', slot:si, el:'light', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:hitT, end:hitT+5, color:'#d97706' }); sigTrig[si].hits++; }
-if (hitEls.includes('light')) { addBuff({ key:`sig_it2_${si}`, cat:'gear', label:'수행중 강공+', scope:'self', slot:si, stat:'caDmg', val:curSigEff.v1*curSigMul, start:hitT, end:hitT+5, color:'#d97706' }); sigTrig[si].hits++; }
-}
-if (curSigOn && curSigEff.onHit && env.critMode !== 'nocrit') {
-addBuff({ key:`sig_oh_${si}`, cat:'gear', label:curSig.short, scope:'self', slot:si, stat:curSigEff.onHit.stat, perStack:curSigEff.onHit.v*curSigMul, maxS:curSigEff.onHit.maxS, addS:1, start:hitT, end:hitT+curSigEff.onHit.dur, color:'#0284c7' }); sigTrig[si].hits++;
-}
-if (curSigOn && curSigEff.onDmgEl && hitEls.includes(curSigEff.onDmgEl.el)) {
-const o = curSigEff.onDmgEl;
-if (!o.icd || hitT >= st.sigDmgElIcd[si] + o.icd - 1e-6) {
-addBuff({ key:scopedKey(`sig_de_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, perStack:o.maxS>1?o.v*curSigMul:null, val:o.v*curSigMul, maxS:o.maxS||1, addS:1, start:hitT, end:hitT+o.dur, color:'#7c3aed' });
-st.sigDmgElIcd[si] = hitT; sigTrig[si].hits++;
-}
-}
-}
-const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
-if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
-const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.light || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
-const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl.light||0))/100);
-const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM); olDmg += lhD; addStepEl('light', lhD);
-st.lightAuraIcd = hitT;
-}
-if (totalCons > 0) {
+const olAtk = f32(f32(s2.atk * f32(1 + olMods.atkPct/100)) + olMods.atkFlat);
+const olMast = f32(f32(s2.mast * f32(1 + olMods.mastPct/100)) + olMods.mastFlat);
+const olOcr = clamp(s2.ocr + olMods.ocr/100, 0, 1);
+const olEffDef = Math.max(0, env.enemyDef * (1 - olMods.enemyDefShred/100) * (1 - (s2.pctPen + olMods.pctPen/100)));
+const olDefM = lvBase / (lvBase + olEffDef);
+const olOCritM = env.critMode === 'expected' ? (1 + olOcr) : (env.critMode === 'crit' ? 2.0 : 1);
+const olBrkM = isOlBrk ? 1.5 : 1.0;
 const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
+let stepOl = 0, stepOlTrue = 0;
+const olElMap = {};
 Object.entries(consMap).forEach(([el, cnt]) => {
-const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.[el] || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
-const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl[el]||0))/100);
+const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.[el] || 0) + (olMods.elemDmg/100) - env.enemyRes + olMods.enemyVuln/100);
+const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (olMods.genDmg + olMods.olDmg + (olMods.olEl[el]||0))/100);
 const rEl = restraintMult(el, env.enemyElem);
-const hOl = roundBanker(Math.max(1, s3Atk * mainM * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM); olDmg += hOl; addStepEl(el, hOl);
+const hOl = roundBanker(Math.max(1, olAtk * mainM * cnt * olDefM * olOCritM * olElM * olGenM * Math.max(1, 1 + olMast/100) * rEl) * olBrkM);
+stepOl += hOl; olElMap[el] = (olElMap[el] || 0) + hOl;
 if (el === 'fire' && olRx.fire) {
 const fRx = olRx.fire;
-const hFd = roundBanker(Math.max(1, s3Atk * fRx.dotMultPerStack * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM) * fRx.ticks;
-olDmg += hFd; addStepEl('fire', hFd);
+const hFd = roundBanker(Math.max(1, olAtk * fRx.dotMultPerStack * cnt * olDefM * olOCritM * olElM * olGenM * Math.max(1, 1 + olMast/100) * rEl) * olBrkM) * fRx.ticks;
+stepOl += hFd; olElMap.fire = (olElMap.fire || 0) + hFd;
 recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
 }
-if (el === 'light' && olRx.light) { const hLt = roundBanker(s3Atk * olRx.light.trueDmgMultPerStack * cnt * (1 + s3Mast/4000) * brkM); trueDmg += hLt; addStepEl('light', hLt); }
+if (el === 'light' && olRx.light) {
+const hLt = roundBanker(olAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + olMast/4000) * olBrkM);
+stepOlTrue += hLt; olElMap.light = (olElMap.light || 0) + hLt;
+}
 });
 applyOverlimitSideEffects(consMap, si, hitT);
+const olTot = stepOl + stepOlTrue;
+slotDmg[si] += olTot; sumT2 += stepOl; sumT3 += stepOlTrue;
+logEntry.olDmg += stepOl; logEntry.trueDmg += stepOlTrue; logEntry.total += olTot;
+if (isOlBrk) logEntry.isBreak = true;
+recAnalytics(si, false, catName, srcLabel, olTot, 0, olElMap, hitT);
 }
-if (directDmg > 0 && hitT <= st.nyangEnd && st.nyangMapleIdx >= 0) {
-const mp = partyIn[st.nyangMapleIdx], mAtk = s2List[st.nyangMapleIdx].atk;
-const ny1 = roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * (1 + s3Mast/4000) * brkM); trueDmg += ny1; addStepEl('light', ny1);
-if (mp.constLv >= 2 && hitT >= st.nyangC2Cd) { const ny2 = roundBanker(mAtk * 2.50 * (1 + s3Mast/4000) * brkM); trueDmg += ny2; addStepEl('light', ny2); st.nyangC2Cd = hitT + 10; }
-}
-bd = { atk:s3Atk, mast:s3Mast, defM, elM, genM, critM, oCritM, brkM, mult:multPct };
-}
-
-// Poise break
-let poiseDealt = 0;
-const skPoise = sk.motion?.poise || 0;
-if (!isBreak && skPoise > 0) {
-const pMods = collectMods(si, dmgEl, hitT, !!sk.isKiboQ, isBreak, isSookBond);
-const tagP = !sk.isKiboQ ? ((sk.tag==='ca'?pMods.caPoiseEff:0) + (sk.tag==='normal'?pMods.normPoiseEff:0)) : 0;
-poiseDealt = roundBanker((skPoise/100) * (sk.isKiboQ ? (kbS2List[si].poise||264) : s2.breakVal) * (1 + s2.breakEff + (pMods.breakEff + tagP)/100) * (1 + pMods.enemyPoiseTaken/100));
-curPoise = Math.max(0, curPoise - poiseDealt);
-if (curPoise <= 0) {
-breakCount++; breakEnd = hitT + 11;
-recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:hitT, end:breakEnd, val:50, stacks:1 });
-if (curSigOn && curSigEff.onBreak) {
-addBuff({ key:`sig_brk_${curSig.id}`, cat:'gear', label:curSig.short, scope:'party', stat:curSigEff.onBreak.stat, val:curSigEff.onBreak.v*curSigMul, start:hitT, end:hitT+curSigEff.onBreak.dur, color:'#d97706' }); sigTrig[si].hits++;
-}
-}
+logEntry.markNotes = markNotes.join(' ');
+flushPendingHitsUpTo(endT);
+if (dur > 0 && endT > hitT) processKiboNormalSkillsWindow(si, hitT, endT);
 }
 
-const total = directDmg + olDmg + trueDmg;
-slotDmg[si] += total; sumT1 += directDmg; sumT2 += olDmg; sumT3 += trueDmg;
-recAnalytics(si, !!sk.isKiboQ, tagToCat(sk.tag, !!sk.isKiboQ), sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${sk.name}`, total, poiseDealt, stepElDmg, hitT);
-logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, startT, endT, dur, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, bd });
-if (dur > 0) processKiboNormalSkillsWindow(si, hitT, endT);
 st.clock += dur;
 markHistory.push({ t:st.clock, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap:{...marks} });
 }
+
+// Flush remaining lingering / off-field ticks after final step
+flushPendingHitsUpTo(Infinity);
+logs.forEach(l => {
+if (l._wSum > 0 && Math.abs(l._wSum - 1) > 1e-4) {
+const inv = 1 / l._wSum;
+l.bd.atk *= inv; l.bd.mast *= inv; l.bd.defM *= inv; l.bd.elM *= inv; l.bd.genM *= inv; l.bd.critM *= inv; l.bd.oCritM *= inv; l.bd.brkM *= inv;
+} else if (!l._wSum && l.bd.atk === 0) {
+const s2 = s2List[l.si];
+if (s2) { l.bd.atk = s2.atk; l.bd.mast = s2.mast; l.bd.defM = 1; l.bd.elM = 1; l.bd.genM = 1; l.bd.critM = 1; l.bd.brkM = 1; }
+}
+});
 
 const kiboNormalDmg = kiboNsAgg.map(a => a.totalDmg);
 const kiboNormalCasts = kiboNsAgg.map(a => a.castCount);
@@ -3114,6 +3222,10 @@ sim.logs.forEach((l, i) => {
 if (l.isKiboNormalSummary) return;
 const x1 = sx(l.startT), w = Math.max(5, sx(l.endT) - x1 - 1.5), col = sCols[l.si], isSel = i === selectedLogIdx;
 const tip = escTip(`<b>#${l.idx} ${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}</b><br/>${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s<br/>합계 피해: <b>${fmt(l.total)}</b>`);
+if (l.hitEndT > l.endT + 0.15) {
+const lx2 = sx(Math.min(maxT, l.hitEndT)), lw = Math.max(2, lx2 - (x1 + w));
+actSvg += `<rect x="${(x1+w).toFixed(1)}" y="${actY+actH-6}" width="${lw.toFixed(1)}" height="5" rx="2" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="0.6" stroke-dasharray="2 2" pointer-events="none" />`;
+}
 actSvg += `<rect x="${x1.toFixed(1)}" y="${actY}" width="${w.toFixed(1)}" height="${actH}" rx="4" fill="${col}" fill-opacity="${isSel?0.92:0.22}" stroke="${col}" stroke-width="${isSel?1.8:1}" style="cursor:pointer" onclick="selectLog(${i})" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
 if (w > 20) actSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${actY+18}" text-anchor="middle" fill="${isSel?'#09111a':tlActTxt}" font-size="9.5" font-weight="700" pointer-events="none">${escHtml(l.short)}</text>`;
 });
@@ -3170,11 +3282,16 @@ function hideTip() { document.getElementById('tlTip').style.display = 'none'; }
 
 function renderLogs(sim) {
 const tot = Math.max(1, sim.totalDmg);
-document.getElementById('logBody').innerHTML = sim.logs.map((l, i) => `
+document.getElementById('logBody').innerHTML = sim.logs.map((l, i) => {
+const nT = l.tickDetails?.length || 0;
+const isLinger = nT > 1 && l.hitEndT > l.endT + 0.15;
+const brkTag = l.isBreak ? (nT > 1 && l.breakTicks < nT ? ` <span class="tag tag-a">파괴 ${l.breakTicks}/${nT}</span>` : ' <span class="tag tag-a">파괴</span>') : '';
+const hitBadge = nT > 1 ? ` <span class="tag tag-b num">${nT}틱${isLinger?` ~${l.hitEndT.toFixed(1)}s`:''}</span>` : '';
+return `
 <tr class="${i===selectedLogIdx?'sel':''}" style="cursor:pointer" onclick="selectLog(${i})">
 <td style="color:var(--muted);font-weight:700;">${l.idx}</td>
 <td class="nw">${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s</td>
-<td style="font-family:var(--sans);font-weight:700;">${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}${l.isBreak?' <span class="tag tag-a">파괴</span>':''}</td>
+<td style="font-family:var(--sans);font-weight:700;">${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}${hitBadge}${brkTag}</td>
 <td style="font-family:var(--sans);font-size:10.5px;color:var(--ol);">${l.markNotes||'-'}</td>
 <td class="tr" style="color:var(--wind);">${l.directDmg?fmt(l.directDmg):'-'}</td>
 <td class="tr" style="color:var(--ol);">${l.olDmg?fmt(l.olDmg):'-'}</td>
@@ -3182,16 +3299,22 @@ document.getElementById('logBody').innerHTML = sim.logs.map((l, i) => `
 <td class="tr" style="font-weight:800;">${fmt(l.total)}</td>
 <td class="tr" style="color:var(--muted);">${(l.total/tot*100).toFixed(1)}%</td>
 <td class="tr" style="color:var(--muted);">${l.poiseDealt?fmt(l.poiseDealt):'-'}</td>
-</tr>`).join('');
+</tr>`;
+}).join('');
 const box = document.getElementById('breakdownBox'), row = sim.logs[selectedLogIdx];
 if (!row) { box.style.display = 'none'; return; }
 box.style.display = 'block';
 const b = row.bd;
-box.innerHTML = `<div style="font-weight:800;font-size:12px;margin-bottom:4px;color:var(--accent);">#${row.idx} ${escHtml(row.heroId)} · ${escHtml(row.skillName)} — 곱연산 분해</div>
+const ticksHtml = (row.tickDetails && row.tickDetails.length > 1) ? `<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--border);">
+<div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:4px;">분산 타격 시점 (${row.tickDetails.length}틱 · ${row.tickDetails[0].t.toFixed(2)}s ~ ${row.tickDetails[row.tickDetails.length-1].t.toFixed(2)}s)</div>
+<div class="num" style="display:flex;flex-wrap:wrap;gap:5px;font-size:10.5px;">
+${row.tickDetails.map((tk, ti) => `<span class="tl-chip" style="${tk.isBrk?'border-color:var(--maple);':''}">${tk.t.toFixed(2)}s · <b>${fmt(tk.dmg + tk.ol + tk.tr)}</b> <span style="color:var(--subtle);">(${(tk.w*100).toFixed(0)}%)</span>${tk.isBrk?' <span style="color:var(--maple);">파괴</span>':''}</span>`).join('')}
+</div></div>` : '';
+box.innerHTML = `<div style="font-weight:800;font-size:12px;margin-bottom:4px;color:var(--accent);">#${row.idx} ${escHtml(row.heroId)} · ${escHtml(row.skillName)} — 곱연산 분해${row.tickDetails?.length>1?' (가중 평균)':''}</div>
 <div class="num" style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;">
 <span class="tag tag-b">공격력 ${fmt(b.atk)}</span><span class="tag tag-v">초월강도 ${fmt(b.mast)}</span><span class="tag tag-g">배율 ${b.mult}%</span>
 <span class="tag tag-b">방어 ×${(b.defM||1).toFixed(4)}</span><span class="tag tag-g">속피 ×${(b.elM||1).toFixed(3)}</span><span class="tag tag-a">범용 ×${(b.genM||1).toFixed(3)}</span>
-<span class="tag tag-v">치명 ×${(b.critM||1).toFixed(3)}</span><span class="tag tag-a">아머파괴 ×${(b.brkM||1).toFixed(2)}</span></div>`;
+<span class="tag tag-v">치명 ×${(b.critM||1).toFixed(3)}</span><span class="tag tag-a">아머파괴 ×${(b.brkM||1).toFixed(2)}</span></div>${ticksHtml}`;
 }
 function selectLog(i) { selectedLogIdx = i; if (lastSim) { renderTimeline(lastSim); renderLogs(lastSim); } }
 
@@ -3352,7 +3475,7 @@ kiboPot:getV('kiboPot'), kiboBuildMode:getV('kiboBuildMode'),
 critMode:getV('critMode'), enemyLv:+getV('enemyLv'), enemyDef:+getV('enemyDef'),
 enemyRes:+getV('enemyRes'), enemyPoise:+getV('enemyPoise'),
 enemyElem:getV('enemyElem'), initLastMark:getV('initLastMark'),
-chkKiboPassive:!!getC('chkKiboPassive'), chkKiboNormal:!!getC('chkKiboNormal'),
+chkKiboPassive:!!getC('chkKiboPassive'), chkKiboNormal:!!getC('chkKiboNormal'), chkMultiHit:!!getC('chkMultiHit'),
 chkBossEnemy:!!getC('chkBossEnemy')
 }
 };
@@ -3379,7 +3502,7 @@ const b = snap.build;
 ['heroLv','sigilLvNum','kiboLv','gearEnh','gearGrade','heroSkillLv','kiboSkillLv','kiboPot','kiboBuildMode','critMode','enemyLv','enemyDef','enemyRes','enemyPoise','enemyElem','initLastMark'].forEach(k => {
 if (b[k] != null && document.getElementById(k)) document.getElementById(k).value = b[k];
 });
-['chkKiboPassive','chkKiboNormal','chkBossEnemy'].forEach(k => {
+['chkKiboPassive','chkKiboNormal','chkMultiHit','chkBossEnemy'].forEach(k => {
 if (b[k] != null && document.getElementById(k)) document.getElementById(k).checked = !!b[k];
 });
 markCustomPreset();
