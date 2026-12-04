@@ -715,6 +715,10 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <div class="field"><label>아머 게이지</label><input type="number" id="enemyPoise" value="20000" step="500" oninput="runAll()" /></div>
 </div>
 <div class="f-grid-2" style="margin-bottom:8px;">
+<div class="field"><label>초기 궁극 에너지 (0~100)</label><input type="number" id="initUltEn" value="100" min="0" max="100" step="10" oninput="runAll()" /></div>
+<div class="field"><label>초기 키보 에너지 (0~100)</label><input type="number" id="initKiboEn" value="100" min="0" max="100" step="10" oninput="runAll()" /></div>
+</div>
+<div class="f-grid-2" style="margin-bottom:8px;">
 <div class="field">
 <label>적 속성</label>
 <select id="enemyElem" onchange="runAll()">
@@ -752,6 +756,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <span class="tf-stat">사이클 <b id="kpiTime">0.00s</b> <span id="kpiStepCnt" style="color:var(--subtle);">(0스텝)</span></span>
 <span class="tf-stat">아머 파괴 <b id="kpiBreak" style="color:var(--maple);">0회</b></span>
 <span class="tf-stat">소모 각인 <b id="kpiMarkCons" style="color:var(--ol);">0개</b></span>
+<span class="tf-stat">에너지 <b id="kpiEnergy" style="color:var(--wind);">충족</b></span>
 </div>
 <div class="tf-right num">
 <span class="tf-total-sub">총 피해 <b id="kpiTotal" style="color:var(--text);">0</b></span>
@@ -813,7 +818,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <tr>
 <th>#</th><th>시각</th><th>주체 · 스킬</th><th>각인</th>
 <th class="tr">직타</th><th class="tr">초월</th><th class="tr">고정</th>
-<th class="tr">합계</th><th class="tr">비중</th><th class="tr">아머</th>
+<th class="tr">합계</th><th class="tr">비중</th><th class="tr">아머</th><th class="tr">궁/키 에너지</th>
 </tr>
 </thead>
 <tbody id="logBody"></tbody>
@@ -1216,7 +1221,7 @@ atkPct:'공%', atkFlat:'공격력', defPct:'방%', mastPct:'초월%', mastFlat:'
 cr:'치확', cd:'치피', normCr:'평치확', normCd:'평치피', caCr:'강공치확', caCd:'강공치피',
 ocr:'초치확', elemDmg:'속피', genDmg:'피증', olDmg:'초월피', olEl:'초월속피',
 caDmg:'강공피', normDmg:'평타피', pctPen:'방관', breakEff:'아머파괴',
-caPoiseEff:'강공파괴', normPoiseEff:'평타파괴', defShred:'방감', vuln:'받피증', enemyPoiseTaken:'아머파괴취약'
+caPoiseEff:'강공파괴', normPoiseEff:'평타파괴', defShred:'방감', vuln:'받피증', enemyPoiseTaken:'아머파괴취약', er:'에회', kiboEr:'키보에회'
 };
 const TL_CAT_META = {
 debuff:{name:'적 디버프',order:0,color:'#dc2626'}, self:{name:'개인·기믹',order:1,color:'#059669'},
@@ -1237,7 +1242,7 @@ const col = ELEM_META[HERO_DB[heroId]?.els?.[0] || 'none']?.c || '#64748b';
 return `<img src="${portraitUrl(heroId)}" alt="${escHtml(heroId)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="av-fallback" style="display:none;background:${col}">${escHtml((heroId||'?').slice(0,1))}</div>${overlay}`;
 }
 const AZUR_ICON_BASE = 'https://azur.analytics.moe/icons';
-const SOUL_ICON_MAP = {"10021":"tex_icon_soulessenceb_101008_021.png","10032":"tex_icon_soulessenceb_108002_032.png","10037":"tex_icon_soulessenceb_109001_037.png","10071":"tex_icon_soulessenceb_109002_071.png","10076":"tex_icon_soulessenceb_111001_076.png","10083":"tex_icon_soulessenceb_101014_083.png","10122":"tex_icon_soulessenceb_101010_122.png","10146":"tex_icon_soulessenceb_107002_146.png","10147":"tex_icon_soulessenceb_107003_147.png","10154":"tex_icon_soulessenceb_103002_154.png","10237":"tex_icon_soulessenceb_1_237.png","10238":"tex_icon_soulessenceb_1_238.png","10239":"tex_icon_soulessenceb_1_239.png","10240":"tex_icon_soulessenceb_1_240.png","10241":"tex_icon_soulessenceb_1_241.png","10255":"tex_icon_soulessenceb_112001_255.png","10196":"tex_icon_soulessenceb_1_196.png","10218":"tex_icon_soulessenceb_1_218.png","10219":"tex_icon_soulessenceb_1_219.png","10220":"tex_icon_soulessenceb_1_220.png","10221":"tex_icon_soulessenceb_1_221.png","10001":"tex_icon_soulessenceb_199003_001.png","10008":"tex_icon_soulessenceb_107003_008.png","10011":"tex_icon_soulessenceb_101007_011.png","10018":"tex_icon_soulessenceb_108003_018.png","10044":"tex_icon_soulessenceb_108001_044.png","10078":"tex_icon_soulessenceb_109001_078.png","10084":"tex_icon_soulessenceb_107001_084.png","10094":"tex_icon_soulessenceb_109002_094.png","10095":"tex_icon_soulessenceb_102001_095.png","10101":"tex_icon_soulessenceb_111001_101.png","10107":"tex_icon_soulessenceb_108002_107.png","10120":"tex_icon_soulessenceb_101014_120.png","10121":"tex_icon_soulessenceb_101010_121.png","10130":"tex_icon_soulessenceb_112001_130.png","10132":"tex_icon_soulessenceb_107002_132.png","10149":"tex_icon_soulessenceb_101003_149.png","10155":"tex_icon_soulessenceb_103002_155.png","10170":"tex_icon_soulessenceb_108005_170.png","10175":"tex_icon_soulessenceb_112002_175.png","10200":"tex_icon_soulessenceb_199008_200.png","10248":"tex_icon_soulessenceb_101008_248.png","10253":"tex_icon_soulessenceb_199001_253.png","10197":"tex_icon_soulessenceb_1_197.png","10198":"tex_icon_soulessenceb_0_198.png","10216":"tex_icon_soulessenceb_1_216.png","10217":"tex_icon_soulessenceb_1_217.png","10222":"tex_icon_soulessenceb_1_222.png","10223":"tex_icon_soulessenceb_1_223.png","10224":"tex_icon_soulessenceb_1_224.png","10225":"tex_icon_soulessenceb_1_225.png","10252":"tex_icon_soulessenceb_1_252.png","10098":"tex_icon_soulessenceb_109002_098.png","10123":"tex_icon_soulessenceb_101010_123.png","10014":"tex_icon_soulessenceb_0_014.png","10015":"tex_icon_soulessenceb_0_015.png","10034":"tex_icon_soulessenceb_0_034.png","10047":"tex_icon_soulessenceb_0_047.png","10048":"tex_icon_soulessenceb_0_048.png","10050":"tex_icon_soulessenceb_0_050.png","10052":"tex_icon_soulessenceb_0_052.png","10055":"tex_icon_soulessenceb_0_055.png","10056":"tex_icon_soulessenceb_0_056.png","10057":"tex_icon_soulessenceb_0_057.png","10058":"tex_icon_soulessenceb_0_058.png","10059":"tex_icon_soulessenceb_0_059.png","10060":"tex_icon_soulessenceb_0_060.png","10061":"tex_icon_soulessenceb_0_061.png","10062":"tex_icon_soulessenceb_0_062.png","10063":"tex_icon_soulessenceb_0_063.png","10066":"tex_icon_soulessenceb_0_066.png","10067":"tex_icon_soulessenceb_0_067.png","10068":"tex_icon_soulessenceb_0_068.png","10069":"tex_icon_soulessenceb_0_069.png","10070":"tex_icon_soulessenceb_0_070.png","10073":"tex_icon_soulessenceb_0_073.png","10074":"tex_icon_soulessenceb_0_074.png"};
+const SOUL_ICON_MAP = {"10021":"tex_icon_soulessenceb_101008_021.png","10032":"tex_icon_soulessenceb_108002_032.png","10037":"tex_icon_soulessenceb_109001_037.png","10071":"tex_icon_soulessenceb_109002_071.png","10076":"tex_icon_soulessenceb_111001_076.png","10083":"tex_icon_soulessenceb_101014_083.png","10122":"tex_icon_soulessenceb_101010_122.png","10146":"tex_icon_soulessenceb_107002_146.png","10147":"tex_icon_soulessenceb_107003_147.png","10154":"tex_icon_soulessenceb_103002_154.png","10237":"tex_icon_soulessenceb_1_237.png","10238":"tex_icon_soulessenceb_1_238.png","10239":"tex_icon_soulessenceb_1_239.png","10240":"tex_icon_soulessenceb_1_240.png","10241":"tex_icon_soulessenceb_1_241.png","10255":"tex_icon_soulessenceb_112001_255.png","10196":"tex_icon_soulessenceb_1_196.png","10218":"tex_icon_soulessenceb_1_218.png","10219":"tex_icon_soulessenceb_1_219.png","10220":"tex_icon_soulessenceb_1_220.png","10221":"tex_icon_soulessenceb_1_221.png","10001":"tex_icon_soulessenceb_199003_001.png","10008":"tex_icon_soulessenceb_107003_008.png","10011":"tex_icon_soulessenceb_101007_011.png","10018":"tex_icon_soulessenceb_108003_018.png","10044":"tex_icon_soulessenceb_108001_044.png","10078":"tex_icon_soulessenceb_109001_078.png","10084":"tex_icon_soulessenceb_107001_084.png","10094":"tex_icon_soulessenceb_109002_094.png","10095":"tex_icon_soulessenceb_102001_095.png","10101":"tex_icon_soulessenceb_111001_101.png","10107":"tex_icon_soulessenceb_108002_107.png","10120":"tex_icon_soulessenceb_101014_120.png","10121":"tex_icon_soulessenceb_101010_121.png","10130":"tex_icon_soulessenceb_112001_130.png","10132":"tex_icon_soulessenceb_107002_132.png","10149":"tex_icon_soulessenceb_101003_149.png","10155":"tex_icon_soulessenceb_103002_155.png","10170":"tex_icon_soulessenceb_108005_170.png","10175":"tex_icon_soulessenceb_112002_175.png","10200":"tex_icon_soulessenceb_199008_200.png","10248":"tex_icon_soulessenceb_101008_248.png","10253":"tex_icon_soulessenceb_199001_253.png","10197":"tex_icon_soulessenceb_1_197.png","10198":"tex_icon_soulessenceb_0_198.png","10216":"tex_icon_soulessenceb_1_216.png","10217":"tex_icon_soulessenceb_1_217.png","10222":"tex_icon_soulessenceb_1_222.png","10223":"tex_icon_soulessenceb_1_223.png","10224":"tex_icon_soulessenceb_1_224.png","10225":"tex_icon_soulessenceb_1_225.png","10252":"tex_icon_soulessenceb_1_252.png","10098":"tex_icon_soulessenceb_109002_098.png","10123":"tex_icon_soulessenceb_101010_123.png","10014":"tex_icon_soulessenceb_0_014.png","10015":"tex_icon_soulessenceb_0_015.png","10034":"tex_icon_soulessenceb_0_034.png","10047":"tex_icon_soulessenceb_0_047.png","10048":"tex_icon_soulessenceb_0_048.png","10050":"tex_icon_soulessenceb_0_050.png","10052":"tex_icon_soulessenceb_0_052.png","10055":"tex_icon_soulessenceb_0_055.png","10056":"tex_icon_soulessenceb_0_056.png","10057":"tex_icon_soulessenceb_0_057.png","10058":"tex_icon_soulessenceb_0_058.png","10059":"tex_icon_soulessenceb_0_059.png","10060":"tex_icon_soulessenceb_0_060.png","10061":"tex_icon_soulessenceb_0_061.png","10062":"tex_icon_soulessenceb_0_062.png","10063":"tex_icon_soulessenceb_0_063.png","10066":"tex_icon_soulessenceb_0_066.png","10067":"tex_icon_soulessenceb_0_067.png","10068":"tex_icon_soulessenceb_0_068.png","10069":"tex_icon_soulessenceb_0_069.png","10070":"tex_icon_soulessenceb_0_070.png","10073":"tex_icon_soulessenceb_0_073.png","10074":"tex_icon_soulessenceb_0_074.png","10164":"tex_icon_soulessenceb_104001_164.png"};
 function sigilIconUrl(sig) {
 if (!sig || sig.id === 'none') return '';
 const fn = sig.icon || (sig.gameId && SOUL_ICON_MAP[String(sig.gameId)]);
@@ -1581,7 +1586,7 @@ return [mk(tKey, 2), mk('533028', 2), mk('533040', 2), ...statKeys.map(k => mk(k
 return getDefaultKiboGenes(kb);
 }
 function summarizeKiboGenes(slots) {
-const s = { atkFlat:0, atkPct:0, hpFlat:0, hpPct:0, defFlat:0, defPct:0, mastFlat:0, mastPct:0, cr:0, cd:0, ocr:0, genDmg:0, pctPen:0, breakEff:0, bossBreakEff:0, cdEff:0, resetNormalOnQ:0, elemDmg:{}, condSelf:[] };
+const s = { atkFlat:0, atkPct:0, hpFlat:0, hpPct:0, defFlat:0, defPct:0, mastFlat:0, mastPct:0, cr:0, cd:0, ocr:0, genDmg:0, pctPen:0, breakEff:0, bossBreakEff:0, cdEff:0, resetNormalOnQ:0, kiboEr:0, kiboEnPer20s:0, elemDmg:{}, condSelf:[] };
 const qOnly = { cr:0, genDmg:0, cd:0 };
 const buckets = { party:[], partner:[], allKibo:[], onQ:[], onHit:[], onBreak:[], combatStart:[], onSkillPartner:[], enemyDebuff:[] };
 const seenKeys = new Set();
@@ -1632,6 +1637,7 @@ let timingEditorMode = 'step';
 let selectedBoardStep = -1;
 function getSkillDefaultTiming(heroId, skId) {
 if (skId === 'kibo_q') return { time: 0 };
+if (skId === 'wait') return { time: 1.0 };
 const sk = (HERO_DB[heroId]?.skills || []).find(x => x.id === skId);
 return { time: sk?.motion?.time ?? 0 };
 }
@@ -1781,6 +1787,8 @@ enemyRes: (+document.getElementById('enemyRes').value || 0) / 100,
 enemyPoise: Math.max(100, +document.getElementById('enemyPoise').value || 20000),
 enemyElem: document.getElementById('enemyElem').value,
 initLastMark: document.getElementById('initLastMark').value,
+initUltEn: clamp(+(document.getElementById('initUltEn')?.value ?? 100), 0, 100),
+initKiboEn: clamp(+(document.getElementById('initKiboEn')?.value ?? 100), 0, 100),
 kiboPassiveOn: document.getElementById('chkKiboPassive').checked,
 kiboNormalOn: document.getElementById('chkKiboNormal')?.checked ?? true,
 multiHitOn: document.getElementById('chkMultiHit')?.checked ?? true,
@@ -1789,7 +1797,7 @@ isBoss: document.getElementById('chkBossEnemy')?.checked ?? true
 }
 
 function sumConstStatic(h, cLv) {
-const out = { atkFlat:0, defFlat:0, hpFlat:0, mastFlat:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, pctPen:0, breakVal:0, breakEff:0, elemDmgByEl:{} };
+const out = { atkFlat:0, defFlat:0, hpFlat:0, mastFlat:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, pctPen:0, breakVal:0, breakEff:0, er:0, elemDmgByEl:{} };
 Object.entries(h?.constStatic || {}).forEach(([step, b]) => {
 if (cLv >= +step) Object.entries(b).forEach(([k, v]) => {
 if (k === 'elemDmgByEl' && v && typeof v === 'object') {
@@ -1829,6 +1837,7 @@ olDmg: ((p.olDmg||0) * gSc)/100,
 pctPen: ((p.pctPen||0) * gSc)/100 + cs.pctPen,
 breakVal: (hs.breakV || 375) + (ss.poise || 0) * sSc + cs.breakVal,
 breakEff: (setP2.breakEff || 0) + cs.breakEff,
+er: (setP2.er || 0) + cs.er,
 constElemDmgByEl: cs.elemDmgByEl || {}
 };
 }
@@ -1855,7 +1864,7 @@ def: f32(baseDef * (1 + (gs.defPct||0)/100) + (gs.defFlat||0) + Math.floor(hDef 
 mast: f32(baseMast * (1 + (gs.mastPct||0)/100) + (gs.mastFlat||0)),
 cr: clamp(((ks.cr||0) * kSc + (gp.cr||0) * lvSc + (gs.cr||0)) / 100, 0, 1),
 cd: Math.max(1, ((ks.cd||150) + (gs.cd||0)) / 100),
-ocr: clamp((gs.ocr||0) / 100, 0, 1),
+ocr: clamp(((gp.ocr||0) * lvSc + (gs.ocr||0)) / 100, 0, 1),
 poise: Math.round((ks.poise || 264) + (gp.poise || 0) * lvSc),
 geneSum: gSum
 };
@@ -1978,7 +1987,7 @@ clock:0, bondPending:false, bondEnd:-1, nyangEnd:-1, nyangMapleIdx:-1, nyangC2Cd
 enemyLacerateEnd:-1, enemyPoisonEnd:-1, enemyCurseEnd:-1, lastMarkGainT:{}, lightAuraIcd:-99,
 kiboQCasts:[0,0,0], sigOwlStacks:[0,0,0], sigOrigamiExp:[{},{},{}], sigBladeTags:[new Set(),new Set(),new Set()],
 sigUrgentCons:[0,0,0], sigFierceDropEnd:[-1,-1,-1], sigSlotStartT:[0,0,0],
-sigUnderSkyStacks:[0,0,0], sigUnderSkyEnd:[-1,-1,-1], sigDmgElIcd:[-99,-99,-99], sigEntryIcd:[-99,-99,-99], sigPeacefulEnd:[-1,-1,-1]
+sigUnderSkyStacks:[0,0,0], sigUnderSkyEnd:[-1,-1,-1], sigDmgElIcd:[-99,-99,-99], sigEntryIcd:[-99,-99,-99], sigPeacefulEnd:[-1,-1,-1], sigPsIcd:[{},{},{}]
 };
 
 // Unified effect applier for Heroes & Kibos
@@ -2124,6 +2133,9 @@ if (tag === 'ca') return '강공';
 if (tag === 'e') return '액티브 스킬';
 if (tag === 'r') return '궁극 스킬';
 if (tag === 'passive') return '패시브 스킬';
+if (tag === 'counter') return '극한 반격';
+if (tag === 'guard') return '완벽 가드';
+if (tag === 'joint') return '스타링크 협동';
 return '기타';
 }
 function recAnalytics(si, isKibo, catName, srcLabel, dmg, poise, elMap, t) {
@@ -2142,6 +2154,124 @@ if (dmg > 0 || poise > 0) anEvents.push({ t, si, dmg, poise });
 }
 let sumT1 = 0, sumT2 = 0, sumT3 = 0, totConsMarks = 0;
 const logs = [], markHistory = [{ t:0, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap:{...marks} }];
+const ultEn = [env.initUltEn ?? 100, env.initUltEn ?? 100, env.initUltEn ?? 100];
+const kiboEn = [env.initKiboEn ?? 100, env.initKiboEn ?? 100, env.initKiboEn ?? 100];
+const ultDeficits = [0, 0, 0], kiboDeficits = [0, 0, 0];
+const ultEarned = [0, 0, 0], kiboEarned = [0, 0, 0];
+const energyHistory = [{ t:0, ult:[...ultEn], kibo:[...kiboEn] }];
+const energyEvents = [];
+const enRegenEffects = [];
+const enCdMap = {};
+const starC2Next = [5, 5, 5], kiboPer20Next = [20, 20, 20];
+const soulErBonus = partyIn.map((p, si) => {
+const sig = resolveSigil(p.sigil);
+if (!isSigilActive(sig, HERO_DB[p.id].role) || sig.id === 'none') return 0;
+if (sig.gameId === 10073 || sig.id === '바람의 정령') return 0.04 * sigilScale(p.sigilLv || 1);
+return 0;
+});
+const kiboPassErBonus = partyIn.map((p, si) => {
+if (!env.kiboPassiveOn) return 0;
+const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
+let bonus = 0;
+(kb.passives || []).forEach(r => {
+const m = (r.desc || '').match(/에너지 회복 속도가\s*([\d.]+)%/);
+if (m) bonus += parseFloat(m[1]) / 100;
+});
+return bonus;
+});
+function getHeroEr(si, t) {
+let er = (s2List[si]?.er || 0) + soulErBonus[si] + kiboPassErBonus[si] + ((marks.wind || 0) * (MARKS_CFG.auraPerStack?.wind?.er || 0.4)) / 100;
+for (const b of buffs) {
+if (b.stat !== 'er' || t < b.start - 1e-6 || t > b.end + 1e-6) continue;
+if (b.scope === 'self' && b.slot !== si) continue;
+if (b.scope === 'partner' && b.slot !== si) continue;
+er += b.val / 100;
+}
+return Math.max(-0.5, er);
+}
+function getKiboEr(si, t) {
+let ker = ((kbS2List[si]?.geneSum?.self?.kiboEr || 0) / 100) + kiboPassErBonus[si];
+for (const b of buffs) {
+if (b.stat !== 'kiboEr' || t < b.start - 1e-6 || t > b.end + 1e-6) continue;
+if (b.scope === 'kibo_self' && b.slot !== si) continue;
+ker += b.val / 100;
+}
+return Math.max(-0.5, ker);
+}
+function pushEnergyPoint(t) {
+const prev = energyHistory[energyHistory.length - 1];
+if (prev && Math.abs(t - prev.t) < 1e-4) {
+prev.ult = [...ultEn]; prev.kibo = [...kiboEn];
+} else {
+energyHistory.push({ t, ult:[...ultEn], kibo:[...kiboEn] });
+}
+}
+function addHeroEn(si, amt, scaleByEr = false, t = st.clock) {
+if (amt <= 0 || si < 0 || si > 2) return 0;
+const g = scaleByEr ? amt * (1 + getHeroEr(si, t)) : amt;
+ultEarned[si] += g;
+ultEn[si] = clamp(ultEn[si] + g, 0, 100);
+return g;
+}
+function addKiboEn(si, amt, scaleByEr = false, t = st.clock) {
+if (amt <= 0 || si < 0 || si > 2) return 0;
+const kb = KIBOS[partyIn[si]?.kibo || 'none'] || KIBOS.none;
+if (kb.id === 'none') return 0;
+const g = scaleByEr ? amt * (1 + getKiboEr(si, t)) : amt;
+kiboEarned[si] += g;
+kiboEn[si] = clamp(kiboEn[si] + g, 0, 100);
+return g;
+}
+function advanceEnergyTime(t0, t1) {
+const dt = t1 - t0;
+if (dt <= 1e-6) return;
+const midT = (t0 + t1) * 0.5;
+for (let j = 0; j < 3; j++) {
+addHeroEn(j, dt * 1.0, true, midT);
+addKiboEn(j, dt * 1.0, true, midT);
+const p = partyIn[j], h = HERO_DB[p.id], cLv = p.constLv || 0;
+(h.energyHooks || []).forEach(hk => {
+if (hk.reqConst && cLv < hk.reqConst) return;
+if (hk.trigger === 'bondPerSec' && p.id === '도산소옥' && st.bondEnd > t0) {
+const ov = Math.max(0, Math.min(t1, st.bondEnd) - t0);
+if (ov > 0) addHeroEn(j, ov * hk.val, false, midT);
+} else if (hk.trigger === 'periodic') {
+const iv = hk.interval || 5.0;
+while (starC2Next[j] <= t1 + 1e-6) {
+addHeroEn(j, hk.val, false, starC2Next[j]);
+starC2Next[j] += iv;
+}
+}
+});
+const kPer20 = kbS2List[j]?.geneSum?.self?.kiboEnPer20s || 0;
+if (kPer20 > 0) {
+while (kiboPer20Next[j] <= t1 + 1e-6) {
+addKiboEn(j, kPer20, false, kiboPer20Next[j]);
+kiboPer20Next[j] += 20;
+}
+}
+}
+for (const re of enRegenEffects) {
+const ov = Math.max(0, Math.min(t1, re.end) - Math.max(t0, re.start));
+if (ov <= 0) continue;
+if (re.target === 'party') { for (let j = 0; j < 3; j++) addHeroEn(j, ov * re.perSec, false, midT); }
+else addHeroEn(re.slot, ov * re.perSec, false, midT);
+}
+}
+function grantSkillEnergy(si, sp, petSp, t) {
+let selfU = 0, selfK = 0;
+for (let j = 0; j < 3; j++) {
+if (sp > 0) {
+const g = addHeroEn(j, sp * (j === si ? 1.0 : 0.6), true, t);
+if (j === si) selfU += g;
+}
+if (petSp > 0) {
+const kg = addKiboEn(j, petSp * (j === si ? 1.0 : 0.3), true, t);
+if (j === si) selfK += kg;
+}
+}
+return { selfU, selfK };
+}
 
 function addMark(el, cnt, notes, isRep = false, actorIdx = -1) {
 if (!el || el === 'none' || cnt <= 0) return;
@@ -2170,6 +2300,7 @@ sigTrig[mi].hits++;
 }
 if (mi === actorIdx) {
 if (eff.custom === 'owl_whisper') st.sigOwlStacks[mi] = Math.min(5, st.sigOwlStacks[mi] + 1);
+if (msig.gameId === 10253 || msig.id === '별의 의지') { addHeroEn(mi, 1.6 * sm, false, st.clock); sigTrig[mi].hits++; }
 if (eff.onGainEl?.els?.includes(el)) {
 addBuff({ key:scopedKey(`sig_ge_${msig.id}`, eff.onGainEl.target, mi), cat:'gear', label:msig.short, scope:eff.onGainEl.target, slot:mi, stat:eff.onGainEl.stat, val:eff.onGainEl.v*sm, start:st.clock, end:st.clock+eff.onGainEl.dur, color:'#ea580c' });
 sigTrig[mi].hits++;
@@ -2179,7 +2310,10 @@ sigTrig[mi].hits++;
 if (env.kiboPassiveOn) {
 const mkb = KIBOS[mp.kibo || 'none'] || KIBOS.none;
 (mkb.passives || []).forEach((r, ri) => {
-if (r.trigger === 'onMarkGain' && r.markEl === el) {
+if (r.trigger === 'onMarkGainEn') {
+addKiboEn(mi, 1, false, st.clock);
+kbTrig[mi].passives[ri].hits++;
+} else if (r.trigger === 'onMarkGain' && r.markEl === el) {
 let hitOk = false;
 (r.effects || []).forEach((ef, ei) => { const res = applyEffect(ef, { si:mi, t:st.clock, lvIdx:env.kiboLvIdx, srcStats:kbS2List[mi], isKibo:true, cat:'kibo', keyPrefix:`kb_mg_${mi}_${ri}_${ei}`, sharedKey:`kb_p_${r.name}`, labelPrefix:`${mkb.name}(${r.name})`, color:'#0d9488', desc:r.desc }); if (res && res !== 'cond_miss' && !res.condMiss) hitOk = true; });
 if (hitOk) kbTrig[mi].passives[ri].hits++;
@@ -2191,7 +2325,7 @@ if (hitOk) kbTrig[mi].passives[ri].hits++;
 
 function collectMods(si, dmgEl, t, isKiboSelf = false, isBreak = false, isSookBond = false) {
 const p = partyIn[si], h = HERO_DB[p.id], heroEls = h.els, cLv = p.constLv || 0;
-const m = { atkPct:0, atkFlat:0, defPct:0, mastPct:0, mastFlat:0, cr:0, cd:0, normCr:0, normCd:0, caCr:0, caCd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, olEl:{}, caDmg:0, normDmg:0, pctPen:0, breakEff:0, caPoiseEff:0, normPoiseEff:0, enemyDefShred:0, enemyVuln:0, enemyPoiseTaken:0 };
+const m = { atkPct:0, atkFlat:0, defPct:0, mastPct:0, mastFlat:0, cr:0, cd:0, normCr:0, normCd:0, caCr:0, caCd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, olEl:{}, caDmg:0, normDmg:0, pctPen:0, breakEff:0, caPoiseEff:0, normPoiseEff:0, er:0, kiboEr:0, enemyDefShred:0, enemyVuln:0, enemyPoiseTaken:0 };
 Object.entries(MARKS_CFG.auraPerStack || {}).forEach(([el, stMap]) => {
 const cnt = marks[el] || 0;
 if (cnt > 0) Object.entries(stMap).forEach(([stat, per]) => { if (m[stat] !== undefined) m[stat] += cnt * per; });
@@ -2277,6 +2411,7 @@ const gsObj = kbS2List[si]?.geneSum;
 if (!gsObj || kb.id === 'none') return;
 if (isQCast) {
 (gsObj.onQ || []).forEach(ef => {
+if (ef.stat === 'kiboEnFlat') { addKiboEn(si, ef.val, false, t); return; }
 const sc = ef.target === 'party' ? 'party' : 'kibo_self';
 const k = scopedKey(`kg_q_${ef.geneKey}_${ef.stat}`, sc, si);
 if (ef.maxVal && ef.val > 0) {
@@ -2567,10 +2702,24 @@ if (!p || !HERO_DB[p.id]) continue;
 const h = HERO_DB[p.id], s2 = s2List[si], cLv = p.constLv || 0;
 const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
 
+if (step.k === 'wait') {
+const _tmW = getEffectiveTiming(p.id, 'wait', step);
+const durW = _tmW.time, startW = st.clock, endW = startW + durW;
+flushPendingHitsUpTo(startW);
+const onFieldSi = st.lastSlot >= 0 ? st.lastSlot : si;
+if (durW > 0) { advanceEnergyTime(startW, endW); processKiboNormalSkillsWindow(onFieldSi, startW, endW); }
+flushPendingHitsUpTo(endW);
+if (breakEnd > 0 && endW >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+logs.push({ idx:stepIdx+1, si:onFieldSi, heroId:'공백', skillName:'공백 (이동·회피·기타)', short:'공백', isWait:true, startT:startW, endT:endW, hitEndT:endW, dur:durW, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:startW < breakEnd, breakTicks:0, tickDetails:[], enGain:0, petEnGain:0, ultAfter:ultEn[onFieldSi], kiboAfter:kiboEn[onFieldSi], enShort:false, bd:{ atk:0, mast:0, defM:1, elM:1, genM:1, critM:1, brkM:1, mult:0 } });
+st.clock += durW;
+pushEnergyPoint(st.clock);
+markHistory.push({ t:st.clock, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap:{...marks} });
+continue;
+}
 let sk;
 if (step.k === 'kibo_q') {
 if (kb.id === 'none') continue;
-sk = { id:'kibo_q', name:`Q ${kb.q.name}`, short:'Q', tag:'kibo_q', isKiboQ:true, motion:{time:0,poise:(kb.stats.poise||264)*0.35,en:0}, dmg:kb.q.dmg, marks:kb.q.marks, effects:kb.q.effects };
+sk = { id:'kibo_q', name:`Q ${kb.q.name}`, short:'Q', tag:'kibo_q', isKiboQ:true, motion:{time:0,poise:(kb.q.poise != null ? kb.q.poise : (kb.stats.poise||264)*0.35),en:0}, dmg:kb.q.dmg, marks:kb.q.marks, effects:kb.q.effects, enBonus:kb.q.enBonus || null };
 } else {
 sk = h.skills.find(x => x.id === step.k) || h.skills[0];
 }
@@ -2630,6 +2779,16 @@ addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:
 sigTrig[si].hits++;
 }
 if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
+if (sk.enBonus) {
+const qeb = sk.enBonus, qev = Array.isArray(qeb.val) ? (qeb.val[env.kiboLvIdx] ?? qeb.val[qeb.val.length - 1]) : (qeb.val || 0);
+if (qev > 0) {
+for (let j = 0; j < 3; j++) {
+if (qeb.target === 'party' || (qeb.target === 'party_el' && HERO_DB[partyIn[j].id].els.includes(qeb.targetEl))) {
+addHeroEn(j, qev, false, castT);
+}
+}
+}
+}
 } else {
 if (sk.flags?.grantsBond) st.bondPending = true;
 if (sk.flags?.grantsNyang) {
@@ -2687,6 +2846,14 @@ addBuff({ key:`sig_ctp_${si}`, cat:'gear', label:'충전시간 강공파괴+', s
 addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:castT, end:castT+8, color:'#dc2626' }); sigTrig[si].hits++;
 } else if (curSigEff.custom === 'moon_mystery' && hasTag('normal')) {
 addBuff({ key:`sig_mmcd_${si}`, cat:'gear', label:'달아래 평치피', scope:'self', slot:si, stat:'normCd', perStack:curSigEff.v1*curSigMul, maxS:5, addS:1, start:castT, end:castT+5, color:'#7c3aed' }); sigTrig[si].hits++;
+} else if (curSigEff.custom === 'phantom_slaying' && (marks.dark || 0) >= 2 && (sk.tag === 'ca' || sk.tag === 'e' || sk.tag === 'r')) {
+const addN = sk.tag === 'ca' ? 1 : (sk.tag === 'e' ? 2 : 3);
+if (castT >= (st.sigPsIcd[si][sk.tag] ?? -99)) {
+st.sigPsIcd[si][sk.tag] = castT + 3;
+addBuff({ key:`sig_ps_cr_${si}`, cat:'gear', label:'환영베기 치확', scope:'self', slot:si, stat:'cr', perStack:curSigEff.v0*curSigMul, maxS:4, addS:addN, start:castT, end:castT+12, color:'#7c3aed' });
+addBuff({ key:`sig_ps_cd_${si}`, cat:'gear', label:'환영베기 치피', scope:'self', slot:si, stat:'cd', perStack:curSigEff.v1*curSigMul, maxS:4, addS:addN, start:castT, end:castT+12, color:'#7c3aed' });
+sigTrig[si].hits++;
+}
 }
 if (curSigEff.onSkill && hasTag(curSigEff.onSkill.tag)) {
 const o = curSigEff.onSkill;
@@ -2700,6 +2867,14 @@ if (p.set === 'hamjin' && sk.tag === 'r') addBuff({ key:'set_hj', cat:'gear', la
 if (p.set === 'choebong' && (sk.tag === 'normal' || sk.tag === 'ca')) addBuff({ key:'set_cb', cat:'gear', label:'파쇄의 칼날 파티피+2.5%×6', scope:'party', stat:'genDmg', perStack:2.5, maxS:6, addS:1, start:castT, end:castT+30, color:'#d97706' });
 if (p.set === 'geukgan' && (sk.tag === 'e' || sk.tag === 'ca')) addBuff({ key:'set_gg', cat:'debuff', label:'틈새의 그림자 파괴취약+35%', scope:'enemy', stat:'enemyPoiseTaken', val:35, start:castT, end:castT+30, color:'#dc2626' });
 if (p.set === 'yusang' && sk.flags?.heal) addBuff({ key:'set_ys', cat:'gear', label:'자비로운 치유 공+15%', scope:'party', stat:'atkPct', val:15, start:castT, end:castT+30, color:'#16a34a' });
+if (p.set === 'bokju' && sk.tag === 'e') addBuff({ key:'set_bj', cat:'gear', label:'재연주의 장 에회+20%', scope:'party', stat:'er', val:20, start:castT, end:castT+30, color:'#0ea5e9' });
+if (curSigOn && (curSig.gameId === 10223 || curSig.id === '뚜루의 자기 수양') && sk.flags?.heal) {
+const cdK = `sig_doro_${si}`;
+if (castT >= (enCdMap[cdK] ?? -99)) {
+addHeroEn(si, 1.6 * curSigMul, false, castT);
+enCdMap[cdK] = castT + 6; sigTrig[si].hits++;
+}
+}
 }
 
 const lvBase = 1000, dmgEl = sk.dmg?.el || 'none';
@@ -2708,6 +2883,12 @@ const catName = tagToCat(sk.tag, !!sk.isKiboQ);
 const srcLabel = sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${sk.name}`;
 
 if (sk.isKiboQ) {
+const kbBefore = kiboEn[si];
+const kbShort = kbBefore < 99.5;
+if (kbShort) kiboDeficits[si]++;
+pushEnergyPoint(startT);
+kiboEn[si] = Math.max(0, kiboEn[si] - 100);
+energyEvents.push({ t:startT, si, kind:'kibo', before:kbBefore, after:kiboEn[si], shortage:kbShort });
 // Mark consumption for Kibo Q
 const consMap = {};
 let totalCons = 0;
@@ -2826,7 +3007,8 @@ addBuff({ key:`sig_brk_${curSig.id}`, cat:'gear', label:curSig.short, scope:'par
 const total = directDmg + olDmg + trueDmg;
 slotDmg[si] += total; sumT1 += directDmg; sumT2 += olDmg; sumT3 += trueDmg;
 recAnalytics(si, true, catName, srcLabel, total, poiseDealt, stepElDmg, hitT);
-logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, startT, endT, hitEndT:endT, dur, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, breakTicks:isBreak?1:0, tickDetails:[], bd:{ atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM } });
+pushEnergyPoint(endT);
+logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, isKiboQ:true, startT, endT, hitEndT:endT, dur, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, breakTicks:isBreak?1:0, tickDetails:[], enGain:0, petEnGain:-100, ultAfter:ultEn[si], kiboAfter:kiboEn[si], enBefore:kbBefore, enShort:kbShort, bd:{ atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM } });
 } else {
 // Hero skill: compute total multPct & enqueue distributed direct hits
 let multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
@@ -2841,7 +3023,16 @@ Object.entries(sk.dmg.constFlatMult).forEach(([reqC, v]) => { if (cLv >= +reqC) 
 const baseHitEls = sk.dmg?.hitEls || [dmgEl];
 const normFirstEl = sk.tag === 'ca' ? h.skills.find(x => x.tag === 'normal')?.dmg?.el : null;
 const hitEls = (normFirstEl && normFirstEl !== 'none' && !baseHitEls.includes(normFirstEl)) ? [...baseHitEls, normFirstEl] : baseHitEls;
-const logEntry = { idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, startT, endT, hitEndT:endT, dur, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:false, breakTicks:0, tickDetails:[], _wSum:0, bd:{ atk:0, mast:0, defM:0, elM:0, genM:0, critM:0, oCritM:0, brkM:0, mult:multPct } };
+let ultBefore = ultEn[si], ultShort = false;
+if (sk.tag === 'r') {
+ultShort = ultBefore < 99.5;
+if (ultShort) ultDeficits[si]++;
+pushEnergyPoint(startT);
+ultEn[si] = Math.max(0, ultEn[si] - 100);
+energyEvents.push({ t:startT, si, kind:'ult', before:ultBefore, after:ultEn[si], shortage:ultShort });
+pushEnergyPoint(startT + 0.001);
+}
+const logEntry = { idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, skillTag:sk.tag, startT, endT, hitEndT:endT, dur, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:false, breakTicks:0, tickDetails:[], _wSum:0, enGain:0, petEnGain:0, ultAfter:ultEn[si], kiboAfter:kiboEn[si], enBefore:ultBefore, enShort:ultShort, bd:{ atk:0, mast:0, defM:0, elM:0, genM:0, critM:0, oCritM:0, brkM:0, mult:multPct } };
 logs.push(logEntry);
 
 const hitList = rawHits || [[dur * 0.5, 1.0]];
@@ -2951,10 +3142,114 @@ recAnalytics(si, false, catName, srcLabel, olTot, 0, olElMap, hitT);
 }
 logEntry.markNotes = markNotes.join(' ');
 flushPendingHitsUpTo(endT);
+if (dur > 0) advanceEnergyTime(startT, endT);
 if (dur > 0 && endT > hitT) processKiboNormalSkillsWindow(si, hitT, endT);
+const skSp = sk.motion?.en || 0;
+const skPetSp = sk.motion?.petEn != null ? sk.motion.petEn : (skSp * 3.9);
+const gRes = grantSkillEnergy(si, skSp, skPetSp, hitT);
+let bonusSelfU = 0;
+(sk.enBonus || []).forEach((eb, ebi) => {
+if (eb.reqConst && cLv < eb.reqConst) return;
+if (eb.cond === 'thunderMark' && !(marks.thunder > 0)) return;
+if (eb.cond === 'onConsume' && !(totalCons > 0)) return;
+if (eb.cd) {
+const cdk = `eb_${si}_${sk.id}_${ebi}`;
+if (hitT < (enCdMap[cdk] ?? -99)) return;
+enCdMap[cdk] = hitT + eb.cd;
+}
+if (eb.perSec) {
+enRegenEffects.push({ target:eb.target, slot:si, perSec:eb.perSec, start:castT, end:castT + (eb.dur || 10) });
+const ov0 = Math.max(0, Math.min(endT, castT + (eb.dur || 10)) - castT);
+if (ov0 > 0) {
+if (eb.target === 'party') { for (let j = 0; j < 3; j++) addHeroEn(j, ov0 * eb.perSec, false, hitT); bonusSelfU += ov0 * eb.perSec; }
+else bonusSelfU += addHeroEn(si, ov0 * eb.perSec, false, hitT);
+}
+return;
+}
+const v = resolveConstMap(eb.constVal, cLv, eb.val || 0);
+if (eb.target === 'party') { for (let j = 0; j < 3; j++) addHeroEn(j, v, false, hitT); bonusSelfU += v; }
+else if (eb.target === 'onfield') { const tgt = st.lastSlot >= 0 ? st.lastSlot : 0; addHeroEn(tgt, v, false, hitT); if (tgt === si) bonusSelfU += v; }
+else bonusSelfU += addHeroEn(si, v, false, hitT);
+});
+(h.energyHooks || []).forEach((hk, hki) => {
+if (hk.reqConst && cLv < hk.reqConst) return;
+if (hk.trigger === 'onHit' && multPct > 0) {
+const cdk = `hk_hit_${si}_${hki}`;
+if (hitT >= (enCdMap[cdk] ?? -99)) { bonusSelfU += addHeroEn(si, hk.val, false, hitT); enCdMap[cdk] = hitT + (hk.cd || 20); }
+} else if (hk.trigger === 'onConsume' && totalCons > 0) {
+bonusSelfU += addHeroEn(si, hk.val, false, hitT);
+}
+});
+logEntry.enGain = gRes.selfU + bonusSelfU;
+logEntry.petEnGain = gRes.selfK;
+logEntry.ultAfter = ultEn[si];
+logEntry.kiboAfter = kiboEn[si];
+
+// Partner Kibo Combo Skill fires simultaneously on 스타링크 협동 (joint)
+if (sk.tag === 'joint' && kb.id !== 'none' && kb.combo) {
+const cb = kb.combo;
+const cbEl = cb.el || kb.el || 'none';
+const cbMult = cb.mult?.[env.kiboLvIdx] ?? cb.mult?.[cb.mult.length - 1] ?? 0;
+const cbPoiseRate = cb.poise ?? 10.0;
+if (breakEnd > 0 && hitT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+const isCbBrk = hitT < breakEnd;
+applyKiboGeneCombatTriggers(si, hitT, false, kb);
+const cbMods = collectMods(si, cbEl, hitT, true, isCbBrk, false);
+addKiboGeneLocalMods(cbMods, si, cbEl, false, isCbBrk, hitT);
+if (curSigOn && curSigEff.kiboDmg) cbMods.genDmg += curSigEff.kiboDmg * curSigMul;
+let cbExtraMult = 0;
+if (env.kiboPassiveOn) {
+const hasDebuff = hitT <= st.enemyLacerateEnd || hitT <= st.enemyPoisonEnd || hitT <= st.enemyCurseEnd || buffs.some(b => (b.scope === 'enemy' || b.scope === 'enemy_el') && hitT >= b.start - 1e-6 && hitT <= b.end + 1e-6);
+(kb.passives || []).forEach((r, ri) => {
+if (r.trigger === 'condHit') {
+(r.effects || []).forEach(ef => {
+if ((ef.cond === 'break' && isCbBrk) || (ef.cond === 'debuff' && hasDebuff) || (ef.cond === 'lacerate' && hitT <= st.enemyLacerateEnd)) { cbMods[ef.stat] += ef.val; kbTrig[si].passives[ri].hits++; }
+});
+} else if (r.trigger === 'timeRamp') {
+(r.effects || []).forEach(ef => { const rv = Math.min(ef.max || 24, hitT * ef.val); if (rv > 0) { cbMods[ef.stat] += rv; kbTrig[si].passives[ri].hits++; } });
+} else if (r.trigger === 'extraHit') {
+cbExtraMult += r.chance * r.mult; kbTrig[si].passives[ri].hits++;
+}
+});
+}
+const kAtk = f32(f32(kbS2List[si].atk * f32(1 + cbMods.atkPct/100)) + cbMods.atkFlat);
+const kMast = f32(kbS2List[si].mast * f32(1 + cbMods.mastPct/100));
+const kCr = clamp(kbS2List[si].cr + cbMods.cr/100, 0, 1);
+const kCd = Math.max(1, kbS2List[si].cd + cbMods.cd/100);
+const cbEffDef = Math.max(0, env.enemyDef * (1 - cbMods.enemyDefShred/100) * (1 - cbMods.pctPen/100));
+const cbDefM = lvBase / (lvBase + cbEffDef);
+const cbElM = Math.max(0, 1 + cbMods.elemDmg/100 - env.enemyRes + cbMods.enemyVuln/100);
+const cbGenM = Math.max(0, 1 + cbMods.genDmg/100);
+const cbCritM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
+const cbBrkM = isCbBrk ? 1.5 : 1.0, cbRM = restraintMult(cbEl, env.enemyElem);
+let cbDmg = 0;
+if (cbMult > 0) {
+cbDmg = roundBanker(Math.max(1, kAtk * (cbMult/100) * cbDefM * cbElM * cbGenM * (1 + kMast/4000) * cbCritM * cbRM) * cbBrkM);
+if (cbExtraMult > 0) cbDmg += roundBanker(Math.max(1, kAtk * (cbExtraMult/100) * cbDefM * cbGenM * (1 + kMast/4000) * cbCritM) * cbBrkM);
+}
+let cbPoiseDealt = 0;
+if (!isCbBrk && cbPoiseRate > 0) {
+cbPoiseDealt = roundBanker((cbPoiseRate/100) * (kbS2List[si].poise || 160) * (1 + (cbMods.breakEff || 0)/100) * (1 + (cbMods.enemyPoiseTaken || 0)/100));
+curPoise = Math.max(0, curPoise - cbPoiseDealt);
+if (curPoise <= 0) {
+breakCount++; breakEnd = hitT + 11;
+recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:hitT, end:breakEnd, val:50, stacks:1 });
+}
+}
+slotDmg[si] += cbDmg; sumT1 += cbDmg;
+recAnalytics(si, true, '키보', `${kb.name} - ${cb.name} (협동)`, cbDmg, cbPoiseDealt, { [cbEl]: cbDmg }, hitT);
+logs.push({
+idx: `${stepIdx+1}K`, si, heroId: `${p.id}·${kb.name}`, skillName: `[키보 협동] ${cb.name}`, short: '펫협동',
+isKiboCombo: true, startT: hitT, endT: hitT, hitEndT: hitT, dur: 0, markNotes: '스타링크 동시발동',
+directDmg: cbDmg, olDmg: 0, trueDmg: 0, total: cbDmg, poiseDealt: cbPoiseDealt, isBreak: isCbBrk, breakTicks: isCbBrk?1:0,
+tickDetails: [], enGain: 0, petEnGain: 0, ultAfter: ultEn[si], kiboAfter: kiboEn[si], enShort: false,
+bd: { atk:kAtk, mast:kMast, defM:cbDefM, elM:cbElM, genM:cbGenM, critM:cbCritM, brkM:cbBrkM, mult:cbMult }
+});
+}
 }
 
 st.clock += dur;
+pushEnergyPoint(st.clock);
 markHistory.push({ t:st.clock, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap:{...marks} });
 }
 
@@ -3005,7 +3300,8 @@ cumSeries.push({ t:totalTime, d:[...runD], tot:runDT, p:[...runP], pTot:runPT })
 const sources = Array.from(sourceMap.values()).sort((a, b) => b.dmg - a.dmg);
 const analytics = { heroDmg, kiboDmg, heroPoise, kiboPoise, unitCatDmg, unitCatPoise, unitElDmg, sources, cumSeries };
 const ganttTracks = Array.from(ganttMap.values()).sort((a,b) => ((TL_CAT_META[a.cat]?.order??9) - (TL_CAT_META[b.cat]?.order??9)) || ((a.segments[0]?.start??0) - (b.segments[0]?.start??0)));
-return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, dps:totalDmg/totalTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics };
+const energy = { ultEnd:[...ultEn], kiboEnd:[...kiboEn], ultDeficits, kiboDeficits, ultEarned, kiboEarned, history:energyHistory, events:energyEvents };
+return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, dps:totalDmg/totalTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy };
 }
 
 function fmtSigilCondBadge(st) {
@@ -3099,6 +3395,10 @@ return `<div class="p-card ${i===activeSlot?'active':''}" onclick="selectActiveS
 <span><b>세트:</b> ${escHtml(SETS[p.set]?.full||'없음')}</span>
 <span class="num">공 ${fmt(sim.s2List[i].atk)} · 초월 ${fmt(sim.s2List[i].mast)} · 치확 ${(sim.s2List[i].cr*100).toFixed(0)}%</span>
 </div>
+${sim.energy?`<div class="p-bot-row num" style="font-size:10px;">
+<span>궁극 수급 <b>+${Math.round(sim.energy.ultEarned[i])}</b> (잔여 ${Math.round(sim.energy.ultEnd[i])}) · 키보 <b>+${Math.round(sim.energy.kiboEarned[i])}</b> (${Math.round(sim.energy.kiboEnd[i])})</span>
+<span style="font-weight:800;color:${(sim.energy.ultDeficits[i]+sim.energy.kiboDeficits[i])>0?'var(--debuff)':'var(--wind)'};">${(sim.energy.ultDeficits[i]+sim.energy.kiboDeficits[i])>0?`⚠ 부족 R${sim.energy.ultDeficits[i]}·Q${sim.energy.kiboDeficits[i]}`:'✓ 에너지 정상'}</span>
+</div>`:''}
 <div class="p-bar-bg"><div class="p-bar-fg" style="width:${share.toFixed(1)}%;background:${cols[i]}"></div></div>
 </div>
 </div>`;
@@ -3187,8 +3487,9 @@ ${[['pAtk','공%'],['fAtk','고정공'],['fMast','초월고정'],['cr','치확%'
 <button class="btn xs" onclick="openKiboModal(${activeSlot})">키보 변경 ▾</button>
 </div>
 <div style="font-size:11px;margin-top:5px;line-height:1.42;">
-<div><b>Q·${escHtml(kb.q.name)}</b> ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?(kStat.qSelfOnly?`<span class="cbadge part">◐ 자신만 (${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')})</span>`:`<span class="cbadge off">✕ ${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')}</span>`):''}<div style="color:var(--muted);" title="${escHtml(kb.q.desc || '')}">${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div></div>
-${kb.id!=='none' && (kb.normalSkills||[]).length ? `<div style="margin-top:4px;"><b>일반</b> ${envNow.kiboNormalOn?`<span class="cbadge ok">✓ 출전중 ${sim.kiboNormalCasts?.[activeSlot]||0}회 (${fmt(sim.kiboNormalDmg?.[activeSlot]||0)})</span>`:'<span class="cbadge dim">OFF</span>'}<div style="color:var(--muted);">${kb.normalSkills.map(ns=>`${escHtml(ns.name)} ${ns.mult?.[getCurKiboLvIdx()]||0}% (${ns.cd}s)`).join(' · ')}</div></div>` : ''}
+<div><b>Q·${escHtml(kb.q.name)}</b>${kb.q.poise?` <span class="cbadge dim num">파괴 ${kb.q.poise}%</span>`:''} ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?(kStat.qSelfOnly?`<span class="cbadge part">◐ 자신만 (${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')})</span>`:`<span class="cbadge off">✕ ${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')}</span>`):''}<div style="color:var(--muted);" title="${escHtml(kb.q.desc || '')}">${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div></div>
+${kb.id!=='none' && (kb.normalSkills||[]).length ? `<div style="margin-top:4px;"><b>일반</b> ${envNow.kiboNormalOn?`<span class="cbadge ok">✓ 출전중 ${sim.kiboNormalCasts?.[activeSlot]||0}회 (${fmt(sim.kiboNormalDmg?.[activeSlot]||0)})</span>`:'<span class="cbadge dim">OFF</span>'}<div style="color:var(--muted);">${kb.normalSkills.map(ns=>`${escHtml(ns.name)} ${ns.mult?.[getCurKiboLvIdx()]||0}% (${ns.cd}s · 파괴 ${ns.poise||0}%)`).join(' · ')}</div></div>` : ''}
+${kb.id!=='none' && kb.combo ? `<div style="margin-top:4px;"><b>협동</b> <span class="cbadge ok">스타링크 동시 발동</span><div style="color:var(--muted);">${escHtml(kb.combo.name)} ${kb.combo.mult?.[getCurKiboLvIdx()]||0}% (아머 파괴 ${kb.combo.poise||10}%)</div></div>` : ''}
 ${kbPassivesHtml}
 </div>
 </div>
@@ -3204,9 +3505,15 @@ document.getElementById('kpiTotal').textContent = fmt(sim.totalDmg);
 document.getElementById('kpiTrackSub').textContent = `직타 ${(sim.sumT1/tot*100).toFixed(1)}% · 초월 ${(sim.sumT2/tot*100).toFixed(1)}% · 고정 ${(sim.sumT3/tot*100).toFixed(1)}%`;
 document.getElementById('kpiDps').textContent = fmt(sim.dps);
 document.getElementById('kpiTime').textContent = `${sim.totalTime.toFixed(2)}s`;
-document.getElementById('kpiStepCnt').textContent = `(${sim.logs.filter(l=>!l.isKiboNormalSummary).length}스텝)`;
+document.getElementById('kpiStepCnt').textContent = `(${sim.logs.filter(l=>!l.isKiboNormalSummary && !l.isKiboCombo).length}스텝)`;
 document.getElementById('kpiBreak').textContent = `${sim.breakCount}회`;
 document.getElementById('kpiMarkCons').textContent = `${sim.totConsMarks}개`;
+const enEl = document.getElementById('kpiEnergy');
+if (enEl && sim.energy) {
+const uD = sim.energy.ultDeficits.reduce((a,b)=>a+b, 0), kD = sim.energy.kiboDeficits.reduce((a,b)=>a+b, 0);
+if (uD + kD > 0) { enEl.textContent = `⚠ 부족 R${uD} · Q${kD}`; enEl.style.color = 'var(--debuff)'; }
+else { enEl.textContent = '✓ 전 구간 충족'; enEl.style.color = 'var(--wind)'; }
+}
 }
 
 function setTlFilter(cat) {
@@ -3228,30 +3535,38 @@ const sCols = isLight ? ['#059669','#0284c7','#d97706'] : ['#34d399','#38bdf8','
 const tracks = (sim.ganttTracks || []).filter(tr => (tlShowAlways || !tr.isAlways) && (tlFilter === 'all' || tr.cat === tlFilter) && tr.segments.some(s => s.start < maxT && s.end > 0));
 const countEl = document.getElementById('tlTrackCount');
 if (countEl) countEl.textContent = `표시 트랙 ${tracks.length}개`;
-const rowH = 20, actY = 14, actH = 28, buffTopY = 52, buffAreaH = Math.max(24, tracks.length * rowH), markTopY = buffTopY + buffAreaH + 14, markH = 38, axisY = markTopY + markH + 16, H = axisY + 8;
+const activeMarkEls = ALL_ELEMS.filter(e => (sim.markHistory || []).some(m => (m.snap?.[e] || 0) > 0));
+const rowH = 20, actY = 14, actH = 28, buffTopY = 52, buffAreaH = Math.max(24, tracks.length * rowH);
+const markRowH = 19, markTopY = buffTopY + buffAreaH + 14, markAreaH = Math.max(22, activeMarkEls.length * markRowH + 16);
+const ultTopY = markTopY + markAreaH + 14, enH = 66;
+const kiboTopY = ultTopY + enH + 16;
+const plotBotY = kiboTopY + enH;
+const axisY = plotBotY + 16, H = axisY + 8;
 
 let grid = '';
-const step = maxT <= 10 ? 1 : (maxT <= 24 ? 2 : 5);
+const step = maxT <= 10 ? 1 : (maxT <= 24 ? 2 : (maxT <= 60 ? 5 : 10));
 for (let t = 0; t <= maxT + 0.01; t += step) {
 const x = sx(Math.min(t, maxT));
-grid += `<line x1="${x.toFixed(1)}" y1="${actY-4}" x2="${x.toFixed(1)}" y2="${markTopY+markH}" stroke="${tlGridC}" stroke-width="1" /><text x="${x.toFixed(1)}" y="${axisY}" text-anchor="middle" fill="${tlSubC}" font-size="9.5" class="num">${t}s</text>`;
+grid += `<line x1="${x.toFixed(1)}" y1="${actY-4}" x2="${x.toFixed(1)}" y2="${plotBotY}" stroke="${tlGridC}" stroke-width="1" /><text x="${x.toFixed(1)}" y="${axisY}" text-anchor="middle" fill="${tlSubC}" font-size="9.5" class="num">${t}s</text>`;
 }
 let selBand = '';
 const selLog = sim.logs[selectedLogIdx];
 if (selLog && !selLog.isKiboNormalSummary) {
 const bx1 = sx(selLog.startT), bw = Math.max(3, sx(selLog.endT) - bx1), hitX = sx((selLog.startT + selLog.endT) * 0.5);
-selBand = `<rect x="${bx1.toFixed(1)}" y="${actY-4}" width="${bw.toFixed(1)}" height="${markTopY+markH-actY+4}" fill="#e85a34" fill-opacity="0.08" pointer-events="none" /><line x1="${hitX.toFixed(1)}" y1="${actY-4}" x2="${hitX.toFixed(1)}" y2="${markTopY+markH}" stroke="#e85a34" stroke-width="1.2" stroke-dasharray="3 2" pointer-events="none" />`;
+selBand = `<rect x="${bx1.toFixed(1)}" y="${actY-4}" width="${bw.toFixed(1)}" height="${plotBotY-actY+4}" fill="#e85a34" fill-opacity="0.08" pointer-events="none" /><line x1="${hitX.toFixed(1)}" y1="${actY-4}" x2="${hitX.toFixed(1)}" y2="${plotBotY}" stroke="#e85a34" stroke-width="1.2" stroke-dasharray="3 2" pointer-events="none" />`;
 }
 let actSvg = `<text x="6" y="${actY+18}" fill="${tlTxtC}" font-size="10.5" font-weight="800">행동 시퀀스</text>`;
 sim.logs.forEach((l, i) => {
-if (l.isKiboNormalSummary) return;
-const x1 = sx(l.startT), w = Math.max(5, sx(l.endT) - x1 - 1.5), col = sCols[l.si], isSel = i === selectedLogIdx;
-const tip = escTip(`<b>#${l.idx} ${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}</b><br/>${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s<br/>합계 피해: <b>${fmt(l.total)}</b>`);
+if (l.isKiboNormalSummary || l.isKiboCombo) return;
+const x1 = sx(l.startT), w = Math.max(5, sx(l.endT) - x1 - 1.5), col = l.isWait ? '#64748b' : sCols[l.si], isSel = i === selectedLogIdx;
+const enTip = l.isWait ? '' : `<br/>궁극: <b>${Math.round(l.ultAfter??0)}</b>/100 · 키보: <b>${Math.round(l.kiboAfter??0)}</b>/100${l.enShort?' <span style="color:#f87171;">(⚠ 에너지 부족)</span>':''}`;
+const tip = l.isWait ? escTip(`<b>#${l.idx} 공백 (이동·회피·기타)</b><br/>${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s (${l.dur.toFixed(2)}s)`) : escTip(`<b>#${l.idx} ${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}</b><br/>${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s<br/>합계 피해: <b>${fmt(l.total)}</b>${enTip}`);
 if (l.hitEndT > l.endT + 0.15) {
 const lx2 = sx(Math.min(maxT, l.hitEndT)), lw = Math.max(2, lx2 - (x1 + w));
 actSvg += `<rect x="${(x1+w).toFixed(1)}" y="${actY+actH-6}" width="${lw.toFixed(1)}" height="5" rx="2" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="0.6" stroke-dasharray="2 2" pointer-events="none" />`;
 }
-actSvg += `<rect x="${x1.toFixed(1)}" y="${actY}" width="${w.toFixed(1)}" height="${actH}" rx="4" fill="${col}" fill-opacity="${isSel?0.92:0.22}" stroke="${col}" stroke-width="${isSel?1.8:1}" style="cursor:pointer" onclick="selectLog(${i})" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+actSvg += `<rect x="${x1.toFixed(1)}" y="${actY}" width="${w.toFixed(1)}" height="${actH}" rx="4" fill="${col}" fill-opacity="${isSel?0.85:(l.isWait?0.12:0.22)}" stroke="${l.enShort?'#ef4444':col}" stroke-width="${isSel?1.8:(l.enShort?1.5:1)}" ${l.isWait?'stroke-dasharray="3 2"':''} style="cursor:pointer" onclick="selectLog(${i})" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+if (l.enShort) actSvg += `<circle cx="${(x1+w-3).toFixed(1)}" cy="${actY+4}" r="3" fill="#ef4444" stroke="#fff" stroke-width="0.8" pointer-events="none" />`;
 if (w > 20) actSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${actY+18}" text-anchor="middle" fill="${isSel?'#09111a':tlActTxt}" font-size="9.5" font-weight="700" pointer-events="none">${escHtml(l.short)}</text>`;
 });
 let ganttSvg = `<line x1="0" y1="${buffTopY-5}" x2="${W-padR}" y2="${buffTopY-5}" stroke="${tlGridC}" stroke-width="1" />`;
@@ -3279,22 +3594,112 @@ if (w > 46 && inner) segsSvg += `<text x="${(x1+4).toFixed(1)}" y="${y+13.5}" fi
 });
 ganttSvg += (rIdx%2===1?`<rect x="0" y="${y}" width="${W-padR}" height="${rowH}" fill="${tlStripeC}" />`:'') + `<circle cx="9" cy="${y+10}" r="3.2" fill="${tr.color}" /><text x="16" y="${y+13.5}" fill="${tlTxtC}" font-size="10" font-weight="700">${escHtml(shortLbl)}</text><text x="${padL-8}" y="${y+13.5}" text-anchor="end" fill="${tlSubC}" font-size="9" class="num">${upPct.toFixed(0)}%</text>${segsSvg}`;
 });
-const mBaseY = markTopY + markH;
-const mPts = sim.markHistory.map(m => `${sx(m.t).toFixed(1)},${(mBaseY - Math.min(10, m.total) * 3.4).toFixed(1)}`).join(' ');
-const mDots = sim.markHistory.map(m => {
-const snapStr = ALL_ELEMS.filter(e => m.snap[e] > 0).map(e => `${ELEM_META[e].n} ${m.snap[e]}`).join(' · ') || '없음';
-return `<circle cx="${sx(m.t).toFixed(1)}" cy="${(mBaseY-Math.min(10,m.total)*3.4).toFixed(1)}" r="3.2" fill="#7c3aed" stroke="#fff" stroke-width="1" style="cursor:pointer" onmousemove="showTip(event,'${escTip(`<b>${m.t.toFixed(2)}s 원소 각인 (총 ${m.total}개)</b><br/>${escHtml(snapStr)}`)}')" onmouseleave="hideTip()" />`;
-}).join('');
-const markSvg = `<line x1="0" y1="${markTopY-6}" x2="${W-padR}" y2="${markTopY-6}" stroke="${tlGridC}" stroke-width="1" /><text x="6" y="${markTopY+15}" fill="${tlTxtC}" font-size="10" font-weight="800">원소 각인</text><line x1="${padL}" y1="${mBaseY}" x2="${W-padR}" y2="${mBaseY}" stroke="${tlGridC}" stroke-width="1" /><polygon points="${sx(0).toFixed(1)},${mBaseY} ${mPts} ${sx(maxT).toFixed(1)},${mBaseY}" fill="#7c3aed" fill-opacity="0.10" /><polyline points="${mPts}" fill="none" stroke="#7c3aed" stroke-width="1.8" />${mDots}`;
 
-document.getElementById('timelineWrap').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:860px;display:block;">${grid}${selBand}${actSvg}${ganttSvg}${markSvg}</svg>`;
+// Elemental Marks: Per-Element Color Lanes (직관적인 속성별 컬러 스택 레인)
+let markSvg = `<line x1="0" y1="${markTopY-6}" x2="${W-padR}" y2="${markTopY-6}" stroke="${tlGridC}" stroke-width="1" />`;
+markSvg += `<text x="6" y="${markTopY+9}" fill="${tlTxtC}" font-size="10" font-weight="800">원소 각인 보유 현황</text>`;
+markSvg += `<text x="${padL-8}" y="${markTopY+9}" text-anchor="end" fill="${tlSubC}" font-size="8.5">1~5스택</text>`;
+if (!activeMarkEls.length) {
+markSvg += `<text x="${padL+8}" y="${markTopY+14}" fill="${tlSubC}" font-size="10">사이클 내 각인 획득 없음</text>`;
+} else {
+const mh = sim.markHistory || [];
+activeMarkEls.forEach((el, eIdx) => {
+const y = markTopY + 14 + eIdx * markRowH;
+const em = ELEM_META[el] || ELEM_META.none;
+// Build contiguous stack intervals [start, end, val]
+const segs = [];
+for (let k = 0; k < mh.length; k++) {
+const t0 = mh[k].t, t1 = k + 1 < mh.length ? mh[k+1].t : maxT;
+const val = mh[k].snap?.[el] || 0;
+if (val <= 0 || t1 <= t0 + 1e-5) continue;
+const prev = segs[segs.length - 1];
+if (prev && prev.val === val && Math.abs(prev.end - t0) < 1e-4) prev.end = t1;
+else segs.push({ start:t0, end:t1, val, snap:mh[k].snap });
+}
+let maxS = 0, upSec = 0;
+segs.forEach(s => { if (s.val > maxS) maxS = s.val; upSec += Math.max(0, Math.min(maxT, s.end) - Math.max(0, s.start)); });
+if (eIdx % 2 === 1) markSvg += `<rect x="0" y="${y}" width="${W-padR}" height="${markRowH}" fill="${tlStripeC}" />`;
+markSvg += `<circle cx="11" cy="${y+9.5}" r="4.2" fill="${em.c}" /><text x="20" y="${y+13}" fill="${tlTxtC}" font-size="10" font-weight="700">${em.n} 각인</text><text x="${padL-8}" y="${y+13}" text-anchor="end" fill="${tlSubC}" font-size="9" class="num">${Math.min(100,(upSec/maxT)*100).toFixed(0)}% · 최대${maxS}</text>`;
+segs.forEach(seg => {
+const x1 = sx(seg.start), w = Math.max(3, sx(seg.end) - x1 - 0.8);
+const op = [0, 0.30, 0.46, 0.64, 0.80, 0.96][Math.min(5, seg.val)];
+const snapAll = ALL_ELEMS.filter(e => (seg.snap?.[e] || 0) > 0).map(e => `<span style="color:${ELEM_META[e].c}">●</span> ${ELEM_META[e].n} ${seg.snap[e]}`).join(' · ');
+const tip = escTip(`<b>${em.n} 각인 ×${seg.val}</b> (${seg.start.toFixed(1)}~${seg.end.toFixed(1)}s)<br/>전체 보유: ${snapAll}`);
+markSvg += `<rect x="${x1.toFixed(1)}" y="${y+2.5}" width="${w.toFixed(1)}" height="${markRowH-5}" rx="3" fill="${em.c}" fill-opacity="${op.toFixed(2)}" stroke="${em.c}" stroke-width="0.9" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+if (w >= 12) markSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${y+12.5}" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" class="num" pointer-events="none">${seg.val}</text>`;
+});
+});
+}
+
+// Helper for 3P Energy Line Chart (Ultimate & Kibo)
+function buildEnergyLane(topY, title, subLbl, field, kind, defArr) {
+const baseY = topY + enH - 4, topPlotY = topY + 14, plotH = baseY - topPlotY;
+const sy = (v) => baseY - (clamp(v, 0, 100) / 100) * plotH;
+const totDef = (defArr || [0,0,0]).reduce((a,b)=>a+b, 0);
+let s = `<line x1="0" y1="${topY-6}" x2="${W-padR}" y2="${topY-6}" stroke="${tlGridC}" stroke-width="1" />`;
+s += `<text x="6" y="${topY+11}" fill="${tlTxtC}" font-size="10" font-weight="800">${title}</text>`;
+s += `<text x="6" y="${topY+24}" fill="${totDef>0?'#ef4444':tlSubC}" font-size="9" font-weight="700">${totDef>0?`⚠ 부족 ${totDef}회`:subLbl}</text>`;
+party.forEach((p, i) => {
+const endV = Math.round((field==='ult' ? sim.energy?.ultEnd?.[i] : sim.energy?.kiboEnd?.[i]) ?? 0);
+const dCnt = defArr?.[i] || 0;
+s += `<circle cx="10" cy="${topY+36+i*11}" r="3" fill="${sCols[i]}" /><text x="17" y="${topY+39+i*11}" fill="${tlSubC}" font-size="8.8" class="num">${i+1}P ${escHtml(shortHeroTitle(p.id).slice(0,4))} ${endV}${dCnt>0?` (⚠${dCnt})`:''}</text>`;
+});
+// Reference lines: 100, 50, 0
+[100, 50, 0].forEach(val => {
+const y = sy(val);
+s += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${val===100?'#38bdf8':tlGridC}" stroke-opacity="${val===100?0.45:0.8}" stroke-width="${val===100?1:0.8}" ${val>0?'stroke-dasharray="3 3"':''} /><text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" fill="${tlSubC}" font-size="8.5" class="num">${val}</text>`;
+});
+const eh = sim.energy?.history || [];
+if (eh.length >= 2) {
+[0, 1, 2].forEach(si => {
+if (field === 'kibo' && (KIBOS[party[si]?.kibo || 'none'] || KIBOS.none).id === 'none') return;
+const pts = eh.map(pt => `${sx(pt.t).toFixed(1)},${sy(pt[field][si]).toFixed(1)}`).join(' ');
+s += `<polyline points="${pts}" fill="none" stroke="${sCols[si]}" stroke-width="1.7" stroke-linejoin="round" stroke-opacity="0.92" />`;
+});
+// Cast event markers (R / Q)
+(sim.energy?.events || []).filter(ev => ev.kind === kind).forEach(ev => {
+const x = sx(ev.t), y = sy(ev.before);
+const tip = escTip(`<b>${ev.t.toFixed(2)}s · ${ev.si+1}P ${escHtml(party[ev.si].id)} ${kind==='ult'?'R 궁극기':'Q 키보'}</b><br/>시전 전 에너지: <b>${ev.before.toFixed(1)}</b> / 100${ev.shortage?'<br/><span style="color:#f87171;">⚠ 100 미만 시전 (부족)</span>':'<br/><span style="color:#34d399;">✓ 에너지 충족</span>'}`);
+if (ev.shortage) {
+s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#ef4444" fill-opacity="0.28" stroke="#ef4444" stroke-width="1.4" style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" /><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="#ef4444" pointer-events="none" />`;
+} else {
+s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${sCols[ev.si]}" stroke="#fff" stroke-width="1" style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+}
+});
+// Hover points sampled across timeline
+const stepN = Math.max(1, Math.floor(eh.length / 45));
+eh.forEach((pt, idx) => {
+if (idx % stepN !== 0 && idx !== eh.length - 1) return;
+const x = sx(pt.t);
+const tip = escTip(`<b>${pt.t.toFixed(2)}s · ${title}</b><br/>` + party.map((p, i) => `<span style="color:${sCols[i]}">●</span> ${i+1}P ${escHtml(p.id)}: <b>${pt[field][i].toFixed(1)}</b> / 100`).join('<br/>'));
+s += `<rect x="${(x-4).toFixed(1)}" y="${topPlotY}" width="8" height="${plotH}" fill="transparent" style="cursor:crosshair" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+});
+}
+return s;
+}
+const ultSvg = buildEnergyLane(ultTopY, '궁극기 에너지', 'R 요구 100pt', 'ult', 'ult', sim.energy?.ultDeficits);
+const kiboSvg = buildEnergyLane(kiboTopY, '키보 에너지', 'Q 요구 100pt', 'kibo', 'kibo', sim.energy?.kiboDeficits);
+
+document.getElementById('timelineWrap').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:860px;display:block;">${grid}${selBand}${actSvg}${ganttSvg}${markSvg}${ultSvg}${kiboSvg}</svg>`;
 const strip = document.getElementById('tlActiveStrip');
 if (!selLog) { strip.style.display = 'none'; }
 else {
 const checkT = (selLog.startT + selLog.endT) * 0.5;
 const activeNow = (sim.ganttTracks || []).filter(tr => tr.segments.some(s => checkT >= s.start - 1e-6 && checkT <= s.end + 1e-6));
+// Find nearest mark snapshot & energy snapshot at selLog.endT
+const mSnapObj = [...(sim.markHistory || [])].reverse().find(m => m.t <= selLog.endT + 1e-4) || sim.markHistory?.[0];
+const mOrbsHtml = mSnapObj ? ALL_ELEMS.filter(e => (mSnapObj.snap?.[e] || 0) > 0).map(e => {
+const cnt = mSnapObj.snap[e], em = ELEM_META[e];
+return `<span class="tl-chip" style="border-color:${em.c}66;"><span style="color:${em.c};letter-spacing:1px;">${'●'.repeat(cnt)}</span> <b>${em.n} ${cnt}</b></span>`;
+}).join('') : '';
+const eSnapObj = [...(sim.energy?.history || [])].reverse().find(pt => pt.t <= selLog.endT + 1e-4);
+const enChips = eSnapObj ? `<span class="tl-chip num" style="border-color:var(--accent-border);">궁극 ${eSnapObj.ult.map((v,i)=>`<b style="color:${sCols[i]}">${i+1}P ${Math.round(v)}</b>`).join(' · ')}</span><span class="tl-chip num">키보 ${eSnapObj.kibo.map((v,i)=>`<b style="color:${sCols[i]}">${i+1}P ${Math.round(v)}</b>`).join(' · ')}</span>` : '';
 strip.style.display = 'flex';
-strip.innerHTML = `<span style="font-weight:800;color:var(--accent);margin-right:4px;">#${selLog.idx} ${escHtml(selLog.heroId)} ${escHtml(selLog.short)} (${checkT.toFixed(2)}s) 활성 버프 (${activeNow.length}):</span>` + (activeNow.length ? activeNow.map(tr => {
+strip.innerHTML = `<span style="font-weight:800;color:var(--accent);margin-right:4px;">#${selLog.idx} ${escHtml(selLog.heroId)} ${escHtml(selLog.short)} (${selLog.endT.toFixed(2)}s)</span>`
++ (mOrbsHtml ? mOrbsHtml : '<span class="tl-chip" style="color:var(--subtle);">각인 없음</span>')
++ enChips
++ `<span style="color:var(--subtle);margin:0 2px;">|</span><span style="font-weight:700;color:var(--muted);">활성 버프(${activeNow.length}):</span>`
++ (activeNow.length ? activeNow.map(tr => {
 const seg = tr.segments.find(s => checkT >= s.start - 1e-6 && checkT <= s.end + 1e-6);
 const vs = fmtBuffVal(tr.stat, seg?.val, tr.el);
 return `<span class="tl-chip"><span class="tl-chip-dot" style="background:${tr.color}"></span>${escHtml(tr.label)}${vs?` <b style="color:${tr.color}">${escHtml(vs)}</b>`:''}</span>`;
@@ -3316,7 +3721,7 @@ return `
 <tr class="${i===selectedLogIdx?'sel':''}" style="cursor:pointer" onclick="selectLog(${i})">
 <td style="color:var(--muted);font-weight:700;">${l.idx}</td>
 <td class="nw">${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s</td>
-<td style="font-family:var(--sans);font-weight:700;">${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}${hitBadge}${brkTag}</td>
+<td style="font-family:var(--sans);font-weight:700;${l.isWait?'color:var(--muted);':''}">${l.isWait?`⏱ ${escHtml(l.skillName)}`:`${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}${hitBadge}${brkTag}`}</td>
 <td style="font-family:var(--sans);font-size:10.5px;color:var(--ol);">${l.markNotes||'-'}</td>
 <td class="tr" style="color:var(--wind);">${l.directDmg?fmt(l.directDmg):'-'}</td>
 <td class="tr" style="color:var(--ol);">${l.olDmg?fmt(l.olDmg):'-'}</td>
@@ -3324,6 +3729,7 @@ return `
 <td class="tr" style="font-weight:800;">${fmt(l.total)}</td>
 <td class="tr" style="color:var(--muted);">${(l.total/tot*100).toFixed(1)}%</td>
 <td class="tr" style="color:var(--muted);">${l.poiseDealt?fmt(l.poiseDealt):'-'}</td>
+<td class="tr nw" style="font-size:11px;color:${l.enShort?'var(--debuff)':'var(--muted)'};">${l.isKiboNormalSummary?'-':`${l.enShort?'⚠ ':''}${Math.round(l.ultAfter??0)} / ${Math.round(l.kiboAfter??0)}`}</td>
 </tr>`;
 }).join('');
 const box = document.getElementById('breakdownBox'), row = sim.logs[selectedLogIdx];
@@ -3345,20 +3751,22 @@ function selectLog(i) { selectedLogIdx = i; if (lastSim) { renderTimeline(lastSi
 
 function renderCycleBoard() {
 const sCols = ['var(--wind)','var(--water)','var(--maple)'];
-document.getElementById('quickAddBar').innerHTML = party.map((p, si) => `<div style="display:inline-flex;align-items:center;gap:3px;padding:3px 6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;">
+document.getElementById('quickAddBar').innerHTML = party.map((p, si) => `<div style="display:inline-flex;align-items:center;gap:3px;padding:3px 6px;background:var(--bg);border:1px solid var(--border);border-radius:6px;flex-wrap:wrap;">
 <span style="font-weight:800;font-size:10.5px;color:${sCols[si]};margin-right:2px;">${si+1}P</span>
 <button class="btn xs" onclick="quickAddStep(${si},'kibo_q')">Q</button>
 ${(HERO_DB[p.id]?.skills||[]).map(sk=>`<button class="btn xs" onclick="quickAddStep(${si},'${sk.id}')">${sk.short}</button>`).join('')}
-</div>`).join('');
+</div>`).join('') + `<div style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;background:var(--bg);border:1px dashed var(--border-strong);border-radius:6px;"><span style="font-weight:800;font-size:10.5px;color:var(--muted);">기타</span><button class="btn xs" onclick="quickAddStep(0,'wait')" title="회피·이동·기타 비수록 공격 시간 공백 추가">+ 공백(1s)</button></div>`;
 document.getElementById('cycleBoard').innerHTML = cycle.map((st, idx) => {
-const p = party[st.s], sk = st.k==='kibo_q' ? {short:'Q'} : (HERO_DB[p.id]?.skills.find(x=>x.id===st.k)||{short:st.k});
+const isW = st.k === 'wait';
+const p = party[st.s] || party[0], sk = isW ? {short:'공백'} : (st.k==='kibo_q' ? {short:'Q'} : (HERO_DB[p.id]?.skills.find(x=>x.id===st.k)||{short:st.k}));
 const tm = getEffectiveTiming(p.id, st.k, st);
 const footTxt = `${tm.time.toFixed(2)}s`;
-return `<div class="tile ${idx===selectedBoardStep?'sel-tile':''}" draggable="true" style="border-top-color:${sCols[st.s]}" onclick="selectBoardStep(${idx})" ondragstart="dragFromIdx=${idx};this.classList.add('dragging')" ondragend="this.classList.remove('dragging');document.querySelectorAll('.tile').forEach(el=>el.classList.remove('drag-over'))" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropTile(${idx})">
+const midHtml = isW ? `<div class="tile-mid" style="color:var(--muted);"><span style="font-size:16px;">⏱</span><div class="tile-lbl">공백</div></div>` : `<div class="tile-mid"><div class="tile-av">${avatarHtml(p.id)}</div><div class="tile-lbl">${sk.short}</div></div>`;
+return `<div class="tile ${idx===selectedBoardStep?'sel-tile':''}" draggable="true" style="border-top-color:${isW?'#64748b':sCols[st.s]};${isW?'border-style:dashed;':''}" onclick="selectBoardStep(${idx})" ondragstart="dragFromIdx=${idx};this.classList.add('dragging')" ondragend="this.classList.remove('dragging');document.querySelectorAll('.tile').forEach(el=>el.classList.remove('drag-over'))" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropTile(${idx})">
 <div class="tile-top"><span>#${idx+1}</span><div class="tile-acts"><button class="tile-ico" onclick="event.stopPropagation();openStepModal(${idx})">⚙</button><button class="tile-ico" onclick="event.stopPropagation();removeStep(${idx})">×</button></div></div>
-<div class="tile-mid"><div class="tile-av">${avatarHtml(p.id)}</div><div class="tile-lbl">${sk.short}</div></div>
+${midHtml}
 <div class="tile-foot num ${tm.isModified?'ov':''}">${footTxt}</div></div>`;
-}).join('') + `<div class="tile tile-add" onclick="quickAddStep(0,'ca')">+ 추가</div>`;
+}).join('') + `<div class="tile tile-add" onclick="quickAddStep(0,'wait')">+ 공백</div>`;
 }
 function selectBoardStep(idx) {
 selectedBoardStep = idx;
@@ -3406,12 +3814,13 @@ wrap.innerHTML = `<table class="tbl num">
 <tbody>${cycle.map((st, idx) => {
 const p = party[st.s];
 if (!p || !HERO_DB[p.id]) return '';
-const sk = st.k === 'kibo_q' ? { name:`Q ${(KIBOS[p.kibo||'none']||KIBOS.none).q.name}`, short:'Q' } : (HERO_DB[p.id].skills.find(x => x.id === st.k) || { name:st.k, short:st.k });
+const isW = st.k === 'wait';
+const sk = isW ? { name:'공백 (이동·회피·기타)', short:'공백' } : (st.k === 'kibo_q' ? { name:`Q ${(KIBOS[p.kibo||'none']||KIBOS.none).q.name}`, short:'Q' } : (HERO_DB[p.id].skills.find(x => x.id === st.k) || { name:st.k, short:st.k }));
 const tm = getEffectiveTiming(p.id, st.k, st);
 const tMod = Math.abs(tm.time - tm.defTime) > 1e-4;
 return `<tr id="tmRow_${idx}" class="${idx===selectedBoardStep?'sel':''}" onclick="selectedBoardStep=${idx};renderCycleBoard()">
 <td style="font-weight:800;color:var(--muted);">${idx+1}</td>
-<td style="font-family:var(--sans);font-weight:700;"><span style="color:${sCols[st.s]};font-weight:800;">${st.s+1}P</span> ${escHtml(p.id)} · ${escHtml(sk.name)}</td>
+<td style="font-family:var(--sans);font-weight:700;${isW?'color:var(--muted);':''}">${isW?'⏱ 공백 (이동·회피·기타)':`<span style="color:${sCols[st.s]};font-weight:800;">${st.s+1}P</span> ${escHtml(p.id)} · ${escHtml(sk.name)}`}</td>
 <td class="tr" style="color:var(--subtle);font-size:10.5px;">${tm.defTime.toFixed(2)}s</td>
 <td class="tr"><input type="number" class="tm-inp ${tMod?'ov':''}" step="0.05" min="0" value="${Number(tm.time.toFixed(3))}" onclick="event.stopPropagation()" oninput="onStepTimingInput(${idx},this.value,this)" /></td>
 <td class="tc">${tm.isStepOv?`<button class="btn xs" onclick="event.stopPropagation();resetStepTiming(${idx})">복원</button>`:`<span style="color:var(--subtle);">-</span>`}</td>
@@ -3499,7 +3908,7 @@ heroSkillLv:getV('heroSkillLv'), kiboSkillLv:getV('kiboSkillLv'),
 kiboPot:getV('kiboPot'), kiboBuildMode:getV('kiboBuildMode'),
 critMode:getV('critMode'), enemyLv:+getV('enemyLv'), enemyDef:+getV('enemyDef'),
 enemyRes:+getV('enemyRes'), enemyPoise:+getV('enemyPoise'),
-enemyElem:getV('enemyElem'), initLastMark:getV('initLastMark'),
+enemyElem:getV('enemyElem'), initLastMark:getV('initLastMark'), initUltEn:+getV('initUltEn'), initKiboEn:+getV('initKiboEn'),
 chkKiboPassive:!!getC('chkKiboPassive'), chkKiboNormal:!!getC('chkKiboNormal'), chkMultiHit:!!getC('chkMultiHit'),
 chkBossEnemy:!!getC('chkBossEnemy')
 }
@@ -3524,7 +3933,7 @@ renderInitMarksGrid();
 skillTimingOverrides = snap.skillTimingOverrides ? JSON.parse(JSON.stringify(snap.skillTimingOverrides)) : {};
 if (snap.build) {
 const b = snap.build;
-['heroLv','sigilLvNum','kiboLv','gearEnh','gearGrade','heroSkillLv','kiboSkillLv','kiboPot','kiboBuildMode','critMode','enemyLv','enemyDef','enemyRes','enemyPoise','enemyElem','initLastMark'].forEach(k => {
+['heroLv','sigilLvNum','kiboLv','gearEnh','gearGrade','heroSkillLv','kiboSkillLv','kiboPot','kiboBuildMode','critMode','enemyLv','enemyDef','enemyRes','enemyPoise','enemyElem','initLastMark','initUltEn','initKiboEn'].forEach(k => {
 if (b[k] != null && document.getElementById(k)) document.getElementById(k).value = b[k];
 });
 ['chkKiboPassive','chkKiboNormal','chkMultiHit','chkBossEnemy'].forEach(k => {
@@ -4012,6 +4421,9 @@ const CAT_COLORS = {
 '액티브 스킬': '#10b981',
 '궁극 스킬': '#eab308',
 '패시브 스킬': '#ec4899',
+'극한 반격': '#06b6d4',
+'완벽 가드': '#14b8a6',
+'스타링크 협동': '#f43f5e',
 '키보': '#a78bfa',
 '기타': '#94a3b8'
 };
@@ -4433,7 +4845,7 @@ populateStepModalSkills(st.k, st.tOv); document.getElementById('stepModal').clas
 }
 function populateStepModalSkills(selK, tOv) {
 const si = +document.getElementById('smSlot').value || 0, sks = HERO_DB[party[si].id]?.skills || [];
-document.getElementById('smSkill').innerHTML = [`<option value="kibo_q" ${selK==='kibo_q'?'selected':''}>Q 동반 키보 특수 스킬</option>`].concat(sks.map(sk=>`<option value="${sk.id}" ${selK===sk.id?'selected':''}>${escHtml(sk.name)}</option>`)).join('');
+document.getElementById('smSkill').innerHTML = [`<option value="wait" ${selK==='wait'?'selected':''}>⏱ 공백 (이동·회피·기타 대기)</option>`, `<option value="kibo_q" ${selK==='kibo_q'?'selected':''}>Q 동반 키보 특수 스킬</option>`].concat(sks.map(sk=>`<option value="${sk.id}" ${selK===sk.id?'selected':''}>${escHtml(sk.name)}</option>`)).join('');
 const tm = getEffectiveTiming(party[si].id, selK || document.getElementById('smSkill').value, { tOv });
 document.getElementById('smTime').value = tm.time;
 }
