@@ -16,8 +16,8 @@
       "condText": "땅 피해→빛 / 빛 피해→강공"
     },
     "desc": "착용자가 땅 속성 피해를 입히면 자신의 빛 속성 피해 +50% (5초 지속), 착용자가 빛 속성 피해를 입히면 자신의 강공 피해 +40% (5초 지속)",
-    "id": 10021,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10021
   },
   "영령 소환": {
     "star": 5,
@@ -40,8 +40,8 @@
       "condText": "잔류형(퇴장) P 전용"
     },
     "desc": "착용자가 잔류형 패시브 스킬 시전 시 파티 전원이 HP를 착용자 최대 HP의 26%만큼 회복, 공격력 +26% (24초 지속)",
-    "id": 10032,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10032
   },
   "주방의 비밀": {
     "star": 5,
@@ -65,8 +65,8 @@
       "condText": "E 시전(×3)"
     },
     "desc": "착용자가 액티브 스킬 시전 시 자신의 초월 강도 +15% (20초 지속, 최대 3회 중첩 가능)",
-    "id": 10037,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10037
   },
   "밤의 그리움": {
     "star": 5,
@@ -91,8 +91,8 @@
       "condText": "물/빛 각인 2+ · 강공"
     },
     "desc": "물 또는 빛 각인 2개 이상 보유 시 착용자의 강공 치명타율 +20%, 강공 피해 +40%",
-    "id": 10071,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10071
   },
   "하늘 아래": {
     "star": 5,
@@ -111,8 +111,8 @@
       "condText": "평타2회(3s)→바람각인 소모"
     },
     "desc": "착용자가 일반 공격 시전 시 자신에게 「위세」 효과 1회 중첩, 아머 파괴 효율 +20% (3초 지속, 최대 2회 중첩 가능). 착용자가 바람 각인 소모 시 「위세」 중첩을 2회 소모하여 파티 전원의 공격력 +20% (24초 지속)",
-    "id": 10076,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10076
   },
   "천 시카의 꿈": {
     "star": 5,
@@ -137,8 +137,8 @@
       "condText": "어둠 피해(2.8s 쿨×5)"
     },
     "desc": "착용자가 어둠 속성 피해를 입힌 후 파티 전원의 공격력 +8.8% (20초 지속, 최대 5회 중첩 가능, 2.8초마다 1회 발동)",
-    "id": 10083,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10083
   },
   "꽃의 춤사위": {
     "star": 5,
@@ -157,8 +157,8 @@
       "condText": "바람/빛 초월 · 평타/E/R"
     },
     "desc": "착용자가 바람 또는 빛 초월 피해를 입히면 자신의 초월 강도 +40% (8초 지속). 일반 공격 시전 시 「화무」 효과 1회 중첩, 자신의 초월 치명타율 +13% (4초 지속, 최대 3회 중첩 가능). 액티브 스킬 또는 궁극 스킬 시전 후 즉시 「화무」 효과 3회 중첩",
-    "id": 10122,
-    "source": "Limited Banner"
+    "source": "Limited Banner",
+    "gameId": 10122
   },
   "새로운 삶": {
     "star": 5,
@@ -175,8 +175,8 @@
       "condText": "나무/바람 각인 후 6s 내 강공"
     },
     "desc": "나무 또는 바람 각인 획득 후 착용자가 6초 내에 강공 시전 시 파티 전원의 공격력 +36% (20초 지속)",
-    "id": 10146,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10146
   },
   "충전 시간": {
     "star": 5,
@@ -195,8 +195,8 @@
       "condText": "등장형 P · 물/나무 소모"
     },
     "desc": "착용자가 등장형 패시브 스킬 시전 시 6초간 자신의 강공 아머 파괴 효율 +36%, 착용자가 물 또는 나무 각인 소모 시 파티 전원의 강공 피해 +28% (24초 지속)",
-    "id": 10147,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10147
   },
   "달 아래의 미스터리": {
     "star": 5,
@@ -215,8 +215,8 @@
       "condText": "불 각인 소모·평타 전용"
     },
     "desc": "착용자가 불 각인 소모 시 자신의 일반 공격 치명타율 +20% (20초 지속), 일반 공격을 시전할 때마다 자신의 일반 공격 치명타 피해 +12% (5초 지속, 최대 5회 중첩 가능)",
-    "id": 10154,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10154
   },
   "푸른 물결": {
     "star": 5,
@@ -239,8 +239,8 @@
       "condText": "치명타 피해 시(×3)"
     },
     "desc": "착용자가 치명타 피해를 입힐 때마다 자신의 피해 +10% (15초 지속, 최대 3회 중첩 가능)",
-    "id": 10237,
-    "source": "BP · Promilia Chronicles"
+    "source": "BP · Promilia Chronicles",
+    "gameId": 10237
   },
   "파괴의 제왕": {
     "star": 5,
@@ -262,8 +262,8 @@
       "condText": "착용자 아머 파괴 시"
     },
     "desc": "착용자가 적의 아머 게이지 파괴 시 파티 전원의 공격력 +30% (24초 지속)",
-    "id": 10238,
-    "source": "BP · Promilia Chronicles"
+    "source": "BP · Promilia Chronicles",
+    "gameId": 10238
   },
   "맹공 대전": {
     "star": 5,
@@ -281,8 +281,8 @@
       "condText": "각인 3개+ 보유"
     },
     "desc": "각인 3개 이상 보유 시 착용자의 초월 강도 +30%, 각인 3개 미만 보유 시 8초 후 해당 버프 해제",
-    "id": 10239,
-    "source": "BP · Promilia Chronicles"
+    "source": "BP · Promilia Chronicles",
+    "gameId": 10239
   },
   "숲의 무도회": {
     "star": 5,
@@ -304,8 +304,8 @@
       "condText": "P 시전 시"
     },
     "desc": "착용자가 패시브 스킬 시전 시 파티 전원이 받는 피해 -20%, 입히는 피해 +20% (24초 지속)",
-    "id": 10240,
-    "source": "BP · Promilia Chronicles"
+    "source": "BP · Promilia Chronicles",
+    "gameId": 10240
   },
   "올빼미의 속삭임": {
     "star": 5,
@@ -323,8 +323,8 @@
       "condText": "출전 각인 획득→R 소모"
     },
     "desc": "착용자가 출전 중에 각인 획득 시 「직감」 효과 1회 중첩 (최대 5회 중첩 가능). 궁극 스킬 시전 시 「직감」 중첩을 전부 소모하며 중첩당 파티 전원의 초월 치명타율 +6% (24초 지속)",
-    "id": 10241,
-    "source": "BP · Promilia Chronicles"
+    "source": "BP · Promilia Chronicles",
+    "gameId": 10241
   },
   "전부 정리하기!": {
     "star": 5,
@@ -343,8 +343,8 @@
       "condText": "강공/R 번개·어둠 소모"
     },
     "desc": "착용자가 강공으로 번개 또는 어둠 각인 소모 시 자신의 아머 파괴 효율 +18% (24초 지속). 궁극 스킬로 번개 또는 어둠 각인 소모 시 파티 전원의 치명타율 +24% (24초 지속)",
-    "id": 10255,
-    "source": "Standard Banner"
+    "source": "Standard Banner",
+    "gameId": 10255
   },
   "치솟는 열기": {
     "star": 5,
@@ -362,8 +362,8 @@
       "condText": "각 속성 각인 획득 시"
     },
     "desc": "한 가지 속성의 각인을 획득할 때마다 파티 전원의 공격력 +6.4% (24초 지속, 각 속성 각인이 부여하는 효과의 지속 시간은 별도로 계산)",
-    "id": 10196,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10196
   },
   "소소한 축적": {
     "star": 5,
@@ -381,8 +381,8 @@
       "condText": "전투 경과 초당+1(×5)"
     },
     "desc": "착용자가 전투 진입 후 초당 「축적」 효과 1회 중첩, 중첩당 공격력 +6.4% (최대 5회 중첩 가능), 전투 이탈 5초 후 「축적」 효과의 중첩 수 초기화",
-    "id": 10218,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10218
   },
   "다급한 마음": {
     "star": 5,
@@ -400,8 +400,8 @@
       "condText": "각인 2개 소모마다"
     },
     "desc": "착용자가 각인을 2개 소모할 때마다 자신의 초월 강도 +20% (15초 지속)",
-    "id": 10219,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10219
   },
   "「샤이닝」 포착": {
     "star": 5,
@@ -419,8 +419,8 @@
       "condText": "전투 진입 상시(무피격)"
     },
     "desc": "착용자가 전투 진입 후 자신의 공격력 +32%, 피해를 받으면 해당 버프 해제, 2초 후 재획득",
-    "id": 10220,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10220
   },
   "예리한 화살과 칼날": {
     "star": 5,
@@ -438,8 +438,8 @@
       "condText": "평+강+E+R 4종 표식"
     },
     "desc": "착용자가 일반 공격, 강공, 액티브 스킬, 궁극 스킬 시전 시 각각 「표식」 1가지 획득, 4가지의 「표식」 보유 시 모든 「표식」을 소모하여 자신이 입히는 피해 +32% (24초 지속)",
-    "id": 10221,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10221
   },
   "단단함이 곧 힘": {
     "star": 4,
@@ -462,8 +462,8 @@
       "condText": "강공 시전 시"
     },
     "desc": "착용자가 강공을 시전할 때마다 자신의 아머 파괴 효율 +24% (10초 지속)",
-    "id": 10001,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10001
   },
   "먹을 수 있어?": {
     "star": 4,
@@ -490,8 +490,8 @@
       "condText": "강공 물/나무 소모 시"
     },
     "desc": "착용자가 강공으로 물 또는 나무 각인 소모 시 자신의 아머 파괴 효율 +30% (12초 지속)",
-    "id": 10008,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10008
   },
   "무공이란 이런 것!": {
     "star": 4,
@@ -515,8 +515,8 @@
       "condText": "E 후 땅 각인 2+ 보유"
     },
     "desc": "착용자가 액티브 스킬 시전 후 땅 각인 2개 이상 보유 시 파티 전원의 공격력 +18% (12초 지속)",
-    "id": 10011,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10011
   },
   "비행 시험": {
     "star": 4,
@@ -543,8 +543,8 @@
       "condText": "번개 각인 2+ · 강공"
     },
     "desc": "번개 각인 2개 이상 보유 시 착용자의 강공이 적에게 명중할 때마다 파티 전원의 번개 속성 피해 +5.6% (12초 지속, 최대 5회 중첩 가능)",
-    "id": 10018,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10018
   },
   "수렵의 자태": {
     "star": 4,
@@ -571,8 +571,8 @@
       "condText": "불/바람 초월 시"
     },
     "desc": "착용자가 불 또는 바람 초월 피해를 입히면 자신의 불 속성 피해 +30% (16초 지속)",
-    "id": 10044,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10044
   },
   "별밤의 추억": {
     "star": 4,
@@ -595,8 +595,8 @@
       "condText": "번개 각인 2+ · E/R"
     },
     "desc": "번개 각인 2개 이상 보유 시 착용자의 액티브 스킬과 궁극 스킬 피해 +27%",
-    "id": 10078,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10078
   },
   "바람에 실린 소원": {
     "star": 4,
@@ -620,8 +620,8 @@
       "condText": "강공 시전(×4)"
     },
     "desc": "착용자가 강공 시전 시 자신의 초월 피해 강도 +6% (6초 지속, 최대 4회 중첩 가능)",
-    "id": 10084,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10084
   },
   "함께하는 것": {
     "star": 4,
@@ -644,8 +644,8 @@
       "condText": "E 시전 시"
     },
     "desc": "착용자가 액티브 스킬 시전 시 자신의 강공 피해 +25% (15초 지속)",
-    "id": 10094,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10094
   },
   "디저트 타임": {
     "star": 4,
@@ -663,8 +663,8 @@
       "condText": "가드 성공 5s 내 바람 각인"
     },
     "desc": "착용자가 가드 성공 후 5초 내에 바람 각인 1개 획득 시 파티 전원의 공격력 +20% (16초 지속)",
-    "id": 10095,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10095
   },
   "귀환": {
     "star": 4,
@@ -688,8 +688,8 @@
       "condText": "평타 적중(×5, 4s)"
     },
     "desc": "착용자가 일반 공격이 적에게 명중할 때마다 자신의 일반 공격 아머 파괴 효율 +6.8% (4초 지속, 최대 5회 중첩 가능)",
-    "id": 10101,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10101
   },
   "약초 풍년": {
     "star": 4,
@@ -711,8 +711,8 @@
       "condText": "E 시전 시"
     },
     "desc": "착용자가 액티브 스킬을 시전할 때마다 파티 전원이 HP를 각자 최대 HP의 12%만큼 회복, 파티 전원의 치명타 피해 +24% (15초 지속)",
-    "id": 10107,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10107
   },
   "누구십니까?": {
     "star": 4,
@@ -735,8 +735,8 @@
       "condText": "얼음 피해 시"
     },
     "desc": "착용자가 얼음 속성 피해를 입히면 파티 전원의 초월 강도 +12% (12초 지속)",
-    "id": 10120,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10120
   },
   "종이접기에 담긴 마음": {
     "star": 4,
@@ -754,8 +754,8 @@
       "condText": "평/강/E/R 각 20s"
     },
     "desc": "착용자가 일반 공격, 강공, 액티브 스킬, 궁극 스킬 시전 시 각각 「부채 바람」 효과 1가지 획득, 효과당 바람 속성 피해 +10% (20초 지속, 효과별 지속 시간 별도로 계산)",
-    "id": 10121,
-    "source": "Limited Banner"
+    "source": "Limited Banner",
+    "gameId": 10121
   },
   "메이드의 휴일": {
     "star": 4,
@@ -778,8 +778,8 @@
       "condText": "번개 피해→강공(5s)"
     },
     "desc": "착용자가 번개 속성 피해를 입히면 자신의 강공 피해 +24% (5초 지속)",
-    "id": 10130,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10130
   },
   "은밀한 시선": {
     "star": 4,
@@ -800,8 +800,8 @@
       "condText": "치료 스킬 시전 시"
     },
     "desc": "착용자가 치료 시전 시 치료를 받는 캐릭터의 공격력 +18% (8초 지속)",
-    "id": 10132,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10132
   },
   "우당탕탕 비행": {
     "star": 4,
@@ -826,8 +826,8 @@
       "condText": "출전 중 불 각인 획득 시"
     },
     "desc": "착용자가 출전 중에 불 각인 획득 시 파티 전원의 초월 강도 +14% (24초 지속)",
-    "id": 10149,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10149
   },
   "장난의 전주": {
     "star": 4,
@@ -852,8 +852,8 @@
       "condText": "평타 적중(×5, 5s)"
     },
     "desc": "착용자가 일반 공격이 적에게 명중할 때마다 자신의 불 속성 피해 +6.4% (5초 지속, 최대 5회 중첩 가능)",
-    "id": 10155,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10155
   },
   "높이 오른 어린 키보": {
     "star": 4,
@@ -874,8 +874,8 @@
       "condText": "출전 중 실드 획득 시"
     },
     "desc": "착용자가 출전 중에 실드 획득 시 파티 전원의 공격력 +20% (20초 지속)",
-    "id": 10170,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10170
   },
   "하나도 안 아파": {
     "star": 4,
@@ -897,8 +897,8 @@
       "condText": "R 치료 시전 시"
     },
     "desc": "착용자가 궁극 스킬로 치료 시 치료받는 캐릭터의 공격력 +20% (20초 지속)",
-    "id": 10175,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10175
   },
   "미래의 스타": {
     "star": 4,
@@ -921,8 +921,8 @@
       "condText": "E 시전(×2)"
     },
     "desc": "착용자가 액티브 스킬 시전 시 파티 전원의 공격력 +10.8% (15초 지속, 최대 2회 중첩 가능)",
-    "id": 10200,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10200
   },
   "알뜰살뜰": {
     "star": 4,
@@ -947,8 +947,8 @@
       "condText": "강공 시전(×4, 5s)"
     },
     "desc": "착용자가 강공 시전 시 자신의 땅 속성 피해 +6.4% (5초 지속, 최대 4회 중첩 가능)",
-    "id": 10248,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10248
   },
   "별의 의지": {
     "star": 4,
@@ -965,8 +965,8 @@
       "condText": "에너지 보조"
     },
     "desc": "착용자가 출전 중에 각인 획득 시 자신의 궁극 에너지 3.2pt 회복",
-    "id": 10253,
-    "source": "Exploration"
+    "source": "Exploration",
+    "gameId": 10253
   },
   "잘자렴, 아가": {
     "star": 4,
@@ -983,8 +983,8 @@
       "condText": "파트너 키보 피해 상시"
     },
     "desc": "착용자의 파트너 키보가 입히는 피해 +28%",
-    "id": 10197,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10197
   },
   "별의 씨앗": {
     "star": 4,
@@ -1002,8 +1002,8 @@
       "condText": "E 또는 키보 Q 시전"
     },
     "desc": "착용자가 액티브 스킬을 시전하거나 파트너 키보가 키보 특수 스킬 시전 시 자신과 파트너 키보의 불 속성 피해 +14% (8초 지속)",
-    "id": 10198,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10198
   },
   "경작의 시기": {
     "star": 4,
@@ -1019,8 +1019,8 @@
       "condText": "실드 보조"
     },
     "desc": "착용자가 패시브 스킬 시전 시 파티 전원이 착용자 최대 HP의 13%에 해당하는 실드를 획득한다.",
-    "id": 10216,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10216
   },
   "온기 엮기": {
     "star": 4,
@@ -1036,8 +1036,8 @@
       "condText": "피격 시(비딜)"
     },
     "desc": "착용자가 피해를 받으면 자신의 방어력 +12%, 받는 치료 효과 +10% (8초 지속)",
-    "id": 10217,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10217
   },
   "톱질! 시작!": {
     "star": 4,
@@ -1060,8 +1060,8 @@
       "condText": "교체 등장(12s 쿨)"
     },
     "desc": "착용자 교체 등장 시 자신의 공격력 +18% (15초 지속, 쿨타임 12초)",
-    "id": 10222,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10222
   },
   "뚜루의 자기 수양": {
     "star": 4,
@@ -1077,8 +1077,8 @@
       "condText": "에너지 보조"
     },
     "desc": "착용자가 치료 효과가 포함된 스킬을 시전할 때마다 자신의 궁극 에너지 3.2pt 회복 (쿨타임 6초)",
-    "id": 10223,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10223
   },
   "화력 강화": {
     "star": 4,
@@ -1101,8 +1101,8 @@
       "condText": "E 시전 시"
     },
     "desc": "착용자가 액티브 스킬 시전 시 자신의 아머 파괴 효율 +12% (16초 지속)",
-    "id": 10224,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10224
   },
   "기다림의 시간": {
     "star": 4,
@@ -1124,8 +1124,8 @@
       "condText": "착용자 각인 소모 시"
     },
     "desc": "착용자가 각인을 소모할 때마다 파티 전원의 공격력 +9% (24초 지속)",
-    "id": 10225,
-    "source": "Memory Packs"
+    "source": "Memory Packs",
+    "gameId": 10225
   },
   "평온한 하루": {
     "star": 4,
@@ -1144,8 +1144,8 @@
       "condText": "E 후 15s 내 R"
     },
     "desc": "착용자가 액티브 스킬 시전 시 파티 전원의 공격력 +9% (15초 지속), 효과가 지속되는 동안 궁극 스킬 시전 시 파티 전원의 피해 +9% (15초 지속)",
-    "id": 10252,
-    "source": "Event"
+    "source": "Event",
+    "gameId": 10252
   },
   "이 몸이 곧 창": {
     "star": 4,
@@ -1168,8 +1168,8 @@
       "condText": "강공 적중 시"
     },
     "desc": "착용자의 강공이 적에게 명중할 때마다 자신의 강공 피해 +17.2% (4초 지속)",
-    "id": 10098,
-    "source": "Quest"
+    "source": "Quest",
+    "gameId": 10098
   },
   "분홍빛 편지지": {
     "star": 4,
@@ -1195,8 +1195,8 @@
       "condText": "바람 초월 시"
     },
     "desc": "착용자가 바람 초월 피해를 입히면 자신의 바람 속성 피해 +20% (12초 지속)",
-    "id": 10123,
-    "source": "Quest"
+    "source": "Quest",
+    "gameId": 10123
   },
   "의심": {
     "star": 3,
@@ -1217,8 +1217,8 @@
       "condText": "상시"
     },
     "desc": "착용자가 입히는 피해 +6%",
-    "id": 10014,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10014
   },
   "암흑의 별꽃": {
     "star": 3,
@@ -1239,8 +1239,8 @@
       "condText": "상시"
     },
     "desc": "착용자의 방어 관통 +9%",
-    "id": 10015,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10015
   },
   "오곡의 풍년": {
     "star": 3,
@@ -1262,8 +1262,8 @@
       "condText": "빛 피해 상시"
     },
     "desc": "착용자의 빛 속성 피해 +10%",
-    "id": 10034,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10034
   },
   "전승": {
     "star": 3,
@@ -1285,8 +1285,8 @@
       "condText": "불 피해 상시"
     },
     "desc": "착용자의 불 속성 피해 +10%",
-    "id": 10047,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10047
   },
   "회전 코어": {
     "star": 3,
@@ -1308,8 +1308,8 @@
       "condText": "교체 등장 시"
     },
     "desc": "착용자 교체 등장 시 자신의 공격력 +9.6% (8초 지속)",
-    "id": 10048,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10048
   },
   "영혼의 인도": {
     "star": 3,
@@ -1331,8 +1331,8 @@
       "condText": "어둠 피해 상시"
     },
     "desc": "착용자의 어둠 속성 피해 +10%",
-    "id": 10050,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10050
   },
   "조그만 나무 조각": {
     "star": 3,
@@ -1348,8 +1348,8 @@
       "condText": "치유 보조"
     },
     "desc": "착용자가 각인 획득 시 자신이 부여하는 치료 효과 +10.8% (10초 지속)",
-    "id": 10052,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10052
   },
   "고대의 비밀열쇠": {
     "star": 3,
@@ -1372,8 +1372,8 @@
       "condText": "R 시전 시"
     },
     "desc": "착용자가 궁극 스킬 시전 시 파티 전원의 초월 강도 +5.4% (20초 지속)",
-    "id": 10055,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10055
   },
   "순박한 울림": {
     "star": 3,
@@ -1395,8 +1395,8 @@
       "condText": "바람 피해 상시"
     },
     "desc": "착용자의 바람 속성 피해 +10%",
-    "id": 10056,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10056
   },
   "생명의 흙": {
     "star": 3,
@@ -1418,8 +1418,8 @@
       "condText": "나무 피해 상시"
     },
     "desc": "착용자의 나무 속성 피해 +10%",
-    "id": 10057,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10057
   },
   "지난 이야기": {
     "star": 3,
@@ -1441,8 +1441,8 @@
       "condText": "땅 피해 상시"
     },
     "desc": "착용자의 땅 속성 피해 +10%",
-    "id": 10058,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10058
   },
   "금단의 주문": {
     "star": 3,
@@ -1464,8 +1464,8 @@
       "condText": "번개 피해 상시"
     },
     "desc": "착용자의 번개 속성 피해 +10%",
-    "id": 10059,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10059
   },
   "밤의 축원": {
     "star": 3,
@@ -1488,8 +1488,8 @@
       "condText": "E 시전 시"
     },
     "desc": "착용자가 액티브 스킬 시전 시 자신의 일반 공격 피해 +8% (24초 지속)",
-    "id": 10060,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10060
   },
   "종반전": {
     "star": 3,
@@ -1511,8 +1511,8 @@
       "condText": "얼음 피해 상시"
     },
     "desc": "착용자의 얼음 속성 피해 +10%",
-    "id": 10061,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10061
   },
   "각자의 여정": {
     "star": 3,
@@ -1534,8 +1534,8 @@
       "condText": "물 피해 상시"
     },
     "desc": "착용자의 물 속성 피해 +10%",
-    "id": 10062,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10062
   },
   "저주 인형": {
     "star": 3,
@@ -1551,8 +1551,8 @@
       "condText": "처치 시(비딜)"
     },
     "desc": "착용자가 적 처치 시 자신 최대 HP의 16%만큼 HP 회복",
-    "id": 10063,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10063
   },
   "숲의 정령": {
     "star": 3,
@@ -1573,8 +1573,8 @@
       "condText": "상시"
     },
     "desc": "착용자의 아머 파괴 효율 +6%",
-    "id": 10066,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10066
   },
   "물의 정령": {
     "star": 3,
@@ -1590,8 +1590,8 @@
       "condText": "치유 보조"
     },
     "desc": "착용자가 부여하는 치료 효과 +7.2%",
-    "id": 10067,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10067
   },
   "참매 토템": {
     "star": 3,
@@ -1612,8 +1612,8 @@
       "condText": "상시"
     },
     "desc": "착용자의 초월 강도 +6%",
-    "id": 10068,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10068
   },
   "늑대혼 토템": {
     "star": 3,
@@ -1634,8 +1634,8 @@
       "condText": "상시"
     },
     "desc": "착용자의 초월 치명타율 +7.2%",
-    "id": 10069,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10069
   },
   "부엉이 토템": {
     "star": 3,
@@ -1656,8 +1656,8 @@
       "condText": "상시"
     },
     "desc": "착용자의 치명타율 +10%",
-    "id": 10070,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10070
   },
   "바람의 정령": {
     "star": 3,
@@ -1673,8 +1673,8 @@
       "condText": "에너지 보조"
     },
     "desc": "착용자의 궁극 에너지 회복 속도 +8%",
-    "id": 10073,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10073
   },
   "화염의 정령": {
     "star": 3,
@@ -1695,7 +1695,7 @@
       "condText": "상시"
     },
     "desc": "착용자의 치명타 피해 +20%",
-    "id": 10074,
-    "source": "Gacha"
+    "source": "Gacha",
+    "gameId": 10074
   }
 }
