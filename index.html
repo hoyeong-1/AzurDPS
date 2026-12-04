@@ -1317,8 +1317,8 @@ const cg = document.getElementById('constEffGrid'), ct = document.getElementById
 if (cg && ct) { cg.style.display = v === 'grid' ? '' : 'none'; ct.style.display = v === 'table' ? '' : 'none'; }
 }
 
-let HERO_DB = {}, HERO_LIST = [], KIBOS = {}, KIBO_LIST = [], SIGILS = {}, SIGIL_LIST = [], KIBO_GENES = {}, KIBO_GENE_LIST = [];
-const EL_GENE_KEY = { fire:'热情', wind:'洒脱', earth:'沉稳', wood:'茁壮', ice:'冷静', water:'温和', thunder:'爽朗', light:'正直', dark:'孤傲' };
+let HERO_DB = {}, HERO_LIST = [], KIBOS = {}, KIBO_LIST = [], SIGILS = {}, SIGIL_LIST = [], KIBO_GENES = {}, KIBO_GENE_LIST = [], GENE_ALIAS_MAP = {};
+const EL_GENE_KEY = { fire:'533043', wind:'533031', earth:'533049', wood:'533058', ice:'533007', water:'533046', thunder:'533037', light:'533019', dark:'533022' };
 const sigilScale = (lv) => 1 + (clamp(lv || 1, 1, 5) - 1) * 0.25;
 const findSigilId = (id) => {
 if (!id || id === 'none') return 'none';
@@ -1484,17 +1484,41 @@ const obj = { ...s, id, name: id, short: id.length > 6 ? id.slice(0,6) : id };
 SIGILS[id] = obj;
 SIGIL_LIST.push(obj);
 });
-KIBO_GENES = {}; KIBO_GENE_LIST = [];
+KIBO_GENES = {}; KIBO_GENE_LIST = []; GENE_ALIAS_MAP = {};
 Object.entries(genesJson || {}).forEach(([key, g]) => {
 const obj = { ...g, key };
 KIBO_GENES[key] = obj;
 KIBO_GENE_LIST.push(obj);
+GENE_ALIAS_MAP[key] = key;
+(g.aliases || []).forEach(al => { GENE_ALIAS_MAP[al] = key; });
+});
+const kPools = CONFIG_DB.kiboGenePools || {};
+KIBO_LIST.forEach(kb => {
+const kp = kPools[String(kb.gameId)];
+if (kp) {
+if (kp.talent?.length) kb.talentPool = kp.talent.map(k => GENE_ALIAS_MAP[k] || k).filter(k => KIBO_GENES[k]);
+if (kp.rec?.length) kb.recPool = kp.rec.map(k => GENE_ALIAS_MAP[k] || k).filter(k => KIBO_GENES[k]);
+const picks = (kp.pick || []).map(k => GENE_ALIAS_MAP[k] || k).filter(k => KIBO_GENES[k]);
+const t0 = kb.talentPool[0];
+const defList = [];
+if (t0) defList.push({ key: t0, tierIdx: KIBO_GENES[t0].tiers.length - 1 });
+(picks.length ? picks : kb.recPool).forEach(rk => {
+if (defList.length < 8 && rk !== t0 && !defList.some(x => x.key === rk)) defList.push({ key: rk, tierIdx: KIBO_GENES[rk].tiers.length - 1 });
+});
+if (defList.length) kb.defaultGenes = defList;
+} else {
+kb.talentPool = (kb.talentPool || []).map(k => GENE_ALIAS_MAP[k] || k).filter(k => KIBO_GENES[k]);
+kb.recPool = (kb.recPool || []).map(k => GENE_ALIAS_MAP[k] || k).filter(k => KIBO_GENES[k]);
+kb.defaultGenes = (kb.defaultGenes || []).map(d => d ? { ...d, key: GENE_ALIAS_MAP[d.key] || d.key } : null);
+}
 });
 }
 
+function resolveGeneKey(k) { return k ? (GENE_ALIAS_MAP[k] || k) : null; }
 function resolveGeneTier(entry) {
 if (!entry || !entry.key) return null;
-const g = KIBO_GENES[entry.key];
+const rk = resolveGeneKey(entry.key);
+const g = KIBO_GENES[rk];
 if (!g || !g.tiers?.length) return null;
 const ti = clamp(entry.tierIdx ?? (g.tiers.length - 1), 0, g.tiers.length - 1);
 return { gene: g, tierIdx: ti, tier: g.tiers[ti] };
@@ -1532,27 +1556,27 @@ if (!kb || kb.id === 'none' || !KIBO_GENE_LIST.length) return [null,null,null,nu
 if (mode === 'clear') return [null,null,null,null,null,null,null,null];
 if (mode === 'default') return getDefaultKiboGenes(kb);
 const mk = (k, ti = 2) => {
-const g = KIBO_GENES[k];
-return g ? { key: k, tierIdx: clamp(ti, 0, g.tiers.length - 1) } : null;
+const rk = resolveGeneKey(k), g = KIBO_GENES[rk];
+return g ? { key: rk, tierIdx: clamp(ti, 0, g.tiers.length - 1) } : null;
 };
-const elKey = EL_GENE_KEY[kb.el] || '兴奋';
+const elKey = EL_GENE_KEY[kb.el] || '533028';
 if (mode === 'crit') {
-const tKey = (kb.talentPool || []).find(k => ['胆识','勇敢','过热','享乐主义','锐不可当','一往无前','威光'].includes(k)) || '胆识';
-return [mk(tKey, 2), mk('强势', 2), mk('敏锐', 2), mk('机敏', 2), mk('无畏', 2), mk('好胜', 2), mk('斗士', 2), mk(elKey, 2)];
+const tKey = (kb.talentPool || []).find(k => ['532047','532038','536024','536002','536026','536004','536029'].includes(resolveGeneKey(k))) || '532047';
+return [mk(tKey, 2), mk('533079', 2), mk('533076', 2), mk('533001', 2), mk('533004', 2), mk('533010', 2), mk('533034', 2), mk(elKey, 2)];
 }
 if (mode === 'ol') {
-const tKey = (kb.talentPool || []).find(k => ['专注','愉快','超伝導体','炽阳'].includes(k)) || '专注';
-return [mk(tKey, 2), mk('执著', 2), mk('洞察力', 2), mk('认真', 2), mk('随和', 2), mk('斗士', 2), mk('强势', 2), mk(elKey, 2)];
+const tKey = (kb.talentPool || []).find(k => ['532053','532044','536031','536020'].includes(resolveGeneKey(k))) || '532053';
+return [mk(tKey, 2), mk('533067', 2), mk('533097', 2), mk('533100', 2), mk('533070', 2), mk('533034', 2), mk('533079', 2), mk(elKey, 2)];
 }
 if (mode === 'party') {
 const scaleBy = kb.q?.effects?.find(e => e.mode === 'scale')?.by || null;
-const tKey = (kb.talentPool || []).find(k => ['炽阳','开朗','协调','啦啦队','好运常在','月华','开心果'].includes(k)) || '开朗';
-let statKeys = ['好胜','斗士','强势','坚毅','敦厚'];
-if (scaleBy === 'hp') statKeys = ['朴实','顽强','健壮','好战','坚毅'];
-else if (scaleBy === 'mast') statKeys = ['执著','洞察力','认真','超凡','大力士'];
-else if (scaleBy === 'cr') statKeys = ['机敏','敏锐','全神贯注','强势','骁勇'];
-else if (scaleBy === 'def') statKeys = ['稳重','实干家','敦厚','倔强','坚毅'];
-return [mk(tKey, 2), mk('兴奋', 2), mk('灵巧', 2), ...statKeys.map(k => mk(k, 2))];
+const tKey = (kb.talentPool || []).find(k => ['536020','532080','532074','532083','536006','536022','532071'].includes(resolveGeneKey(k))) || '532080';
+let statKeys = ['533010','533034','533079','533055','533082'];
+if (scaleBy === 'hp') statKeys = ['533061','533064','533085','533094','533055'];
+else if (scaleBy === 'mast') statKeys = ['533067','533097','533100','533825','533818'];
+else if (scaleBy === 'cr') statKeys = ['533001','533076','533819','533079','533052'];
+else if (scaleBy === 'def') statKeys = ['533013','533016','533082','533091','533055'];
+return [mk(tKey, 2), mk('533028', 2), mk('533040', 2), ...statKeys.map(k => mk(k, 2))];
 }
 return getDefaultKiboGenes(kb);
 }
@@ -1628,7 +1652,7 @@ let party = [
 ];
 let cycle = [];
 
-const VIDEO_2M_CYCLES = [{"heroes":["루비","노노","난향자"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"ca"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["루비","노노","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"ca"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["미나모토 치요","캐시벨","난향자"],"seq":[[0,"e"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca"],[0,"normal_kisu"],[0,"ca"],[0,"normal"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"]]},{"heroes":["루비","노노","루루카"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["샬레","노노","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"]]},{"heroes":["테라라","성림자","카타루"],"seq":[[1,"r"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"r"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"]]},{"heroes":["테라라","한요요","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"r"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"r"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"]]},{"heroes":["테라라","노노","성림자"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"ca"],[0,"e"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"ca"],[0,"normal"]]},{"heroes":["루비","캐시벨","난향자"],"seq":[[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"ca2"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"ca2"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[0,"ca"]]},{"heroes":["샬레","아비","루루카"],"seq":[[2,"r"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"ca"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"r"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"ca"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"]]}];
+const VIDEO_2M_CYCLES = [{"heroes":["루비","노노","난향자"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"ca"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["루비","노노","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"ca"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["미나모토 치요","캐시벨","난향자"],"seq":[[0,"e"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca"],[0,"normal_kisu"],[0,"ca"],[0,"normal"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca2"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"r"],[0,"kibo_q"],[0,"normal_kisu"],[0,"e"],[0,"ca"],[0,"normal_kisu"]]},{"heroes":["루비","노노","루루카"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"]]},{"heroes":["샬레","노노","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"e"],[0,"kibo_q"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"]]},{"heroes":["테라라","성림자","카타루"],"seq":[[1,"r"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[1,"r"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[1,"e"],[1,"kibo_q"],[1,"passive"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"]]},{"heroes":["테라라","한요요","카타루"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"r"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"r"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[1,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"]]},{"heroes":["테라라","노노","성림자"],"seq":[[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"],[0,"normal"],[0,"ca"],[2,"e"],[2,"kibo_q"],[2,"passive"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"ca"],[0,"e"],[0,"ca"]]},{"heroes":["루비","캐시벨","난향자"],"seq":[[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"ca2"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[2,"e"],[2,"coffin3"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"ca2"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"normal_enh"],[0,"normal_enh"],[0,"ca"],[0,"normal_enh6"],[2,"r"],[2,"e"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"r"],[0,"normal_enh"],[0,"e"],[0,"normal_enh"],[0,"normal_enh6"],[0,"ca"]]},{"heroes":["샬레","아비","루루카"],"seq":[[2,"r"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"ca"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"e"],[1,"ca"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[2,"r"],[2,"e"],[2,"ca"],[2,"kibo_q"],[2,"passive"],[1,"passive"],[1,"r"],[1,"ca"],[1,"e"],[1,"kibo_q"],[0,"passive"],[0,"kibo_q"],[0,"e"],[0,"ca2_enh"],[0,"r"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"],[0,"ca2_enh"],[0,"normal56"]]}];
 function normHeroKey(id) { return String(id || '').startsWith('성림자') ? '성림자' : String(id || ''); }
 function buildDefaultCycle(pArr) {
 const normSlots = (pArr || []).map(p => normHeroKey(p?.id));
@@ -2312,7 +2336,8 @@ if (isBreak) {
 (gsObj.onBreak || []).forEach(ef => { if (mods[ef.stat] !== undefined) mods[ef.stat] += ef.val; });
 }
 (gs.condSelf || []).forEach(ef => {
-if (ef.cond === 'fireMark' && (marks.fire || 0) > 0) mods[ef.stat] += ef.val;
+if (ef.cond === 'boss' && env.isBoss) mods[ef.stat] += ef.val;
+else if (ef.cond === 'fireMark' && (marks.fire || 0) > 0) mods[ef.stat] += ef.val;
 else if (ef.cond === 'iceMark' && (marks.ice || 0) > 0) mods[ef.stat] += ef.val;
 else if (ef.cond === 'thunderMark' && (marks.thunder || 0) > 0) mods[ef.stat] += ef.val;
 else if (ef.cond === 'dot' && (t <= st.enemyLacerateEnd || t <= st.enemyPoisonEnd || t <= st.enemyCurseEnd)) mods[ef.stat] += ef.val;
@@ -3818,7 +3843,7 @@ return `<button class="f-pill ${isAct?'active':''}" onclick="setGeneEffSlot(${id
 }).join('');
 }
 
-const cats = [['all','전체'],['rec','추천'],['talent','선천(고유)'],['normal','일반'],['shiny','무지개 ★6'],['drawback','약점']];
+const cats = [['all','전체'],['rec','추천'],['talent','선천(고유)'],['normal','일반'],['shiny','반짝 ★6'],['drawback','디버프']];
 document.getElementById('geneEffCatFilters').innerHTML = cats.map(([k, l]) => `<button class="f-pill ${geneEffCat===k?'active':''}" onclick="geneEffCat='${k}';renderGeneEffRows()">${l}</button>`).join('');
 
 const eqOtherKeys = new Set(slots.map((x, i) => i !== geneEffSlotIdx ? x?.key : null).filter(Boolean));
@@ -3861,7 +3886,7 @@ const g = r.gene, tr = r.tier, isTop = idx === 0 && r.dps >= top - 0.5;
 const gKey = g ? escTip(g.key) : 'none';
 const gName = g ? g.name : '슬롯 비우기';
 const badgeCls = !g ? 'empty' : (g.cat === 'talent' ? 't' : (g.cat === 'shiny' ? 's' : (g.cat === 'drawback' ? 'd' : 'n')));
-const catLbl = !g ? '해제' : (g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '★6 특수' : (g.cat === 'drawback' ? '약점' : '일반')));
+const catLbl = !g ? '해제' : (g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '반짝 ★6' : (g.cat === 'drawback' ? '디버프' : '일반')));
 const icoStyle = !g ? '' : (g.cat === 'shiny' ? 'background:rgba(192,132,252,0.18);color:#d8b4fe;border-color:rgba(192,132,252,0.45);' : (g.cat === 'talent' ? 'background:rgba(251,191,36,0.18);color:#fbbf24;border-color:rgba(251,191,36,0.45);' : (g.cat === 'drawback' ? 'background:rgba(248,113,113,0.16);color:#fca5a5;' : '')));
 return `<div class="eff-card ${r.isCur?'is-cur':''} ${isTop?'is-top':''}" onclick="equipGeneFromEff('${gKey}',${r.tierIdx})" title="${escHtml(tr.desc)}">
 <div class="eff-card-ico num" style="font-weight:800;font-size:12px;${icoStyle}">${g?`★${tr.rarity}`:'-'}</div>
@@ -3885,7 +3910,7 @@ document.getElementById('geneEffBody').innerHTML = list.map((r, idx) => {
 const g = r.gene, tr = r.tier, pct = (r.dps / top) * 100, w = Math.min(100, pct * 0.86);
 const gKey = g ? escTip(g.key) : 'none', gName = g ? g.name : '슬롯 비우기';
 const badgeCls = !g ? 'empty' : (g.cat === 'talent' ? 't' : (g.cat === 'shiny' ? 's' : (g.cat === 'drawback' ? 'd' : 'n')));
-const catLbl = !g ? '해제' : (g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '★6 특수' : (g.cat === 'drawback' ? '약점' : '일반')));
+const catLbl = !g ? '해제' : (g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '반짝 ★6' : (g.cat === 'drawback' ? '디버프' : '일반')));
 return `<tr class="eff-row ${idx===0&&r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}" onclick="equipGeneFromEff('${gKey}',${r.tierIdx})">
 <td><div class="item-cell"><div class="item-ico num" style="font-size:10.5px;">${g?`★${tr.rarity}`:'-'}</div><div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span class="item-name">${escHtml(gName)}</span><span class="gene-pill ${badgeCls}">${catLbl}${g?` · ${tr.tier}`:''}</span>${r.isRec?'<span class="cbadge ok">추천</span>':''}${r.isOtherEq?'<span class="cbadge dim">타칸장착</span>':''}${r.isCur?'<span class="cur-pill">장착중</span>':''}</div>
@@ -4352,7 +4377,7 @@ const recSet = new Set([...(kb.talentPool||[]), ...(kb.recPool||[])]);
 const curSlots = getEffectiveKiboGenes(p, kb);
 const curSlotEntry = curSlots[geneModalEditIdx];
 const eqSet = new Set(curSlots.filter(Boolean).map(x => x.key));
-const cats = [['rec','추천'],['talent','선천(고유)'],['normal','일반'],['shiny','무지개 ★6'],['drawback','약점'],['all','전체']];
+const cats = [['rec','추천'],['talent','선천(고유)'],['normal','일반'],['shiny','반짝 ★6'],['drawback','디버프'],['all','전체']];
 document.getElementById('geneModalFilters').innerHTML = cats.map(([k,l]) => `<button class="f-pill ${geneModalCat===k?'active':''}" onclick="geneModalCat='${k}';renderGeneModalList()">${l}</button>`).join('');
 const q = (document.getElementById('geneModalSearch')?.value || '').trim().toLowerCase();
 let list = KIBO_GENE_LIST.filter(g => {
@@ -4379,7 +4404,7 @@ items.sort((a, b) => b.dps - a.dps);
 }
 document.getElementById('geneModalList').innerHTML = items.map(({ g, tr, dps, isExactCur }) => {
 const badgeCls = g.cat === 'talent' ? 't' : (g.cat === 'shiny' ? 's' : (g.cat === 'drawback' ? 'd' : 'n'));
-const catLbl = g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '★6 특수' : (g.cat === 'drawback' ? '약점' : '일반'));
+const catLbl = g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '반짝 ★6' : (g.cat === 'drawback' ? '디버프' : '일반'));
 const isRec = recSet.has(g.key), isEq = eqSet.has(g.key);
 const icoStyle = g.cat === 'shiny' ? 'background:rgba(192,132,252,0.18);color:#d8b4fe;border-color:rgba(192,132,252,0.45);' : (g.cat === 'talent' ? 'background:rgba(251,191,36,0.18);color:#fbbf24;border-color:rgba(251,191,36,0.45);' : '');
 return `<div class="pick-row ${isExactCur?'cur':''}" onclick="pickGeneIntoSlot('${escTip(g.key)}')">
