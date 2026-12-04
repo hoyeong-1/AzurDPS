@@ -632,6 +632,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <label><input type="checkbox" id="chkKiboPassive" checked onchange="runAll()" />키보 패시브</label>
 <label title="파트너 출전 중에만 자동 시전 (쿨타임은 대기 중에도 계속 진행)"><input type="checkbox" id="chkKiboNormal" checked onchange="runAll()" />키보 일반스킬</label>
 <label title="다단 히트 · 잔류 지속 스킬을 실측 타격 시점별로 분산 계산 (버프 · 아머 파괴 시점 반영)"><input type="checkbox" id="chkMultiHit" checked onchange="runAll()" />분산 타격</label>
+<label title="세트 머리·팔 장식 드랍 속성 일치 시 해당 속성 피증(+36%×장비계수) 자동 반영"><input type="checkbox" id="chkSetElemBonus" checked onchange="runAll()" />장비 속성</label>
 <label><input type="checkbox" id="chkBossEnemy" checked onchange="runAll()" />보스</label>
 <button class="btn sm" id="envToggleBtn" onclick="toggleEnvPanel()">전투 환경 · 육성 설정 ▾</button>
 </div>
@@ -705,16 +706,22 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 </select>
 </div>
 </div>
-<div class="env-sec-title" style="margin-top:8px;">아머 파괴 · 시간 정지 · 슬로우 모션</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-bottom:7px;">
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="강인성 0 자동 발동 대신 스타링크 협동(joint) 시전 시 아머 파괴(1.50×, 11초) 발동"><input type="checkbox" id="chkJointBreak" checked onchange="runAll()" />협동 시 아머 파괴</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="궁극기(R) 컷신 구간 동안 인게임 전투 시간 · 버프 · 아머 파괴 · 키보 쿨타임 정지"><input type="checkbox" id="chkUltTimeStop" checked onchange="runAll()" />궁 컷신 시간 정지</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="극한 반격 · 완벽 가드 시 짧은 슬로우 모션(시간 감속) 반영"><input type="checkbox" id="chkSlowMo" checked onchange="runAll()" />반격·가드 슬로우</label>
+<div class="env-sec-title" style="margin-top:8px;">아머 파괴(12초) · 시간 정지 · 슬로우 모션</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-bottom:7px;">
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="강인성 0 자동 발동 대신 스타링크 협동(joint) 시전 시 아머 파괴(1.50×, 12초) 발동"><input type="checkbox" id="chkJointBreak" checked onchange="runAll()" />협동 시 파괴(12s)</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="궁극기(R) 컷신 동안 버프·아머파괴·키보 쿨타임 정지 (DPS 분모인 스테이지 타이머는 1.0× 유지)"><input type="checkbox" id="chkUltTimeStop" checked onchange="runAll()" />궁 컷신 정지</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="스타링크 협동(1.20s @ 0.15×) · 극한 반격(1.05s @ 0.15×) · 완벽 가드(0.48s @ 0.20×) 월드 감속 반영"><input type="checkbox" id="chkSlowMo" checked onchange="runAll()" />협동·반격·가드 슬로우</label>
 </div>
-<div class="f-grid-3">
-<div class="field"><label>궁 컷신 정지(초)</label><input type="number" id="ultStopSec" value="2.0" min="0" max="6" step="0.1" oninput="runAll()" /></div>
-<div class="field"><label>슬로우 지속(초)</label><input type="number" id="slowMoDur" value="0.5" min="0" max="2" step="0.05" oninput="runAll()" /></div>
-<div class="field"><label>슬로우 배속</label><input type="number" id="slowMoScale" value="0.3" min="0.05" max="1" step="0.05" oninput="runAll()" /></div>
+<div class="f-grid-3" style="margin-bottom:6px;">
+<div class="field"><label>궁 컷신 정지(초)</label><input type="number" id="ultStopSec" value="1.7" min="0" max="6" step="0.1" oninput="runAll()" /></div>
+<div class="field"><label>협동 슬로우(초)</label><input type="number" id="jointSlowDur" value="1.2" min="0" max="3" step="0.05" oninput="runAll()" /></div>
+<div class="field"><label>협동 배속</label><input type="number" id="jointSlowScale" value="0.15" min="0.01" max="1" step="0.05" oninput="runAll()" /></div>
+</div>
+<div class="f-grid-4">
+<div class="field"><label>반격 슬로우(초)</label><input type="number" id="counterSlowDur" value="1.05" min="0" max="3" step="0.05" oninput="runAll()" /></div>
+<div class="field"><label>반격 배속</label><input type="number" id="counterSlowScale" value="0.15" min="0.01" max="1" step="0.05" oninput="runAll()" /></div>
+<div class="field"><label>가드 슬로우(초)</label><input type="number" id="guardSlowDur" value="0.48" min="0" max="2" step="0.02" oninput="runAll()" /></div>
+<div class="field"><label>가드 배속</label><input type="number" id="guardSlowScale" value="0.2" min="0.01" max="1" step="0.05" oninput="runAll()" /></div>
 </div>
 </div>
 <div>
@@ -1073,7 +1080,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <button onclick="setSetSlot(1)">2P 세트 추천</button>
 <button onclick="setSetSlot(2)">3P 세트 추천</button>
 </div>
-<span class="status-pill">장비 옵션 수치는 상단 세부 스탯에서 직접 입력 · 세트 2/4세트 효과만 비교</span>
+<span class="status-pill" id="setElemBonusPill">장비 속성 일치 시 머리·팔 장식 속성 피증 +36% 자동 반영</span>
 </div>
 <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start;">
 <div class="box">
@@ -1804,12 +1811,17 @@ kiboPassiveOn: document.getElementById('chkKiboPassive').checked,
 kiboNormalOn: document.getElementById('chkKiboNormal')?.checked ?? true,
 multiHitOn: document.getElementById('chkMultiHit')?.checked ?? true,
 isBoss: document.getElementById('chkBossEnemy')?.checked ?? true,
+setElemBonusOn: document.getElementById('chkSetElemBonus')?.checked ?? true,
 jointBreakOnly: document.getElementById('chkJointBreak')?.checked ?? true,
 ultTimeStop: document.getElementById('chkUltTimeStop')?.checked ?? true,
-ultStopSec: clamp(+(document.getElementById('ultStopSec')?.value ?? 2.0), 0, 10),
+ultStopSec: clamp(+(document.getElementById('ultStopSec')?.value ?? 1.7), 0, 10),
 slowMoOn: document.getElementById('chkSlowMo')?.checked ?? true,
-slowMoDur: clamp(+(document.getElementById('slowMoDur')?.value ?? 0.5), 0, 3),
-slowMoScale: clamp(+(document.getElementById('slowMoScale')?.value ?? 0.3), 0.05, 1.0)
+jointSlowDur: clamp(+(document.getElementById('jointSlowDur')?.value ?? 1.2), 0, 4),
+jointSlowScale: clamp(+(document.getElementById('jointSlowScale')?.value ?? 0.15), 0.01, 1.0),
+counterSlowDur: clamp(+(document.getElementById('counterSlowDur')?.value ?? 1.05), 0, 3),
+counterSlowScale: clamp(+(document.getElementById('counterSlowScale')?.value ?? 0.15), 0.01, 1.0),
+guardSlowDur: clamp(+(document.getElementById('guardSlowDur')?.value ?? 0.48), 0, 2),
+guardSlowScale: clamp(+(document.getElementById('guardSlowScale')?.value ?? 0.2), 0.01, 1.0)
 };
 }
 
@@ -1825,12 +1837,50 @@ Object.entries(v).forEach(([ek, ev]) => { out.elemDmgByEl[ek] = (out.elemDmgByEl
 return out;
 }
 
+function getSetElemInfo(heroId, setKey, env) {
+const h = HERO_DB[heroId], sObj = SETS[setKey];
+const hEls = h?.els || [], sEls = sObj?.els || [];
+const matched = hEls.filter(e => sEls.includes(e));
+let bestEl = null;
+if (matched.length === 1) {
+bestEl = matched[0];
+} else if (matched.length > 1) {
+const wMap = {};
+matched.forEach(e => { wMap[e] = 0; });
+(h?.skills || []).forEach(sk => {
+const de = sk.dmg?.el;
+if (de && wMap[de] !== undefined) wMap[de] += (sk.dmg?.mult?.[2] || sk.dmg?.mult?.[0] || 0);
+});
+bestEl = matched.slice().sort((a, b) => (wMap[b] - wMap[a]))[0];
+}
+const gSc = env?.gearScale ?? 1.0;
+const maxPct = (GEAR_CFG.accElemDmgMax ?? 36) * gSc;
+const active = (env?.setElemBonusOn ?? true) && !!bestEl;
+return { setEls: sEls, matched, bestEl, active, bonusPct: active ? maxPct : 0, maxPct };
+}
+function fmtSetElsText(els) {
+if (!els || !els.length) return '';
+return els.map(e => e === 'none' ? '무속' : (ELEM_META[e]?.n || e)).join('·');
+}
+function fmtSetElsDotsHtml(els, matchedEls = []) {
+if (!els || !els.length) return '';
+return els.map(e => {
+const em = ELEM_META[e] || ELEM_META.none;
+const lbl = e === 'none' ? '무속' : em.n;
+const isHit = matchedEls.includes(e);
+return `<span class="cbadge ${isHit?'ok':'dim'}" style="padding:0 5px;gap:3px;${isHit?'font-weight:800;':''}"><span class="el-dot" style="background:${em.c};width:6px;height:6px;"></span>${lbl}</span>`;
+}).join(' ');
+}
+
 function calcHeroStage2(p, env) {
 const h = HERO_DB[p.id], hs = h.stats, sig = resolveSigil(p.sigil), ss = sig.stats || {};
 const hasKb = (KIBOS[p.kibo || 'none'] || KIBOS.none).id !== 'none';
 const setP2 = SETS[p.set]?.p2 || {};
 const hSc = env?.heroScale ?? 1.0, sSc = env?.sigilScaleNum ?? 1.0, gSc = env?.gearScale ?? 1.0;
 const cs = sumConstStatic(h, p.constLv || 0);
+const setElInfo = getSetElemInfo(p.id, p.set, env);
+const setElemDmgByEl = {};
+if (setElInfo.active && setElInfo.bestEl) setElemDmgByEl[setElInfo.bestEl] = setElInfo.bonusPct / 100;
 const ascAtk = hs.ascAtk ?? 120, runeAtk = hs.runeAtk ?? 232;
 const ascDef = hs.ascDef ?? 30, runeDef = hs.runeDef ?? 82;
 const ascHp = hs.ascHp ?? 600, runeHp = hs.runeHp ?? 1780;
@@ -1855,7 +1905,9 @@ pctPen: ((p.pctPen||0) * gSc)/100 + cs.pctPen,
 breakVal: (hs.breakV || 375) + (ss.poise || 0) * sSc + cs.breakVal,
 breakEff: (setP2.breakEff || 0) + cs.breakEff,
 er: (setP2.er || 0) + cs.er,
-constElemDmgByEl: cs.elemDmgByEl || {}
+constElemDmgByEl: cs.elemDmgByEl || {},
+setElemDmgByEl,
+setElInfo
 };
 }
 
@@ -2141,7 +2193,7 @@ sigTrig[si].alwaysOn = true; sigTrig[si].hits = 1;
 let curPoise = env.enemyPoise, breakCount = 0, breakEnd = -1;
 function triggerArmorBreak(actorSi, t) {
 breakCount++;
-breakEnd = t + 11;
+breakEnd = t + 12;
 curPoise = 0;
 recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:t, end:breakEnd, val:50, stacks:1 });
 const ap = partyIn[actorSi];
@@ -2259,13 +2311,15 @@ kiboEarned[si] += g;
 kiboEn[si] = clamp(kiboEn[si] + g, 0, 100);
 return g;
 }
-function advanceEnergyTime(t0, t1) {
+function advanceEnergyTime(t0, t1, onFieldSi = -1) {
 const dt = t1 - t0;
 if (dt <= 1e-6) return;
 const midT = (t0 + t1) * 0.5;
+const activeSi = onFieldSi >= 0 ? onFieldSi : (st.lastSlot >= 0 ? st.lastSlot : 0);
 for (let j = 0; j < 3; j++) {
-addHeroEn(j, dt * 1.0, true, midT);
-addKiboEn(j, dt * 1.0, true, midT);
+// PART 07 7.1: 캐릭터 전투 자연회복 — 온필드 0.4170/s, 오프필드 0.2084/s (통용 에회 무관)
+addHeroEn(j, dt * (j === activeSi ? 0.4170 : 0.2084), false, midT);
+// 일반 동반 키보: 자연 초당 회복 없음 (인자 20초 주기 효과만 유지)
 const p = partyIn[j], h = HERO_DB[p.id], cLv = p.constLv || 0;
 (h.energyHooks || []).forEach(hk => {
 if (hk.reqConst && cLv < hk.reqConst) return;
@@ -2297,13 +2351,16 @@ else addHeroEn(re.slot, ov * re.perSec, false, midT);
 }
 function grantSkillEnergy(si, sp, petSp, t) {
 let selfU = 0, selfK = 0;
+// PART 07 7.1: 캐릭터 오프필드 50% 공유 + 공격자 증폭 상속(자체 증폭 미참조)
+const actorErMult = 1 + getHeroEr(si, t);
 for (let j = 0; j < 3; j++) {
 if (sp > 0) {
-const g = addHeroEn(j, sp * (j === si ? 1.0 : 0.6), true, t);
+const g = addHeroEn(j, sp * (j === si ? 1.0 : 0.5) * actorErMult, false, t);
 if (j === si) selfU += g;
 }
 if (petSp > 0) {
-const kg = addKiboEn(j, petSp * (j === si ? 1.0 : 0.3), true, t);
+// 일반 동반 키보: 캐릭터 적중 시 개별 petEn을 파티 키보 100% 공유 (각 키보 자체 증폭 적용)
+const kg = addKiboEn(j, petSp, true, t);
 if (j === si) selfK += kg;
 }
 }
@@ -2643,7 +2700,7 @@ const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
 const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
 const defM = 1000 / (1000 + effDef);
-const elM = Math.max(0, 1 + s2.elemDmg + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const elM = Math.max(0, 1 + s2.elemDmg + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
 const tagAdd = (sk.tag === 'ca' ? mods.caDmg/100 : 0) + (sk.tag === 'normal' ? mods.normDmg/100 : 0);
 const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
 const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
@@ -2678,7 +2735,7 @@ if (p.set === 'angyang' && isBrk) addBuff({ key:`set_ayb_${si}`, cat:'gear', lab
 }
 const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (tickDirect > 0 && marks.light > 0 && t >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
-const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.light || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.light || 0) + (s2.constElemDmgByEl?.light || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
 const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl.light||0))/100);
 const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM);
 tickOl += lhD; addTickEl('light', lhD);
@@ -2744,7 +2801,7 @@ const _tmW = getEffectiveTiming(p.id, 'wait', step);
 const durW = _tmW.time, startW = st.clock, endW = startW + durW;
 flushPendingHitsUpTo(startW);
 const onFieldSi = st.lastSlot >= 0 ? st.lastSlot : si;
-if (durW > 0) { advanceEnergyTime(startW, endW); processKiboNormalSkillsWindow(onFieldSi, startW, endW); }
+if (durW > 0) { advanceEnergyTime(startW, endW, onFieldSi); processKiboNormalSkillsWindow(onFieldSi, startW, endW); }
 flushPendingHitsUpTo(endW);
 if (breakEnd > 0 && endW >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
 logs.push({ idx:stepIdx+1, si:onFieldSi, heroId:'공백', skillName:'공백 (이동·회피·기타)', short:'공백', isWait:true, startT:startW, endT:endW, hitEndT:endW, dur:durW, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:startW < breakEnd, breakTicks:0, tickDetails:[], enGain:0, petEnGain:0, ultAfter:ultEn[onFieldSi], kiboAfter:kiboEn[onFieldSi], enShort:false, bd:{ atk:0, mast:0, defM:1, elM:1, genM:1, critM:1, brkM:1, mult:0 } });
@@ -2769,10 +2826,20 @@ if (!sk.isKiboQ && sk.tag === 'r' && env.ultTimeStop && env.ultStopSec > 0 && re
 const heroCut = sk.motion?.cutscene != null ? sk.motion.cutscene : env.ultStopSec;
 freezeDur = Math.min(realDur, Math.max(0, heroCut));
 if (freezeDur > 1e-4) timeMode = 'stop';
-} else if (!sk.isKiboQ && (sk.tag === 'counter' || sk.tag === 'guard') && env.slowMoOn && env.slowMoDur > 0 && env.slowMoScale < 0.999 && realDur > 0) {
-slowDur = Math.min(realDur, env.slowMoDur);
-slowScale = env.slowMoScale;
+} else if (!sk.isKiboQ && env.slowMoOn && realDur > 0) {
+if (sk.tag === 'joint' && env.jointSlowDur > 0 && env.jointSlowScale < 0.999) {
+slowDur = Math.min(realDur, env.jointSlowDur);
+slowScale = env.jointSlowScale;
 if (slowDur > 1e-4) timeMode = 'slow';
+} else if (sk.tag === 'counter' && env.counterSlowDur > 0 && env.counterSlowScale < 0.999) {
+slowDur = Math.min(realDur, env.counterSlowDur);
+slowScale = env.counterSlowScale;
+if (slowDur > 1e-4) timeMode = 'slow';
+} else if (sk.tag === 'guard' && env.guardSlowDur > 0 && env.guardSlowScale < 0.999) {
+slowDur = Math.min(realDur, env.guardSlowDur);
+slowScale = env.guardSlowScale;
+if (slowDur > 1e-4) timeMode = 'slow';
+}
 }
 const dur = mapStepTime(realDur, freezeDur, slowDur, slowScale);
 const savedT = Math.max(0, realDur - dur);
@@ -3171,7 +3238,7 @@ const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {
 let stepOl = 0, stepOlTrue = 0;
 const olElMap = {};
 Object.entries(consMap).forEach(([el, cnt]) => {
-const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.[el] || 0) + (olMods.elemDmg/100) - env.enemyRes + olMods.enemyVuln/100);
+const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[el] || 0) + (s2.constElemDmgByEl?.[el] || 0) + (olMods.elemDmg/100) - env.enemyRes + olMods.enemyVuln/100);
 const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (olMods.genDmg + olMods.olDmg + (olMods.olEl[el]||0))/100);
 const rEl = restraintMult(el, env.enemyElem);
 const hOl = roundBanker(Math.max(1, olAtk * mainM * cnt * olDefM * olOCritM * olElM * olGenM * Math.max(1, 1 + olMast/100) * rEl) * olBrkM);
@@ -3205,10 +3272,10 @@ const bNote = remP <= 0 ? '아머 파괴!' : `아머 파괴(잔여${fmt(remP)})`
 logEntry.markNotes = (logEntry.markNotes ? logEntry.markNotes + ' ' : '') + bNote;
 }
 }
-if (dur > 0) advanceEnergyTime(startT, endT);
+if (dur > 0) advanceEnergyTime(startT, endT, si);
 if (dur > 0 && endT > hitT) processKiboNormalSkillsWindow(si, hitT, endT);
 const skSp = sk.motion?.en || 0;
-const skPetSp = sk.motion?.petEn != null ? sk.motion.petEn : (skSp * 3.9);
+const skPetSp = sk.motion?.petEn || 0;
 const gRes = grantSkillEnergy(si, skSp, skPetSp, hitT);
 let bonusSelfU = 0;
 (sk.enBonus || []).forEach((eb, ebi) => {
@@ -3362,7 +3429,7 @@ const sources = Array.from(sourceMap.values()).sort((a, b) => b.dmg - a.dmg);
 const analytics = { heroDmg, kiboDmg, heroPoise, kiboPoise, unitCatDmg, unitCatPoise, unitElDmg, sources, cumSeries };
 const ganttTracks = Array.from(ganttMap.values()).sort((a,b) => ((TL_CAT_META[a.cat]?.order??9) - (TL_CAT_META[b.cat]?.order??9)) || ((a.segments[0]?.start??0) - (b.segments[0]?.start??0)));
 const energy = { ultEnd:[...ultEn], kiboEnd:[...kiboEn], ultDeficits, kiboDeficits, ultEarned, kiboEarned, history:energyHistory, events:energyEvents };
-const realTime = Math.max(0.1, st.realClock); return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, stoppedTime:st.stoppedTime, slowedTime:st.slowedTime, dps:totalDmg/totalTime, realDps:totalDmg/realTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy };
+const realTime = Math.max(0.1, st.realClock); return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, stoppedTime:st.stoppedTime, slowedTime:st.slowedTime, dps:totalDmg/realTime, worldDps:totalDmg/totalTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy };
 }
 
 function fmtSigilCondBadge(st) {
@@ -3415,7 +3482,7 @@ function renderPartyCards(sim) {
 const cols = ['var(--wind)','var(--water)','var(--maple)'], tot = Math.max(1, sim.totalDmg);
 document.getElementById('partyCards').innerHTML = party.map((p, i) => {
 const h = HERO_DB[p.id], kb = KIBOS[p.kibo || 'none'] || KIBOS.none, sig = resolveSigil(p.sigil), sigOk = isSigilActive(sig, h.role);
-const share = (sim.slotDmg[i] / tot) * 100, dps = sim.slotDmg[i] / sim.totalTime;
+const share = (sim.slotDmg[i] / tot) * 100, dps = sim.slotDmg[i] / (sim.realTime || sim.totalTime);
 const elCol = ELEM_META[h.els?.[0] || 'none']?.c || '#64748b';
 const gSlots = getEffectiveKiboGenes(p, kb);
 const topGene = resolveGeneTier(gSlots[0])?.gene?.name || '';
@@ -3453,7 +3520,7 @@ return `<div class="p-card ${i===activeSlot?'active':''}" onclick="selectActiveS
 </div>
 <div class="p-card-bot">
 <div class="p-bot-row">
-<span><b>세트:</b> ${escHtml(SETS[p.set]?.full||'없음')}</span>
+<span style="display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;"><b>세트:</b> ${escHtml(SETS[p.set]?.full||'없음')}${(()=>{const si=sim.s2List[i]?.setElInfo;if(!p.set||p.set==='none'||!si)return '';if(si.bestEl){const em=ELEM_META[si.bestEl]||ELEM_META.none;const en=si.bestEl==='none'?'무속':em.n;return si.active?`<span class="cbadge ok num" title="머리·팔 장식 속성 일치">${en} +${si.bonusPct.toFixed(0)}%</span>`:`<span class="cbadge dim">${en} 일치</span>`;}return '<span class="cbadge off" title="이 세트의 머리·팔 장식 드랍 속성에 캐릭터 원소 없음">속성 불일치</span>';})()}</span>
 <span class="num">공 ${fmt(sim.s2List[i].atk)} · 초월 ${fmt(sim.s2List[i].mast)} · 치확 ${(sim.s2List[i].cr*100).toFixed(0)}%</span>
 </div>
 ${sim.energy?`<div class="p-bot-row num" style="font-size:10px;">
@@ -3471,7 +3538,12 @@ const p = party[activeSlot], h = HERO_DB[p.id], kb = KIBOS[p.kibo || 'none'] || 
 const sig = resolveSigil(p.sigil), sigOk = isSigilActive(sig, h.role);
 const sStat = sim.sigStatus?.[activeSlot], kStat = sim.kbStatus?.[activeSlot];
 const passiveOn = document.getElementById('chkKiboPassive')?.checked ?? true;
-const setOpts = Object.entries(SETS).map(([k,v]) => `<option value="${k}" ${p.set===k?'selected':''}>${v.full} — ${v.desc}</option>`).join('');
+const setOpts = Object.entries(SETS).map(([k,v]) => {
+const elTxt = fmtSetElsText(v.els);
+const mInfo = k === 'none' ? null : getSetElemInfo(p.id, k, readEnv());
+const mMark = k === 'none' ? '' : (mInfo?.bestEl ? ' ✓' : ' ✕');
+return `<option value="${k}" ${p.set===k?'selected':''}>${v.full}${elTxt?` [${elTxt}]${mMark}`:''} — ${v.desc}</option>`;
+}).join('');
 const envNow = readEnv();
 const s2 = sim.s2List?.[activeSlot];
 const kbPassivesHtml = kb.id === 'none' ? '' : (kb.passives || []).map((r, ri) => {
@@ -3526,6 +3598,7 @@ ${sigOk ? escHtml(fmtSigilDesc(sig.desc, p.sigilLv||1)) : `⚠ [${sig.role}] 전
 <span style="font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;">장비 4세트</span>
 <select style="flex:1;min-width:190px;border:1px solid var(--border-strong);border-radius:7px;padding:5px 8px;background:var(--surface);color:var(--text);font-size:11.5px;" onchange="party[${activeSlot}].set=this.value;runAll()">${setOpts}</select>
 </div>
+${(()=>{const si=s2?.setElInfo;if(!p.set||p.set==='none'||!si||!si.setEls.length)return '';const bEm=si.bestEl?(ELEM_META[si.bestEl]||ELEM_META.none):null;const bNm=si.bestEl?(si.bestEl==='none'?'무속':bEm.n):'';const badge=si.bestEl?(si.active?`<span class="cbadge ok num">✓ ${bNm} 속피 +${si.bonusPct.toFixed(1)}% 적용</span>`:`<span class="cbadge dim">✓ ${bNm} 일치 (토글 OFF)</span>`):'<span class="cbadge off">✕ 속성 불일치 (+0%)</span>';return `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);"><span style="font-weight:700;">장식 속성:</span>${fmtSetElsDotsHtml(si.setEls, si.matched)}${badge}</div>`;})()}
 <div style="font-size:10.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;line-height:1.4;">
 <b>특성:</b> ${escHtml(h.trait||'-')}<br/><b>C${p.constLv} 돌파:</b> ${escHtml(h.consts[p.constLv]||'-')}
 </div>
@@ -3567,11 +3640,11 @@ document.getElementById('kpiTrackSub').textContent = `직타 ${(sim.sumT1/tot*10
 const dpsEl = document.getElementById('kpiDps');
 dpsEl.textContent = fmt(sim.dps);
 const savedTot = (sim.stoppedTime || 0) + (sim.slowedTime || 0);
-dpsEl.title = savedTot > 0.05 ? `인게임 전투 시간(${sim.totalTime.toFixed(2)}s) 기준 DPS · 실제 경과(${sim.realTime.toFixed(2)}s) 기준 ${fmt(sim.realDps)} DPS` : '';
-document.getElementById('kpiTime').textContent = `${sim.totalTime.toFixed(2)}s`;
+dpsEl.title = savedTot > 0.05 ? `스테이지 실제 시간(${sim.realTime.toFixed(2)}s) 기준 DPS · 월드(버프/파괴) 시간(${sim.totalTime.toFixed(2)}s) 기준 ${fmt(sim.worldDps)} DPS` : '';
+document.getElementById('kpiTime').textContent = `${sim.realTime.toFixed(2)}s`;
 const stepN = sim.logs.filter(l=>!l.isKiboNormalSummary && !l.isKiboCombo).length;
 document.getElementById('kpiStepCnt').textContent = savedTot > 0.05
-? `(${stepN}스텝 · 실제 ${sim.realTime.toFixed(1)}s${sim.stoppedTime>0.05?` · ⏸-${sim.stoppedTime.toFixed(1)}s`:''}${sim.slowedTime>0.05?` · 🐢-${sim.slowedTime.toFixed(1)}s`:''})`
+? `(${stepN}스텝 · 월드 ${sim.totalTime.toFixed(1)}s${sim.stoppedTime>0.05?` · ⏸-${sim.stoppedTime.toFixed(1)}s`:''}${sim.slowedTime>0.05?` · 🐢-${sim.slowedTime.toFixed(1)}s`:''})`
 : `(${stepN}스텝)`;
 document.getElementById('kpiBreak').textContent = `${sim.breakCount}회`;
 document.getElementById('kpiMarkCons').textContent = `${sim.totConsMarks}개`;
@@ -3859,7 +3932,7 @@ renderTimingEditor();
 function updateTimingSummary(sim) {
 const pill = document.getElementById('timingSummaryPill');
 if (!pill) return;
-const tT = sim ? sim.totalTime : 0;
+const tT = sim ? (sim.realTime || sim.totalTime) : 0;
 pill.textContent = `사이클 ${tT.toFixed(2)}s · ${cycle.length}스텝`;
 }
 function renderTimingEditor() {
@@ -3979,9 +4052,11 @@ critMode:getV('critMode'), enemyLv:+getV('enemyLv'), enemyDef:+getV('enemyDef'),
 enemyRes:+getV('enemyRes'), enemyPoise:+getV('enemyPoise'),
 enemyElem:getV('enemyElem'), initLastMark:getV('initLastMark'), initUltEn:+getV('initUltEn'), initKiboEn:+getV('initKiboEn'),
 chkKiboPassive:!!getC('chkKiboPassive'), chkKiboNormal:!!getC('chkKiboNormal'), chkMultiHit:!!getC('chkMultiHit'),
-chkBossEnemy:!!getC('chkBossEnemy'),
+chkBossEnemy:!!getC('chkBossEnemy'), chkSetElemBonus:!!getC('chkSetElemBonus'),
 chkJointBreak:!!getC('chkJointBreak'), chkUltTimeStop:!!getC('chkUltTimeStop'), chkSlowMo:!!getC('chkSlowMo'),
-ultStopSec:+getV('ultStopSec'), slowMoDur:+getV('slowMoDur'), slowMoScale:+getV('slowMoScale')
+ultStopSec:+getV('ultStopSec'), jointSlowDur:+getV('jointSlowDur'), jointSlowScale:+getV('jointSlowScale'),
+counterSlowDur:+getV('counterSlowDur'), counterSlowScale:+getV('counterSlowScale'),
+guardSlowDur:+getV('guardSlowDur'), guardSlowScale:+getV('guardSlowScale')
 }
 };
 }
@@ -4004,10 +4079,10 @@ renderInitMarksGrid();
 skillTimingOverrides = snap.skillTimingOverrides ? JSON.parse(JSON.stringify(snap.skillTimingOverrides)) : {};
 if (snap.build) {
 const b = snap.build;
-['heroLv','sigilLvNum','kiboLv','gearEnh','gearGrade','heroSkillLv','kiboSkillLv','kiboPot','kiboBuildMode','critMode','enemyLv','enemyDef','enemyRes','enemyPoise','enemyElem','initLastMark','initUltEn','initKiboEn','ultStopSec','slowMoDur','slowMoScale'].forEach(k => {
+['heroLv','sigilLvNum','kiboLv','gearEnh','gearGrade','heroSkillLv','kiboSkillLv','kiboPot','kiboBuildMode','critMode','enemyLv','enemyDef','enemyRes','enemyPoise','enemyElem','initLastMark','initUltEn','initKiboEn','ultStopSec','jointSlowDur','jointSlowScale','counterSlowDur','counterSlowScale','guardSlowDur','guardSlowScale'].forEach(k => {
 if (b[k] != null && document.getElementById(k)) document.getElementById(k).value = b[k];
 });
-['chkKiboPassive','chkKiboNormal','chkMultiHit','chkBossEnemy','chkJointBreak','chkUltTimeStop','chkSlowMo'].forEach(k => {
+['chkKiboPassive','chkKiboNormal','chkMultiHit','chkBossEnemy','chkSetElemBonus','chkJointBreak','chkUltTimeStop','chkSlowMo'].forEach(k => {
 if (b[k] != null && document.getElementById(k)) document.getElementById(k).checked = !!b[k];
 });
 markCustomPreset();
@@ -4449,25 +4524,43 @@ function setSetSlot(i) { selectActiveSlot(i); }
 function renderSetsTab() {
 const env = readEnv(), baseDps = lastSim?.dps || 1;
 const curP = party[setSlot], curH = HERO_DB[curP.id];
+const accNow = ((GEAR_CFG.accElemDmgMax ?? 36) * env.gearScale);
+const pillEl = document.getElementById('setElemBonusPill');
+if (pillEl) pillEl.textContent = env.setElemBonusOn
+? `장비 속성 일치 시 머리·팔 장식 속성 피증 +${accNow.toFixed(1)}% 자동 반영 (상단 토글로 ON/OFF)`
+: `장비 속성 보너스 OFF · 세트 2/4세트 효과만 비교 (상단 [장비 속성] 토글로 활성화)`;
 document.getElementById('setRankTitle').textContent = `${setSlot+1}P ${curP.id} 장비 4세트 추천 · 효율 비교`;
 document.getElementById('setRankSub').textContent = `캐릭터 속성: ${curH.els.map(e=>e==='none'?'무속':(ELEM_META[e]?.n||e)).join('·')} · 현재 ${SETS[curP.set]?.full||'없음'}`;
 document.getElementById('sensTitle').textContent = `${setSlot+1}P ${curP.id} 부옵션 민감도 (1단위 추가 시)`;
 
 const sRows = Object.keys(SETS).map(k => {
 const dps = simulate(clonePartyPatch(setSlot, { set:k }), env).dps;
-return { k, dps };
+return { k, dps, elInfo: getSetElemInfo(curP.id, k, env) };
 }).sort((a,b) => b.dps - a.dps);
 const top1 = Math.max(1, sRows[0].dps);
 document.getElementById('set1pBody').innerHTML = sRows.map((r, idx) => {
-const sObj = SETS[r.k], isCur = r.k === curP.set, isRec = idx === 0 && r.k !== 'none';
+const sObj = SETS[r.k], isCur = r.k === curP.set, isRec = idx === 0 && r.k !== 'none', ei = r.elInfo;
+const elDots = fmtSetElsDotsHtml(ei.setEls, ei.matched);
+let matchBadge = '';
+if (r.k !== 'none') {
+if (ei.bestEl) {
+const en = ei.bestEl === 'none' ? '무속' : (ELEM_META[ei.bestEl]?.n || ei.bestEl);
+matchBadge = ei.active ? `<span class="cbadge ok num">✓ ${en} +${ei.bonusPct.toFixed(1)}%</span>` : `<span class="cbadge dim">✓ ${en} 일치</span>`;
+} else {
+matchBadge = `<span class="cbadge off">✕ 속성 불일치</span>`;
+}
+}
 return `<tr class="eff-row ${isCur?'is-cur':''}" onclick="party[${setSlot}].set='${r.k}';runAll();toast('${setSlot+1}P 세트 → ${escTip(sObj.full)}')">
 <td style="font-family:var(--sans);">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
 <span style="font-weight:800;font-size:12px;">${escHtml(sObj.full)}</span>
 ${isRec?'<span class="cbadge ok">★ 추천</span>':''}
+${matchBadge}
 ${isCur?'<span class="cur-pill">장착중</span>':''}
 </div>
-<div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${escHtml(sObj.desc)}</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);margin-top:3px;">
+${elDots?`${elDots}<span style="color:var(--subtle);">|</span>`:''}<span>${escHtml(sObj.desc)}</span>
+</div>
 </td>
 <td class="tr" style="font-weight:800;">${fmt(r.dps)}</td>
 <td class="tr" style="color:${isRec?'var(--wind)':'var(--accent)'};font-weight:700;">${(r.dps/top1*100).toFixed(1)}%</td>
@@ -4482,7 +4575,8 @@ document.getElementById('sensBody').innerHTML = sens.map(s => `<tr><td style="fo
 const supSets = ['none','haengryeo','hamjin','choebong','geukgan','yusang','bokju'];
 let bestD = 0;
 const mat = supSets.map(s2 => supSets.map(s3 => { const d = simulate(party.map((p,i)=>i===1?{...p,set:s2}:(i===2?{...p,set:s3}:{...p})), env).dps; if (d > bestD) bestD = d; return d; }));
-document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th class="nw">2P (${escHtml(party[1].id)}) \ 3P (${escHtml(party[2].id)})</th>${supSets.map(k=>`<th class="tr nw">${escHtml(SETS[k].full)}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td class="nw" style="font-family:var(--sans);font-weight:700;">${escHtml(SETS[s2].full)}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5,isCur=party[1].set===s2&&party[2].set===s3;return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};${isCur?'outline:1.5px solid var(--accent);outline-offset:-2px;':''}" onclick="party[1].set='${s2}';party[2].set='${s3}';runAll();toast('2P ${escTip(SETS[s2].full)} · 3P ${escTip(SETS[s3].full)}')">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+const mBadge = (hid, sk) => { if (sk === 'none') return ''; const ei = getSetElemInfo(hid, sk, env); return ei.bestEl ? `<span style="color:var(--wind);font-weight:800;margin-left:3px;" title="속성 일치 (+${ei.bonusPct.toFixed(0)}%)">✓</span>` : `<span style="color:var(--debuff);font-weight:700;margin-left:3px;" title="속성 불일치">✕</span>`; };
+document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th class="nw">2P (${escHtml(party[1].id)}) \ 3P (${escHtml(party[2].id)})</th>${supSets.map(k=>`<th class="tr nw" title="${escHtml(fmtSetElsText(SETS[k].els))}">${escHtml(SETS[k].full)}${mBadge(party[2].id,k)}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td class="nw" style="font-family:var(--sans);font-weight:700;" title="${escHtml(fmtSetElsText(SETS[s2].els))}">${escHtml(SETS[s2].full)}${mBadge(party[1].id,s2)}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5,isCur=party[1].set===s2&&party[2].set===s3;return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};${isCur?'outline:1.5px solid var(--accent);outline-offset:-2px;':''}" onclick="party[1].set='${s2}';party[2].set='${s3}';runAll();toast('2P ${escTip(SETS[s2].full)} · 3P ${escTip(SETS[s3].full)}')">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 
@@ -4579,7 +4673,7 @@ return `${leg}<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:720px;d
 
 function renderAnalyticsTab(sim) {
 if (!sim || !sim.analytics) return;
-const an = sim.analytics, tSec = Math.max(0.1, sim.totalTime);
+const an = sim.analytics, tSec = Math.max(0.1, sim.realTime || sim.totalTime);
 const slotCols = ['#38bdf8', '#f97316', '#10b981'];
 
 const dpsSlices = [], brkSlices = [];
