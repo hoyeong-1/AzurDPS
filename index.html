@@ -1126,9 +1126,9 @@ const initMarks = {};
 ALL_ELEMS.forEach(e => { initMarks[e] = 0; });
 
 let party = [
-{ id:'도산소옥', constLv:0, sigil:'꽃의 춤사위', sigilLv:1, kibo:'팬텀플라이', set:'changgong', s1Mast:812, pAtk:45, fAtk:0, pMast:0, fMast:280, cr:65, cd:210, ocr:35, elemDmg:18, genDmg:15, olDmg:0, pctPen:0 },
-{ id:'성림자 (남)', constLv:0, sigil:'평온한 하루', sigilLv:5, kibo:'에어볼', set:'haengryeo', s1Mast:400, pAtk:35, fAtk:0, pMast:0, fMast:100, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 },
-{ id:'메이플', constLv:0, sigil:'미래의 스타', sigilLv:5, kibo:'악소로드', set:'hamjin', s1Mast:450, pAtk:35, fAtk:0, pMast:0, fMast:120, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 }
+{ id:'도산소옥', constLv:0, sigil:'꽃의 춤사위', sigilLv:1, kibo:'팬텀플라이', set:'changgong', s1Mast:928, pAtk:45, fAtk:0, pMast:0, fMast:280, cr:65, cd:210, ocr:35, elemDmg:18, genDmg:15, olDmg:0, pctPen:0 },
+{ id:'성림자 (남)', constLv:0, sigil:'평온한 하루', sigilLv:5, kibo:'에어볼', set:'haengryeo', s1Mast:703, pAtk:35, fAtk:0, pMast:0, fMast:100, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 },
+{ id:'메이플', constLv:0, sigil:'미래의 스타', sigilLv:5, kibo:'악소로드', set:'hamjin', s1Mast:696, pAtk:35, fAtk:0, pMast:0, fMast:120, cr:50, cd:180, ocr:15, elemDmg:18, genDmg:10, olDmg:0, pctPen:0 }
 ];
 let cycle = [];
 
@@ -1291,10 +1291,14 @@ const hSc = env?.heroScale ?? 1.0, sSc = env?.sigilScaleNum ?? 1.0, gSc = env?.g
 const effAccPerPiece = (env?.setAccVal ?? 18) * gSc;
 const setAccEl = getSetAccMatch(h, p.set, effAccPerPiece, env?.setAccOn ?? true);
 const cs = sumConstStatic(h, p.constLv || 0);
-const s1Atk = f32((hs.atk + 120 + 232) * hSc + (ss.atk || 0) * sSc + cs.atkFlat);
-const s1Def = f32((hs.def + 30 + 82) * hSc + (ss.def || 0) * sSc + cs.defFlat);
-const s1Hp = Math.trunc((hs.hp + 600 + 1780) * hSc + (ss.hp || 0) * sSc + cs.hpFlat);
-const s1Mast = f32((p.s1Mast || 500) * hSc + cs.mastFlat);
+const ascAtk = hs.ascAtk ?? 120, runeAtk = hs.runeAtk ?? 232;
+const ascDef = hs.ascDef ?? 30, runeDef = hs.runeDef ?? 82;
+const ascHp = hs.ascHp ?? 600, runeHp = hs.runeHp ?? 1780;
+const baseMast = (hs.mast != null) ? (hs.mast + (hs.runeMast || 0)) : (p.s1Mast || 500);
+const s1Atk = f32((hs.atk + ascAtk + runeAtk) * hSc + (ss.atk || 0) * sSc + cs.atkFlat);
+const s1Def = f32((hs.def + ascDef + runeDef) * hSc + (ss.def || 0) * sSc + cs.defFlat);
+const s1Hp = Math.trunc((hs.hp + ascHp + runeHp) * hSc + (ss.hp || 0) * sSc + cs.hpFlat);
+const s1Mast = f32(baseMast * hSc + cs.mastFlat);
 const gCr = Math.max(0, (p.cr || 5) - 5) * gSc, gCd = Math.max(0, (p.cd || 150) - 150) * gSc;
 return {
 atk: f32(f32(s1Atk * f32(1 + ((p.pAtk||0) * gSc)/100 + (ss.atkPct||0) * sSc + (setP2.atkPct||0))) + (p.fAtk||0) * gSc + 18 + (hasKb ? 100 : 0)),

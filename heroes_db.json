@@ -10,7 +10,15 @@
       "hp": 2904,
       "atk": 635,
       "def": 148,
-      "breakV": 375
+      "mast": 266,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 224,
+      "runeDef": 89,
+      "runeMast": 416
     },
     "trait": "재밌는 거 하자!: 「불꽃」 폭발 후 24초간 자신의 불 속성 피해가 10% 증가한다.",
     "consts": [
@@ -42,8 +50,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 165.4,
+          "en": 6.62
         },
         "dmg": {
           "el": "fire",
@@ -71,8 +79,8 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 50.8,
+          "en": 2.03
         },
         "dmg": {
           "el": "fire",
@@ -100,8 +108,8 @@
         "motion": {
           "time": 1.15,
           "cut": 0,
-          "poise": 40,
-          "en": 10
+          "poise": 59.2,
+          "en": 2.37
         },
         "dmg": {
           "el": "fire",
@@ -131,8 +139,8 @@
         "motion": {
           "time": 1.2,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 118.3,
+          "en": 4.73
         },
         "dmg": {
           "el": "fire",
@@ -197,8 +205,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 83.3,
+          "en": 3.33,
+          "cd": 24
         },
         "dmg": {
           "el": "fire",
@@ -241,8 +250,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 200.8,
+          "en": 0.0
         },
         "dmg": {
           "el": "fire",
@@ -307,8 +316,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 116.7,
+          "en": 4.67,
+          "cd": 24
         },
         "dmg": {
           "el": "wood",
@@ -356,7 +366,15 @@
       "hp": 3585,
       "atk": 731,
       "def": 162,
-      "breakV": 375
+      "mast": 274,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 224,
+      "runeDef": 89,
+      "runeMast": 416
     },
     "trait": "연속 펀치!: 4단 일반 공격이 적에게 명중하면 파티 전원의 강공 피해가 6% 증가한다(24초 지속, 최대 3회 중첩 가능).",
     "consts": [
@@ -388,8 +406,8 @@
         "motion": {
           "time": 2.3,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 131.1,
+          "en": 5.24
         },
         "dmg": {
           "el": "fire",
@@ -458,8 +476,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 22.9,
+          "en": 0.92
         },
         "dmg": {
           "el": "fire",
@@ -487,8 +505,8 @@
         "motion": {
           "time": 1.1,
           "cut": 0,
-          "poise": 45,
-          "en": 12
+          "poise": 28.7,
+          "en": 1.15
         },
         "dmg": {
           "el": "fire",
@@ -516,8 +534,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 169.9,
+          "en": 6.8,
+          "cd": 20
         },
         "dmg": {
           "el": "fire",
@@ -548,8 +567,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 169.9,
+          "en": 6.8,
+          "cd": 20
         },
         "dmg": {
           "el": "fire",
@@ -609,8 +629,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 268.3,
+          "en": 0.0
         },
         "dmg": {
           "el": "fire",
@@ -680,8 +700,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 31.0,
+          "en": 1.24,
+          "cd": 24
         },
         "dmg": {
           "el": "fire",
@@ -717,7 +738,15 @@
       "hp": 3585,
       "atk": 731,
       "def": 157,
-      "breakV": 560
+      "mast": 200,
+      "breakV": 560,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1880,
+      "runeAtk": 480,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "협객 포스 뿜뿜: 각성 강공이 적에게 명중 시 자신의 방어 관통 +8% (15초 지속, 최대 3회 중첩 가능)",
     "consts": [
@@ -750,8 +779,8 @@
         "motion": {
           "time": 2.4,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 89.9,
+          "en": 3.6
         },
         "dmg": {
           "el": "earth",
@@ -779,8 +808,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 22.9,
+          "en": 0.92
         },
         "dmg": {
           "el": "earth",
@@ -808,8 +837,8 @@
         "motion": {
           "time": 7.0,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 270.9,
+          "en": 10.84
         },
         "dmg": {
           "el": "earth",
@@ -850,8 +879,9 @@
         "motion": {
           "time": 1.9,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 83.3,
+          "en": 3.33,
+          "cd": 12
         },
         "dmg": {
           "el": "earth",
@@ -916,8 +946,8 @@
         "motion": {
           "time": 1.9,
           "cut": 2.83,
-          "poise": 70,
-          "en": 0
+          "poise": 146.8,
+          "en": 0.0
         },
         "dmg": {
           "el": "earth",
@@ -960,8 +990,9 @@
         "motion": {
           "time": 1.13,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 87.5,
+          "en": 3.5,
+          "cd": 24
         },
         "dmg": {
           "el": "earth",
@@ -1020,7 +1051,15 @@
       "hp": 3752,
       "atk": 795,
       "def": 165,
-      "breakV": 375
+      "mast": 466,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1780,
+      "runeAtk": 232,
+      "runeDef": 82,
+      "runeMast": 462
     },
     "trait": "옥의 빛: 강공, 각성 강공, 특수 강공, 각성 특수 강공, 완벽 패링, 패시브 스킬, 궁극 스킬 시전 시 자신의 공격력 +4% (8초 지속, 최대 4회 중첩 가능)",
     "consts": [
@@ -1040,7 +1079,6 @@
       },
       "5": {
         "mastFlat": 50.0,
-        "cr": 0.05,
         "ocr": 0.05
       }
     },
@@ -1100,8 +1138,8 @@
         "motion": {
           "time": 2.6,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 154.8,
+          "en": 6.19
         },
         "dmg": {
           "el": "wind",
@@ -1131,8 +1169,8 @@
         "motion": {
           "time": 2.4,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 95.5,
+          "en": 3.82
         },
         "dmg": {
           "el": "wind",
@@ -1160,8 +1198,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 62.4,
+          "en": 2.5
         },
         "dmg": {
           "el": "wind",
@@ -1205,8 +1243,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 53.3,
+          "en": 2.13
         },
         "dmg": {
           "el": "wind",
@@ -1252,8 +1290,8 @@
         "motion": {
           "time": 1.4,
           "cut": 0,
-          "poise": 40,
-          "en": 10
+          "poise": 74.2,
+          "en": 2.97
         },
         "dmg": {
           "el": "wind",
@@ -1307,8 +1345,8 @@
         "motion": {
           "time": 1.6,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 49.9,
+          "en": 2.0
         },
         "dmg": {
           "el": "wind",
@@ -1362,8 +1400,9 @@
         "motion": {
           "time": 0.9,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 80.6,
+          "en": 3.22,
+          "cd": 16
         },
         "dmg": {
           "el": "wind",
@@ -1393,8 +1432,8 @@
         "motion": {
           "time": 1.7,
           "cut": 2.8,
-          "poise": 70,
-          "en": 0
+          "poise": 114.5,
+          "en": 0.0
         },
         "dmg": {
           "el": "wind",
@@ -1449,8 +1488,9 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 79.1,
+          "en": 3.16,
+          "cd": 24
         },
         "dmg": {
           "el": "wind",
@@ -1510,7 +1550,15 @@
       "hp": 3752,
       "atk": 820,
       "def": 165,
-      "breakV": 375
+      "mast": 288,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 224,
+      "runeDef": 89,
+      "runeMast": 416
     },
     "trait": "자아낸 용기: 목관을 소환하거나 강화할 때마다 파티 전원의 모든 속성 피해가 5% 증가하고, 난향자의 기본 초월 강도 240pt당 해당 버프가 추가로 1% 증가한다(최대 +10%, 24초 지속, 최대 3회 중첩).",
     "consts": [
@@ -1544,8 +1592,8 @@
         "motion": {
           "time": 2.3,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 133.0,
+          "en": 5.32
         },
         "dmg": {
           "el": "ice",
@@ -1603,8 +1651,8 @@
         "motion": {
           "time": 0.9,
           "cut": 0,
-          "poise": 35,
-          "en": 8
+          "poise": 50.0,
+          "en": 2.0
         },
         "dmg": {
           "el": "ice",
@@ -1632,8 +1680,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 50.0,
+          "en": 2.0,
+          "cd": 24
         },
         "dmg": {
           "el": "ice",
@@ -1722,8 +1771,8 @@
         "motion": {
           "time": 0.0,
           "cut": 0,
-          "poise": 15,
-          "en": 0
+          "poise": 25.6,
+          "en": 1.02
         },
         "dmg": {
           "el": "dark",
@@ -1765,8 +1814,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 215.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "ice",
@@ -1841,8 +1890,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 99.2,
+          "en": 3.97,
+          "cd": 24
         },
         "dmg": {
           "el": "ice",
@@ -1877,7 +1927,15 @@
       "hp": 3624,
       "atk": 626,
       "def": 175,
-      "breakV": 375
+      "mast": 277,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 224,
+      "runeDef": 89,
+      "runeMast": 416
     },
     "trait": "정밀 타격: 「의지」 효과가 지속되는 동안 적에게 피격되면 「정확한 방어」나 「완벽 패링」을 자동으로 발동하고, 바람 각인을 2개 획득하며, 7초간 메인 캐릭터의 강인성 효과가 강화되고 「의지」 효과가 제거된다.",
     "consts": [
@@ -1909,8 +1967,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 88.2,
+          "en": 3.53
         },
         "dmg": {
           "el": "wind",
@@ -1938,8 +1996,8 @@
         "motion": {
           "time": 0.9,
           "cut": 0,
-          "poise": 35,
-          "en": 8
+          "poise": 35.0,
+          "en": 1.4
         },
         "dmg": {
           "el": "wind",
@@ -1967,8 +2025,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 77.3,
+          "en": 3.09,
+          "cd": 18
         },
         "dmg": {
           "el": "wind",
@@ -2010,8 +2069,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 191.6,
+          "en": 0.0
         },
         "dmg": {
           "el": "wind",
@@ -2041,8 +2100,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "wind",
@@ -2083,8 +2143,8 @@
         "motion": {
           "time": 0.6,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 27.8,
+          "en": 1.11
         },
         "dmg": {
           "el": "wind",
@@ -2147,7 +2207,15 @@
       "hp": 3765,
       "atk": 820,
       "def": 158,
-      "breakV": 560
+      "mast": 444,
+      "breakV": 560,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1860,
+      "runeAtk": 484,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "마음의 불씨: 강화 일반 공격을 시전할 때마다 「분노」 효과를 1회 중첩하여 자신의 치명타율이 4%, 일반 공격 피해가 4% 증가한다(22초 지속, 최대 6회 중첩 가능). 각인을 소모할 때마다 탄약을 12발 보충한다.",
     "consts": [
@@ -2194,8 +2262,8 @@
         "motion": {
           "time": 2.1,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 63.3,
+          "en": 2.53
         },
         "dmg": {
           "el": "fire",
@@ -2223,8 +2291,8 @@
         "motion": {
           "time": 3.09,
           "cut": 0,
-          "poise": 35,
-          "en": 12
+          "poise": 136.1,
+          "en": 5.44
         },
         "dmg": {
           "el": "fire",
@@ -2309,8 +2377,8 @@
         "motion": {
           "time": 6.18,
           "cut": 0,
-          "poise": 60,
-          "en": 20
+          "poise": 272.2,
+          "en": 10.89
         },
         "dmg": {
           "el": "fire",
@@ -2395,8 +2463,8 @@
         "motion": {
           "time": 1.53,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 0.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "fire",
@@ -2455,8 +2523,9 @@
         "motion": {
           "time": 2.2,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 53.3,
+          "en": 2.13,
+          "cd": 16
         },
         "dmg": {
           "el": "fire",
@@ -2486,8 +2555,8 @@
         "motion": {
           "time": 1.5,
           "cut": 1.93,
-          "poise": 70,
-          "en": 0
+          "poise": 274.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "fire",
@@ -2566,8 +2635,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 66.7,
+          "en": 2.67,
+          "cd": 16
         },
         "dmg": {
           "el": "fire",
@@ -2602,7 +2672,15 @@
       "hp": 3650,
       "atk": 760,
       "def": 160,
-      "breakV": 560
+      "mast": 200,
+      "breakV": 560,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1880,
+      "runeAtk": 480,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "검심·명경: 어둠 각인 2개 이상 보유 시 「귀수」가 입히는 피해가 50% 증가한다.",
     "consts": [
@@ -2626,8 +2704,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 237.3,
+          "en": 9.49
         },
         "dmg": {
           "el": "dark",
@@ -2655,8 +2733,8 @@
         "motion": {
           "time": 3.2,
           "cut": 0,
-          "poise": 50,
-          "en": 12
+          "poise": 341.6,
+          "en": 13.66
         },
         "dmg": {
           "el": "dark",
@@ -2684,8 +2762,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 70.0,
+          "en": 2.8
         },
         "dmg": {
           "el": "dark",
@@ -2713,8 +2791,8 @@
         "motion": {
           "time": 1.1,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 212.1,
+          "en": 8.48
         },
         "dmg": {
           "el": "dark",
@@ -2742,8 +2820,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 86.2,
+          "en": 3.45,
+          "cd": 16
         },
         "dmg": {
           "el": "dark",
@@ -2773,8 +2852,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 200.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "dark",
@@ -2804,8 +2883,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 160.2,
+          "en": 6.41,
+          "cd": 24
         },
         "dmg": {
           "el": "dark",
@@ -2849,7 +2929,15 @@
       "hp": 3544,
       "atk": 740,
       "def": 153,
-      "breakV": 375
+      "mast": 422,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1780,
+      "runeAtk": 232,
+      "runeDef": 82,
+      "runeMast": 462
     },
     "trait": "루미한테 맡겨: 「루미」는 계속해서 심포리아를 따라다니며 다양한 행동에 맞춰 연계 공격을 펼친다.",
     "consts": [
@@ -2893,8 +2981,8 @@
         "motion": {
           "time": 1.6,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 75.4,
+          "en": 3.02
         },
         "dmg": {
           "el": "wind",
@@ -2922,8 +3010,8 @@
         "motion": {
           "time": 0.6,
           "cut": 0,
-          "poise": 12,
-          "en": 4
+          "poise": 30.0,
+          "en": 1.2
         },
         "dmg": {
           "el": "wind",
@@ -2951,8 +3039,8 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 41.7,
+          "en": 1.67
         },
         "dmg": {
           "el": "wind",
@@ -2993,8 +3081,8 @@
         "motion": {
           "time": 1.1,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 63.3,
+          "en": 2.53
         },
         "dmg": {
           "el": "wind",
@@ -3038,8 +3126,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 54.2,
+          "en": 2.17,
+          "cd": 3
         },
         "dmg": {
           "el": "wind",
@@ -3075,8 +3164,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 85.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "wind",
@@ -3107,8 +3196,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 35.3,
+          "en": 1.41,
+          "cd": 24
         },
         "dmg": {
           "el": "wind",
@@ -3144,7 +3234,15 @@
       "hp": 3975,
       "atk": 747,
       "def": 165,
-      "breakV": 375
+      "mast": 230,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 2100,
+      "runeAtk": 420,
+      "runeDef": 91,
+      "runeMast": 0
     },
     "trait": "생장의 바람: 「나비의 씨앗」 또는 「영목의 씨앗」 을 획득할 때마다 파티 전원의 나무 속성 피해와 바람 속성 피해가 4% 증가하고, 멧사의 기본 최대 HP 4000pt당 해당 버프가 추가로 1% 증가한다(최대 +8%, 24초 지속, 최대 4회 중첩).",
     "consts": [
@@ -3176,8 +3274,8 @@
         "motion": {
           "time": 2.3,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 132.4,
+          "en": 5.3
         },
         "dmg": {
           "el": "wood",
@@ -3251,8 +3349,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 57.1,
+          "en": 2.28
         },
         "dmg": {
           "el": "wood",
@@ -3323,8 +3421,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 119.9,
+          "en": 4.8,
+          "cd": 24
         },
         "dmg": {
           "el": "wood",
@@ -3354,8 +3453,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 180.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "wood",
@@ -3479,8 +3578,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "wood",
@@ -3546,7 +3646,15 @@
       "hp": 3794,
       "atk": 786,
       "def": 168,
-      "breakV": 770
+      "mast": 190,
+      "breakV": 770,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1860,
+      "runeAtk": 484,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "신룡의 숨결: 강공으로 적에게 명중 시 24초간 적의 아머 파괴 취약성이 30% 증가한다.",
     "consts": [
@@ -3592,8 +3700,8 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 18,
-          "en": 5
+          "poise": 47.0,
+          "en": 1.88
         },
         "dmg": {
           "el": "water",
@@ -3621,8 +3729,8 @@
         "motion": {
           "time": 2.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 118.0,
+          "en": 4.72
         },
         "dmg": {
           "el": "water",
@@ -3650,8 +3758,8 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 30.4,
+          "en": 1.22
         },
         "dmg": {
           "el": "water",
@@ -3701,8 +3809,8 @@
         "motion": {
           "time": 1.4,
           "cut": 0,
-          "poise": 40,
-          "en": 11
+          "poise": 43.3,
+          "en": 1.73
         },
         "dmg": {
           "el": "water",
@@ -3752,8 +3860,8 @@
         "motion": {
           "time": 1.55,
           "cut": 0,
-          "poise": 65,
-          "en": 12
+          "poise": 206.7,
+          "en": 8.27
         },
         "dmg": {
           "el": "water",
@@ -3805,8 +3913,9 @@
         "motion": {
           "time": 1.23,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 103.3,
+          "en": 4.13,
+          "cd": 24
         },
         "dmg": {
           "el": "water",
@@ -3836,8 +3945,8 @@
         "motion": {
           "time": 2.3,
           "cut": 2.57,
-          "poise": 70,
-          "en": 0
+          "poise": 446.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "water",
@@ -3893,8 +4002,9 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 62.5,
+          "en": 2.5,
+          "cd": 24
         },
         "dmg": {
           "el": "water",
@@ -3940,7 +4050,15 @@
       "hp": 3572,
       "atk": 679,
       "def": 157,
-      "breakV": 375
+      "mast": 431,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1800,
+      "runeAtk": 232,
+      "runeDef": 81,
+      "runeMast": 462
     },
     "trait": "최강 사냥꾼: 「타오르는 불길」 효과 획득 시 자신이 궁극 에너지를 3pt 회복하고, 「최강 사냥꾼」 효과를 획득하여 15초간 방어력이 30% 증가한다.",
     "consts": [
@@ -3984,8 +4102,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 165.0,
+          "en": 6.6
         },
         "dmg": {
           "el": "fire",
@@ -4039,8 +4157,8 @@
         "motion": {
           "time": 0.9,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 43.3,
+          "en": 1.73
         },
         "dmg": {
           "el": "fire",
@@ -4068,8 +4186,8 @@
         "motion": {
           "time": 1.35,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 114.6,
+          "en": 4.58
         },
         "dmg": {
           "el": "fire",
@@ -4114,8 +4232,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 69.1,
+          "en": 2.76,
+          "cd": 16
         },
         "dmg": {
           "el": "fire",
@@ -4174,8 +4293,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 116.6,
+          "en": 0.0
         },
         "dmg": {
           "el": "fire",
@@ -4241,8 +4360,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 78.3,
+          "en": 3.13,
+          "cd": 24
         },
         "dmg": {
           "el": "fire",
@@ -4302,7 +4422,15 @@
       "hp": 3947,
       "atk": 750,
       "def": 165,
-      "breakV": 375
+      "mast": 237,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 2100,
+      "runeAtk": 420,
+      "runeDef": 91,
+      "runeMast": 0
     },
     "trait": "샤먼의 기도: 파티 전원이 루루카의 패시브 스킬로 치료를 받을 때마다 치명타 피해가 15% 증가하고, 루루카의 기본 최대 HP 1000pt당 해당 버프가 추가로 1% 증가한다(최대 +30%, 24초 지속).",
     "consts": [
@@ -4334,8 +4462,8 @@
         "motion": {
           "time": 1.65,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 115.0,
+          "en": 4.6
         },
         "dmg": {
           "el": "water",
@@ -4363,8 +4491,8 @@
         "motion": {
           "time": 0.65,
           "cut": 0,
-          "poise": 15,
-          "en": 4
+          "poise": 58.3,
+          "en": 2.33
         },
         "dmg": {
           "el": "water",
@@ -4392,8 +4520,8 @@
         "motion": {
           "time": 1.35,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 142.5,
+          "en": 5.7
         },
         "dmg": {
           "el": "water",
@@ -4438,8 +4566,8 @@
         "motion": {
           "time": 3.6,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 170.8,
+          "en": 6.83
         },
         "dmg": {
           "el": "water",
@@ -4484,8 +4612,9 @@
         "motion": {
           "time": 0.67,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 54.2,
+          "en": 2.17,
+          "cd": 24
         },
         "dmg": {
           "el": "water",
@@ -4549,8 +4678,8 @@
         "motion": {
           "time": 1.6,
           "cut": 2.73,
-          "poise": 70,
-          "en": 0
+          "poise": 194.2,
+          "en": 0.0
         },
         "dmg": {
           "el": "water",
@@ -4609,8 +4738,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "water",
@@ -4675,7 +4805,15 @@
       "hp": 3572,
       "atk": 635,
       "def": 157,
-      "breakV": 375
+      "mast": 268,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 220,
+      "runeDef": 89,
+      "runeMast": 423
     },
     "trait": "파공의 날개: 액티브 스킬 시전 후 10초간 파티 전원이 초당 궁극 에너지를 1pt 회복하고, 24초간 자신의 공격력이 10% 증가한다. 메인 캐릭터 교체 시 해당 효과를 계승할 수 있다.",
     "consts": [
@@ -4707,8 +4845,8 @@
         "motion": {
           "time": 1.6,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 78.6,
+          "en": 3.14
         },
         "dmg": {
           "el": "thunder",
@@ -4736,8 +4874,8 @@
         "motion": {
           "time": 0.6,
           "cut": 0,
-          "poise": 15,
-          "en": 4
+          "poise": 20.8,
+          "en": 0.83
         },
         "dmg": {
           "el": "thunder",
@@ -4765,8 +4903,8 @@
         "motion": {
           "time": 0.95,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 91.6,
+          "en": 3.66
         },
         "dmg": {
           "el": "thunder",
@@ -4794,8 +4932,8 @@
         "motion": {
           "time": 1.25,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 128.3,
+          "en": 5.13
         },
         "dmg": {
           "el": "thunder",
@@ -4847,8 +4985,8 @@
         "motion": {
           "time": 1.3,
           "cut": 0,
-          "poise": 50,
-          "en": 12
+          "poise": 164.1,
+          "en": 6.56
         },
         "dmg": {
           "el": "thunder",
@@ -4903,8 +5041,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 50.9,
+          "en": 2.04,
+          "cd": 24
         },
         "dmg": {
           "el": "thunder",
@@ -4957,8 +5096,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 175.9,
+          "en": 0.0
         },
         "dmg": {
           "el": "thunder",
@@ -5012,8 +5151,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 74.9,
+          "en": 3.0,
+          "cd": 24
         },
         "dmg": {
           "el": "thunder",
@@ -5062,7 +5202,15 @@
       "hp": 3614,
       "atk": 618,
       "def": 171,
-      "breakV": 375
+      "mast": 228,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 2100,
+      "runeAtk": 420,
+      "runeDef": 91,
+      "runeMast": 0
     },
     "trait": "내가 앞에 설게: 자신의 강공, 정확한 방어나 궁극 스킬을 통해 실드 획득 시 파티 전원의 액티브 스킬 쿨타임이 1초 감소하며, 해당 효과는 10초 이내에 1회만 발동할 수 있다.",
     "consts": [
@@ -5094,8 +5242,8 @@
         "motion": {
           "time": 1.6,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 62.0,
+          "en": 2.48
         },
         "dmg": {
           "el": "earth",
@@ -5124,8 +5272,8 @@
         "motion": {
           "time": 1.2,
           "cut": 0,
-          "poise": 40,
-          "en": 10
+          "poise": 50.0,
+          "en": 2.0
         },
         "dmg": {
           "el": "fire",
@@ -5179,8 +5327,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 112.5,
+          "en": 4.5,
+          "cd": 24
         },
         "dmg": {
           "el": "earth",
@@ -5226,8 +5375,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 210.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "earth",
@@ -5283,8 +5432,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 50.0,
+          "en": 2.0,
+          "cd": 24
         },
         "dmg": {
           "el": "earth",
@@ -5333,7 +5483,15 @@
       "hp": 3780,
       "atk": 823,
       "def": 165,
-      "breakV": 375
+      "mast": 435,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1780,
+      "runeAtk": 232,
+      "runeDef": 82,
+      "runeMast": 462
     },
     "trait": "할콘의 빛: 자신의 최종 초월 피해가 20% 증가한다.",
     "consts": [
@@ -5348,7 +5506,6 @@
     "constStatic": {
       "3": {
         "mastFlat": 50.0,
-        "cr": 0.05,
         "ocr": 0.05,
         "elemDmg": 0.08
       },
@@ -5423,8 +5580,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 187.3,
+          "en": 7.49
         },
         "dmg": {
           "el": "thunder",
@@ -5457,8 +5614,8 @@
         "motion": {
           "time": 1.2,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 92.7,
+          "en": 3.71
         },
         "dmg": {
           "el": "thunder",
@@ -5491,8 +5648,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 40,
-          "en": 12
+          "poise": 46.1,
+          "en": 1.84
         },
         "dmg": {
           "el": "thunder",
@@ -5520,8 +5677,9 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 33.3,
+          "en": 1.33,
+          "cd": 15
         },
         "dmg": {
           "el": "thunder",
@@ -5549,8 +5707,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 27.5,
+          "en": 1.1
         },
         "dmg": {
           "el": "thunder",
@@ -5593,8 +5751,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 130.5,
+          "en": 0.0
         },
         "dmg": {
           "el": "thunder",
@@ -5625,8 +5783,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 90.0,
+          "en": 3.6,
+          "cd": 24
         },
         "dmg": {
           "el": "thunder",
@@ -5654,8 +5813,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 27.5,
+          "en": 1.1
         },
         "dmg": {
           "el": "thunder",
@@ -5704,7 +5863,15 @@
       "hp": 3821,
       "atk": 862,
       "def": 172,
-      "breakV": 560
+      "mast": 190,
+      "breakV": 560,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1880,
+      "runeAtk": 480,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "페가수스 기사: 액티브 스킬의 마지막 일격으로 적 명중 시 자신의 공격력 +20% (16초 지속)",
     "consts": [
@@ -5719,7 +5886,8 @@
     "constStatic": {
       "3": {
         "atkFlat": 50.0,
-        "cr": 0.04
+        "cr": 0.04,
+        "elemDmg": 0.08
       },
       "5": {
         "atkFlat": 50.0,
@@ -5779,8 +5947,8 @@
         "motion": {
           "time": 3.9,
           "cut": 0,
-          "poise": 40,
-          "en": 12
+          "poise": 169.9,
+          "en": 6.8
         },
         "dmg": {
           "el": "water",
@@ -5823,8 +5991,8 @@
         "motion": {
           "time": 1.65,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 66.5,
+          "en": 2.66
         },
         "dmg": {
           "el": "water",
@@ -5867,8 +6035,8 @@
         "motion": {
           "time": 1.88,
           "cut": 0,
-          "poise": 30,
-          "en": 8
+          "poise": 75.1,
+          "en": 3.0
         },
         "dmg": {
           "el": "light",
@@ -5896,8 +6064,8 @@
         "motion": {
           "time": 3.05,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 103.0,
+          "en": 4.12
         },
         "dmg": {
           "el": "light",
@@ -5925,8 +6093,8 @@
         "motion": {
           "time": 3.03,
           "cut": 0,
-          "poise": 55,
-          "en": 10
+          "poise": 103.0,
+          "en": 4.12
         },
         "dmg": {
           "el": "light",
@@ -5954,8 +6122,9 @@
         "motion": {
           "time": 0.83,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 71.6,
+          "en": 2.86,
+          "cd": 16
         },
         "dmg": {
           "el": "light",
@@ -6006,8 +6175,8 @@
         "motion": {
           "time": 1.23,
           "cut": 2.17,
-          "poise": 70,
-          "en": 0
+          "poise": 103.6,
+          "en": 0.0
         },
         "dmg": {
           "el": "light",
@@ -6050,8 +6219,9 @@
         "motion": {
           "time": 1.73,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 128.3,
+          "en": 5.13,
+          "cd": 24
         },
         "dmg": {
           "el": "light",
@@ -6085,7 +6255,15 @@
       "hp": 3780,
       "atk": 789,
       "def": 168,
-      "breakV": 770
+      "mast": 194,
+      "breakV": 770,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1860,
+      "runeAtk": 484,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "날개 펼치기: 추가 공격 발동 시 메인 캐릭터의 치명타 피해가 8% 증가한다(24초 지속, 최대 6회 중첩 가능).",
     "consts": [
@@ -6134,8 +6312,8 @@
         "motion": {
           "time": 2.3,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 89.5,
+          "en": 3.58
         },
         "dmg": {
           "el": "wind",
@@ -6163,8 +6341,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 5
+          "poise": 44.8,
+          "en": 1.79
         },
         "dmg": {
           "el": "wind",
@@ -6215,8 +6393,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 45,
-          "en": 6
+          "poise": 54.0,
+          "en": 2.16
         },
         "dmg": {
           "el": "wind",
@@ -6269,8 +6447,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 55,
-          "en": 7
+          "poise": 58.1,
+          "en": 2.32
         },
         "dmg": {
           "el": "wind",
@@ -6323,8 +6501,8 @@
         "motion": {
           "time": 2.25,
           "cut": 0,
-          "poise": 110,
-          "en": 15
+          "poise": 156.9,
+          "en": 6.28
         },
         "dmg": {
           "el": "wind",
@@ -6378,8 +6556,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 8
+          "poise": 66.7,
+          "en": 2.67
         },
         "dmg": {
           "el": "wind",
@@ -6407,8 +6585,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 83.3,
+          "en": 3.33,
+          "cd": 18
         },
         "dmg": {
           "el": "wind",
@@ -6438,8 +6617,8 @@
         "motion": {
           "time": 1.67,
           "cut": 2.33,
-          "poise": 70,
-          "en": 0
+          "poise": 298.2,
+          "en": 0.0
         },
         "dmg": {
           "el": "wind",
@@ -6495,8 +6674,9 @@
         "motion": {
           "time": 1.53,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 110.8,
+          "en": 4.43,
+          "cd": 24
         },
         "dmg": {
           "el": "wind",
@@ -6530,7 +6710,15 @@
       "hp": 3600,
       "atk": 655,
       "def": 160,
-      "breakV": 770
+      "mast": 202,
+      "breakV": 770,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1880,
+      "runeAtk": 480,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "메이드의 묘책: 최대 충전 강공 2/3형이 적에게 명중 시 액티브 스킬 쿨타임이 3초 감소한다.",
     "consts": [
@@ -6577,8 +6765,8 @@
         "motion": {
           "time": 1.3,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 80.8,
+          "en": 3.23
         },
         "dmg": {
           "el": "thunder",
@@ -6606,8 +6794,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 201.3,
+          "en": 8.05
         },
         "dmg": {
           "el": "thunder",
@@ -6635,8 +6823,8 @@
         "motion": {
           "time": 0.7,
           "cut": 0,
-          "poise": 20,
-          "en": 5
+          "poise": 45.8,
+          "en": 1.83
         },
         "dmg": {
           "el": "thunder",
@@ -6664,8 +6852,8 @@
         "motion": {
           "time": 1.05,
           "cut": 0,
-          "poise": 50,
-          "en": 10
+          "poise": 107.9,
+          "en": 4.32
         },
         "dmg": {
           "el": "thunder",
@@ -6719,8 +6907,8 @@
         "motion": {
           "time": 1.25,
           "cut": 0,
-          "poise": 65,
-          "en": 12
+          "poise": 153.6,
+          "en": 6.14
         },
         "dmg": {
           "el": "thunder",
@@ -6774,8 +6962,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 71.6,
+          "en": 2.86,
+          "cd": 16
         },
         "dmg": {
           "el": "thunder",
@@ -6820,8 +7009,8 @@
         "motion": {
           "time": 1.25,
           "cut": 1.8,
-          "poise": 70,
-          "en": 0
+          "poise": 354.6,
+          "en": 0.0
         },
         "dmg": {
           "el": "thunder",
@@ -6874,8 +7063,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 99.1,
+          "en": 3.96,
+          "cd": 24
         },
         "dmg": {
           "el": "thunder",
@@ -6934,7 +7124,15 @@
       "hp": 3730,
       "atk": 632,
       "def": 160,
-      "breakV": 375
+      "mast": 240,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 2100,
+      "runeAtk": 420,
+      "runeDef": 91,
+      "runeMast": 0
     },
     "trait": "난 무섭지 않아: HP가 50% 미만인 캐릭터가 치료를 받으면 치료 효과가 30% 증가한다.",
     "consts": [
@@ -6962,8 +7160,8 @@
         "motion": {
           "time": 1.6,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 102.9,
+          "en": 4.12
         },
         "dmg": {
           "el": "light",
@@ -7006,8 +7204,8 @@
         "motion": {
           "time": 0.8,
           "cut": 0,
-          "poise": 25,
-          "en": 6
+          "poise": 54.2,
+          "en": 2.17
         },
         "dmg": {
           "el": "light",
@@ -7035,8 +7233,8 @@
         "motion": {
           "time": 1.15,
           "cut": 0,
-          "poise": 45,
-          "en": 10
+          "poise": 83.3,
+          "en": 3.33
         },
         "dmg": {
           "el": "light",
@@ -7091,8 +7289,9 @@
         "motion": {
           "time": 1.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 45.8,
+          "en": 1.83,
+          "cd": 24
         },
         "dmg": {
           "el": "light",
@@ -7150,8 +7349,8 @@
         "motion": {
           "time": 1.25,
           "cut": 2.13,
-          "poise": 70,
-          "en": 0
+          "poise": 144.2,
+          "en": 0.0
         },
         "dmg": {
           "el": "light",
@@ -7209,8 +7408,9 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "light",
@@ -7254,7 +7454,15 @@
       "hp": 3572,
       "atk": 646,
       "def": 155,
-      "breakV": 375
+      "mast": 280,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 220,
+      "runeDef": 89,
+      "runeMast": 423
     },
     "trait": "별의 메아리: 시전한 액티브 스킬이 적에게 명중 시 적이 받는 모든 속성 피해를 10% 증가시킨다(24초 지속).",
     "consts": [
@@ -7289,8 +7497,8 @@
         "motion": {
           "time": 2.4,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 129.5,
+          "en": 5.18
         },
         "dmg": {
           "el": "none",
@@ -7318,8 +7526,8 @@
         "motion": {
           "time": 0.8,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 15.3,
+          "en": 0.61
         },
         "dmg": {
           "el": "none",
@@ -7347,8 +7555,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 8
+          "poise": 45.8,
+          "en": 1.83
         },
         "dmg": {
           "el": "none",
@@ -7390,8 +7598,9 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 45.0,
+          "en": 1.8,
+          "cd": 24
         },
         "dmg": {
           "el": "none",
@@ -7458,8 +7667,8 @@
         "motion": {
           "time": 1.15,
           "cut": 2.0,
-          "poise": 70,
-          "en": 0
+          "poise": 125.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "none",
@@ -7500,8 +7709,9 @@
         "motion": {
           "time": 0.4,
           "cut": 0,
-          "poise": 0,
-          "en": 0
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "none",
@@ -7550,7 +7760,15 @@
       "hp": 3572,
       "atk": 646,
       "def": 155,
-      "breakV": 375
+      "mast": 280,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 220,
+      "runeDef": 89,
+      "runeMast": 423
     },
     "trait": "별의 메아리: 시전한 액티브 스킬이 적에게 명중 시 적이 받는 모든 속성 피해를 10% 증가시킨다(24초 지속).",
     "consts": [
@@ -7585,8 +7803,8 @@
         "motion": {
           "time": 2.4,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 129.5,
+          "en": 5.18
         },
         "dmg": {
           "el": "none",
@@ -7614,8 +7832,8 @@
         "motion": {
           "time": 0.8,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 15.3,
+          "en": 0.61
         },
         "dmg": {
           "el": "none",
@@ -7643,8 +7861,8 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 8
+          "poise": 45.8,
+          "en": 1.83
         },
         "dmg": {
           "el": "none",
@@ -7686,8 +7904,9 @@
         "motion": {
           "time": 0.85,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 45.0,
+          "en": 1.8,
+          "cd": 24
         },
         "dmg": {
           "el": "none",
@@ -7754,8 +7973,8 @@
         "motion": {
           "time": 1.15,
           "cut": 2.0,
-          "poise": 70,
-          "en": 0
+          "poise": 125.0,
+          "en": 0.0
         },
         "dmg": {
           "el": "none",
@@ -7796,8 +8015,9 @@
         "motion": {
           "time": 0.4,
           "cut": 0,
-          "poise": 0,
-          "en": 0
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "none",
@@ -7846,7 +8066,15 @@
       "hp": 3655,
       "atk": 655,
       "def": 162,
-      "breakV": 770
+      "mast": 194,
+      "breakV": 770,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1860,
+      "runeAtk": 484,
+      "runeDef": 87,
+      "runeMast": 0
     },
     "trait": "땡땡땡: 강공 3단계 충전 공격으로 적 명중 시 파티 전원의 공격력 +15% (24초 지속)",
     "consts": [
@@ -7891,8 +8119,8 @@
         "motion": {
           "time": 2.5,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 170.5,
+          "en": 6.82
         },
         "dmg": {
           "el": "earth",
@@ -7920,8 +8148,8 @@
         "motion": {
           "time": 0.75,
           "cut": 0,
-          "poise": 30,
-          "en": 6
+          "poise": 78.3,
+          "en": 3.13
         },
         "dmg": {
           "el": "earth",
@@ -7949,8 +8177,8 @@
         "motion": {
           "time": 0.95,
           "cut": 0,
-          "poise": 40,
-          "en": 8
+          "poise": 112.5,
+          "en": 4.5
         },
         "dmg": {
           "el": "earth",
@@ -7978,8 +8206,8 @@
         "motion": {
           "time": 1.25,
           "cut": 0,
-          "poise": 60,
-          "en": 12
+          "poise": 134.6,
+          "en": 5.38
         },
         "dmg": {
           "el": "earth",
@@ -8031,8 +8259,9 @@
         "motion": {
           "time": 1.0,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 104.2,
+          "en": 4.17,
+          "cd": 16
         },
         "dmg": {
           "el": "earth",
@@ -8062,8 +8291,8 @@
         "motion": {
           "time": 2.23,
           "cut": 1.3,
-          "poise": 70,
-          "en": 0
+          "poise": 459.5,
+          "en": 0.0
         },
         "dmg": {
           "el": "earth",
@@ -8093,8 +8322,9 @@
         "motion": {
           "time": 2.2,
           "cut": 0,
-          "poise": 25,
-          "en": 8
+          "poise": 98.3,
+          "en": 3.93,
+          "cd": 24
         },
         "dmg": {
           "el": "earth",
@@ -8145,7 +8375,15 @@
       "hp": 3655,
       "atk": 726,
       "def": 162,
-      "breakV": 375
+      "mast": 280,
+      "breakV": 375,
+      "ascHp": 600,
+      "ascAtk": 120,
+      "ascDef": 30,
+      "runeHp": 1820,
+      "runeAtk": 224,
+      "runeDef": 89,
+      "runeMast": 416
     },
     "trait": "냐옹이의 투지: 「냥냥 콤보」 효과 획득 후 액티브 스킬 또는 궁극 스킬을 시전하면 파티 전원의 빛 속성 피해와 나무 속성 피해가 6% 증가한다(24초 지속, 최대 3회 중첩 가능).",
     "consts": [
@@ -8177,8 +8415,8 @@
         "motion": {
           "time": 2.2,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 146.7,
+          "en": 5.87
         },
         "dmg": {
           "el": "light",
@@ -8206,8 +8444,8 @@
         "motion": {
           "time": 0.65,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 54.2,
+          "en": 2.17
         },
         "dmg": {
           "el": "light",
@@ -8254,8 +8492,9 @@
         "motion": {
           "time": 0.55,
           "cut": 0,
-          "poise": 10,
-          "en": 6
+          "poise": 0.0,
+          "en": 0.0,
+          "cd": 24
         },
         "dmg": {
           "el": "light",
@@ -8334,8 +8573,9 @@
         "motion": {
           "time": 2.65,
           "cut": 0,
-          "poise": 35,
-          "en": 10
+          "poise": 133.3,
+          "en": 5.33,
+          "cd": 24
         },
         "dmg": {
           "el": "light",
@@ -8414,8 +8654,8 @@
         "motion": {
           "time": 1.0,
           "cut": 1.95,
-          "poise": 70,
-          "en": 0
+          "poise": 286.1,
+          "en": 0.0
         },
         "dmg": {
           "el": "light",
@@ -8501,8 +8741,9 @@
         "motion": {
           "time": 0.5,
           "cut": 0,
-          "poise": 20,
-          "en": 6
+          "poise": 50.0,
+          "en": 2.0,
+          "cd": 24
         },
         "dmg": {
           "el": "light",
