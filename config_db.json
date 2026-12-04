@@ -4272,6 +4272,4227 @@
           "chkBossEnemy": true
         }
       }
+    },
+    {
+      "id": "cfg_terara_star_nhz",
+      "name": "테라라·성림자·난향자",
+      "heroes": [
+        "테라라",
+        "성림자 (여)",
+        "난향자"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "테라라",
+            "constLv": 6,
+            "sigil": "맹공 대전",
+            "sigilLv": 1,
+            "kibo": "몽화미호",
+            "set": "changgong",
+            "s1Mast": 893,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "난향자",
+            "constLv": 0,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
+            "kibo": "블레이즈칠라",
+            "set": "hamjin",
+            "s1Mast": 704,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_s"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_s"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_s"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_s"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_pepe_nono_nhz",
+      "name": "페페·노노·난향자",
+      "heroes": [
+        "페페",
+        "노노",
+        "난향자"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "페페",
+            "constLv": 0,
+            "sigil": "푸른 물결",
+            "sigilLv": 1,
+            "kibo": "프레이자드",
+            "set": "jangbong",
+            "s1Mast": 200,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 150,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "노노",
+            "constLv": 6,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
+            "kibo": "아마르티아",
+            "set": "choebong",
+            "s1Mast": 194,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "난향자",
+            "constLv": 0,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
+            "kibo": "몽화미호",
+            "set": "haengryeo",
+            "s1Mast": 704,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_sook_star_nhz",
+      "name": "도산소옥·성림자·난향자",
+      "heroes": [
+        "도산소옥",
+        "성림자 (여)",
+        "난향자"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "도산소옥",
+            "constLv": 0,
+            "sigil": "꽃의 춤사위",
+            "sigilLv": 1,
+            "kibo": "팬텀플라이",
+            "set": "changgong",
+            "s1Mast": 928,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "난향자",
+            "constLv": 0,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
+            "kibo": "악소로드",
+            "set": "hamjin",
+            "s1Mast": 704,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_symp_star_nhz",
+      "name": "심포리아·성림자·난향자",
+      "heroes": [
+        "심포리아",
+        "성림자 (여)",
+        "난향자"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "심포리아",
+            "constLv": 6,
+            "sigil": "꽃의 춤사위",
+            "sigilLv": 1,
+            "kibo": "팬텀플라이",
+            "set": "changgong",
+            "s1Mast": 884,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "난향자",
+            "constLv": 0,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
+            "kibo": "악소로드",
+            "set": "hamjin",
+            "s1Mast": 704,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_morwyn_star_nhz",
+      "name": "모르윈·성림자·난향자",
+      "heroes": [
+        "모르윈",
+        "성림자 (여)",
+        "난향자"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "모르윈",
+            "constLv": 0,
+            "sigil": "주방의 비밀",
+            "sigilLv": 5,
+            "kibo": "썬더페더",
+            "set": "changgong",
+            "s1Mast": 897,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "난향자",
+            "constLv": 0,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
+            "kibo": "네뷸라 이온",
+            "set": "hamjin",
+            "s1Mast": 704,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "p_add"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "p_add"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "p_add"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "p_add"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "e_add"
+          },
+          {
+            "s": 0,
+            "k": "normal45"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_sook_star_metsa",
+      "name": "도산소옥·성림자·멧사",
+      "heroes": [
+        "도산소옥",
+        "성림자 (여)",
+        "멧사"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "도산소옥",
+            "constLv": 0,
+            "sigil": "꽃의 춤사위",
+            "sigilLv": 1,
+            "kibo": "팬텀플라이",
+            "set": "changgong",
+            "s1Mast": 928,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "멧사",
+            "constLv": 0,
+            "sigil": "영령 소환",
+            "sigilLv": 1,
+            "kibo": "에어볼",
+            "set": "yusang",
+            "s1Mast": 230,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_awaken_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal_bond"
+          },
+          {
+            "s": 0,
+            "k": "ca_sp"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_symp_star_metsa",
+      "name": "심포리아·성림자·멧사",
+      "heroes": [
+        "심포리아",
+        "성림자 (여)",
+        "멧사"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "심포리아",
+            "constLv": 6,
+            "sigil": "꽃의 춤사위",
+            "sigilLv": 1,
+            "kibo": "팬텀플라이",
+            "set": "changgong",
+            "s1Mast": 884,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "멧사",
+            "constLv": 0,
+            "sigil": "영령 소환",
+            "sigilLv": 1,
+            "kibo": "에어볼",
+            "set": "yusang",
+            "s1Mast": 230,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_pepe_cas_nhz",
+      "name": "페페·캐시벨·난향자",
+      "heroes": [
+        "페페",
+        "캐시벨",
+        "난향자"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "페페",
+            "constLv": 0,
+            "sigil": "푸른 물결",
+            "sigilLv": 1,
+            "kibo": "프레이자드",
+            "set": "jangbong",
+            "s1Mast": 200,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 150,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "캐시벨",
+            "constLv": 0,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
+            "kibo": "지옥귀",
+            "set": "choebong",
+            "s1Mast": 202,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "난향자",
+            "constLv": 0,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
+            "kibo": "썬더페더",
+            "set": "haengryeo",
+            "s1Mast": 704,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "ca2"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "coffin3"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "ca2"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "ca"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
+    },
+    {
+      "id": "cfg_symp_star_maple",
+      "name": "심포리아·성림자·메이플",
+      "heroes": [
+        "심포리아",
+        "성림자 (여)",
+        "메이플"
+      ],
+      "data": {
+        "party": [
+          {
+            "id": "심포리아",
+            "constLv": 6,
+            "sigil": "꽃의 춤사위",
+            "sigilLv": 1,
+            "kibo": "팬텀플라이",
+            "set": "changgong",
+            "s1Mast": 884,
+            "pAtk": 45,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 280,
+            "cr": 65,
+            "cd": 210,
+            "ocr": 35,
+            "elemDmg": 18,
+            "genDmg": 15,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "성림자 (여)",
+            "constLv": 6,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
+            "kibo": "스톰 호크",
+            "set": "haengryeo",
+            "s1Mast": 703,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          },
+          {
+            "id": "메이플",
+            "constLv": 6,
+            "sigil": "미래의 스타",
+            "sigilLv": 5,
+            "kibo": "에어볼",
+            "set": "hamjin",
+            "s1Mast": 696,
+            "pAtk": 35,
+            "fAtk": 0,
+            "pMast": 0,
+            "fMast": 100,
+            "cr": 50,
+            "cd": 180,
+            "ocr": 15,
+            "elemDmg": 18,
+            "genDmg": 10,
+            "olDmg": 0,
+            "pctPen": 0
+          }
+        ],
+        "cycle": [
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e1"
+          },
+          {
+            "s": 2,
+            "k": "e2"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e1"
+          },
+          {
+            "s": 2,
+            "k": "e2"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "r"
+          },
+          {
+            "s": 2,
+            "k": "e1"
+          },
+          {
+            "s": 2,
+            "k": "e2"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "r"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 2,
+            "k": "ca"
+          },
+          {
+            "s": 2,
+            "k": "e1"
+          },
+          {
+            "s": 2,
+            "k": "e2"
+          },
+          {
+            "s": 2,
+            "k": "kibo_q"
+          },
+          {
+            "s": 2,
+            "k": "passive"
+          },
+          {
+            "s": 1,
+            "k": "e"
+          },
+          {
+            "s": 1,
+            "k": "kibo_q"
+          },
+          {
+            "s": 1,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "passive"
+          },
+          {
+            "s": 0,
+            "k": "kibo_q"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "r"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "normal"
+          },
+          {
+            "s": 0,
+            "k": "ca"
+          },
+          {
+            "s": 0,
+            "k": "e"
+          }
+        ],
+        "initMarks": {
+          "wind": 0,
+          "light": 0,
+          "wood": 0,
+          "fire": 0,
+          "water": 0,
+          "thunder": 0,
+          "earth": 0,
+          "ice": 0,
+          "dark": 0
+        },
+        "skillTimingOverrides": {},
+        "build": {
+          "heroLv": 100,
+          "sigilLvNum": 100,
+          "kiboLv": 100,
+          "gearEnh": 15,
+          "gearGrade": "legend",
+          "heroSkillLv": "lv11",
+          "kiboSkillLv": "lv5",
+          "kiboPot": "SSS",
+          "kiboBuildMode": "genes",
+          "critMode": "expected",
+          "enemyLv": 100,
+          "enemyDef": 1150,
+          "enemyRes": 0,
+          "enemyPoise": 20000,
+          "enemyElem": "none",
+          "initLastMark": "none",
+          "chkKiboPassive": true,
+          "chkKiboNormal": true,
+          "chkMultiHit": true,
+          "chkBossEnemy": true
+        }
+      }
     }
   ],
   "weapons": [
