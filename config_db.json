@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "sets": {
     "none": {
       "full": "없음",
@@ -16,6 +16,23 @@
       ],
       "p2": {
         "mastFlat": 120
+      },
+      "id": 7,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "atkPct": 0.3
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "mastFlat": 320
+        }
       }
     },
     "seongwol": {
@@ -28,6 +45,23 @@
       ],
       "p2": {
         "ocr": 0.08
+      },
+      "id": 8,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "mastFlat": 320
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "genDmg": 0.1
+        }
       }
     },
     "jangbong": {
@@ -40,6 +74,23 @@
       ],
       "p2": {
         "cr": 0.08
+      },
+      "id": 9,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "atkPct": 0.3
+        },
+        "bracers": {
+          "cd": 0.29,
+          "elemDmg": 0.36
+        }
       }
     },
     "angyang": {
@@ -52,6 +103,23 @@
       ],
       "p2": {
         "atkPct": 0.1
+      },
+      "id": 10,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "cd": 0.29,
+          "elemDmg": 0.36
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "er": 0.3
+        }
       }
     },
     "haengryeo": {
@@ -63,6 +131,29 @@
       ],
       "p2": {
         "atkPct": 0.1
+      },
+      "id": 11,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": [
+          {
+            "elemDmg": 0.36,
+            "hpPct": 0.35
+          },
+          {
+            "elemDmg": 0.36,
+            "defPct": 0.37
+          }
+        ],
+        "bracers": {
+          "elemDmg": 0.36,
+          "er": 0.3
+        }
       }
     },
     "hamjin": {
@@ -78,6 +169,23 @@
       ],
       "p2": {
         "mastFlat": 120
+      },
+      "id": 12,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "atkPct": 0.3
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "er": 0.3
+        }
       }
     },
     "choebong": {
@@ -90,6 +198,23 @@
       ],
       "p2": {
         "breakEff": 0.15
+      },
+      "id": 13,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "poise": 180
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "atkPct": 0.3
+        }
       }
     },
     "geukgan": {
@@ -102,6 +227,23 @@
       ],
       "p2": {
         "breakEff": 0.15
+      },
+      "id": 14,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "poise": 180
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "er": 0.3
+        }
       }
     },
     "yusang": {
@@ -112,7 +254,26 @@
         "wood",
         "water"
       ],
-      "p2": {}
+      "p2": {
+        "healBonus": 0.2
+      },
+      "id": 15,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "healBonus": 0.4,
+          "elemDmg": 0.36
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "genDmg": 0.1
+        }
+      }
     },
     "bokju": {
       "full": "재연주의 장",
@@ -123,6 +284,23 @@
       ],
       "p2": {
         "er": 0.1
+      },
+      "id": 16,
+      "pieceMains": {
+        "chest": {
+          "hpFlat": 3150
+        },
+        "greaves": {
+          "defFlat": 148
+        },
+        "helm": {
+          "elemDmg": 0.36,
+          "hpPct": 0.35
+        },
+        "bracers": {
+          "elemDmg": 0.36,
+          "er": 0.3
+        }
       }
     }
   },
@@ -132,14 +310,14 @@
       "max": 15,
       "baseRatio": 0.25,
       "maxRatio": 1.0,
-      "accElemDmgMax": 18,
+      "accElemDmgMax": 36,
       "topHp": [
-        390,
-        1575
+        780,
+        3150
       ],
       "botDef": [
-        18,
-        74
+        36,
+        148
       ]
     },
     "grades": {
@@ -531,7 +709,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -568,8 +746,8 @@
           {
             "id": "아비",
             "constLv": 0,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
             "kibo": "프레이자드",
             "set": "haengryeo",
             "s1Mast": 190,
@@ -721,7 +899,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -738,7 +916,7 @@
           {
             "id": "루비",
             "constLv": 0,
-            "sigil": "푸른 물결",
+            "sigil": "달 아래의 미스터리",
             "sigilLv": 1,
             "kibo": "프레이자드",
             "set": "jangbong",
@@ -758,8 +936,8 @@
           {
             "id": "노노",
             "constLv": 6,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
             "kibo": "에어볼",
             "set": "choebong",
             "s1Mast": 194,
@@ -778,8 +956,8 @@
           {
             "id": "난향자",
             "constLv": 0,
-            "sigil": "미래의 스타",
-            "sigilLv": 5,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
             "kibo": "스톰호크",
             "set": "haengryeo",
             "s1Mast": 704,
@@ -895,7 +1073,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -912,7 +1090,7 @@
           {
             "id": "루비",
             "constLv": 0,
-            "sigil": "푸른 물결",
+            "sigil": "달 아래의 미스터리",
             "sigilLv": 1,
             "kibo": "프레이자드",
             "set": "jangbong",
@@ -932,8 +1110,8 @@
           {
             "id": "노노",
             "constLv": 6,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
             "kibo": "에어볼",
             "set": "choebong",
             "s1Mast": 194,
@@ -1069,7 +1247,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -1106,8 +1284,8 @@
           {
             "id": "캐시벨",
             "constLv": 0,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "전부 정리하기!",
+            "sigilLv": 1,
             "kibo": "에어볼",
             "set": "choebong",
             "s1Mast": 202,
@@ -1126,8 +1304,8 @@
           {
             "id": "난향자",
             "constLv": 0,
-            "sigil": "미래의 스타",
-            "sigilLv": 5,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
             "kibo": "악소로드",
             "set": "haengryeo",
             "s1Mast": 704,
@@ -1239,7 +1417,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -1256,7 +1434,7 @@
           {
             "id": "샬레",
             "constLv": 0,
-            "sigil": "푸른 물결",
+            "sigil": "밤의 그리움",
             "sigilLv": 1,
             "kibo": "프레이자드",
             "set": "jangbong",
@@ -1276,8 +1454,8 @@
           {
             "id": "아비",
             "constLv": 0,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
             "kibo": "아마르티아",
             "set": "haengryeo",
             "s1Mast": 190,
@@ -1425,7 +1603,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -1442,7 +1620,7 @@
           {
             "id": "테라라",
             "constLv": 6,
-            "sigil": "꽃의 춤사위",
+            "sigil": "맹공 대전",
             "sigilLv": 1,
             "kibo": "프레이자드",
             "set": "changgong",
@@ -1462,8 +1640,8 @@
           {
             "id": "성림자 (여)",
             "constLv": 6,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
             "kibo": "에어볼",
             "set": "hamjin",
             "s1Mast": 703,
@@ -1599,7 +1777,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -1636,8 +1814,8 @@
           {
             "id": "노노",
             "constLv": 6,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "파괴의 제왕",
+            "sigilLv": 1,
             "kibo": "아마르티아",
             "set": "choebong",
             "s1Mast": 194,
@@ -1656,8 +1834,8 @@
           {
             "id": "난향자",
             "constLv": 0,
-            "sigil": "미래의 스타",
-            "sigilLv": 5,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
             "kibo": "스톰호크",
             "set": "haengryeo",
             "s1Mast": 704,
@@ -1765,7 +1943,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -1802,8 +1980,8 @@
           {
             "id": "성림자 (여)",
             "constLv": 6,
-            "sigil": "평온한 하루",
-            "sigilLv": 5,
+            "sigil": "치솟는 열기",
+            "sigilLv": 1,
             "kibo": "스톰호크",
             "set": "haengryeo",
             "s1Mast": 703,
@@ -1822,8 +2000,8 @@
           {
             "id": "난향자",
             "constLv": 0,
-            "sigil": "미래의 스타",
-            "sigilLv": 5,
+            "sigil": "천 시카의 꿈",
+            "sigilLv": 1,
             "kibo": "악소로드",
             "set": "choebong",
             "s1Mast": 704,
@@ -1955,7 +2133,7 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
     },
@@ -1972,7 +2150,7 @@
           {
             "id": "모르윈",
             "constLv": 0,
-            "sigil": "꽃의 춤사위",
+            "sigil": "주방의 비밀",
             "sigilLv": 1,
             "kibo": "팬텀플라이",
             "set": "choebong",
@@ -1992,7 +2170,7 @@
           {
             "id": "미티",
             "constLv": 6,
-            "sigil": "평온한 하루",
+            "sigil": "비행 시험",
             "sigilLv": 5,
             "kibo": "에어볼",
             "set": "hamjin",
@@ -2145,9 +2323,456 @@
           "chkCutsceneStop": true,
           "chkBossEnemy": true,
           "chkSetAccEl": true,
-          "setAccElVal": 18
+          "setAccElVal": 36
         }
       }
+    }
+  ],
+  "weapons": [
+    {
+      "id": 1467911,
+      "name": "Dawnlight",
+      "nameZh": "破晓之光",
+      "el": "light",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.05,
+        "cd": 0.07,
+        "defFlat": 7
+      },
+      "skillDmg": {},
+      "triggered": [
+        {
+          "stat": "critRate",
+          "values": [
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "enter_field",
+            "duration": 15
+          }
+        },
+        {
+          "stat": "critDmg",
+          "values": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "enter_field",
+            "duration": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": 1468011,
+      "name": "Dark Blossom Flurry",
+      "nameZh": "暗華缭乱",
+      "el": "dark",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.025,
+        "cd": 0.095,
+        "atkPct": 0.058,
+        "defFlat": 10
+      },
+      "skillDmg": {},
+      "triggered": [
+        {
+          "stat": "combatAtkPct",
+          "values": [
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "crit_hit",
+            "maxStacks": 5,
+            "duration": 15
+          }
+        },
+        {
+          "stat": "critDmg",
+          "values": [
+            0.015,
+            0.015,
+            0.015,
+            0.015,
+            0.015
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "crit_hit",
+            "maxStacks": 5,
+            "duration": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": 1468111,
+      "name": "Blazing Sun",
+      "nameZh": "旷野烈阳",
+      "el": "fire",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.025,
+        "atkPct": 0.08
+      },
+      "skillDmg": {
+        "Normal Attack": 0.08,
+        "Heavy Attack": 0.08
+      },
+      "triggered": []
+    },
+    {
+      "id": 1468211,
+      "name": "Mountainbreaker and Riversplitter",
+      "nameZh": "峰折川断",
+      "el": "earth",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.04,
+        "atkPct": 0.08,
+        "defPct": -0.02
+      },
+      "skillDmg": {},
+      "triggered": [
+        {
+          "stat": "combatAtkPct",
+          "values": [
+            0.04,
+            0.04,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "cast",
+            "skills": [
+              "Evade Attack"
+            ],
+            "maxStacks": 3,
+            "duration": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": 1468311,
+      "name": "Voice of the Tidal Roar",
+      "nameZh": "潮鸣之声",
+      "el": "water",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.04,
+        "defPct": -0.02,
+        "hpFlat": 750
+      },
+      "skillDmg": {},
+      "triggered": [
+        {
+          "stat": "combatAtkPct",
+          "values": [
+            0.04,
+            0.04,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "cast",
+            "skills": [
+              "Evade Attack"
+            ],
+            "maxStacks": 3,
+            "duration": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": 1468411,
+      "name": "Mountain-Sundering Thunder",
+      "nameZh": "迅霆断岳",
+      "el": "thunder",
+      "mains": {
+        "elemDmg": 0.36,
+        "er": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.025,
+        "atkPct": 0.08,
+        "atkFlat": 70
+      },
+      "skillDmg": {},
+      "triggered": []
+    },
+    {
+      "id": 1468511,
+      "name": "Thunder Zenith",
+      "nameZh": "雷殛",
+      "el": "thunder",
+      "mains": {
+        "elemDmg": 0.36,
+        "mastFlat": 320
+      },
+      "staticAttrs": {
+        "atkFlat": 70,
+        "mastFlat": 50
+      },
+      "skillDmg": {
+        "Starcall Art": 0.08,
+        "Stardecree Art": 0.08
+      },
+      "triggered": []
+    },
+    {
+      "id": 1468611,
+      "name": "Howling Clouds, Singing Winds",
+      "nameZh": "云啸风吟",
+      "el": "wind",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "atkFlat": 40,
+        "mastFlat": 50
+      },
+      "skillDmg": {
+        "Starcall Art": 0.045,
+        "Stardecree Art": 0.045,
+        "Normal Attack": 0.08,
+        "Heavy Attack": 0.08
+      },
+      "triggered": []
+    },
+    {
+      "id": 1468711,
+      "name": "Undying Flamelight",
+      "nameZh": "不熄的炎光",
+      "el": "fire",
+      "mains": {
+        "elemDmg": 0.36,
+        "er": 0.3
+      },
+      "staticAttrs": {
+        "dmgRed": 0.015,
+        "atkPct": 0.15,
+        "defPct": 0.09,
+        "mastFlat": 50
+      },
+      "skillDmg": {
+        "Starcall Art": 0.035,
+        "Stardecree Art": 0.035
+      },
+      "triggered": []
+    },
+    {
+      "id": 1468811,
+      "name": "Everlasting Frost and Snow",
+      "nameZh": "霜雪万年",
+      "el": "ice",
+      "mains": {
+        "elemDmg": 0.36,
+        "mastFlat": 320
+      },
+      "staticAttrs": {
+        "ocr": 0.03,
+        "mastFlat": 70
+      },
+      "skillDmg": {},
+      "triggered": [
+        {
+          "stat": "combatAtkPct",
+          "values": [
+            0.03,
+            0.03,
+            0.03,
+            0.03,
+            0.03
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "cast",
+            "skills": [
+              "Evade Attack"
+            ],
+            "maxStacks": 3,
+            "duration": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": 1468911,
+      "name": "Lightless Whisper",
+      "nameZh": "无光低语",
+      "el": "dark",
+      "mains": {
+        "elemDmg": 0.36,
+        "mastFlat": 320
+      },
+      "staticAttrs": {
+        "ocr": 0.03,
+        "atkFlat": 70,
+        "mastFlat": 70
+      },
+      "skillDmg": {},
+      "triggered": []
+    },
+    {
+      "id": 1469011,
+      "name": "Oracle of the Ancient Tree",
+      "nameZh": "古木之谕",
+      "el": "wood",
+      "mains": {
+        "elemDmg": 0.36,
+        "er": 0.3
+      },
+      "staticAttrs": {
+        "dmgRed": 0.025,
+        "hpPct": 0.085,
+        "hpFlat": 550
+      },
+      "skillDmg": {},
+      "triggered": []
+    },
+    {
+      "id": 1469111,
+      "name": "Radiant Fissure",
+      "nameZh": "辉光裂痕",
+      "el": "light",
+      "mains": {
+        "elemDmg": 0.36,
+        "er": 0.3
+      },
+      "staticAttrs": {
+        "er": 0.05,
+        "ocr": 0.0225,
+        "atkPct": 0.058,
+        "atkFlat": 70
+      },
+      "skillDmg": {},
+      "triggered": []
+    },
+    {
+      "id": 1469211,
+      "name": "Scripture of the Tides",
+      "nameZh": "潮汐圣典",
+      "el": "water",
+      "mains": {
+        "elemDmg": 0.36,
+        "er": 0.3
+      },
+      "staticAttrs": {
+        "atkPct": 0.105,
+        "defPct": 0.12,
+        "hpPct": 0.1,
+        "atkFlat": 70
+      },
+      "skillDmg": {},
+      "triggered": []
+    },
+    {
+      "id": 1469311,
+      "name": "Flawless Heavy Blade",
+      "nameZh": "",
+      "el": "none",
+      "mains": {
+        "elemDmg": 0.36,
+        "er": 0.3
+      },
+      "staticAttrs": {
+        "dmgRed": 0.015,
+        "atkPct": 0.15,
+        "defPct": 0.09,
+        "mastFlat": 50
+      },
+      "skillDmg": {
+        "Starcall Art": 0.035,
+        "Stardecree Art": 0.035
+      },
+      "triggered": []
+    },
+    {
+      "id": 1469611,
+      "name": "Soaring Dance",
+      "nameZh": "",
+      "el": "ice",
+      "mains": {
+        "elemDmg": 0.36,
+        "atkPct": 0.3
+      },
+      "staticAttrs": {
+        "cr": 0.05,
+        "cd": 0.07,
+        "defFlat": 7
+      },
+      "skillDmg": {},
+      "triggered": [
+        {
+          "stat": "critRate",
+          "values": [
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "enter_field",
+            "duration": 15
+          }
+        },
+        {
+          "stat": "critDmg",
+          "values": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "target": "self",
+          "trigger": {
+            "type": "enter_field",
+            "duration": 15
+          }
+        }
+      ]
     }
   ]
 }
