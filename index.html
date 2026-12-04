@@ -11,15 +11,43 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" />
 <style>
 :root {
---bg: #f6f4ef;
+--bg: #0b0f14;
+--surface: #121821;
+--surface-2: #18202c;
+--surface-hover: #1d2736;
+--border: #232d3d;
+--border-strong: #334155;
+--text: #e6edf3;
+--muted: #8b96a6;
+--subtle: #647184;
+--accent: #38bdf8;
+--accent-hover: #0ea5e9;
+--accent-soft: rgba(56, 189, 248, 0.12);
+--accent-border: rgba(56, 189, 248, 0.36);
+--dark-pill: #263244;
+--wind: #34d399;
+--water: #38bdf8;
+--maple: #fbbf24;
+--ol: #a78bfa;
+--debuff: #f87171;
+--pos: #34d399;
+--neg: #fb7185;
+--shadow: 0 2px 10px rgba(0,0,0,0.28);
+--topbar-bg: rgba(11,15,20,0.92);
+--row-sep: #1c2533;
+--sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Malgun Gothic', sans-serif;
+--mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme="light"] {
+--bg: #f4f2ec;
 --surface: #ffffff;
---surface-2: #f1eee7;
---surface-hover: #faf8f4;
---border: #e8e4db;
---border-strong: #d7d1c5;
+--surface-2: #f0ede6;
+--surface-hover: #f9f7f2;
+--border: #e4dfd5;
+--border-strong: #cfc9bc;
 --text: #1c1a17;
---muted: #6f6a60;
---subtle: #9c968b;
+--muted: #686359;
+--subtle: #948e82;
 --accent: #e85a34;
 --accent-hover: #d14924;
 --accent-soft: #fff1ec;
@@ -30,363 +58,503 @@
 --maple: #d97706;
 --ol: #7c3aed;
 --debuff: #dc2626;
---shadow: 0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.025);
---sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Malgun Gothic', sans-serif;
---mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+--pos: #059669;
+--neg: #dc2626;
+--shadow: 0 1px 3px rgba(28,25,23,0.05), 0 4px 12px rgba(28,25,23,0.03);
+--topbar-bg: rgba(255,255,255,0.94);
+--row-sep: #efece5;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 13px; line-height: 1.48; letter-spacing: -0.012em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html, body {
+margin: 0; padding: 0; background: var(--bg); color: var(--text);
+font-family: var(--sans); font-size: 13px; line-height: 1.48; letter-spacing: -0.012em;
+-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 button, select, input { font-family: inherit; font-size: inherit; color: inherit; }
 button { cursor: pointer; }
 #loadingOverlay {
-position: fixed; inset: 0; z-index: 999; background: rgba(246,244,239,0.96);
+position: fixed; inset: 0; z-index: 999; background: var(--bg); opacity: 0.97;
 display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
 }
 #loadingOverlay.hidden { display: none; }
 .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .75s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Top Navbar (Azur Vibe Style) */
+/* Top Navbar */
 .topbar {
 position: sticky; top: 0; z-index: 40;
-background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+background: var(--topbar-bg); backdrop-filter: blur(12px);
 border-bottom: 1px solid var(--border);
-height: 52px; padding: 0 20px;
+height: 54px; padding: 0 22px;
 display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .topbar-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
 .brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; text-decoration: none; }
 .brand-ico {
 width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-background: linear-gradient(135deg, #fb923c 0%, #e85a34 100%);
+background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
 display: flex; align-items: center; justify-content: center; color: #fff;
-box-shadow: 0 2px 6px rgba(232,90,52,0.28);
+box-shadow: 0 2px 8px rgba(56,189,248,0.28);
 }
+[data-theme="light"] .brand-ico { background: linear-gradient(135deg, #fb923c 0%, #e85a34 100%); box-shadow: 0 2px 6px rgba(232,90,52,0.28); }
 .brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-title { font-weight: 800; font-size: 13.5px; letter-spacing: -0.02em; color: var(--text); }
 .brand-sub { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; color: var(--subtle); }
 .nav-tabs { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
 .nav-tab {
-border: none; background: transparent; padding: 6px 12px; border-radius: 999px;
-font-weight: 600; font-size: 12px; color: var(--muted); white-space: nowrap;
-transition: background .15s, color .15s;
-}
-.nav-tab:hover { color: var(--text); background: var(--surface-2); }
-.nav-tab.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-
-/* Page Shell & Header Strip */
-.page-shell { max-width: 1500px; margin: 0 auto; padding: 14px 18px 28px; }
-.hero-strip {
-display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-gap: 12px; margin-bottom: 12px; padding: 2px 2px 0;
-}
-.hero-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #c2410c; margin-bottom: 3px; }
-.hero-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.hero-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #161a1d; }
-.status-pill {
-display: inline-flex; align-items: center; gap: 5px;
-padding: 3px 10px; border-radius: 999px; background: var(--surface);
-border: 1px solid var(--border); font-size: 10.5px; font-weight: 700; color: var(--muted);
-}
-.pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.pill-tab {
-display: inline-flex; align-items: center; gap: 6px;
-padding: 6px 13px; border-radius: 999px;
-background: var(--surface); border: 1px solid var(--border);
-font-size: 12px; font-weight: 700; color: var(--muted);
-box-shadow: 0 1px 2px rgba(28,25,23,0.03);
+border: 1px solid transparent; background: transparent; padding: 6px 13px; border-radius: 8px;
+font-weight: 700; font-size: 12.5px; color: var(--muted); white-space: nowrap;
 transition: all .15s;
 }
-.pill-tab:hover { border-color: var(--border-strong); color: var(--text); }
-.pill-tab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-.pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); }
-.pill-tab.active .pill-dot { background: var(--accent); }
+.nav-tab:hover { color: var(--text); background: var(--surface-2); }
+.nav-tab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+/* Full-Width Page Shell */
+.page-shell { max-width: 1560px; margin: 0 auto; padding: 14px 20px 36px; }
+.status-pill {
+display: inline-flex; align-items: center; gap: 5px;
+padding: 3px 10px; border-radius: 999px; background: var(--surface-2);
+border: 1px solid var(--border); font-size: 10.5px; font-weight: 700; color: var(--muted);
+}
 
 /* Buttons, Segmented Controls & Fields */
 .btn {
-border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 11.5px;
+border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+border-radius: 8px; padding: 5px 12px; font-weight: 700; font-size: 11.5px;
 transition: background .12s, border-color .12s, color .12s;
 }
-.btn:hover { background: var(--surface-2); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #09111a; }
+[data-theme="light"] .btn.primary { color: #fff; }
 .btn.primary:hover { background: var(--accent-hover); }
-.btn.dark { background: var(--dark-pill); border-color: var(--dark-pill); color: #fff; }
-.btn.dark:hover { background: #33302b; }
+.btn.dark { background: var(--dark-pill); border-color: var(--border-strong); color: #fff; }
+.btn.dark:hover { opacity: 0.9; }
 .btn.discord { display: inline-flex; align-items: center; gap: 5px; background: #5865F2; border-color: #5865F2; color: #fff; text-decoration: none; }
 .btn.discord:hover { background: #4752C4; border-color: #4752C4; }
 .btn.sm { padding: 4px 10px; font-size: 11px; }
 .btn.xs { padding: 2px 7px; font-size: 10.5px; border-radius: 6px; }
 
 .seg {
-display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
-border-radius: 999px; padding: 2px; gap: 2px;
+display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+border-radius: 8px; padding: 2px; gap: 2px;
 }
 .seg button {
-border: none; background: transparent; padding: 3px 10px; border-radius: 999px;
-font-size: 11px; font-weight: 700; color: var(--muted); transition: all .12s;
+border: none; background: transparent; padding: 4px 10px; border-radius: 6px;
+font-size: 11px; font-weight: 700; color: var(--muted); transition: all .12s; white-space: nowrap;
 }
 .seg button:hover { color: var(--text); }
-.seg button.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px rgba(28,25,23,0.08); }
+.seg button.active { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-border); }
 
 .field { display: flex; flex-direction: column; gap: 3px; }
 .field label { font-size: 10.5px; color: var(--muted); font-weight: 700; }
 .field input, .field select {
 width: 100%; border: 1px solid var(--border-strong); border-radius: 8px;
-padding: 5px 8px; background: var(--surface); font-size: 11.5px;
+padding: 6px 9px; background: var(--bg); color: var(--text); font-size: 12px;
 transition: border-color .15s, box-shadow .15s;
 }
-.field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,90,52,0.10); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
-/* Layout Grid */
-.wrap { display: grid; grid-template-columns: 344px 1fr; gap: 12px; align-items: start; }
-@media (max-width: 1080px) { .wrap { grid-template-columns: 1fr; } }
+/* Boxes */
 .box {
 background: var(--surface); border: 1px solid var(--border);
-border-radius: 14px; padding: 12px; box-shadow: var(--shadow);
+border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
 }
 .box-hd {
-display: flex; align-items: center; justify-content: space-between; gap: 6px;
-font-weight: 800; font-size: 12.5px; padding-bottom: 8px; margin-bottom: 9px;
+display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+font-weight: 800; font-size: 13px; padding-bottom: 9px; margin-bottom: 10px;
 border-bottom: 1px solid var(--border);
 }
-.f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.f-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-.f-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.f-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.f-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.f-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+@media (max-width: 960px) { .f-grid-6 { grid-template-columns: repeat(3, 1fr); } .f-grid-4 { grid-template-columns: repeat(2, 1fr); } }
 
-/* Party Cards */
-.party-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
-@media (max-width: 720px) { .party-cards { grid-template-columns: 1fr; } }
+/* Collapsible Global Environment Bar */
+.env-bar {
+background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+margin-bottom: 12px; box-shadow: var(--shadow); overflow: hidden;
+}
+.env-bar-hd {
+padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.env-quick-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); }
+.env-quick-toggles label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 600; }
+.env-quick-toggles label:hover { color: var(--text); }
+.env-panel {
+display: none; padding: 12px 14px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+}
+.env-panel.open { display: block; }
+.env-cols { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 1020px) { .env-cols { grid-template-columns: 1fr; } }
+.env-sec-title { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 7px; letter-spacing: 0.02em; }
+
+/* Big 3-Column Analytics Party Showcase (Screenshot 1 Style) */
+.party-showcase {
+background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.party-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; }
+@media (max-width: 960px) { .party-cards { grid-template-columns: 1fr; } }
 .p-card {
-background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;
-display: flex; gap: 10px; cursor: pointer; box-shadow: var(--shadow);
-transition: border-color .15s, box-shadow .15s, transform .12s;
+background: var(--bg); border: 1.5px solid var(--border); border-radius: 11px;
+overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+transition: border-color .15s, transform .12s, box-shadow .15s;
 }
 .p-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-.p-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,90,52,0.12); }
-.av-lg { width: 58px; height: 58px; border-radius: 11px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border); }
-.av-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.av-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; }
-.av-slot-tag { position: absolute; top: 3px; left: 3px; background: rgba(28,26,23,0.82); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
-.av-swap-btn { position: absolute; bottom: 3px; right: 3px; border: none; background: rgba(255,255,255,0.94); color: var(--text); font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
-.p-info { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.p-name { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13px; }
-.p-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.p-dps-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 2px; }
-.p-dps { font-weight: 800; font-size: 13.5px; }
-.p-share { font-weight: 700; font-size: 11px; }
-.p-bar-bg { height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 3px 0; }
-.p-bar-fg { height: 100%; border-radius: 999px; }
-.p-foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
-
-/* KPI Row */
-.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
-@media (max-width: 720px) { .kpi-row { grid-template-columns: 1fr 1fr; } }
-.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
-.kpi-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-.kpi-val { font-size: 18px; font-weight: 800; margin-top: 2px; letter-spacing: -0.025em; }
-.kpi-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
-
-/* Picker Buttons */
-.pick-btn {
-width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-border: 1px solid var(--border-strong); background: var(--surface); border-radius: 8px;
-padding: 5px 9px; font-size: 11.5px; font-weight: 700; text-align: left;
-transition: border-color .12s, background .12s;
+.p-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.p-card-top {
+padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+border-bottom: 1px solid var(--border); position: relative;
 }
-.pick-btn:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+.p-card-head-left { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.p-card-name-row { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; }
+.p-const-tag { font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,0.08); color: var(--accent); }
+[data-theme="light"] .p-const-tag { background: rgba(0,0,0,0.06); }
+.p-card-meta { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.p-card-dps { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+.av-lg { width: 62px; height: 62px; border-radius: 10px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1.5px solid var(--border-strong); }
+.av-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff; }
+.av-slot-tag { position: absolute; top: 3px; left: 3px; background: rgba(11,15,20,0.85); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+.av-swap-btn { position: absolute; bottom: 3px; right: 3px; border: none; background: rgba(18,24,33,0.9); color: #e6edf3; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px; }
+.av-swap-btn:hover { background: var(--accent); color: #09111a; }
+
+.p-card-mid {
+padding: 9px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.p-gear-slot {
+display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 6px; border-radius: 8px;
+background: var(--bg); border: 1px solid var(--border); transition: border-color .12s;
+}
+.p-gear-slot:hover { border-color: var(--accent-border); }
+.p-gear-slot.right { flex-direction: row-reverse; text-align: right; }
+.gear-ico {
+width: 38px; height: 38px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+background: var(--surface-2); border: 1px solid var(--border-strong);
+display: flex; align-items: center; justify-content: center; position: relative;
+}
+.gear-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gear-ico-fb { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; }
+.gear-txt { min-width: 0; flex: 1; }
+.gear-title { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+.p-card-bot {
+padding: 8px 12px 9px; display: flex; flex-direction: column; gap: 5px; background: var(--surface);
+}
+.p-bot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--muted); }
+.p-bar-bg { height: 4px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.p-bar-fg { height: 100%; border-radius: 999px; }
+
+/* Integrated Team Summary Footer (Screenshot 1 Bottom Bar) */
+.team-footer {
+padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.tf-left { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 11.5px; color: var(--muted); }
+.tf-stat { display: inline-flex; align-items: center; gap: 5px; }
+.tf-stat b { color: var(--text); font-weight: 800; }
+.tf-right { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; }
+.tf-dps-main { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: -0.025em; }
+.tf-total-sub { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+/* Wide 2-Column Selected Loadout Workbench (Screenshot 2 Top Panel) */
+.workbench {
+background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+margin-bottom: 14px; box-shadow: var(--shadow); overflow: hidden;
+}
+.wb-hd {
+padding: 9px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.wb-body { padding: 14px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; }
+.wb-body.collapsed { display: none; }
+@media (max-width: 1020px) { .wb-body { grid-template-columns: 1fr; } }
+.wb-panel {
+background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px;
+display: flex; flex-direction: column; gap: 10px;
+}
+.wb-item-row { display: flex; align-items: flex-start; gap: 11px; }
+.wb-ico-lg {
+width: 52px; height: 52px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+background: var(--surface-2); border: 1.5px solid var(--border-strong);
+display: flex; align-items: center; justify-content: center;
+}
+.wb-ico-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.r-pill {
+border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--muted);
+border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 800; transition: all .12s;
+}
+.r-pill:hover { color: var(--text); border-color: var(--accent-border); }
+.r-pill.active { background: var(--accent); border-color: var(--accent); color: #09111a; }
+[data-theme="light"] .r-pill.active { color: #fff; }
+
+/* Main Section Sub-nav */
+.main-tab-strip {
+display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+}
+.pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-tab {
+display: inline-flex; align-items: center; gap: 7px;
+padding: 7px 15px; border-radius: 9px;
+background: var(--surface); border: 1px solid var(--border);
+font-size: 12.5px; font-weight: 700; color: var(--muted); transition: all .15s;
+}
+.pill-tab:hover { border-color: var(--border-strong); color: var(--text); }
+.pill-tab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); }
+.pill-tab.active .pill-dot { background: var(--accent); }
+
+/* Visual Comparison Card Grid (Screenshot 2 Loadout Lab Style!) */
+.eff-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+gap: 9px; padding: 12px; background: var(--bg);
+}
+.eff-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px;
+padding: 9px 10px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+transition: border-color .14s, transform .12s, background .14s; position: relative;
+}
+.eff-card:hover { border-color: var(--accent-border); background: var(--surface-hover); transform: translateY(-1px); }
+.eff-card.is-cur { border-color: var(--accent); background: var(--accent-soft); }
+.eff-card.is-top { border-color: rgba(52,211,153,0.55); }
+.eff-card-ico {
+width: 46px; height: 46px; border-radius: 9px; overflow: hidden; flex-shrink: 0;
+background: var(--surface-2); border: 1px solid var(--border-strong);
+display: flex; align-items: center; justify-content: center;
+}
+.eff-card-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eff-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.eff-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.eff-card-name { font-weight: 800; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.eff-card-delta { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.eff-card-delta.pos { color: var(--pos); }
+.eff-card-delta.neg { color: var(--neg); }
+.eff-card-delta.cur { color: var(--accent); }
+.eff-card-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
+.eff-card-desc {
+font-size: 10.5px; color: var(--muted); line-height: 1.35;
+display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* 7-Column Constellation Strip */
+.const-grid {
+display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 12px; background: var(--bg);
+}
+@media (max-width: 1100px) { .const-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 640px) { .const-grid { grid-template-columns: repeat(2, 1fr); } }
+.const-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px;
+padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+transition: border-color .14s, transform .12s;
+}
+.const-card:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+.const-card.is-cur { border-color: var(--accent); background: var(--accent-soft); }
+.const-card-lv { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13px; }
+.const-card-dps { font-size: 14px; font-weight: 800; color: var(--text); }
+.const-card-gains { font-size: 10.5px; display: flex; gap: 6px; }
+.const-card-desc { font-size: 10px; color: var(--muted); line-height: 1.38; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Tables */
-table.tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-table.tbl th { text-align: left; font-size: 10.5px; color: var(--muted); font-weight: 700; padding: 7px 8px; background: var(--surface-hover); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
-table.tbl td { padding: 6px 8px; border-bottom: 1px solid #efece5; vertical-align: middle; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.tbl th { text-align: left; font-size: 11px; color: var(--muted); font-weight: 700; padding: 8px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+table.tbl td { padding: 7px 10px; border-bottom: 1px solid var(--row-sep); vertical-align: middle; }
 table.tbl tr:hover td { background: var(--surface-hover); }
 table.tbl tr.sel td { background: var(--accent-soft); }
 .tr { text-align: right !important; }
 .tc { text-align: center !important; }
 
 /* Badges & Tags */
-.tag { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
-.tag-b { background: #eff6ff; color: #1d4ed8; }
-.tag-g { background: #ecfdf5; color: #047857; }
-.tag-v { background: #f5f3ff; color: #6d28d9; }
-.tag-a { background: #fff4ed; color: #c2410c; }
-.cbadge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700; border: 1px solid transparent; vertical-align: middle; }
-.cbadge.ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-.cbadge.part { background: #fffbeb; color: #b45309; border-color: #fde68a; }
-.cbadge.off { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+.tag-b { background: rgba(56,189,248,0.14); color: var(--water); }
+.tag-g { background: rgba(52,211,153,0.14); color: var(--wind); }
+.tag-v { background: rgba(167,139,250,0.15); color: var(--ol); }
+.tag-a { background: rgba(251,191,36,0.15); color: var(--maple); }
+.cbadge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 5px; font-size: 9.5px; font-weight: 700; border: 1px solid transparent; vertical-align: middle; }
+.cbadge.ok { background: rgba(52,211,153,0.14); color: var(--wind); border-color: rgba(52,211,153,0.32); }
+.cbadge.part { background: rgba(251,191,36,0.14); color: var(--maple); border-color: rgba(251,191,36,0.32); }
+.cbadge.off { background: rgba(248,113,113,0.14); color: var(--debuff); border-color: rgba(248,113,113,0.32); }
 .cbadge.dim { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
-.el-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.el-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
 /* Cycle Board */
-.board-grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; min-height: 98px; }
+.board-grid { display: flex; flex-wrap: wrap; gap: 9px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; min-height: 102px; }
 .tile {
-width: 80px; height: 80px; background: var(--surface); border: 1.5px solid var(--border);
-border-top-width: 3px; border-radius: 11px; padding: 5px; position: relative;
+width: 86px; height: 84px; background: var(--surface); border: 1.5px solid var(--border);
+border-top-width: 3px; border-radius: 10px; padding: 5px 6px; position: relative;
 display: flex; flex-direction: column; justify-content: space-between;
 user-select: none; cursor: grab; transition: transform .1s, box-shadow .1s;
 }
-.tile:hover { box-shadow: 0 3px 10px rgba(28,25,23,0.08); transform: translateY(-1px); }
+.tile:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.22); transform: translateY(-1px); }
 .tile.dragging { opacity: 0.45; }
 .tile.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.tile.sel-tile { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .tile-top { display: flex; align-items: center; justify-content: space-between; font-size: 9.5px; color: var(--subtle); font-weight: 700; }
 .tile-acts { display: flex; gap: 2px; }
-.tile-ico { border: none; background: transparent; padding: 0 2px; font-size: 10.5px; color: var(--muted); line-height: 1; }
+.tile-ico { border: none; background: transparent; padding: 0 2px; font-size: 11px; color: var(--muted); line-height: 1; }
 .tile-ico:hover { color: var(--text); }
 .tile-mid { display: flex; align-items: center; justify-content: center; gap: 5px; flex: 1; }
-.tile-av { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); }
+.tile-av { width: 30px; height: 30px; border-radius: 7px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); }
 .tile-av img { width: 100%; height: 100%; object-fit: cover; }
 .tile-lbl { font-weight: 800; font-size: 12px; letter-spacing: -0.02em; }
-.tile-add { border: 1.5px dashed var(--border-strong); background: transparent; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; font-size: 11px; cursor: pointer; }
+.tile-foot { font-size: 9.5px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.1; white-space: nowrap; }
+.tile-foot.ov { color: var(--accent); }
+.tile-add { border: 1.5px dashed var(--border-strong); background: transparent; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; font-size: 11.5px; cursor: pointer; }
 .tile-add:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-/* Efficiency Ranking Cards & Filter Bars (Azur Vibe Pills) */
-.rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
-.rank-hd { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.rank-title { font-weight: 800; font-size: 13px; }
-.rank-sub { font-size: 10.5px; color: var(--muted); margin-left: 6px; font-weight: 600; }
-.filter-bar { padding: 8px 12px; background: var(--surface-hover); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* Efficiency Cards & Filters */
+.rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.rank-hd { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-2); }
+.rank-title { font-weight: 800; font-size: 13.5px; }
+.rank-sub { font-size: 11px; color: var(--muted); margin-left: 8px; font-weight: 600; }
+.filter-bar { padding: 9px 14px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .f-pill {
 display: inline-flex; align-items: center; gap: 5px;
-border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+border-radius: 7px; padding: 4px 10px; font-size: 11px; font-weight: 700;
 transition: all .12s;
 }
 .f-pill:hover { border-color: var(--border-strong); color: var(--text); }
 .f-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 .search-inp {
-border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 12px;
-font-size: 11px; background: var(--surface); min-width: 175px; margin-left: auto;
+border: 1px solid var(--border-strong); border-radius: 8px; padding: 5px 12px;
+font-size: 11.5px; background: var(--bg); color: var(--text); min-width: 190px; margin-left: auto;
 }
 .search-inp:focus { outline: none; border-color: var(--accent); }
 .item-cell { display: flex; align-items: center; gap: 9px; }
-.item-ico { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10.5px; flex-shrink: 0; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
-.item-ico.s5 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
-.item-ico.s4 { background: #f3e8ff; color: #6d28d9; border-color: #d8b4fe; }
-.item-name { font-weight: 800; font-size: 12px; }
-.item-meta { font-size: 10px; color: var(--muted); margin-left: 4px; }
-.item-desc { font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-.cur-pill { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; }
+.item-ico { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10.5px; flex-shrink: 0; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-strong); overflow: hidden; }
+.item-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-ico.s5 { background: rgba(251,191,36,0.16); color: var(--maple); border-color: rgba(251,191,36,0.45); }
+.item-ico.s4 { background: rgba(167,139,250,0.16); color: var(--ol); border-color: rgba(167,139,250,0.45); }
+.item-name { font-weight: 800; font-size: 12.5px; }
+.item-meta { font-size: 10.5px; color: var(--muted); margin-left: 4px; }
+.item-desc { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+.cur-pill { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 5px; background: var(--accent); color: #09111a; font-size: 9.5px; font-weight: 800; }
+[data-theme="light"] .cur-pill { color: #fff; }
 .bar-wrap { display: flex; align-items: center; gap: 8px; }
 .bar-track { flex: 1; height: 8px; background: var(--surface-2); border-radius: 999px; position: relative; overflow: hidden; }
 .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 .is-top .bar-fill { background: var(--wind); }
-.bar-tick { position: absolute; top: 0; bottom: 0; left: 86%; width: 1.5px; background: rgba(28,26,23,0.22); }
-.bar-pct { width: 46px; text-align: right; font-weight: 800; font-size: 11px; }
+.bar-tick { position: absolute; top: 0; bottom: 0; left: 86%; width: 1.5px; background: rgba(255,255,255,0.22); }
+.bar-pct { width: 48px; text-align: right; font-weight: 800; font-size: 11.5px; }
 tr.is-cur td { background: var(--accent-soft); }
 tr.eff-row { cursor: pointer; }
 
-/* Modals & Dex-Style Hero Roster Cards */
-.modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(28,26,23,0.46); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; }
+/* Big Visual Modals (Screenshot 3 Roster Style!) */
+.modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(5,8,13,0.68); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; }
 .modal-bg.open { display: flex; }
-.modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 720px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 48px rgba(28,25,23,0.2); }
-.modal-hd { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13.5px; }
-.modal-bd { padding: 12px 16px; overflow-y: auto; flex: 1; background: var(--bg); }
-.roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 9px; }
+.modal-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; width: 100%; max-width: 980px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 56px rgba(0,0,0,0.48); }
+.modal-hd { padding: 13px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 14px; }
+.modal-bd { padding: 14px 16px; overflow-y: auto; flex: 1; background: var(--bg); }
+.roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
 .roster-item {
-background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px;
 overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
-box-shadow: 0 1px 2px rgba(28,25,23,0.04); transition: transform .12s, border-color .12s, box-shadow .12s;
+transition: transform .12s, border-color .12s, box-shadow .12s;
 }
-.roster-item:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(232,90,52,0.12); }
-.roster-pic { width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
+.roster-item:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.28); }
+.roster-pic { width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; position: relative; }
 .roster-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.roster-meta { padding: 7px 8px; background: var(--surface); }
+.roster-meta { padding: 7px 8px; background: var(--surface); text-align: center; }
 .roster-name { font-weight: 800; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.roster-sub { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); margin-top: 2px; }
-.av-md { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); flex-shrink: 0; }
-.av-md img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.roster-sub { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px; }
 .pick-list { display: flex; flex-direction: column; gap: 6px; }
-.pick-row { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; cursor: pointer; display: flex; align-items: flex-start; gap: 9px; transition: border-color .12s, background .12s; }
-.pick-row:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+.pick-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 10px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: border-color .12s, background .12s; }
+.pick-row:hover { border-color: var(--accent-border); background: var(--surface-hover); }
 .pick-row.cur { border-color: var(--accent); background: var(--accent-soft); }
 
 /* Timeline Tooltip & Toast */
-.tl-tip { position: fixed; z-index: 90; pointer-events: none; background: rgba(28,26,23,0.95); color: #faf8f4; padding: 7px 10px; border-radius: 9px; font-size: 11px; max-width: 280px; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.22); }
-.tl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+.tl-tip { position: fixed; z-index: 90; pointer-events: none; background: rgba(11,15,20,0.96); border: 1px solid var(--border-strong); color: #e6edf3; padding: 8px 11px; border-radius: 9px; font-size: 11.5px; max-width: 300px; display: none; box-shadow: 0 10px 24px rgba(0,0,0,0.38); }
+.tl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .tl-pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.tl-active-strip { margin-top: 7px; padding: 7px 9px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 10.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.tl-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 10px; font-weight: 700; }
+.tl-active-strip { margin-top: 8px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; font-size: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tl-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); font-size: 10.5px; font-weight: 700; }
 .tl-chip-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.toast { position: fixed; bottom: 18px; right: 18px; z-index: 100; background: var(--dark-pill); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.toast { position: fixed; bottom: 20px; right: 20px; z-index: 100; background: var(--accent); color: #09111a; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s; box-shadow: 0 8px 22px rgba(0,0,0,0.32); }
+[data-theme="light"] .toast { background: #1f1d1a; color: #fff; }
 .toast.show { opacity: 1; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 .nw { white-space: nowrap; }
-/* Saved Preset Bar (Top) */
+
+/* Saved Preset Bar */
 .preset-bar {
-background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-padding: 8px 12px; margin-bottom: 12px; box-shadow: var(--shadow);
-display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+padding: 8px 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
 }
-.ps-label { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; margin-right: 2px; }
+.ps-label { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
 .ps-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; min-width: 180px; }
 .ps-chip {
 display: inline-flex; align-items: center; gap: 6px;
-padding: 4px 7px 4px 5px; border-radius: 10px;
+padding: 4px 8px 4px 5px; border-radius: 9px;
 background: var(--bg); border: 1px solid var(--border);
 cursor: pointer; transition: all .12s; max-width: 100%;
 }
 .ps-chip:hover { border-color: var(--border-strong); background: var(--surface-hover); }
-.ps-chip.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(232,90,52,0.10); }
+.ps-chip.active { border-color: var(--accent); background: var(--accent-soft); }
 .ps-avs { display: inline-flex; gap: 2px; flex-shrink: 0; }
-.ps-av { width: 22px; height: 22px; border-radius: 6px; overflow: hidden; border: 1.5px solid var(--border); background: var(--surface-2); flex-shrink: 0; }
+.ps-av { width: 22px; height: 22px; border-radius: 5px; overflow: hidden; border: 1.5px solid var(--border); background: var(--surface-2); flex-shrink: 0; }
 .ps-av.s0 { border-color: var(--wind); }
 .ps-av.s1 { border-color: var(--water); }
 .ps-av.s2 { border-color: var(--maple); }
 .ps-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ps-av .av-fallback { font-size: 10px; }
-.ps-name { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-.ps-tag { font-size: 9.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0 5px; white-space: nowrap; }
+.ps-name { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.ps-tag { font-size: 9.5px; font-weight: 700; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; white-space: nowrap; }
 .ps-acts { display: inline-flex; gap: 1px; margin-left: 1px; }
-.ps-ico { border: none; background: transparent; padding: 1px 3px; border-radius: 4px; font-size: 11px; color: var(--subtle); line-height: 1; }
-.ps-ico:hover { color: var(--text); background: rgba(28,26,23,0.08); }
-.ps-ico.del:hover { color: var(--debuff); background: #fef2f2; }
-.ps-save-grp { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; flex-wrap: wrap; }
+.ps-ico { border: none; background: transparent; padding: 1px 4px; border-radius: 4px; font-size: 11px; color: var(--subtle); line-height: 1; }
+.ps-ico:hover { color: var(--text); background: var(--surface-2); }
+.ps-ico.del:hover { color: var(--debuff); background: rgba(248,113,113,0.14); }
+.ps-save-grp { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 .ps-inp {
-border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 10px;
-font-size: 11px; background: var(--surface); width: 160px;
+border: 1px solid var(--border-strong); border-radius: 8px; padding: 4px 10px;
+font-size: 11.5px; background: var(--bg); color: var(--text); width: 170px;
 }
-.ps-inp:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,90,52,0.10); }
+.ps-inp:focus { outline: none; border-color: var(--accent); }
 
-/* Cycle Tile Footer & Timing Editor */
-.tile.sel-tile { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232,90,52,0.18); }
-.tile-foot { font-size: 9px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.1; white-space: nowrap; }
-.tile-foot.ov { color: var(--accent); }
+/* Timing Inputs */
 .tm-inp {
-width: 68px; border: 1px solid var(--border-strong); border-radius: 6px;
-padding: 3px 6px; text-align: right; font-size: 11px; background: var(--surface);
+width: 72px; border: 1px solid var(--border-strong); border-radius: 6px;
+padding: 4px 7px; text-align: right; font-size: 11.5px; background: var(--bg); color: var(--text);
 font-family: var(--mono); font-variant-numeric: tabular-nums;
 }
-.tm-inp:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232,90,52,0.12); }
+.tm-inp:focus { outline: none; border-color: var(--accent); }
 .tm-inp.ov { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-.tm-hero-hd {
-font-weight: 800; font-size: 11px; padding: 5px 8px; background: var(--surface-2);
-border-bottom: 1px solid var(--border); color: var(--text);
-}
+.tm-hero-hd { font-weight: 800; font-size: 11.5px; padding: 6px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); color: var(--text); }
 
-.gene-strip { display:flex; flex-wrap:wrap; gap:3px; margin-top:4px; }
-.gene-pill { display:inline-flex; align-items:center; gap:2px; padding:1px 5px; border-radius:4px; font-size:9.5px; font-weight:700; border:1px solid var(--border); background:var(--surface); color:var(--text); }
-.gene-pill.t { background:#fef3c7; border-color:#f59e0b66; color:#92400e; }
-.gene-pill.s { background:#f3e8ff; border-color:#a855f766; color:#6b21a8; }
-.gene-pill.n { background:#eff6ff; border-color:#3b82f644; color:#1e40af; }
-.gene-pill.d { background:#fef2f2; border-color:#ef444444; color:#991b1b; }
+/* Gene System UI */
+.gene-strip { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.gene-pill { display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:5px; font-size:10.5px; font-weight:700; border:1px solid var(--border); background:var(--surface-2); color:var(--text); }
+.gene-pill.t { background:rgba(251,191,36,0.16); border-color:rgba(251,191,36,0.45); color:#fbbf24; }
+.gene-pill.s { background:rgba(192,132,252,0.16); border-color:rgba(192,132,252,0.45); color:#d8b4fe; }
+.gene-pill.n { background:rgba(56,189,248,0.14); border-color:rgba(56,189,248,0.36); color:#7dd3fc; }
+.gene-pill.d { background:rgba(248,113,113,0.14); border-color:rgba(248,113,113,0.36); color:#fca5a5; }
+[data-theme="light"] .gene-pill.t { background:#fef3c7; border-color:#f59e0b66; color:#92400e; }
+[data-theme="light"] .gene-pill.s { background:#f3e8ff; border-color:#a855f766; color:#6b21a8; }
+[data-theme="light"] .gene-pill.n { background:#eff6ff; border-color:#3b82f644; color:#1e40af; }
+[data-theme="light"] .gene-pill.d { background:#fef2f2; border-color:#ef444444; color:#991b1b; }
 .gene-pill.empty { background:var(--bg); color:var(--subtle); border-style:dashed; }
-.gene-slots-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:8px; }
+.gene-slots-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:7px; margin-bottom:9px; }
 @media (max-width:640px) { .gene-slots-grid { grid-template-columns:repeat(2, 1fr); } }
-.gene-slot-card { position:relative; padding:6px 7px; border-radius:6px; border:1.5px solid var(--border); background:var(--bg); cursor:pointer; transition:all .12s; min-height:46px; display:flex; flex-direction:column; justify-content:center; }
-.gene-slot-card:hover { border-color:var(--accent); }
-.gene-slot-card.active { border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 2px #2563eb22; }
-.gene-slot-card.talent-slot { border-color:#f59e0b88; background:#fffbeb; }
-.gene-slot-card.talent-slot.active { border-color:#d97706; box-shadow:0 0 0 2px #f59e0b33; }
-.gene-slot-lbl { font-size:9px; font-weight:800; color:var(--muted); margin-bottom:2px; display:flex; justify-content:space-between; align-items:center; }
-.gene-slot-val { font-size:11px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.gene-slot-rm { border:none; background:transparent; color:var(--subtle); cursor:pointer; font-size:11px; padding:0 2px; line-height:1; }
+.gene-slot-card { position:relative; padding:7px 9px; border-radius:8px; border:1.5px solid var(--border); background:var(--bg); cursor:pointer; transition:all .12s; min-height:50px; display:flex; flex-direction:column; justify-content:center; }
+.gene-slot-card:hover { border-color:var(--accent-border); }
+.gene-slot-card.active { border-color:var(--accent); background:var(--surface-hover); box-shadow:0 0 0 2px var(--accent-soft); }
+.gene-slot-card.talent-slot { border-color:rgba(251,191,36,0.48); background:rgba(251,191,36,0.06); }
+.gene-slot-card.talent-slot.active { border-color:#fbbf24; box-shadow:0 0 0 2px rgba(251,191,36,0.2); }
+.gene-slot-lbl { font-size:9.5px; font-weight:800; color:var(--muted); margin-bottom:2px; display:flex; justify-content:space-between; align-items:center; }
+.gene-slot-val { font-size:11.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gene-slot-rm { border:none; background:transparent; color:var(--subtle); cursor:pointer; font-size:12px; padding:0 2px; line-height:1; }
 .gene-slot-rm:hover { color:var(--debuff); }
-.mini-chip { padding:2px 6px; font-size:9.5px; font-weight:700; border-radius:4px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; }
-.mini-chip:hover { border-color:var(--accent); color:var(--accent); }
+.mini-chip { padding:3px 8px; font-size:10px; font-weight:700; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--muted); cursor:pointer; transition:all .12s; }
+.mini-chip:hover { border-color:var(--accent-border); color:var(--accent); }
 </style>
 </head>
 <body>
@@ -408,62 +576,62 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 <div class="brand-txt">
 <span class="brand-title">아주르 프로밀리아</span>
-<span class="brand-sub">AZUR PROMILIA</span>
+<span class="brand-sub">3P DPS LAB</span>
 </div>
 </div>
 <nav class="nav-tabs">
 <button class="nav-tab active" data-t="tab-combat" onclick="switchTab('tab-combat')">전투 · 타임라인</button>
+<button class="nav-tab" data-t="tab-eff" onclick="switchTab('tab-eff')">영자 · 키보 · 돌파 비교</button>
 <button class="nav-tab" data-t="tab-board" onclick="switchTab('tab-board')">사이클 보드</button>
-<button class="nav-tab" data-t="tab-eff" onclick="switchTab('tab-eff')">영자 · 키보 · 돌파</button>
 <button class="nav-tab" data-t="tab-sets" onclick="switchTab('tab-sets')">세트 · 민감도</button>
 </nav>
 </div>
 <div class="top-actions">
+<span class="status-pill num" id="dataStatusBadge">GitHub 연동</span>
+<button class="btn sm" id="themeToggleBtn" onclick="toggleTheme()" title="다크/라이트 모드 전환">☀️ 라이트</button>
 <a class="btn discord sm" href="https://discord.gg/pJK4a6wAs" target="_blank" rel="noopener noreferrer" title="오류 제보 및 건의사항">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
 <span>건의 · 제보</span>
 </a>
-<button class="btn sm" onclick="bootApp(true)">데이터 새로고침</button>
+<button class="btn sm" onclick="bootApp(true)">새로고침</button>
 <button class="btn dark sm" onclick="openJsonModal()">JSON</button>
 </div>
 </header>
 
 <div class="page-shell">
-<section class="hero-strip">
-<div>
-<div class="hero-eyebrow">PARTY DPS SIMULATOR</div>
-<div class="hero-title-row">
-<h1 class="hero-title">3인 파티 DPS 시뮬레이터</h1>
-<span class="status-pill num" id="dataStatusBadge">GitHub 연동</span>
-</div>
-</div>
-<div class="pill-tabs">
-<button class="pill-tab active" data-t="tab-combat" onclick="switchTab('tab-combat')"><span class="pill-dot"></span>전투 · 타임라인</button>
-<button class="pill-tab" data-t="tab-board" onclick="switchTab('tab-board')"><span class="pill-dot"></span>사이클 보드</button>
-<button class="pill-tab" data-t="tab-eff" onclick="switchTab('tab-eff')"><span class="pill-dot"></span>영자 · 키보 · 돌파 효율</button>
-<button class="pill-tab" data-t="tab-sets" onclick="switchTab('tab-sets')"><span class="pill-dot"></span>세트 · 민감도</button>
-</div>
-</section>
-
+<!-- Saved Presets Strip -->
 <section class="preset-bar" id="savedPresetBar"></section>
 
-<div class="wrap">
-<aside style="display:flex;flex-direction:column;gap:12px;">
-<div class="box">
-<div class="box-hd">
-<span>전투 환경 · 육성 레벨</span>
+<!-- Compact Global Combat Environment Strip + Collapsible Full-Width Panel -->
+<section class="env-bar">
+<div class="env-bar-hd">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
 <div class="seg" id="presetSeg">
 <button class="active" data-p="lv100" onclick="applyPreset('lv100')">프리셋1 (100Lv)</button>
 <button data-p="lv70" onclick="applyPreset('lv70')">프리셋2 (70Lv)</button>
 </div>
+<span class="status-pill num" id="buildSummaryBadge" style="color:var(--text);">캐릭100·영자100·키보100 | 전설 +15강 · 올SSS</span>
 </div>
-<div class="f-grid-4" style="margin-bottom:7px;">
+<div class="env-quick-toggles">
+<label><input type="checkbox" id="chkKiboPassive" checked onchange="runAll()" />키보 패시브</label>
+<label><input type="checkbox" id="chkKiboNormal" checked onchange="runAll()" />키보 일반스킬</label>
+<label><input type="checkbox" id="chkCutsceneStop" checked onchange="runAll()" />궁극기 시간정지</label>
+<label><input type="checkbox" id="chkBossEnemy" checked onchange="runAll()" />보스</label>
+<label><input type="checkbox" id="chkSetAccEl" checked onchange="runAll()" />세트 속피</label>
+<button class="btn sm" id="envToggleBtn" onclick="toggleEnvPanel()">전투 환경 · 육성 설정 ▾</button>
+</div>
+</div>
+<div class="env-panel" id="envPanel">
+<div class="env-cols">
+<div>
+<div class="env-sec-title">캐릭터 · 장비 · 스킬 육성</div>
+<div class="f-grid-4" style="margin-bottom:8px;">
 <div class="field"><label>캐릭 Lv</label><input type="number" id="heroLv" value="100" min="1" max="100" oninput="markCustomPreset();runAll()" /></div>
 <div class="field"><label>영자 Lv</label><input type="number" id="sigilLvNum" value="100" min="1" max="100" oninput="markCustomPreset();runAll()" /></div>
 <div class="field"><label>키보 Lv</label><input type="number" id="kiboLv" value="100" min="1" max="100" oninput="markCustomPreset();runAll()" /></div>
 <div class="field"><label>장비 강화</label><input type="number" id="gearEnh" value="15" min="0" max="15" oninput="markCustomPreset();runAll()" /></div>
 </div>
-<div class="f-grid-2" style="margin-bottom:7px;">
+<div class="f-grid-2">
 <div class="field">
 <label>장비 등급 (160~200%)</label>
 <select id="gearGrade" onchange="markCustomPreset();runAll()">
@@ -475,6 +643,19 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </select>
 </div>
 <div class="field">
+<label>캐릭터 스킬</label>
+<select id="heroSkillLv" onchange="markCustomPreset();runAll()">
+<option value="lv1">Lv.1</option>
+<option value="lv5">Lv.5</option>
+<option value="lv11" selected>Lv.11 (풀육성)</option>
+</select>
+</div>
+</div>
+</div>
+<div>
+<div class="env-sec-title">키보 육성 · 치명타 · 세트 부위</div>
+<div class="f-grid-2" style="margin-bottom:8px;">
+<div class="field">
 <label>키보 잠재력</label>
 <select id="kiboPot" onchange="markCustomPreset();runAll()">
 <option value="SSS" selected>올 SSS (100%)</option>
@@ -485,14 +666,6 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </select>
 </div>
 <div class="field">
-<label>캐릭터 스킬</label>
-<select id="heroSkillLv" onchange="markCustomPreset();runAll()">
-<option value="lv1">Lv.1</option>
-<option value="lv5">Lv.5</option>
-<option value="lv11" selected>Lv.11 (풀육성)</option>
-</select>
-</div>
-<div class="field">
 <label>키보 스킬</label>
 <select id="kiboSkillLv" onchange="markCustomPreset();runAll()">
 <option value="lv1">Lv.1</option>
@@ -500,7 +673,7 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </select>
 </div>
 <div class="field">
-<label>키보 육성</label>
+<label>키보 육성 방식</label>
 <select id="kiboBuildMode" onchange="markCustomPreset();runAll()">
 <option value="genes" selected>원맥6 + 인자 세팅 (실전)</option>
 <option value="full">실전 풀육성 (근사치)</option>
@@ -516,17 +689,19 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <option value="nocrit">비치명</option>
 </select>
 </div>
+<div class="field"><label>귀걸이·반지 속피 (전설 +15%)</label><input type="number" id="setAccElVal" value="36" min="0" max="50" step="1" oninput="runAll()" /></div>
+<div class="field"><label>2부위 일치 보너스</label><input type="text" id="setAccElTotal" value="+72%" readonly style="color:var(--accent);font-weight:800;" /></div>
 </div>
-<div class="field" style="margin-bottom:7px;">
-<input type="text" id="buildSummaryInp" value="캐릭100·영자100·키보100 | 전설 +15강 · 올SSS" readonly style="background:var(--surface-2);color:var(--muted);font-weight:700;font-size:10.5px;text-align:center;" />
 </div>
-<div class="f-grid-4" style="margin-bottom:7px;">
+<div>
+<div class="env-sec-title">적 스탯 · 초기 원소 각인</div>
+<div class="f-grid-4" style="margin-bottom:8px;">
 <div class="field"><label>적 Lv</label><input type="number" id="enemyLv" value="100" min="1" max="110" oninput="runAll()" /></div>
 <div class="field"><label>적 방어</label><input type="number" id="enemyDef" value="1150" step="10" oninput="runAll()" /></div>
 <div class="field"><label>적 내성%</label><input type="number" id="enemyRes" value="0" step="1" oninput="runAll()" /></div>
 <div class="field"><label>아머 게이지</label><input type="number" id="enemyPoise" value="20000" step="500" oninput="runAll()" /></div>
 </div>
-<div class="f-grid-2" style="margin-bottom:7px;">
+<div class="f-grid-2" style="margin-bottom:8px;">
 <div class="field">
 <label>적 속성</label>
 <select id="enemyElem" onchange="runAll()">
@@ -546,68 +721,56 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </select>
 </div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:9px;font-size:11px;margin-bottom:7px;">
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-<input type="checkbox" id="chkKiboPassive" checked onchange="runAll()" />키보 고유 패시브
-</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-<input type="checkbox" id="chkKiboNormal" checked onchange="runAll()" />키보 일반스킬
-</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-<input type="checkbox" id="chkCutsceneStop" checked onchange="runAll()" />궁극기 시간정지
-</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-<input type="checkbox" id="chkBossEnemy" checked onchange="runAll()" />보스 판정
-</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-<input type="checkbox" id="chkSetAccEl" checked onchange="runAll()" />세트 부위 속성 반영
-</label>
-</div>
-<div class="f-grid-2" style="margin-bottom:7px;">
-<div class="field"><label>귀걸이·반지 속피 (전설 +15강% · ×2)</label><input type="number" id="setAccElVal" value="36" min="0" max="50" step="1" oninput="runAll()" /></div>
-<div class="field"><label>2부위 일치 보너스</label><input type="text" id="setAccElTotal" value="+72%" readonly style="background:var(--surface-2);color:var(--accent);font-weight:800;" /></div>
-</div>
 <details>
-<summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent);">초기 원소 각인</summary>
+<summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent);">초기 원소 각인 설정</summary>
 <div id="initMarksGrid" class="f-grid-3" style="margin-top:6px;"></div>
 </details>
 </div>
-<div class="box" id="slotEditorBox"></div>
-</aside>
+</div>
+</div>
+</section>
 
-<main style="min-width:0;">
+<!-- Big 3-Column Party Showcase Cards + Integrated Team DPS Summary Footer -->
+<section class="party-showcase">
 <div class="party-cards" id="partyCards"></div>
-<div class="kpi-row">
-<div class="kpi">
-<div class="kpi-lbl">사이클 총 피해</div>
-<div class="kpi-val num" id="kpiTotal">0</div>
-<div class="kpi-sub num" id="kpiTrackSub">직타 0% · 초월 0% · 고정 0%</div>
+<div class="team-footer">
+<div class="tf-left num">
+<span class="tf-stat">피해 비중 <b id="kpiTrackSub">직타 0% · 초월 0% · 고정 0%</b></span>
+<span class="tf-stat">사이클 <b id="kpiTime">0.00s</b> <span id="kpiRealTime" style="color:var(--subtle);">(실시간 0.00s · 0스텝)</span></span>
+<span class="tf-stat">아머 파괴 <b id="kpiBreak" style="color:var(--maple);">0회</b></span>
+<span class="tf-stat">소모 각인 <b id="kpiMarkCons" style="color:var(--ol);">0개</b></span>
 </div>
-<div class="kpi">
-<div class="kpi-lbl">사이클 DPS (타이머)</div>
-<div class="kpi-val num" id="kpiDps" style="color:var(--accent);">0</div>
-<div class="kpi-sub num" id="kpiRealDps">실시간 기준: 0</div>
+<div class="tf-right num">
+<span class="tf-total-sub">총 피해 <b id="kpiTotal" style="color:var(--text);">0</b> · <span id="kpiRealDps">실시간 DPS 0</span></span>
+<span class="tf-dps-main">DPS: <span id="kpiDps">0</span></span>
 </div>
-<div class="kpi">
-<div class="kpi-lbl">사이클 시간</div>
-<div class="kpi-val num" id="kpiTime">0.00s</div>
-<div class="kpi-sub num" id="kpiRealTime">실시간 0.00s · 0스텝</div>
 </div>
-<div class="kpi">
-<div class="kpi-lbl">아머 파괴 · 각인 소모</div>
-<div class="kpi-val num" id="kpiBreak" style="color:var(--maple);">0회</div>
-<div class="kpi-sub num" id="kpiMarkCons">소모 각인 총 0개</div>
+</section>
+
+<!-- Wide 2-Column Selected Character Loadout Workbench -->
+<section class="workbench" id="slotEditorBox"></section>
+
+<!-- Full-Width Main View Tabs -->
+<div class="main-tab-strip">
+<div class="pill-tabs">
+<button class="pill-tab active" data-t="tab-combat" onclick="switchTab('tab-combat')"><span class="pill-dot"></span>전투 · 타임라인</button>
+<button class="pill-tab" data-t="tab-eff" onclick="switchTab('tab-eff')"><span class="pill-dot"></span>영자 · 키보 · 돌파 비교</button>
+<button class="pill-tab" data-t="tab-board" onclick="switchTab('tab-board')"><span class="pill-dot"></span>사이클 보드</button>
+<button class="pill-tab" data-t="tab-sets" onclick="switchTab('tab-sets')"><span class="pill-dot"></span>세트 · 민감도</button>
 </div>
+<div id="tabHintRight" style="font-size:11px;color:var(--muted);">상단 1P / 2P / 3P 카드를 클릭하면 하단 비교 · 세팅이 함께 전환됩니다.</div>
 </div>
 
+<main>
+<!-- TAB 1: Combat Timeline & Logs -->
 <div id="tab-combat" class="tab-panel active">
-<div class="box" style="margin-bottom:12px;">
+<div class="box" style="margin-bottom:14px;">
 <div class="box-hd">
 <span>전투 타임라인</span>
-<div style="display:flex;gap:8px;font-size:10.5px;color:var(--muted);align-items:center;">
-<span style="color:var(--wind);font-weight:700;">● 1P</span>
-<span style="color:var(--water);font-weight:700;">● 2P</span>
-<span style="color:var(--maple);font-weight:700;">● 3P</span>
+<div style="display:flex;gap:10px;font-size:11px;color:var(--muted);align-items:center;">
+<span style="color:var(--wind);font-weight:800;">● 1P</span>
+<span style="color:var(--water);font-weight:800;">● 2P</span>
+<span style="color:var(--maple);font-weight:800;">● 3P</span>
 <span id="tlTrackCount" class="num" style="color:var(--subtle);"></span>
 </div>
 </div>
@@ -620,7 +783,7 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <button class="f-pill" data-c="kibo" onclick="setTlFilter('kibo')">키보</button>
 <button class="f-pill" data-c="debuff" onclick="setTlFilter('debuff')">적 디버프</button>
 </div>
-<label style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);cursor:pointer;">
+<label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);cursor:pointer;">
 <input type="checkbox" id="chkTlAlways" onchange="tlShowAlways=this.checked;if(lastSim)renderTimeline(lastSim)" />상시 패시브 포함
 </label>
 </div>
@@ -629,8 +792,8 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 
 <div class="box">
-<div class="box-hd"><span>스텝별 전투 로그</span></div>
-<div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
+<div class="box-hd"><span>스텝별 전투 로그</span><span style="font-size:11px;color:var(--muted);font-weight:600;">행을 클릭하면 곱연산 분해와 해당 시점 활성 버프가 표시됩니다.</span></div>
+<div style="overflow-x:auto;max-height:460px;overflow-y:auto;">
 <table class="tbl num">
 <thead>
 <tr>
@@ -642,55 +805,37 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <tbody id="logBody"></tbody>
 </table>
 </div>
-<div id="breakdownBox" style="display:none;margin-top:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--border-strong);border-radius:10px;"></div>
+<div id="breakdownBox" style="display:none;margin-top:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border-strong);border-radius:10px;"></div>
 </div>
 </div>
 
-<div id="tab-board" class="tab-panel">
-<div class="box">
-<div class="box-hd">
-<span>사이클 보드</span>
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
-<button class="btn sm" onclick="resetDefaultCycle()">기본 사이클 생성</button>
-<button class="btn sm" onclick="clearCycle()">비우기</button>
-</div>
-</div>
-<div id="quickAddBar" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;"></div>
-<div class="board-grid" id="cycleBoard"></div>
-</div>
-
-<div class="box" style="margin-top:12px;">
-<div class="box-hd">
-<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-<span>딜레이 · 컷신 시간 수정</span>
-<span id="timingSummaryPill" class="status-pill num" style="padding:2px 8px;font-size:10px;">타이머 0.00s · 컷신 0.00s</span>
-</div>
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-<div class="seg" id="timingModeSeg">
-<button class="active" data-m="step" onclick="setTimingMode('step')">스텝별 편집</button>
-<button data-m="skill" onclick="setTimingMode('skill')">스킬별 일괄 수정</button>
-</div>
-<button class="btn sm" onclick="resetAllTimings()">전체 기본값 복원</button>
-</div>
-</div>
-<div id="timingEditorWrap" style="overflow-x:auto;max-height:380px;overflow-y:auto;"></div>
-</div>
-</div>
-
+<!-- TAB 2: Loadout Lab Style Visual Comparison Grids -->
 <div id="tab-eff" class="tab-panel">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
 <div class="seg" id="effSlotSeg">
 <button class="active" onclick="setEffSlot(0)">1P 비교</button>
 <button onclick="setEffSlot(1)">2P 비교</button>
 <button onclick="setEffSlot(2)">3P 비교</button>
 </div>
+<div class="seg" id="effSectionSeg">
+<button class="active" data-s="all" onclick="setEffSection('all')">전체 보기</button>
+<button data-s="sigil" onclick="setEffSection('sigil')">영자</button>
+<button data-s="kibo" onclick="setEffSection('kibo')">키보</button>
+<button data-s="const" onclick="setEffSection('const')">돌파 (C0~C6)</button>
 </div>
-<div class="party-cards" id="constSummaryCards" style="margin-bottom:12px;"></div>
+</div>
+<div class="seg" id="effViewSeg">
+<button class="active" data-v="grid" onclick="setEffViewMode('grid')">카드 그리드</button>
+<button data-v="table" onclick="setEffViewMode('table')">표 보기</button>
+</div>
+</div>
+<div id="constSummaryCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;"></div>
 
-<div class="rank-card">
+<div class="rank-card" id="effSecSigil">
 <div class="rank-hd">
 <div><span class="rank-title">동일 사이클 영자 비교</span><span class="rank-sub" id="sigilEffSub"></span></div>
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
 <div class="seg" id="sigilRankSeg">
 <button class="active" data-r="std" onclick="setSigilRankFilter('std')">5★R1 · 4★R5</button>
 <button data-r="r1r5" onclick="setSigilRankFilter('r1r5')">R1 · R5</button>
@@ -698,14 +843,14 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <button data-r="r5" onclick="setSigilRankFilter('r5')">R5만</button>
 </div>
 <div class="seg" id="sigilTopSeg">
-<button class="active" data-m="top15" onclick="setSigilShowMode('top15')">상위 15개</button>
-<button data-m="all" onclick="setSigilShowMode('all')">전체</button>
+<button data-m="top15" onclick="setSigilShowMode('top15')">상위 20개</button>
+<button class="active" data-m="all" onclick="setSigilShowMode('all')">전체</button>
 </div>
-<label style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);cursor:pointer;">
-<input type="checkbox" id="chkIncOtherRole" onchange="renderEfficiencyTab()" />타 역할 포함
+<label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer;">
+<input type="checkbox" id="chkIncOtherRole" onchange="renderEfficiencyTab()" />타 역할
 </label>
-<label style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);cursor:pointer;">
-<input type="checkbox" id="chkIncNoSigil" onchange="renderEfficiencyTab()" />미장착 포함
+<label style="display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer;">
+<input type="checkbox" id="chkIncNoSigil" onchange="renderEfficiencyTab()" />미장착
 </label>
 </div>
 </div>
@@ -713,12 +858,14 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <div id="sigilStarFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
 <input type="text" class="search-inp" id="sigilEffSearch" placeholder="영자명 / 효과 검색..." oninput="renderSigilEffRows()" />
 </div>
-<div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
+<div id="sigilEffGrid" class="eff-grid"></div>
+<div id="sigilEffTableWrap" style="display:none;overflow-x:auto;max-height:460px;overflow-y:auto;">
 <table class="tbl">
 <thead>
 <tr>
-<th style="min-width:240px;">영자 · 역할 · 단계</th>
+<th style="min-width:260px;">영자 · 역할 · 단계</th>
 <th style="min-width:200px;">파티 피해 비중 (최고 = 100.0%)</th>
+<th class="tr" style="width:95px;">현재 대비</th>
 <th class="tr" style="width:105px;">사이클 DPS</th>
 </tr>
 </thead>
@@ -727,11 +874,11 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 </div>
 
-<div class="rank-card">
+<div class="rank-card" id="effSecKibo">
 <div class="rank-hd">
 <div><span class="rank-title" id="kiboEffTitle">동일 사이클 키보(Q) 비교</span><span class="rank-sub" id="kiboEffSub"></span></div>
 <div class="seg" id="kiboTopSeg">
-<button class="active" data-m="top15" onclick="setKiboShowMode('top15')">상위 15개</button>
+<button class="active" data-m="top15" onclick="setKiboShowMode('top15')">상위 20개</button>
 <button data-m="all" id="kiboAllBtn" onclick="setKiboShowMode('all')">전체</button>
 </div>
 </div>
@@ -739,12 +886,14 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <div id="kiboElemFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
 <input type="text" class="search-inp" id="kiboEffSearch" placeholder="키보 / 스킬 검색..." oninput="renderKiboEffRows()" />
 </div>
-<div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
+<div id="kiboEffGrid" class="eff-grid"></div>
+<div id="kiboEffTableWrap" style="display:none;overflow-x:auto;max-height:460px;overflow-y:auto;">
 <table class="tbl">
 <thead>
 <tr>
-<th style="min-width:240px;">키보 · 속성 · Q 스킬 / 고유 패시브</th>
+<th style="min-width:260px;">키보 · 속성 · Q 스킬 / 고유 패시브</th>
 <th style="min-width:200px;">파티 피해 비중 (최고 = 100.0%)</th>
+<th class="tr" style="width:95px;">현재 대비</th>
 <th class="tr" style="width:105px;">사이클 DPS</th>
 </tr>
 </thead>
@@ -753,11 +902,12 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 </div>
 
-<div class="rank-card">
+<div class="rank-card" id="effSecConst">
 <div class="rank-hd">
-<div><span class="rank-title">캐릭터 돌파(0~6돌) 단계별 효율</span><span class="rank-sub" id="constEffSub"></span></div>
+<div><span class="rank-title">캐릭터 돌파 (C0~C6) 단계별 효율</span><span class="rank-sub" id="constEffSub"></span></div>
 </div>
-<div style="overflow-x:auto;">
+<div id="constEffGrid" class="const-grid"></div>
+<div id="constEffTableWrap" style="display:none;overflow-x:auto;">
 <table class="tbl num">
 <thead>
 <tr>
@@ -772,18 +922,51 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 </div>
 
+<!-- TAB 3: Cycle Board & Timing Editor -->
+<div id="tab-board" class="tab-panel">
+<div class="box">
+<div class="box-hd">
+<span>사이클 보드</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button class="btn sm" onclick="resetDefaultCycle()">기본 사이클 생성</button>
+<button class="btn sm" onclick="clearCycle()">비우기</button>
+</div>
+</div>
+<div id="quickAddBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+<div class="board-grid" id="cycleBoard"></div>
+</div>
+
+<div class="box" style="margin-top:14px;">
+<div class="box-hd">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<span>딜레이 · 컷신 시간 수정</span>
+<span id="timingSummaryPill" class="status-pill num" style="padding:2px 9px;font-size:10.5px;">타이머 0.00s · 컷신 0.00s</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<div class="seg" id="timingModeSeg">
+<button class="active" data-m="step" onclick="setTimingMode('step')">스텝별 편집</button>
+<button data-m="skill" onclick="setTimingMode('skill')">스킬별 일괄 수정</button>
+</div>
+<button class="btn sm" onclick="resetAllTimings()">전체 기본값 복원</button>
+</div>
+</div>
+<div id="timingEditorWrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;"></div>
+</div>
+</div>
+
+<!-- TAB 4: Sets & Sensitivity -->
 <div id="tab-sets" class="tab-panel">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
 <div class="seg" id="setSlotSeg">
 <button class="active" onclick="setSetSlot(0)">1P 세트 추천</button>
 <button onclick="setSetSlot(1)">2P 세트 추천</button>
 <button onclick="setSetSlot(2)">3P 세트 추천</button>
 </div>
-<span id="setAccRuleHint" class="status-pill num">귀걸이·반지 2부위 속성 일치 시 +36% 반영</span>
+<span id="setAccRuleHint" class="status-pill num">귀걸이·반지 2부위 속성 일치 시 +72% 반영</span>
 </div>
-<div style="display:grid;grid-template-columns:1.45fr 1fr;gap:12px;align-items:start;">
+<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start;">
 <div class="box">
-<div class="box-hd"><span id="setRankTitle">1P 장비 4세트 추천 · 효율 비교</span><span id="setRankSub" style="font-size:10.5px;color:var(--muted);font-weight:600;"></span></div>
+<div class="box-hd"><span id="setRankTitle">1P 장비 4세트 추천 · 효율 비교</span><span id="setRankSub" style="font-size:11px;color:var(--muted);font-weight:600;"></span></div>
 <div style="overflow-x:auto;">
 <table class="tbl num">
 <thead><tr><th>세트 · 드랍 속성 · 효과</th><th class="tr">사이클 DPS</th><th class="tr">최고 대비</th></tr></thead>
@@ -799,19 +982,22 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </table>
 </div>
 </div>
-<div class="box" style="margin-top:12px;">
-<div class="box-hd"><span>2P × 3P 서폿 장비 4세트 조합 매트릭스 (부위 속성 반영 · 사이클 DPS)</span><span style="font-size:10.5px;color:var(--muted);font-weight:600;">동일 파티 4세트는 중복 미적용 · 클릭 시 즉시 장착</span></div>
+<div class="box" style="margin-top:14px;">
+<div class="box-hd"><span>2P × 3P 서폿 장비 4세트 조합 매트릭스 (부위 속성 반영 · 사이클 DPS)</span><span style="font-size:11px;color:var(--muted);font-weight:600;">동일 파티 4세트는 중복 미적용 · 클릭 시 즉시 장착</span></div>
 <div id="supMatrixWrap" style="overflow-x:auto;"></div>
 </div>
 </div>
 </main>
 </div>
-</div>
 
+<!-- Wide Modals -->
 <div class="modal-bg" id="heroModal" onclick="if(event.target===this)closeHeroModal()">
 <div class="modal-card">
 <div class="modal-hd"><span id="heroModalTitle">캐릭터 선택</span><button class="btn sm" onclick="closeHeroModal()">닫기</button></div>
-<div class="filter-bar"><div id="heroModalFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div></div>
+<div class="filter-bar">
+<div id="heroModalFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+<input type="text" class="search-inp" id="heroModalSearch" placeholder="캐릭터명 / 역할 검색..." oninput="renderHeroModalGrid()" />
+</div>
 <div class="modal-bd"><div class="roster-grid" id="heroRosterGrid"></div></div>
 </div>
 </div>
@@ -821,12 +1007,12 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <div class="modal-hd"><span id="sigilModalTitle">영자 선택</span><button class="btn sm" onclick="closeSigilModal()">닫기</button></div>
 <div class="filter-bar">
 <div id="sigilModalFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
-<label style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);cursor:pointer;">
+<label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);cursor:pointer;">
 <input type="checkbox" id="chkSigilOnlyRole" checked onchange="renderSigilModalList()" />장착 가능 역할만
 </label>
 <input type="text" class="search-inp" id="sigilModalSearch" placeholder="영자 / 효과 / 설계캐릭 검색..." oninput="renderSigilModalList()" />
 </div>
-<div class="modal-bd"><div class="pick-list" id="sigilModalList"></div></div>
+<div class="modal-bd"><div class="pick-grid" id="sigilModalList"></div></div>
 </div>
 </div>
 
@@ -837,17 +1023,17 @@ border-bottom: 1px solid var(--border); color: var(--text);
 <div id="kiboModalFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
 <input type="text" class="search-inp" id="kiboModalSearch" placeholder="키보 / 스킬 검색..." oninput="renderKiboModalList()" />
 </div>
-<div class="modal-bd"><div class="pick-list" id="kiboModalList"></div></div>
+<div class="modal-bd"><div class="pick-grid" id="kiboModalList"></div></div>
 </div>
 </div>
 
 <div class="modal-bg" id="geneModal" onclick="if(event.target===this)closeGeneModal()">
-<div class="modal-card" style="max-width:720px;">
+<div class="modal-card" style="max-width:860px;">
 <div class="modal-hd"><span id="geneModalTitle">키보 인자 편집</span><button class="btn sm" onclick="closeGeneModal()">닫기</button></div>
-<div style="padding:10px 12px 6px;border-bottom:1px solid var(--border);background:var(--surface);">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
-<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-<span style="font-size:10.5px;font-weight:800;color:var(--muted);">빠른 프리셋:</span>
+<div style="padding:12px 16px 8px;border-bottom:1px solid var(--border);background:var(--surface);">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+<span style="font-size:11px;font-weight:800;color:var(--muted);">빠른 프리셋:</span>
 <button class="mini-chip" onclick="applyGenePresetModal('default')">키보 추천</button>
 <button class="mini-chip" onclick="applyGenePresetModal('crit')">실전 치명딜</button>
 <button class="mini-chip" onclick="applyGenePresetModal('ol')">실전 초월딜</button>
@@ -861,20 +1047,20 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 </div>
 <div class="gene-slots-grid" id="geneSlotsGrid"></div>
-<div id="geneStatSummary" style="font-size:10.5px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 8px;line-height:1.4;"></div>
+<div id="geneStatSummary" style="font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 10px;line-height:1.45;"></div>
 </div>
 <div class="filter-bar">
 <div id="geneModalFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
 <input type="text" class="search-inp" id="geneModalSearch" placeholder="인자명 / 효과 검색..." oninput="renderGeneModalList()" />
 </div>
-<div class="modal-bd"><div class="pick-list" id="geneModalList"></div></div>
+<div class="modal-bd"><div class="pick-grid" id="geneModalList"></div></div>
 </div>
 </div>
 
 <div class="modal-bg" id="stepModal" onclick="if(event.target===this)closeStepModal()">
-<div class="modal-card" style="max-width:420px;">
+<div class="modal-card" style="max-width:440px;">
 <div class="modal-hd"><span id="stepModalTitle">스텝 설정</span><button class="btn sm" onclick="closeStepModal()">닫기</button></div>
-<div class="modal-bd" style="display:flex;flex-direction:column;gap:8px;background:var(--surface);">
+<div class="modal-bd" style="display:flex;flex-direction:column;gap:10px;background:var(--surface);">
 <div class="f-grid-2">
 <div class="field"><label>캐릭터 슬롯</label><select id="smSlot" onchange="populateStepModalSkills()"></select></div>
 <div class="field"><label>스킬</label><select id="smSkill" onchange="onStepModalSkillChange()"></select></div>
@@ -892,10 +1078,10 @@ border-bottom: 1px solid var(--border); color: var(--text);
 </div>
 
 <div class="modal-bg" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
-<div class="modal-card" style="max-width:560px;">
+<div class="modal-card" style="max-width:580px;">
 <div class="modal-hd"><span>파티 · 사이클 JSON 백업 / 불러오기</span><button class="btn sm" onclick="closeJsonModal()">닫기</button></div>
 <div class="modal-bd" style="background:var(--surface);">
-<textarea id="jsonArea" style="width:100%;height:220px;font-family:var(--mono);font-size:11px;border:1px solid var(--border-strong);border-radius:10px;padding:10px;"></textarea>
+<textarea id="jsonArea" style="width:100%;height:240px;font-family:var(--mono);font-size:11.5px;border:1px solid var(--border-strong);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);"></textarea>
 <div style="display:flex;justify-content:space-between;margin-top:10px;">
 <button class="btn sm" onclick="bootApp(true)">GitHub 데이터 새로고침</button>
 <div style="display:flex;gap:6px;">
@@ -981,6 +1167,84 @@ function portraitUrl(heroId) { return HERO_DB[heroId]?.portrait || `${GH_RAW}/${
 function avatarHtml(heroId, overlay = '') {
 const col = ELEM_META[HERO_DB[heroId]?.els?.[0] || 'none']?.c || '#64748b';
 return `<img src="${portraitUrl(heroId)}" alt="${escHtml(heroId)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="av-fallback" style="display:none;background:${col}">${escHtml((heroId||'?').slice(0,1))}</div>${overlay}`;
+}
+const AZUR_ICON_BASE = 'https://azur.analytics.moe/icons';
+const SOUL_ICON_MAP = {"10021":"tex_icon_soulessenceb_101008_021.png","10032":"tex_icon_soulessenceb_108002_032.png","10037":"tex_icon_soulessenceb_109001_037.png","10071":"tex_icon_soulessenceb_109002_071.png","10076":"tex_icon_soulessenceb_111001_076.png","10083":"tex_icon_soulessenceb_101014_083.png","10122":"tex_icon_soulessenceb_101010_122.png","10146":"tex_icon_soulessenceb_107002_146.png","10147":"tex_icon_soulessenceb_107003_147.png","10154":"tex_icon_soulessenceb_103002_154.png","10237":"tex_icon_soulessenceb_1_237.png","10238":"tex_icon_soulessenceb_1_238.png","10239":"tex_icon_soulessenceb_1_239.png","10240":"tex_icon_soulessenceb_1_240.png","10241":"tex_icon_soulessenceb_1_241.png","10255":"tex_icon_soulessenceb_112001_255.png","10196":"tex_icon_soulessenceb_1_196.png","10218":"tex_icon_soulessenceb_1_218.png","10219":"tex_icon_soulessenceb_1_219.png","10220":"tex_icon_soulessenceb_1_220.png","10221":"tex_icon_soulessenceb_1_221.png","10001":"tex_icon_soulessenceb_199003_001.png","10008":"tex_icon_soulessenceb_107003_008.png","10011":"tex_icon_soulessenceb_101007_011.png","10018":"tex_icon_soulessenceb_108003_018.png","10044":"tex_icon_soulessenceb_108001_044.png","10078":"tex_icon_soulessenceb_109001_078.png","10084":"tex_icon_soulessenceb_107001_084.png","10094":"tex_icon_soulessenceb_109002_094.png","10095":"tex_icon_soulessenceb_102001_095.png","10101":"tex_icon_soulessenceb_111001_101.png","10107":"tex_icon_soulessenceb_108002_107.png","10120":"tex_icon_soulessenceb_101014_120.png","10121":"tex_icon_soulessenceb_101010_121.png","10130":"tex_icon_soulessenceb_112001_130.png","10132":"tex_icon_soulessenceb_107002_132.png","10149":"tex_icon_soulessenceb_101003_149.png","10155":"tex_icon_soulessenceb_103002_155.png","10170":"tex_icon_soulessenceb_108005_170.png","10175":"tex_icon_soulessenceb_112002_175.png","10200":"tex_icon_soulessenceb_199008_200.png","10248":"tex_icon_soulessenceb_101008_248.png","10253":"tex_icon_soulessenceb_199001_253.png","10197":"tex_icon_soulessenceb_1_197.png","10198":"tex_icon_soulessenceb_0_198.png","10216":"tex_icon_soulessenceb_1_216.png","10217":"tex_icon_soulessenceb_1_217.png","10222":"tex_icon_soulessenceb_1_222.png","10223":"tex_icon_soulessenceb_1_223.png","10224":"tex_icon_soulessenceb_1_224.png","10225":"tex_icon_soulessenceb_1_225.png","10252":"tex_icon_soulessenceb_1_252.png","10098":"tex_icon_soulessenceb_109002_098.png","10123":"tex_icon_soulessenceb_101010_123.png","10014":"tex_icon_soulessenceb_0_014.png","10015":"tex_icon_soulessenceb_0_015.png","10034":"tex_icon_soulessenceb_0_034.png","10047":"tex_icon_soulessenceb_0_047.png","10048":"tex_icon_soulessenceb_0_048.png","10050":"tex_icon_soulessenceb_0_050.png","10052":"tex_icon_soulessenceb_0_052.png","10055":"tex_icon_soulessenceb_0_055.png","10056":"tex_icon_soulessenceb_0_056.png","10057":"tex_icon_soulessenceb_0_057.png","10058":"tex_icon_soulessenceb_0_058.png","10059":"tex_icon_soulessenceb_0_059.png","10060":"tex_icon_soulessenceb_0_060.png","10061":"tex_icon_soulessenceb_0_061.png","10062":"tex_icon_soulessenceb_0_062.png","10063":"tex_icon_soulessenceb_0_063.png","10066":"tex_icon_soulessenceb_0_066.png","10067":"tex_icon_soulessenceb_0_067.png","10068":"tex_icon_soulessenceb_0_068.png","10069":"tex_icon_soulessenceb_0_069.png","10070":"tex_icon_soulessenceb_0_070.png","10073":"tex_icon_soulessenceb_0_073.png","10074":"tex_icon_soulessenceb_0_074.png"};
+function sigilIconUrl(sig) {
+if (!sig || sig.id === 'none') return '';
+const fn = sig.icon || (sig.gameId && SOUL_ICON_MAP[String(sig.gameId)]);
+if (!fn) return '';
+return fn.startsWith('http') ? fn : (fn.startsWith('/') ? `https://azur.analytics.moe${fn}` : `${AZUR_ICON_BASE}/soulessence/${fn}`);
+}
+function kiboIconUrl(kb) {
+if (!kb || kb.id === 'none') return '';
+if (kb.icon) return kb.icon.startsWith('http') ? kb.icon : `https://azur.analytics.moe${kb.icon}`;
+return kb.gameId ? `${AZUR_ICON_BASE}/pet/tex_icon_pet_${kb.gameId}.png` : '';
+}
+function sigilIconHtml(sig) {
+const url = sigilIconUrl(sig);
+const cls = sig?.star === 5 ? 's5' : (sig?.star === 4 ? 's4' : '');
+const fb = `<div class="gear-ico-fb ${cls}" style="${url?'display:none':''}">${sig?.star ? sig.star + '★' : '-'}</div>`;
+if (!url) return fb;
+return `<img src="${url}" alt="${escHtml(sig.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />${fb}`;
+}
+function kiboIconHtml(kb) {
+const url = kiboIconUrl(kb);
+const em = ELEM_META[kb?.el || 'none'] || ELEM_META.none;
+const fb = `<div class="gear-ico-fb" style="${url?'display:none;':''}background:${em.c}20;color:${em.c};">${kb?.id==='none'?'-':em.s}</div>`;
+if (!url) return fb;
+return `<img src="${url}" alt="${escHtml(kb.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />${fb}`;
+}
+const LS_THEME_KEY = 'azur_dps_theme_v1';
+let workbenchOpen = true, effSection = 'all', effViewMode = 'grid';
+function applyTheme(t) {
+if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+else document.documentElement.removeAttribute('data-theme');
+const btn = document.getElementById('themeToggleBtn');
+if (btn) btn.textContent = t === 'light' ? '🌙 다크' : '☀️ 라이트';
+try { localStorage.setItem(LS_THEME_KEY, t); } catch {}
+}
+function toggleTheme() {
+const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+applyTheme(cur === 'light' ? 'dark' : 'light');
+if (lastSim) renderTimeline(lastSim);
+}
+function initTheme() {
+try { applyTheme(localStorage.getItem(LS_THEME_KEY) || 'dark'); } catch { applyTheme('dark'); }
+}
+function toggleEnvPanel() {
+const el = document.getElementById('envPanel'), btn = document.getElementById('envToggleBtn');
+if (!el) return;
+const open = el.classList.toggle('open');
+if (btn) btn.textContent = open ? '전투 환경 · 육성 설정 ▴' : '전투 환경 · 육성 설정 ▾';
+}
+function toggleWorkbench() {
+workbenchOpen = !workbenchOpen;
+const bd = document.getElementById('wbBody'), btn = document.getElementById('wbToggleBtn');
+if (bd) bd.classList.toggle('collapsed', !workbenchOpen);
+if (btn) btn.textContent = workbenchOpen ? '접기 ▴' : '펼치기 ▾';
+}
+function selectActiveSlot(i) {
+activeSlot = i; effSlot = i; setSlot = i;
+document.querySelectorAll('#effSlotSeg button').forEach((b, idx) => b.classList.toggle('active', idx === i));
+document.querySelectorAll('#setSlotSeg button').forEach((b, idx) => b.classList.toggle('active', idx === i));
+runAll();
+}
+function setEffSection(s) {
+effSection = s;
+document.querySelectorAll('#effSectionSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === s));
+const show = (id, cond) => { const el = document.getElementById(id); if (el) el.style.display = cond ? '' : 'none'; };
+show('effSecSigil', s === 'all' || s === 'sigil');
+show('effSecKibo', s === 'all' || s === 'kibo');
+show('effSecConst', s === 'all' || s === 'const');
+}
+function setEffViewMode(v) {
+effViewMode = v;
+document.querySelectorAll('#effViewSeg button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+renderSigilEffRows();
+renderKiboEffRows();
+const cg = document.getElementById('constEffGrid'), ct = document.getElementById('constEffTableWrap');
+if (cg && ct) { cg.style.display = v === 'grid' ? '' : 'none'; ct.style.display = v === 'table' ? '' : 'none'; }
 }
 
 let HERO_DB = {}, HERO_LIST = [], KIBOS = {}, KIBO_LIST = [], SIGILS = {}, SIGIL_LIST = [], KIBO_GENES = {}, KIBO_GENE_LIST = [];
@@ -1259,7 +1523,7 @@ let activeSlot = 0, effSlot = 0, setSlot = 0;
 let heroModalSlot = 0, heroModalElem = 'all';
 let sigilModalSlot = 0, sigilModalStar = 'all';
 let kiboModalSlot = 0, kiboModalElem = 'all';
-let sigilRankFilter = 'std', sigilShowMode = 'top15', sigilEffStar = 'all';
+let sigilRankFilter = 'std', sigilShowMode = 'all', sigilEffStar = 'all';
 let kiboShowMode = 'top15', kiboEffElem = 'all';
 let selectedLogIdx = -1, editingStepIdx = -1, dragFromIdx = -1;
 let tlFilter = 'all', tlShowAlways = false, lastSim = null;
@@ -2514,8 +2778,8 @@ const env = readEnv();
 const effAccTotal = env.setAccVal * env.gearScale * 2;
 const totElInp = document.getElementById('setAccElTotal');
 if (totElInp) totElInp.value = env.setAccOn ? `+${fmtCleanNum(effAccTotal)}% (${env.gearGradeName} +${env.gearEnh}강)` : '미적용';
-const sumInp = document.getElementById('buildSummaryInp');
-if (sumInp) sumInp.value = `캐릭${env.heroLv}·영자${env.sigilLvNum}·키보${env.kiboLv} | ${env.gearGradeName} +${env.gearEnh}강 · 올${env.kiboPot}`;
+const sumBadge = document.getElementById('buildSummaryBadge');
+if (sumBadge) sumBadge.textContent = `캐릭${env.heroLv}·영자${env.sigilLvNum}·키보${env.kiboLv} | ${env.gearGradeName} +${env.gearEnh}강 · 올${env.kiboPot} | 적 Lv${env.enemyLv} 방${env.enemyDef}`;
 const sim = simulate(party, env);
 lastSim = sim;
 renderPartyCards(sim); renderSlotEditor(sim); renderKPIs(sim); renderTimeline(sim); renderLogs(sim); renderCycleBoard();
@@ -2532,16 +2796,49 @@ const cols = ['var(--wind)','var(--water)','var(--maple)'], tot = Math.max(1, si
 document.getElementById('partyCards').innerHTML = party.map((p, i) => {
 const h = HERO_DB[p.id], kb = KIBOS[p.kibo || 'none'] || KIBOS.none, sig = resolveSigil(p.sigil), sigOk = isSigilActive(sig, h.role);
 const share = (sim.slotDmg[i] / tot) * 100, dps = sim.slotDmg[i] / sim.totalTime;
-return `<div class="p-card ${i===activeSlot?'active':''}" onclick="activeSlot=${i};runAll()">
+const elCol = ELEM_META[h.els?.[0] || 'none']?.c || '#64748b';
+const gSlots = getEffectiveKiboGenes(p, kb);
+const topGene = resolveGeneTier(gSlots[0])?.gene?.name || '';
+const topTint = `linear-gradient(115deg, ${elCol}26 0%, ${elCol}0c 52%, transparent 100%)`;
+return `<div class="p-card ${i===activeSlot?'active':''}" onclick="selectActiveSlot(${i})">
+<div class="p-card-top" style="background:${topTint};">
+<div class="p-card-head-left">
+<div class="p-card-name-row">
+<span class="p-const-tag num">C${p.constLv}</span>
+<span class="nw">${escHtml(p.id)}</span>
+</div>
+<div class="p-card-meta">
+<span>${h.role}</span><span>·</span>
+<span style="display:inline-flex;align-items:center;gap:3px;">${h.els.map(e=>`<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}`).join(' ')}</span>
+</div>
+<div class="p-card-dps num" style="color:${cols[i]}">${share.toFixed(1)}% 피해 <span style="color:var(--text);font-weight:700;">(${fmt(dps)} DPS)</span></div>
+</div>
 <div class="av-lg">${avatarHtml(p.id, `<span class="av-slot-tag">${i+1}P</span><button class="av-swap-btn" onclick="event.stopPropagation();openHeroModal(${i})">교체</button>`)}</div>
-<div class="p-info">
-<div class="p-name"><span class="nw">${escHtml(p.id)} <span style="font-size:10px;color:var(--muted);font-weight:700;">${h.role}</span></span><span class="num" style="font-size:10.5px;color:var(--ol);">${p.constLv}돌</span></div>
-<div class="p-sub">${h.els.map(e=>ELEM_META[e]?.n||'무').join('·')} · ${escHtml(sig.short)} R${p.sigilLv}${!sigOk?' (역할불일치)':''}</div>
-<div class="p-sub">${kb.id==='none'?'키보 미장착':`Q ${escHtml(kb.name)}`} · ${SETS[p.set]?.full||'없음'}</div>
-<div class="p-dps-row num"><span class="p-dps" style="color:${cols[i]}">${fmt(dps)}</span><span class="p-share" style="color:${cols[i]}">${share.toFixed(1)}%</span></div>
+</div>
+<div class="p-card-mid">
+<div class="p-gear-slot" onclick="event.stopPropagation();openSigilModal(${i})" title="클릭하여 영자 변경">
+<div class="gear-ico">${sigilIconHtml(sig)}</div>
+<div class="gear-txt">
+<div class="gear-title">${escHtml(sig.name)} <span class="num" style="color:var(--accent);">R${p.sigilLv}</span></div>
+<div class="gear-sub" style="color:${sigOk?'var(--muted)':'var(--debuff)'};">${sig.id==='none'?'영자 미장착':(sigOk?`${sig.star}★ ${sig.role}`:'⚠ 역할 불일치')}</div>
+</div>
+</div>
+<div class="p-gear-slot right" onclick="event.stopPropagation();openKiboModal(${i})" title="클릭하여 키보 변경">
+<div class="gear-ico">${kiboIconHtml(kb)}</div>
+<div class="gear-txt">
+<div class="gear-title">${kb.id==='none'?'키보 미장착':escHtml(kb.name)}</div>
+<div class="gear-sub" style="color:var(--accent);">${kb.id==='none'?'-':(topGene?escHtml(topGene):`${ELEM_META[kb.el]?.n||'무'} · ${kb.q.name}`)}</div>
+</div>
+</div>
+</div>
+<div class="p-card-bot">
+<div class="p-bot-row">
+<span><b>세트:</b> ${escHtml(SETS[p.set]?.full||'없음')}</span>
+<span class="num">공 ${fmt(sim.s2List[i].atk)} · 초월 ${fmt(sim.s2List[i].mast)} · 치확 ${(sim.s2List[i].cr*100).toFixed(0)}%</span>
+</div>
 <div class="p-bar-bg"><div class="p-bar-fg" style="width:${share.toFixed(1)}%;background:${cols[i]}"></div></div>
-<div class="p-foot num"><span>공 ${fmt(sim.s2List[i].atk)}</span><span>초월 ${fmt(sim.s2List[i].mast)}</span></div>
-</div></div>`;
+</div>
+</div>`;
 }).join('');
 }
 
@@ -2553,7 +2850,7 @@ const passiveOn = document.getElementById('chkKiboPassive')?.checked ?? true;
 const setOpts = Object.entries(SETS).map(([k,v]) => `<option value="${k}" ${p.set===k?'selected':''}>${v.full}${v.els.length?` [${fmtSetEls(k)}]`:''} — ${v.desc}</option>`).join('');
 const envNow = readEnv();
 const curSetMatch = getSetAccMatch(h, p.set, envNow.setAccVal * envNow.gearScale, envNow.setAccOn);
-const cOpts = h.consts.map((_, lv) => `<option value="${lv}" ${p.constLv===lv?'selected':''}>${lv}돌</option>`).join('');
+const s2 = sim.s2List?.[activeSlot];
 const kbPassivesHtml = kb.id === 'none' ? '' : (kb.passives || []).map((r, ri) => {
 const pt = kStat?.passives?.[ri];
 let bHtml = !passiveOn ? '<span class="cbadge dim">OFF</span>'
@@ -2561,43 +2858,83 @@ let bHtml = !passiveOn ? '<span class="cbadge dim">OFF</span>'
 : pt?.alwaysOn ? '<span class="cbadge ok">✓ 상시</span>'
 : pt?.hits > 0 ? `<span class="cbadge ok">✓ ${pt.hits}회</span>`
 : `<span class="cbadge off">✕ 미충족 (${escHtml(r.condText)})</span>`;
-return `<div style="margin-top:3px;"><b>P·${escHtml(r.name)}</b> ${bHtml}<div style="color:var(--muted);" title="${escHtml(r.desc || '')}">${escHtml(fmtKiboPassiveShort(r, getCurKiboLvIdx()))}</div></div>`;
+return `<div style="margin-top:4px;"><b>P·${escHtml(r.name)}</b> ${bHtml}<div style="color:var(--muted);" title="${escHtml(r.desc || '')}">${escHtml(fmtKiboPassiveShort(r, getCurKiboLvIdx()))}</div></div>`;
 }).join('');
 
 document.getElementById('slotEditorBox').innerHTML = `
-<div class="box-hd"><span>${activeSlot+1}P · ${escHtml(p.id)} <span style="color:var(--accent);">[${h.role}·${h.passiveType==='exit'?'잔류P':'등장P'}]</span></span><button class="btn sm" onclick="openHeroModal(${activeSlot})">캐릭터 교체</button></div>
-<div class="f-grid-2" style="margin-bottom:6px;">
-<div class="field"><label>돌파</label><select onchange="party[${activeSlot}].constLv=+this.value;runAll()">${cOpts}</select></div>
-<div class="field"><label>장비 4세트</label><select onchange="party[${activeSlot}].set=this.value;runAll()">${setOpts}</select></div>
+<div class="wb-hd">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+<span style="font-weight:800;font-size:13.5px;">${activeSlot+1}P · ${escHtml(p.id)} <span style="color:var(--accent);font-size:12px;">[${h.role} · ${h.passiveType==='exit'?'잔류P':'등장P'}]</span></span>
+<div class="pill-row">
+${[0,1,2,3,4,5,6].map(lv => `<button class="r-pill num ${p.constLv===lv?'active':''}" onclick="party[${activeSlot}].constLv=${lv};runAll()">C${lv}</button>`).join('')}
 </div>
-<div style="font-size:10px;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
-<b>${escHtml(SETS[p.set]?.full||'없음')}</b> ${fmtSetAccBadge(curSetMatch, p.set, envNow.setAccOn)}${SETS[p.set]?.els?.length?`<span style="color:var(--subtle);">(${fmtSetEls(p.set)})</span>`:''}
+${s2?`<span class="status-pill num">공 ${fmt(s2.atk)} · HP ${fmt(s2.hp)} · 방 ${fmt(s2.def)} · 치확 ${(s2.cr*100).toFixed(1)}% · 치피 ${(s2.cd*100).toFixed(0)}% · 초월 ${fmt(s2.mast)}</span>`:''}
 </div>
-<div style="font-size:10px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 7px;margin-bottom:7px;line-height:1.35;">
-<b>특성:</b> ${escHtml(h.trait||'-')}<br/><b>${p.constLv}돌:</b> ${escHtml(h.consts[p.constLv]||'-')}
+<div style="display:flex;align-items:center;gap:6px;">
+<button class="btn sm" onclick="openHeroModal(${activeSlot})">캐릭터 교체</button>
+<button class="btn sm" id="wbToggleBtn" onclick="toggleWorkbench()">${workbenchOpen?'접기 ▴':'펼치기 ▾'}</button>
 </div>
-<div style="display:grid;grid-template-columns:1fr 78px;gap:6px;margin-bottom:4px;align-items:end;">
-<div class="field"><label>영자 (${h.role}/공통)</label><button class="pick-btn" onclick="openSigilModal(${activeSlot})"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sig.id==='none'?'미장착':`[${sig.role}] ${sig.star}★ ${escHtml(sig.name)}`}</span><span style="color:var(--accent);font-size:10px;">변경 ▾</span></button></div>
-<div class="field"><label>단계</label><select onchange="party[${activeSlot}].sigilLv=+this.value;runAll()">${[1,2,3,4,5].map(lv=>`<option value="${lv}" ${p.sigilLv===lv?'selected':''}>R${lv}</option>`).join('')}</select></div>
 </div>
-<div style="font-size:10px;color:${sigOk?'var(--muted)':'var(--debuff)'};margin-bottom:7px;line-height:1.35;">
-<div style="margin-bottom:2px;">${fmtSigilCondBadge(sStat)}</div>
+<div class="wb-body ${workbenchOpen?'':'collapsed'}" id="wbBody">
+<div class="wb-panel">
+<div class="wb-item-row">
+<div class="wb-ico-lg" style="cursor:pointer;" onclick="openSigilModal(${activeSlot})">${sigilIconHtml(sig)}</div>
+<div style="flex:1;min-width:0;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+<div>
+<span style="font-weight:800;font-size:13.5px;">${sig.id==='none'?'영자 미장착':escHtml(sig.name)}</span>
+<span style="font-size:11px;color:var(--muted);margin-left:5px;">${sig.id==='none'?'':`${sig.star}★ · ${sig.role}${sig.designHero?` · ${escHtml(sig.designHero)}`:''}`}</span>
+${fmtSigilCondBadge(sStat)}
+</div>
+<button class="btn xs" onclick="openSigilModal(${activeSlot})">영자 변경 ▾</button>
+</div>
+<div class="pill-row" style="margin-top:6px;">
+${[1,2,3,4,5].map(lv => `<button class="r-pill num ${p.sigilLv===lv?'active':''}" onclick="party[${activeSlot}].sigilLv=${lv};runAll()">R${lv}</button>`).join('')}
+<span class="num" style="font-size:10.5px;color:var(--subtle);margin-left:4px;">${sig.stats?.atk?`공 ${sig.stats.atk}`:''}${sig.stats?.mastFlat?` · 초월 ${sig.stats.mastFlat}`:''}${sig.stats?.cd?` · 치피 ${(sig.stats.cd*100).toFixed(0)}%`:''}${sig.stats?.cr?` · 치확 ${(sig.stats.cr*100).toFixed(0)}%`:''}</span>
+</div>
+<div style="font-size:11px;color:${sigOk?'var(--muted)':'var(--debuff)'};margin-top:6px;line-height:1.45;">
 ${sigOk ? escHtml(fmtSigilDesc(sig.desc, p.sigilLv||1)) : `⚠ [${sig.role}] 전용 영자 — 스탯만 적용`}
 </div>
-<div class="field" style="margin-bottom:6px;">
-<label>동반 키보</label>
-<button class="pick-btn" onclick="openKiboModal(${activeSlot})"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${kb.id==='none'?'미장착':`${kb.dexNo} ${escHtml(kb.name)} (${ELEM_META[kb.el]?.n||'무'})`}</span><span style="color:var(--accent);font-size:10px;">변경 ▾</span></button>
-<div style="font-size:10px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 7px;margin-top:4px;line-height:1.35;">
+</div>
+</div>
+
+<div style="border-top:1px solid var(--border);padding-top:9px;display:flex;flex-direction:column;gap:6px;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<span style="font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;">장비 4세트</span>
+<select style="flex:1;min-width:190px;border:1px solid var(--border-strong);border-radius:7px;padding:5px 8px;background:var(--surface);color:var(--text);font-size:11.5px;" onchange="party[${activeSlot}].set=this.value;runAll()">${setOpts}</select>
+${fmtSetAccBadge(curSetMatch, p.set, envNow.setAccOn)}
+</div>
+<div style="font-size:10.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;line-height:1.4;">
+<b>특성:</b> ${escHtml(h.trait||'-')}<br/><b>C${p.constLv} 돌파:</b> ${escHtml(h.consts[p.constLv]||'-')}
+</div>
+<details><summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent);">세부 부옵션 스탯 조정</summary>
+<div class="f-grid-3" style="margin-top:7px;">
+${[['pAtk','공%'],['fAtk','고정공'],['fMast','초월고정'],['cr','치확%'],['cd','치피%'],['ocr','초치확%'],['elemDmg','세트외 속피%'],['genDmg','범용%'],['pctPen','방관%']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="number" value="${p[k]}" oninput="party[${activeSlot}].${k}=+this.value||0;runAll()" /></div>`).join('')}
+</div></details>
+</div>
+</div>
+
+<div class="wb-panel">
+<div class="wb-item-row">
+<div class="wb-ico-lg" style="cursor:pointer;" onclick="openKiboModal(${activeSlot})">${kiboIconHtml(kb)}</div>
+<div style="flex:1;min-width:0;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+<div>
+<span style="font-weight:800;font-size:13.5px;">${kb.id==='none'?'동반 키보 미장착':escHtml(kb.name)}</span>
+<span style="font-size:11px;color:var(--muted);margin-left:5px;">${kb.id==='none'?'':`${kb.dexNo} · ${ELEM_META[kb.el]?.n||'무'}`}</span>
+</div>
+<button class="btn xs" onclick="openKiboModal(${activeSlot})">키보 변경 ▾</button>
+</div>
+<div style="font-size:11px;margin-top:5px;line-height:1.42;">
 <div><b>Q·${escHtml(kb.q.name)}</b> ${kStat?.qBuffs?.length?`<span class="cbadge ok">✓ ${escHtml(kStat.qBuffs.join(' · '))}</span>`:''} ${kStat?.qCondMiss?(kStat.qSelfOnly?`<span class="cbadge part">◐ 자신만 (${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')})</span>`:`<span class="cbadge off">✕ ${escHtml(kStat.qMissReasons?.join(' · ')||'조건부 미충족')}</span>`):''}<div style="color:var(--muted);" title="${escHtml(kb.q.desc || '')}">${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div></div>
-${kb.id!=='none' && (kb.normalSkills||[]).length ? `<div style="margin-top:3px;"><b>일반</b> ${envNow.kiboNormalOn?`<span class="cbadge ok">✓ 자동 ${sim.kiboNormalCasts?.[activeSlot]||0}회 (${fmt(sim.kiboNormalDmg?.[activeSlot]||0)})</span>`:'<span class="cbadge dim">OFF</span>'}<div style="color:var(--muted);">${kb.normalSkills.map(ns=>`${escHtml(ns.name)} ${ns.mult?.[getCurKiboLvIdx()]||0}% (${ns.cd}s)`).join(' · ')}</div></div>` : ''}
+${kb.id!=='none' && (kb.normalSkills||[]).length ? `<div style="margin-top:4px;"><b>일반</b> ${envNow.kiboNormalOn?`<span class="cbadge ok">✓ 자동 ${sim.kiboNormalCasts?.[activeSlot]||0}회 (${fmt(sim.kiboNormalDmg?.[activeSlot]||0)})</span>`:'<span class="cbadge dim">OFF</span>'}<div style="color:var(--muted);">${kb.normalSkills.map(ns=>`${escHtml(ns.name)} ${ns.mult?.[getCurKiboLvIdx()]||0}% (${ns.cd}s)`).join(' · ')}</div></div>` : ''}
 ${kbPassivesHtml}
+</div>
+</div>
+</div>
 ${kb.id!=='none' ? renderKiboGeneBoxHtml(activeSlot, p, kb, sim.kbS2List?.[activeSlot], envNow) : ''}
 </div>
-</div>
-<details><summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--accent);">세부 스탯 조정</summary>
-<div class="f-grid-3" style="margin-top:6px;">
-${[['pAtk','공%'],['fAtk','고정공'],['fMast','초월고정'],['cr','치확%'],['cd','치피%'],['ocr','초치확%'],['elemDmg','세트외 속피%'],['genDmg','범용%'],['pctPen','방관%']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="number" value="${p[k]}" oninput="party[${activeSlot}].${k}=+this.value||0;runAll()" /></div>`).join('')}
-</div></details>`;
+</div>`;
 }
 
 function renderKPIs(sim) {
@@ -2605,11 +2942,11 @@ const tot = Math.max(1, sim.totalDmg);
 document.getElementById('kpiTotal').textContent = fmt(sim.totalDmg);
 document.getElementById('kpiTrackSub').textContent = `직타 ${(sim.sumT1/tot*100).toFixed(1)}% · 초월 ${(sim.sumT2/tot*100).toFixed(1)}% · 고정 ${(sim.sumT3/tot*100).toFixed(1)}%`;
 document.getElementById('kpiDps').textContent = fmt(sim.dps);
-document.getElementById('kpiRealDps').textContent = `실시간 기준: ${fmt(sim.realDps)}`;
+document.getElementById('kpiRealDps').textContent = `실시간 DPS ${fmt(sim.realDps)}`;
 document.getElementById('kpiTime').textContent = `${sim.totalTime.toFixed(2)}s`;
-document.getElementById('kpiRealTime').textContent = `실시간 ${sim.realTime.toFixed(2)}s · ${sim.logs.filter(l=>!l.isKiboNormalSummary).length}스텝`;
+document.getElementById('kpiRealTime').textContent = `(실시간 ${sim.realTime.toFixed(2)}s · ${sim.logs.filter(l=>!l.isKiboNormalSummary).length}스텝)`;
 document.getElementById('kpiBreak').textContent = `${sim.breakCount}회`;
-document.getElementById('kpiMarkCons').textContent = `소모 각인 총 ${sim.totConsMarks}개`;
+document.getElementById('kpiMarkCons').textContent = `${sim.totConsMarks}개`;
 }
 
 function setTlFilter(cat) {
@@ -2619,9 +2956,15 @@ if (lastSim) renderTimeline(lastSim);
 }
 
 function renderTimeline(sim) {
-const W = 940, padL = 176, padR = 16, maxT = Math.max(0.5, sim.totalTime);
+const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+const tlGridC = isLight ? '#e4dfd5' : '#232d3d';
+const tlTxtC = isLight ? '#1c1a17' : '#e6edf3';
+const tlSubC = isLight ? '#64748b' : '#8b96a6';
+const tlStripeC = isLight ? '#f9f7f2' : '#151c27';
+const tlActTxt = isLight ? '#0f172a' : '#f1f5f9';
+const W = 1160, padL = 188, padR = 18, maxT = Math.max(0.5, sim.totalTime);
 const sx = (t) => padL + (clamp(t, 0, maxT) / maxT) * (W - padL - padR);
-const sCols = ['#059669','#0284c7','#d97706'];
+const sCols = isLight ? ['#059669','#0284c7','#d97706'] : ['#34d399','#38bdf8','#fbbf24'];
 const tracks = (sim.ganttTracks || []).filter(tr => (tlShowAlways || !tr.isAlways) && (tlFilter === 'all' || tr.cat === tlFilter) && tr.segments.some(s => s.start < maxT && s.end > 0));
 const countEl = document.getElementById('tlTrackCount');
 if (countEl) countEl.textContent = `표시 트랙 ${tracks.length}개`;
@@ -2631,7 +2974,7 @@ let grid = '';
 const step = maxT <= 10 ? 1 : (maxT <= 24 ? 2 : 5);
 for (let t = 0; t <= maxT + 0.01; t += step) {
 const x = sx(Math.min(t, maxT));
-grid += `<line x1="${x.toFixed(1)}" y1="${actY-4}" x2="${x.toFixed(1)}" y2="${markTopY+markH}" stroke="#ebe7df" stroke-width="1" /><text x="${x.toFixed(1)}" y="${axisY}" text-anchor="middle" fill="#64748b" font-size="9.5" class="num">${t}s</text>`;
+grid += `<line x1="${x.toFixed(1)}" y1="${actY-4}" x2="${x.toFixed(1)}" y2="${markTopY+markH}" stroke="${tlGridC}" stroke-width="1" /><text x="${x.toFixed(1)}" y="${axisY}" text-anchor="middle" fill="${tlSubC}" font-size="9.5" class="num">${t}s</text>`;
 }
 let selBand = '';
 const selLog = sim.logs[selectedLogIdx];
@@ -2639,15 +2982,15 @@ if (selLog && !selLog.isKiboNormalSummary) {
 const bx1 = sx(selLog.startT), bw = Math.max(3, sx(selLog.endT) - bx1), hitX = sx((selLog.startT + selLog.endT) * 0.5);
 selBand = `<rect x="${bx1.toFixed(1)}" y="${actY-4}" width="${bw.toFixed(1)}" height="${markTopY+markH-actY+4}" fill="#e85a34" fill-opacity="0.08" pointer-events="none" /><line x1="${hitX.toFixed(1)}" y1="${actY-4}" x2="${hitX.toFixed(1)}" y2="${markTopY+markH}" stroke="#e85a34" stroke-width="1.2" stroke-dasharray="3 2" pointer-events="none" />`;
 }
-let actSvg = `<text x="6" y="${actY+18}" fill="#334155" font-size="10.5" font-weight="800">행동 시퀀스</text>`;
+let actSvg = `<text x="6" y="${actY+18}" fill="${tlTxtC}" font-size="10.5" font-weight="800">행동 시퀀스</text>`;
 sim.logs.forEach((l, i) => {
 if (l.isKiboNormalSummary) return;
 const x1 = sx(l.startT), w = Math.max(5, sx(l.endT) - x1 - 1.5), col = sCols[l.si], isSel = i === selectedLogIdx;
 const tip = escTip(`<b>#${l.idx} ${l.si+1}P ${escHtml(l.heroId)} · ${escHtml(l.skillName)}</b><br/>${l.startT.toFixed(2)}~${l.endT.toFixed(2)}s<br/>합계 피해: <b>${fmt(l.total)}</b>`);
 actSvg += `<rect x="${x1.toFixed(1)}" y="${actY}" width="${w.toFixed(1)}" height="${actH}" rx="4" fill="${col}" fill-opacity="${isSel?0.92:0.22}" stroke="${col}" stroke-width="${isSel?1.8:1}" style="cursor:pointer" onclick="selectLog(${i})" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
-if (w > 20) actSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${actY+18}" text-anchor="middle" fill="${isSel?'#fff':'#0f172a'}" font-size="9.5" font-weight="700" pointer-events="none">${escHtml(l.short)}</text>`;
+if (w > 20) actSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${actY+18}" text-anchor="middle" fill="${isSel?'#09111a':tlActTxt}" font-size="9.5" font-weight="700" pointer-events="none">${escHtml(l.short)}</text>`;
 });
-let ganttSvg = `<line x1="0" y1="${buffTopY-5}" x2="${W-padR}" y2="${buffTopY-5}" stroke="#ebe7df" stroke-width="1" />`;
+let ganttSvg = `<line x1="0" y1="${buffTopY-5}" x2="${W-padR}" y2="${buffTopY-5}" stroke="${tlGridC}" stroke-width="1" />`;
 if (!tracks.length) ganttSvg += `<text x="${padL+8}" y="${buffTopY+14}" fill="#94a3b8" font-size="10.5">해당 분류에 활성화된 버프/디버프가 없습니다.</text>`;
 else tracks.forEach((tr, rIdx) => {
 const y = buffTopY + rIdx * rowH;
@@ -2670,7 +3013,7 @@ segsSvg += `<rect x="${x1.toFixed(1)}" y="${y+3}" width="${w.toFixed(1)}" height
 const inner = tr.isAlways ? '상시' : (stackTxt ? `${statTxt}${stackTxt}`.trim() : (statTxt || `${(e-s).toFixed(1)}s`));
 if (w > 46 && inner) segsSvg += `<text x="${(x1+4).toFixed(1)}" y="${y+13.5}" fill="#ffffff" font-size="8.5" font-weight="700" pointer-events="none">${escHtml(inner.slice(0, Math.floor(w/6.2)))}</text>`;
 });
-ganttSvg += (rIdx%2===1?`<rect x="0" y="${y}" width="${W-padR}" height="${rowH}" fill="#faf8f4" />`:'') + `<circle cx="9" cy="${y+10}" r="3.2" fill="${tr.color}" /><text x="16" y="${y+13.5}" fill="#1e293b" font-size="10" font-weight="700">${escHtml(shortLbl)}</text><text x="${padL-8}" y="${y+13.5}" text-anchor="end" fill="#64748b" font-size="9" class="num">${upPct.toFixed(0)}%</text>${segsSvg}`;
+ganttSvg += (rIdx%2===1?`<rect x="0" y="${y}" width="${W-padR}" height="${rowH}" fill="${tlStripeC}" />`:'') + `<circle cx="9" cy="${y+10}" r="3.2" fill="${tr.color}" /><text x="16" y="${y+13.5}" fill="${tlTxtC}" font-size="10" font-weight="700">${escHtml(shortLbl)}</text><text x="${padL-8}" y="${y+13.5}" text-anchor="end" fill="${tlSubC}" font-size="9" class="num">${upPct.toFixed(0)}%</text>${segsSvg}`;
 });
 const mBaseY = markTopY + markH;
 const mPts = sim.markHistory.map(m => `${sx(m.t).toFixed(1)},${(mBaseY - Math.min(10, m.total) * 3.4).toFixed(1)}`).join(' ');
@@ -2678,9 +3021,9 @@ const mDots = sim.markHistory.map(m => {
 const snapStr = ALL_ELEMS.filter(e => m.snap[e] > 0).map(e => `${ELEM_META[e].n} ${m.snap[e]}`).join(' · ') || '없음';
 return `<circle cx="${sx(m.t).toFixed(1)}" cy="${(mBaseY-Math.min(10,m.total)*3.4).toFixed(1)}" r="3.2" fill="#7c3aed" stroke="#fff" stroke-width="1" style="cursor:pointer" onmousemove="showTip(event,'${escTip(`<b>${m.t.toFixed(2)}s 원소 각인 (총 ${m.total}개)</b><br/>${escHtml(snapStr)}`)}')" onmouseleave="hideTip()" />`;
 }).join('');
-const markSvg = `<line x1="0" y1="${markTopY-6}" x2="${W-padR}" y2="${markTopY-6}" stroke="#ebe7df" stroke-width="1" /><text x="6" y="${markTopY+15}" fill="#475569" font-size="10" font-weight="800">원소 각인</text><line x1="${padL}" y1="${mBaseY}" x2="${W-padR}" y2="${mBaseY}" stroke="#cbd5e1" stroke-width="1" /><polygon points="${sx(0).toFixed(1)},${mBaseY} ${mPts} ${sx(maxT).toFixed(1)},${mBaseY}" fill="#7c3aed" fill-opacity="0.10" /><polyline points="${mPts}" fill="none" stroke="#7c3aed" stroke-width="1.8" />${mDots}`;
+const markSvg = `<line x1="0" y1="${markTopY-6}" x2="${W-padR}" y2="${markTopY-6}" stroke="${tlGridC}" stroke-width="1" /><text x="6" y="${markTopY+15}" fill="${tlTxtC}" font-size="10" font-weight="800">원소 각인</text><line x1="${padL}" y1="${mBaseY}" x2="${W-padR}" y2="${mBaseY}" stroke="${tlGridC}" stroke-width="1" /><polygon points="${sx(0).toFixed(1)},${mBaseY} ${mPts} ${sx(maxT).toFixed(1)},${mBaseY}" fill="#7c3aed" fill-opacity="0.10" /><polyline points="${mPts}" fill="none" stroke="#7c3aed" stroke-width="1.8" />${mDots}`;
 
-document.getElementById('timelineWrap').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:680px;display:block;">${grid}${selBand}${actSvg}${ganttSvg}${markSvg}</svg>`;
+document.getElementById('timelineWrap').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:860px;display:block;">${grid}${selBand}${actSvg}${ganttSvg}${markSvg}</svg>`;
 const strip = document.getElementById('tlActiveStrip');
 if (!selLog) { strip.style.display = 'none'; }
 else {
@@ -3047,6 +3390,7 @@ const clonePartyPatch = (slotIdx, patch) => party.map((p, i) => i === slotIdx ? 
 
 function renderEfficiencyTab() {
 const env = readEnv(), curP = party[effSlot], h = HERO_DB[curP.id], curSig = resolveSigil(curP.sigil);
+const curBaseDps = lastSim?.dps || simulate(party, env).dps;
 document.getElementById('constSummaryCards').innerHTML = party.map((p, i) => {
 const d0 = simulate(clonePartyPatch(i, { constLv:0 }), env).dps;
 let bestLv = 1, bestDel = 0, prev = d0, d6 = d0;
@@ -3056,26 +3400,29 @@ const del = prev > 0 ? ((dl/prev)-1)*100 : 0;
 if (del > bestDel) { bestDel = del; bestLv = lv; }
 prev = dl; if (lv === 6) d6 = dl;
 }
-return `<div class="p-card ${i===effSlot?'active':''}" onclick="setEffSlot(${i})"><div class="av-md">${avatarHtml(p.id)}</div><div class="p-info">
-<div class="p-name"><span>${i+1}P ${escHtml(p.id)}</span><span class="num" style="color:var(--accent);">0→6돌 +${(d0>0?((d6/d0)-1)*100:0).toFixed(1)}%</span></div>
-<div class="p-sub">현재 ${p.constLv}돌 · 최고 단일 효율: ${bestDel>0.05?`${bestLv}돌 (+${bestDel.toFixed(1)}%)`:'변동 없음'}</div></div></div>`;
+return `<div class="p-card ${i===effSlot?'active':''}" style="flex-direction:row;align-items:center;padding:10px 12px;gap:11px;" onclick="selectActiveSlot(${i})">
+<div class="av-md" style="width:46px;height:46px;border-radius:9px;overflow:hidden;border:1px solid var(--border-strong);flex-shrink:0;">${avatarHtml(p.id)}</div>
+<div style="flex:1;min-width:0;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;font-size:13px;"><span>${i+1}P ${escHtml(p.id)}</span><span class="num" style="color:var(--accent);">C0→C6 +${(d0>0?((d6/d0)-1)*100:0).toFixed(1)}%</span></div>
+<div style="font-size:11px;color:var(--muted);margin-top:2px;">현재 C${p.constLv} · 최고 단일 효율: ${bestDel>0.05?`C${bestLv} (+${bestDel.toFixed(1)}%)`:'변동 없음'}</div>
+</div></div>`;
 }).join('');
 
 const incOtherRole = !!document.getElementById('chkIncOtherRole')?.checked;
 const availCnt = SIGIL_LIST.filter(s => isSigilActive(s, h.role)).length;
 document.getElementById('sigilEffSub').textContent = `${effSlot+1}P ${curP.id}[${h.role}] · ${availCnt}/${SIGIL_LIST.length}종 · 현재 ${curSig.name} R${curP.sigilLv}`;
-document.getElementById('sigilStarFilters').innerHTML = [['all','전체'],['5','SSR(5★)'],['4','SR(4★)'],['3','R(3★)']].map(([k,l]) => `<button class="f-pill ${sigilEffStar===k?'active':''}" onclick="sigilEffStar='${k}';renderEfficiencyTab()">${l}</button>`).join('');
+document.getElementById('sigilStarFilters').innerHTML = [['all','전체'],['5','5★'],['4','4★'],['3','3★']].map(([k,l]) => `<button class="f-pill ${sigilEffStar===k?'active':''}" onclick="sigilEffStar='${k}';renderEfficiencyTab()">${l}</button>`).join('');
 const rows = [];
 if (document.getElementById('chkIncNoSigil')?.checked) {
 const s0 = simulate(clonePartyPatch(effSlot, { sigil:'none', sigilLv:1 }), env);
-rows.push({ sig:SIGILS.none, lv:1, dps:s0.dps, sigStatus:s0.sigStatus[effSlot], isCur:curSig.id==='none' });
+rows.push({ sig:SIGILS.none, lv:1, dps:s0.dps, baseDps:curBaseDps, sigStatus:s0.sigStatus[effSlot], isCur:curSig.id==='none' });
 }
 SIGIL_LIST.forEach(s => {
 if (!incOtherRole && !isSigilActive(s, h.role)) return;
 const lvs = sigilRankFilter==='std' ? [s.star>=5?1:5] : (sigilRankFilter==='r1'?[1]:(sigilRankFilter==='r5'?[5]:[1,5]));
 lvs.forEach(lv => {
 const sim = simulate(clonePartyPatch(effSlot, { sigil:s.id, sigilLv:lv }), env);
-rows.push({ sig:s, lv, dps:sim.dps, sigStatus:sim.sigStatus[effSlot], isCur:curSig.id===s.id && curP.sigilLv===lv });
+rows.push({ sig:s, lv, dps:sim.dps, baseDps:curBaseDps, sigStatus:sim.sigStatus[effSlot], isCur:curSig.id===s.id && curP.sigilLv===lv });
 });
 });
 rows.sort((a,b) => b.dps - a.dps); cachedSigilRows = rows; renderSigilEffRows();
@@ -3088,34 +3435,79 @@ document.getElementById('kiboElemFilters').innerHTML = [['all','전체',null], .
 const kRows = [KIBOS.none, ...KIBO_LIST].map(kb => {
 const patch = kb.id === curKb.id ? { kibo:kb.id } : { kibo:kb.id, kiboGenes:null };
 const sim = simulate(clonePartyPatch(effSlot, patch), env);
-return { kb, dps:sim.dps, kbStatus:sim.kbStatus[effSlot], isCur:curKb.id===kb.id };
+return { kb, dps:sim.dps, baseDps:curBaseDps, kbStatus:sim.kbStatus[effSlot], isCur:curKb.id===kb.id };
 });
 kRows.sort((a,b) => b.dps - a.dps); cachedKiboRows = kRows; renderKiboEffRows();
 
-document.getElementById('constEffSub').textContent = `${effSlot+1}P ${curP.id} (현재 ${curP.constLv}돌)`;
+document.getElementById('constEffSub').textContent = `${effSlot+1}P ${curP.id} (현재 C${curP.constLv})`;
 const cDps = [0,1,2,3,4,5,6].map(lv => simulate(clonePartyPatch(effSlot, { constLv:lv }), env).dps);
+document.getElementById('constEffGrid').innerHTML = cDps.map((d, lv) => {
+const prev = lv > 0 ? ((d/Math.max(1,cDps[lv-1]))-1)*100 : 0, cum = cDps[0] > 0 ? ((d/cDps[0])-1)*100 : 0;
+return `<div class="const-card ${lv===curP.constLv?'is-cur':''}" onclick="party[${effSlot}].constLv=${lv};runAll();toast('${effSlot+1}P 돌파 → C${lv}')" title="${escHtml(h.consts[lv]||'-')}">
+<div class="const-card-lv num"><span>C${lv}</span>${lv===curP.constLv?'<span class="cur-pill">현재</span>':''}</div>
+<div class="const-card-dps num">${fmt(d)}</div>
+<div class="const-card-gains num">
+<span style="color:${prev>0.05?'var(--pos)':'var(--subtle)'};font-weight:700;">${lv===0?'기준':`+${prev.toFixed(1)}%`}</span>
+${lv>0?`<span style="color:var(--accent);">누적 +${cum.toFixed(1)}%</span>`:''}
+</div>
+<div class="const-card-desc">${escHtml(h.consts[lv]||'-')}</div>
+</div>`;
+}).join('');
 document.getElementById('constEffBody').innerHTML = cDps.map((d, lv) => {
 const prev = lv > 0 ? ((d/Math.max(1,cDps[lv-1]))-1)*100 : 0, cum = cDps[0] > 0 ? ((d/cDps[0])-1)*100 : 0;
-return `<tr class="eff-row ${lv===curP.constLv?'is-cur':''}" onclick="party[${effSlot}].constLv=${lv};runAll();toast('${effSlot+1}P 돌파 → ${lv}돌')">
-<td style="font-weight:800;">${lv}돌${lv===curP.constLv?' <span class="cur-pill">현재</span>':''}</td>
+return `<tr class="eff-row ${lv===curP.constLv?'is-cur':''}" onclick="party[${effSlot}].constLv=${lv};runAll();toast('${effSlot+1}P 돌파 → C${lv}')">
+<td style="font-weight:800;">C${lv}${lv===curP.constLv?' <span class="cur-pill">현재</span>':''}</td>
 <td class="tr" style="font-weight:800;">${fmt(d)}</td>
-<td class="tr" style="color:${prev>0.05?'var(--wind)':'var(--muted)'};font-weight:700;">${lv===0?'-':`+${prev.toFixed(2)}%`}</td>
+<td class="tr" style="color:${prev>0.05?'var(--pos)':'var(--muted)'};font-weight:700;">${lv===0?'-':`+${prev.toFixed(2)}%`}</td>
 <td class="tr" style="color:${cum>0.05?'var(--accent)':'var(--muted)'};font-weight:700;">${lv===0?'-':`+${cum.toFixed(2)}%`}</td>
-<td style="font-family:var(--sans);font-size:11px;color:var(--muted);">${escHtml(h.consts[lv]||'-')}</td></tr>`;
+<td style="font-family:var(--sans);font-size:11.5px;color:var(--muted);">${escHtml(h.consts[lv]||'-')}</td></tr>`;
 }).join('');
+setEffSection(effSection);
+}
+
+function fmtDeltaHtml(dps, baseDps, isCur) {
+if (isCur) return `<span class="eff-card-delta cur num">장착중</span>`;
+const del = baseDps > 0 ? ((dps / baseDps) - 1) * 100 : 0;
+if (Math.abs(del) < 0.005) return `<span class="eff-card-delta num" style="color:var(--muted);">0.00%</span>`;
+return `<span class="eff-card-delta ${del>0?'pos':'neg'} num">${del>0?'+':''}${del.toFixed(2)}%</span>`;
 }
 
 function renderSigilEffRows() {
 const q = (document.getElementById('sigilEffSearch')?.value || '').trim().toLowerCase(), top = Math.max(1, cachedSigilRows[0]?.dps || 1);
 let list = cachedSigilRows.filter(r => (sigilEffStar==='all' || r.sig.id==='none' || String(r.sig.star)===sigilEffStar) && (!q || `${r.sig.name} ${r.sig.role} ${r.sig.designHero||''} ${fmtSigilDesc(r.sig.desc,r.lv)}`.toLowerCase().includes(q)));
-if (sigilShowMode === 'top15' && !q) list = list.slice(0, 15);
+if (sigilShowMode === 'top15' && !q) list = list.slice(0, 20);
+const gridEl = document.getElementById('sigilEffGrid'), tblWrap = document.getElementById('sigilEffTableWrap');
+if (gridEl && tblWrap) { gridEl.style.display = effViewMode === 'grid' ? '' : 'none'; tblWrap.style.display = effViewMode === 'table' ? '' : 'none'; }
+if (gridEl && effViewMode === 'grid') {
+gridEl.innerHTML = list.map((r, idx) => {
+const s = r.sig, isTop = idx === 0 && r.dps >= top - 0.5;
+const desc = fmtSigilDesc(s.desc, r.lv);
+return `<div class="eff-card ${r.isCur?'is-cur':''} ${isTop?'is-top':''}" onclick="party[${effSlot}].sigil='${escTip(s.id)}';party[${effSlot}].sigilLv=${r.lv};runAll();toast('${effSlot+1}P 영자 → ${escTip(s.name)} R${r.lv}')" title="${escHtml(desc)}">
+<div class="eff-card-ico">${sigilIconHtml(s)}</div>
+<div class="eff-card-body">
+<div class="eff-card-top">
+<span class="eff-card-name">${escHtml(s.name)}</span>
+${fmtDeltaHtml(r.dps, r.baseDps, r.isCur)}
+</div>
+<div class="eff-card-sub num">
+<span style="color:var(--text);font-weight:700;">${fmt(r.dps)}</span>
+<span>·</span>
+<span>${s.id==='none'?'미장착':`${s.star}★ ${s.role} R${r.lv}`}</span>
+${fmtSigilCondBadge(r.sigStatus)}
+</div>
+<div class="eff-card-desc">${escHtml(desc)}</div>
+</div>
+</div>`;
+}).join('');
+}
 document.getElementById('sigilEffBody').innerHTML = list.map(r => {
-const s = r.sig, pct = (r.dps/top)*100, w = Math.min(100, pct*0.86), cls = s.star===5?'s5':(s.star===4?'s4':'');
+const s = r.sig, pct = (r.dps/top)*100, w = Math.min(100, pct*0.86);
 return `<tr class="eff-row ${r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}" onclick="party[${effSlot}].sigil='${escTip(s.id)}';party[${effSlot}].sigilLv=${r.lv};runAll();toast('${effSlot+1}P 영자 → ${escTip(s.name)} R${r.lv}')">
-<td><div class="item-cell"><div class="item-ico ${cls}">${s.star?s.star+'★':'-'}</div><div>
+<td><div class="item-cell"><div class="item-ico">${sigilIconHtml(s)}</div><div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span class="item-name">${escHtml(s.name)}</span><span class="item-meta">${s.id==='none'?'미장착':`[${s.role}] R${r.lv}${s.designHero?` · ${escHtml(s.designHero)}`:''}`}</span>${fmtSigilCondBadge(r.sigStatus)}${r.isCur?'<span class="cur-pill">장착중</span>':''}</div>
 <div class="item-desc">${escHtml(fmtSigilDesc(s.desc, r.lv))}</div></div></div></td>
 <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%"></div><div class="bar-tick"></div></div><span class="bar-pct num">${pct.toFixed(1)}%</span></div></td>
+<td class="tr">${fmtDeltaHtml(r.dps, r.baseDps, r.isCur)}</td>
 <td class="tr num" style="font-weight:800;">${fmt(r.dps)}</td></tr>`;
 }).join('');
 }
@@ -3124,22 +3516,47 @@ function renderKiboEffRows() {
 const q = (document.getElementById('kiboEffSearch')?.value || '').trim().toLowerCase(), top = Math.max(1, cachedKiboRows[0]?.dps || 1);
 const passiveOn = document.getElementById('chkKiboPassive')?.checked ?? true, lvIdx = getCurKiboLvIdx();
 let list = cachedKiboRows.filter(r => (kiboEffElem==='all' || r.kb.id==='none' || r.kb.el===kiboEffElem) && (!q || `${r.kb.name} ${r.kb.q.name} ${r.kb.pName} ${fmtKiboQShort(r.kb, lvIdx)} ${r.kb.qSummary} ${r.kb.pSummary}`.toLowerCase().includes(q)));
-if (kiboShowMode === 'top15' && !q) list = list.slice(0, 15);
+if (kiboShowMode === 'top15' && !q) list = list.slice(0, 20);
+const gridEl = document.getElementById('kiboEffGrid'), tblWrap = document.getElementById('kiboEffTableWrap');
+if (gridEl && tblWrap) { gridEl.style.display = effViewMode === 'grid' ? '' : 'none'; tblWrap.style.display = effViewMode === 'table' ? '' : 'none'; }
+if (gridEl && effViewMode === 'grid') {
+gridEl.innerHTML = list.map((r, idx) => {
+const k = r.kb, isTop = idx === 0 && r.dps >= top - 0.5, em = ELEM_META[k.el] || ELEM_META.none;
+const qTxt = fmtKiboQShort(k, lvIdx);
+return `<div class="eff-card ${r.isCur?'is-cur':''} ${isTop?'is-top':''}" onclick="party[${effSlot}].kibo='${escTip(k.id)}';party[${effSlot}].kiboGenes=null;runAll();toast('${effSlot+1}P 키보 → ${escTip(k.name)}')" title="${escHtml(k.q.desc || '')}">
+<div class="eff-card-ico">${kiboIconHtml(k)}</div>
+<div class="eff-card-body">
+<div class="eff-card-top">
+<span class="eff-card-name"><span class="el-dot" style="background:${em.c};margin-right:4px;"></span>${escHtml(k.name)}</span>
+${fmtDeltaHtml(r.dps, r.baseDps, r.isCur)}
+</div>
+<div class="eff-card-sub num">
+<span style="color:var(--text);font-weight:700;">${fmt(r.dps)}</span>
+<span>·</span>
+<span>${k.id==='none'?'미장착':`Q ${escHtml(k.q.name)}`}</span>
+</div>
+<div class="eff-card-sub">${fmtKiboPassiveBadge(r.kbStatus, passiveOn)}</div>
+<div class="eff-card-desc">${escHtml(qTxt)}</div>
+</div>
+</div>`;
+}).join('');
+}
 document.getElementById('kiboEffBody').innerHTML = list.map(r => {
-const k = r.kb, pct = (r.dps/top)*100, w = Math.min(100, pct*0.86), em = ELEM_META[k.el] || ELEM_META.none;
+const k = r.kb, pct = (r.dps/top)*100, w = Math.min(100, pct*0.86);
 const qTxt = fmtKiboQShort(k, lvIdx);
 const pList = (k.passives || []).filter(p => p.trigger !== 'none' || p.desc);
 const pHtml = k.id !== 'none' && pList.length ? pList.map(p => ` <span style="color:var(--subtle);">|</span> <b>P(${escHtml(p.name)}):</b> ${escHtml(fmtKiboPassiveShort(p, lvIdx))}`).join('') : '';
 return `<tr class="eff-row ${r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}" onclick="party[${effSlot}].kibo='${escTip(k.id)}';party[${effSlot}].kiboGenes=null;runAll();toast('${effSlot+1}P 키보 → ${escTip(k.name)}')">
-<td><div class="item-cell"><div class="item-ico" style="background:${em.c}18;color:${em.c};border-color:${em.c}44;">${em.s}</div><div>
+<td><div class="item-cell"><div class="item-ico">${kiboIconHtml(k)}</div><div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;"><span class="item-name">${escHtml(k.name)}</span><span class="item-meta">${k.dexNo} · Q ${escHtml(k.q.name)}</span>${fmtKiboPassiveBadge(r.kbStatus, passiveOn)}${r.isCur?'<span class="cur-pill">장착중</span>':''}</div>
 <div class="item-desc" title="${escHtml(k.q.desc || '')}"><b>Q:</b> ${escHtml(qTxt)}${pHtml}</div></div></div></td>
 <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%"></div><div class="bar-tick"></div></div><span class="bar-pct num">${pct.toFixed(1)}%</span></div></td>
+<td class="tr">${fmtDeltaHtml(r.dps, r.baseDps, r.isCur)}</td>
 <td class="tr num" style="font-weight:800;">${fmt(r.dps)}</td></tr>`;
 }).join('');
 }
 
-function setSetSlot(i) { setSlot = i; document.querySelectorAll('#setSlotSeg button').forEach((b,idx)=>b.classList.toggle('active',idx===i)); renderSetsTab(); }
+function setSetSlot(i) { selectActiveSlot(i); }
 function renderSetsTab() {
 const env = readEnv(), baseDps = lastSim?.dps || 1;
 const curP = party[setSlot], curH = HERO_DB[curP.id];
@@ -3191,7 +3608,7 @@ document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><th
 }
 
 function switchTab(id) { document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-tab,.pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id)); if (id==='tab-eff') renderEfficiencyTab(); if (id==='tab-sets') renderSetsTab(); }
-function setEffSlot(i) { effSlot = i; document.querySelectorAll('#effSlotSeg button').forEach((b,idx)=>b.classList.toggle('active',idx===i)); renderEfficiencyTab(); }
+function setEffSlot(i) { selectActiveSlot(i); }
 function setSigilRankFilter(r) { sigilRankFilter = r; document.querySelectorAll('#sigilRankSeg button').forEach(b=>b.classList.toggle('active',b.dataset.r===r)); renderEfficiencyTab(); }
 function setSigilShowMode(m) { sigilShowMode = m; document.querySelectorAll('#sigilTopSeg button').forEach(b=>b.classList.toggle('active',b.dataset.m===m)); renderSigilEffRows(); }
 function setKiboShowMode(m) { kiboShowMode = m; document.querySelectorAll('#kiboTopSeg button').forEach(b=>b.classList.toggle('active',b.dataset.m===m)); renderKiboEffRows(); }
@@ -3199,12 +3616,15 @@ function setKiboShowMode(m) { kiboShowMode = m; document.querySelectorAll('#kibo
 function openHeroModal(si) {
 heroModalSlot = si; heroModalElem = 'all';
 document.getElementById('heroModalTitle').textContent = `${si+1}P 캐릭터 선택 (${HERO_LIST.length}종)`;
+const hs = document.getElementById('heroModalSearch'); if (hs) hs.value = '';
 document.getElementById('heroModalFilters').innerHTML = [['all','전체',null], ...ALL_ELEMS.map(e=>[e,ELEM_META[e].n,ELEM_META[e].c])].map(([k,l,c])=>`<button class="f-pill ${k==='all'?'active':''}" data-k="${k}" onclick="heroModalElem='${k}';renderHeroModalGrid()">${c?`<span class="el-dot" style="background:${c}"></span>`:''}${l}</button>`).join('');
 renderHeroModalGrid(); document.getElementById('heroModal').classList.add('open');
 }
 function renderHeroModalGrid() {
 document.querySelectorAll('#heroModalFilters .f-pill').forEach(b=>b.classList.toggle('active',b.dataset.k===heroModalElem));
-document.getElementById('heroRosterGrid').innerHTML = HERO_LIST.filter(h=>heroModalElem==='all'||h.els.includes(heroModalElem)).map(h=>`<div class="roster-item" onclick="pickHero('${escTip(h.id)}')"><div class="roster-pic">${avatarHtml(h.id)}</div><div class="roster-meta"><div class="roster-name">${escHtml(h.id)}</div><div class="roster-sub"><span class="el-dot" style="background:${ELEM_META[h.els[0]]?.c||'#64748b'}"></span>${h.els.map(e=>ELEM_META[e]?.n||'무').join('·')} · ${h.role}</div></div></div>`).join('');
+const q = (document.getElementById('heroModalSearch')?.value || '').trim().toLowerCase();
+const curId = party[heroModalSlot]?.id;
+document.getElementById('heroRosterGrid').innerHTML = HERO_LIST.filter(h => (heroModalElem==='all'||h.els.includes(heroModalElem)) && (!q || `${h.id} ${h.role} ${h.els.map(e=>ELEM_META[e]?.n||'').join(' ')}`.toLowerCase().includes(q))).map(h=>`<div class="roster-item" style="${h.id===curId?'border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);':''}" onclick="pickHero('${escTip(h.id)}')"><div class="roster-pic">${avatarHtml(h.id)}</div><div class="roster-meta"><div class="roster-name">${escHtml(h.id)}</div><div class="roster-sub">${h.els.map(e=>`<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>`).join('')}<span>${h.role}</span></div></div></div>`).join('');
 }
 function pickHero(id) { party[heroModalSlot].id = id; cycle = buildDefaultCycle(party); closeHeroModal(); runAll(); toast(`${heroModalSlot+1}P → ${id} 변경`); }
 function closeHeroModal() { document.getElementById('heroModal').classList.remove('open'); }
@@ -3224,7 +3644,7 @@ const list = [SIGILS.none, ...SIGIL_LIST].filter(s => s.id==='none' ? !q : ((!on
 document.getElementById('sigilModalList').innerHTML = list.map(s => {
 const ok = isSigilActive(s, h.role), cls = s.star===5?'s5':(s.star===4?'s4':'');
 return `<div class="pick-row ${s.id===curSig.id?'cur':''}" style="${ok?'':'opacity:0.65;'}" onclick="party[${sigilModalSlot}].sigil='${escTip(s.id)}';closeSigilModal();runAll();toast('${sigilModalSlot+1}P 영자 → ${escTip(s.name)}')">
-<div class="item-ico ${cls}">${s.star?s.star+'★':'-'}</div><div style="flex:1;min-width:0;">
+<div class="eff-card-ico">${sigilIconHtml(s)}</div><div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">${escHtml(s.name)} <span class="item-meta">[${s.role}]${s.designHero?` · ${escHtml(s.designHero)}`:''}</span></span><span class="num" style="font-size:10.5px;color:var(--muted);">공 ${s.stats?.atk||0}${s.stats?.mastFlat?` · 초월 ${s.stats.mastFlat}`:''}</span></div>
 <div class="item-desc">${ok?escHtml(fmtSigilDesc(s.desc,p.sigilLv||1)):`⚠ ${s.role} 전용 패시브 (스탯만 적용)`}</div></div></div>`;
 }).join('');
@@ -3243,7 +3663,7 @@ const list = [KIBOS.none, ...KIBO_LIST].filter(k => k.id==='none' ? !q : ((kiboM
 document.getElementById('kiboModalList').innerHTML = list.map(k => {
 const em = ELEM_META[k.el] || ELEM_META.none;
 return `<div class="pick-row ${k.id===curId?'cur':''}" onclick="party[${kiboModalSlot}].kibo='${escTip(k.id)}';party[${kiboModalSlot}].kiboGenes=null;closeKiboModal();runAll();toast('${kiboModalSlot+1}P 키보 → ${escTip(k.name)}')">
-<div class="item-ico" style="background:${em.c}18;color:${em.c};border-color:${em.c}44;">${em.s}</div><div style="flex:1;min-width:0;">
+<div class="eff-card-ico">${kiboIconHtml(k)}</div><div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">${escHtml(k.name)} <span class="item-meta">${k.dexNo} · Q ${escHtml(k.q.name)}</span></span><span class="num" style="font-size:10.5px;color:var(--muted);">공 ${k.stats.atk||0} · 초월 ${k.stats.mast||0} · HP ${fmt(k.stats.hp)}</span></div>
 <div class="item-desc" title="${escHtml(k.q.desc || '')}"><b>Q:</b> ${escHtml(fmtKiboQShort(k, getCurKiboLvIdx()))}${k.id!=='none'&&(k.passives||[]).length?` <span style="color:var(--subtle);">|</span> <b>P:</b> ${escHtml((k.passives||[]).map(p=>`${p.name}(${fmtKiboPassiveShort(p, getCurKiboLvIdx())})`).join(' · '))}`:''}</div></div></div>`;
 }).join('');
@@ -3501,7 +3921,7 @@ errText.textContent = `데이터 로드 오류: ${err.message}`;
 errBox.style.display = 'block';
 }
 }
-window.addEventListener('DOMContentLoaded', () => bootApp(false));
+window.addEventListener('DOMContentLoaded', () => { initTheme(); bootApp(false); });
 </script>
 </body>
 </html>
