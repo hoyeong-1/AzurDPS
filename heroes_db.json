@@ -129,7 +129,20 @@
           },
           "cons": null
         },
-        "effects": []
+        "effects": [
+          {
+            "key": "hyy_c1",
+            "kind": "debuff",
+            "target": "enemy_el",
+            "el": "fire",
+            "stat": "vuln",
+            "mode": "flat",
+            "val": 12,
+            "dur": 24,
+            "reqConst": 1,
+            "label": "요요1돌 불받피+12%"
+          }
+        ]
       },
       {
         "id": "ca",
@@ -219,7 +232,10 @@
             105.0,
             147.0,
             210.0
-          ]
+          ],
+          "constMultPct": {
+            "2": 8
+          }
         },
         "marks": {
           "gain": {
@@ -263,7 +279,10 @@
             390.0,
             546.0,
             780.0
-          ]
+          ],
+          "constMultPct": {
+            "4": 10
+          }
         },
         "marks": {
           "gain": {
@@ -549,7 +568,10 @@
             165.0,
             231.0,
             330.0
-          ]
+          ],
+          "constMultPct": {
+            "1": 8
+          }
         },
         "marks": {
           "gain": {
@@ -582,7 +604,10 @@
             165.0,
             231.0,
             330.0
-          ]
+          ],
+          "constMultPct": {
+            "1": 8
+          }
         },
         "marks": {
           "gain": {
@@ -761,11 +786,16 @@
     "constStatic": {
       "3": {
         "atkFlat": 50.0,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "earth": 0.08
+        }
       },
       "5": {
         "atkFlat": 50.0,
-        "cr": 0.04
+        "cr": 0.04,
+        "elemDmgByEl": {
+          "light": 0.08
+        }
       }
     },
     "alwaysEffects": [],
@@ -851,7 +881,10 @@
             1445,
             2023,
             2890
-          ]
+          ],
+          "constMultPct": {
+            "6": 35
+          }
         },
         "marks": {
           "gain": null,
@@ -935,6 +968,17 @@
             "dur": 15,
             "reqConst": 4,
             "label": "페페4돌 치피+50%"
+          },
+          {
+            "key": "pepe_c4_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "페페4돌 방+30%"
           }
         ]
       },
@@ -979,6 +1023,17 @@
             "dur": 15,
             "reqConst": 4,
             "label": "페페4돌 치피+50%"
+          },
+          {
+            "key": "pepe_c4_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "페페4돌 방+30%"
           }
         ]
       },
@@ -1034,6 +1089,17 @@
             "dur": 15,
             "reqConst": 4,
             "label": "페페4돌 치피+50%"
+          },
+          {
+            "key": "pepe_c4_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "reqConst": 4,
+            "label": "페페4돌 방+30%"
           }
         ]
       }
@@ -1075,11 +1141,16 @@
       "3": {
         "mastFlat": 50.0,
         "genDmg": 0.03,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "wind": 0.08
+        }
       },
       "5": {
         "mastFlat": 50.0,
-        "ocr": 0.05
+        "ocr": 0.05,
+        "elemDmgByEl": {
+          "light": 0.08
+        }
       }
     },
     "alwaysEffects": [
@@ -1573,12 +1644,16 @@
     "constStatic": {
       "3": {
         "atkFlat": 50.0,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "ice": 0.08
+        }
       },
       "5": {
         "defFlat": 60.0,
         "hpFlat": 800.0,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "ice": 0.08
+        }
       }
     },
     "alwaysEffects": [],
@@ -1695,7 +1770,13 @@
             135.0,
             189.0,
             270.0
-          ]
+          ],
+          "constMultPct": {
+            "1": 10
+          },
+          "constFlatMult": {
+            "2": 150
+          }
         },
         "marks": {
           "gain": {
@@ -1785,7 +1866,10 @@
             101,
             141,
             202
-          ]
+          ],
+          "constMultPct": {
+            "1": 10
+          }
         },
         "marks": {
           "gain": null,
@@ -2039,7 +2123,11 @@
             200.0,
             280.0,
             400.0
-          ]
+          ],
+          "constMultPct": {
+            "4": 20,
+            "6": 20
+          }
         },
         "marks": {
           "gain": {
@@ -2231,7 +2319,9 @@
       "3": {
         "atkFlat": 50.0,
         "cd": 0.08,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "fire": 0.08
+        }
       },
       "5": {
         "atkFlat": 50.0,
@@ -2304,7 +2394,10 @@
             460,
             644,
             920
-          ]
+          ],
+          "constMultPct": {
+            "6": 15
+          }
         },
         "marks": {
           "gain": null,
@@ -2390,7 +2483,10 @@
             920,
             1288,
             1840
-          ]
+          ],
+          "constMultPct": {
+            "6": 15
+          }
         },
         "marks": {
           "gain": null,
@@ -2624,6 +2720,19 @@
             "dur": 30,
             "reqConst": 2,
             "label": "루비2돌 공+10%"
+          },
+          {
+            "key": "ruby_c4_gd",
+            "kind": "buff",
+            "target": "self",
+            "stat": "genDmg",
+            "mode": "flat",
+            "val": 2,
+            "addS": 9,
+            "maxS": 9,
+            "dur": 22,
+            "reqConst": 4,
+            "label": "루비4돌 피증+2%"
           }
         ]
       },
@@ -2952,11 +3061,15 @@
     "constStatic": {
       "3": {
         "mastFlat": 40.0,
-        "elemDmg": 0.06
+        "elemDmgByEl": {
+          "wind": 0.06
+        }
       },
       "5": {
         "mastFlat": 40.0,
-        "elemDmg": 0.06
+        "elemDmgByEl": {
+          "wind": 0.06
+        }
       }
     },
     "alwaysEffects": [
@@ -3115,6 +3228,17 @@
             "dur": 20,
             "reqConst": 6,
             "label": "심포6돌 초치확+5%×4"
+          },
+          {
+            "key": "symp_c2_m",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastFlat",
+            "mode": "flat",
+            "val": 150,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "심포2돌 초월+150"
           }
         ]
       },
@@ -3154,7 +3278,19 @@
             }
           }
         },
-        "effects": []
+        "effects": [
+          {
+            "key": "symp_c2_m",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastFlat",
+            "mode": "flat",
+            "val": 150,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "심포2돌 초월+150"
+          }
+        ]
       },
       {
         "id": "r",
@@ -3184,9 +3320,32 @@
           "cons": {
             "wind": 2,
             "wood": 2
+          },
+          "constGain": {
+            "4": {
+              "wood": 1
+            }
+          },
+          "constCons": {
+            "4": {
+              "wind": 2,
+              "wood": 3
+            }
           }
         },
-        "effects": []
+        "effects": [
+          {
+            "key": "symp_c2_m",
+            "kind": "buff",
+            "target": "self",
+            "stat": "mastFlat",
+            "mode": "flat",
+            "val": 150,
+            "dur": 15,
+            "reqConst": 2,
+            "label": "심포2돌 초월+150"
+          }
+        ]
       },
       {
         "id": "passive",
@@ -3435,7 +3594,10 @@
             360.0,
             504.0,
             720.0
-          ]
+          ],
+          "constMultPct": {
+            "4": 10
+          }
         },
         "marks": {
           "gain": {
@@ -3467,7 +3629,10 @@
             625.0,
             875.0,
             1250.0
-          ]
+          ],
+          "constMultPct": {
+            "1": 12
+          }
         },
         "marks": {
           "gain": {
@@ -3674,7 +3839,9 @@
       },
       "5": {
         "atkFlat": 50.0,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "water": 0.08
+        }
       }
     },
     "alwaysEffects": [],
@@ -3771,7 +3938,10 @@
             120,
             168,
             240
-          ]
+          ],
+          "constMultPct": {
+            "4": 10
+          }
         },
         "marks": {
           "gain": null,
@@ -3822,7 +3992,10 @@
             160,
             224,
             320
-          ]
+          ],
+          "constMultPct": {
+            "4": 10
+          }
         },
         "marks": {
           "gain": null,
@@ -3873,7 +4046,10 @@
             620,
             868,
             1240
-          ]
+          ],
+          "constMultPct": {
+            "4": 10
+          }
         },
         "marks": {
           "gain": null,
@@ -4073,11 +4249,15 @@
     "constStatic": {
       "3": {
         "mastFlat": 40.0,
-        "elemDmg": 0.06
+        "elemDmgByEl": {
+          "fire": 0.06
+        }
       },
       "5": {
         "mastFlat": 40.0,
-        "elemDmg": 0.06
+        "elemDmgByEl": {
+          "fire": 0.06
+        }
       }
     },
     "alwaysEffects": [
@@ -5055,7 +5235,10 @@
             210.0,
             294.0,
             420.0
-          ]
+          ],
+          "constMultPct": {
+            "1": 8
+          }
         },
         "marks": {
           "gain": {
@@ -5507,10 +5690,15 @@
       "3": {
         "mastFlat": 50.0,
         "ocr": 0.05,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "thunder": 0.08
+        }
       },
       "5": {
-        "mastFlat": 50.0
+        "mastFlat": 50.0,
+        "elemDmgByEl": {
+          "wind": 0.08
+        }
       }
     },
     "alwaysEffects": [
@@ -5557,7 +5745,12 @@
         "val": 20,
         "dur": 10,
         "reqConst": 4,
-        "label": "모르윈4돌 속피+20%"
+        "label": "모르윈4돌 속피+20%",
+        "matchConsEl": true,
+        "els": [
+          "thunder",
+          "wind"
+        ]
       },
       {
         "key": "mor_c6_ocr",
@@ -5887,7 +6080,9 @@
       "3": {
         "atkFlat": 50.0,
         "cr": 0.04,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "light": 0.08
+        }
       },
       "5": {
         "atkFlat": 50.0,
@@ -6077,7 +6272,13 @@
             350,
             490,
             700
-          ]
+          ],
+          "constFlatMult": {
+            "1": 200
+          },
+          "constMultPct": {
+            "2": 15
+          }
         },
         "marks": {
           "gain": null,
@@ -6106,7 +6307,13 @@
             650,
             910,
             1300
-          ]
+          ],
+          "constFlatMult": {
+            "1": 200
+          },
+          "constMultPct": {
+            "2": 15
+          }
         },
         "marks": {
           "gain": null,
@@ -6284,7 +6491,9 @@
       "5": {
         "atkFlat": 50.0,
         "pctPen": 0.04,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "wind": 0.08
+        }
       }
     },
     "alwaysEffects": [],
@@ -6300,7 +6509,8 @@
         "maxS": 5,
         "dur": 20,
         "reqConst": 6,
-        "label": "파란타6돌 받피+4%×5"
+        "label": "파란타6돌 받피+4%×5",
+        "matchConsEl": true
       }
     ],
     "skills": [
@@ -6354,7 +6564,10 @@
             105,
             147,
             210
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
@@ -6406,7 +6619,10 @@
             150,
             210,
             300
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
@@ -6460,7 +6676,10 @@
             180,
             252,
             360
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
@@ -6514,7 +6733,10 @@
             435,
             609,
             870
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
@@ -6738,7 +6960,9 @@
       },
       "5": {
         "atkFlat": 50.0,
-        "elemDmg": 0.08
+        "elemDmgByEl": {
+          "thunder": 0.08
+        }
       }
     },
     "alwaysEffects": [],
@@ -7680,7 +7904,11 @@
             390,
             546,
             780
-          ]
+          ],
+          "constMultPct": {
+            "1": 10,
+            "6": 15
+          }
         },
         "marks": {
           "gain": null,
@@ -7986,7 +8214,11 @@
             390,
             546,
             780
-          ]
+          ],
+          "constMultPct": {
+            "1": 10,
+            "6": 15
+          }
         },
         "marks": {
           "gain": null,
@@ -8161,7 +8393,10 @@
             75,
             105,
             150
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
@@ -8190,7 +8425,10 @@
             120,
             168,
             240
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
@@ -8219,7 +8457,10 @@
             195,
             273,
             390
-          ]
+          ],
+          "constMultPct": {
+            "1": 20
+          }
         },
         "marks": {
           "gain": null,
