@@ -215,7 +215,9 @@ border-bottom: 1px solid var(--border); position: relative;
 [data-theme="light"] .p-const-tag { background: rgba(0,0,0,0.06); }
 .p-card-meta { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
 .p-card-dps { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
-.av-lg { width: 62px; height: 62px; border-radius: 10px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1.5px solid var(--border-strong); }
+.av-lg { width: 72px; height: 72px; border-radius: 11px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1.5px solid var(--border-strong); }
+.av-md { width: 64px; height: 64px; border-radius: 11px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1.5px solid var(--border-strong); }
+.av-md img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .av-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .av-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff; }
 .av-slot-tag { position: absolute; top: 3px; left: 3px; background: rgba(11,15,20,0.85); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
@@ -555,6 +557,19 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 .gene-slot-rm:hover { color:var(--debuff); }
 .mini-chip { padding:3px 8px; font-size:10px; font-weight:700; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--muted); cursor:pointer; transition:all .12s; }
 .mini-chip:hover { border-color:var(--accent-border); color:var(--accent); }
+
+/* Analytics Charts Tab (v19) */
+.an-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.an-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 960px) { .an-grid-2, .an-grid-3 { grid-template-columns: 1fr; } }
+.an-pie-wrap { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 8px 4px; }
+.an-legend { display: flex; flex-direction: column; gap: 6px; min-width: 142px; font-size: 11.5px; }
+.an-leg-row { display: flex; align-items: center; gap: 7px; cursor: default; }
+.an-leg-sw { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.18); }
+.an-leg-sw.hatch { background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,0.42), rgba(0,0,0,0.42) 2.5px, transparent 2.5px, transparent 5px); }
+.an-subcard { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+.an-subcard-title { font-weight: 800; font-size: 12.5px; text-align: center; margin-bottom: 8px; color: var(--text); }
+.an-line-legend { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -581,6 +596,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 </div>
 <nav class="nav-tabs">
 <button class="nav-tab active" data-t="tab-combat" onclick="switchTab('tab-combat')">전투 · 타임라인</button>
+<button class="nav-tab" data-t="tab-analytics" onclick="switchTab('tab-analytics')">분석 · 차트</button>
 <button class="nav-tab" data-t="tab-eff" onclick="switchTab('tab-eff')">영자 · 키보 · 돌파 비교</button>
 <button class="nav-tab" data-t="tab-board" onclick="switchTab('tab-board')">사이클 보드</button>
 <button class="nav-tab" data-t="tab-sets" onclick="switchTab('tab-sets')">세트 · 민감도</button>
@@ -754,6 +770,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <div class="main-tab-strip">
 <div class="pill-tabs">
 <button class="pill-tab active" data-t="tab-combat" onclick="switchTab('tab-combat')"><span class="pill-dot"></span>전투 · 타임라인</button>
+<button class="pill-tab" data-t="tab-analytics" onclick="switchTab('tab-analytics')"><span class="pill-dot"></span>분석 · 차트</button>
 <button class="pill-tab" data-t="tab-eff" onclick="switchTab('tab-eff')"><span class="pill-dot"></span>영자 · 키보 · 돌파 비교</button>
 <button class="pill-tab" data-t="tab-board" onclick="switchTab('tab-board')"><span class="pill-dot"></span>사이클 보드</button>
 <button class="pill-tab" data-t="tab-sets" onclick="switchTab('tab-sets')"><span class="pill-dot"></span>세트 · 민감도</button>
@@ -806,6 +823,50 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 </table>
 </div>
 <div id="breakdownBox" style="display:none;margin-top:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border-strong);border-radius:10px;"></div>
+</div>
+</div>
+
+<!-- TAB 1.5: Analytics Charts -->
+<div id="tab-analytics" class="tab-panel">
+<div class="an-grid-2">
+<div class="box">
+<div class="box-hd"><span>캐릭터 DPS 분포</span><span class="status-pill num" id="anDpsTotalBadge"></span></div>
+<div id="anDpsPie"></div>
+</div>
+<div class="box">
+<div class="box-hd"><span>아머 파괴 분포</span><span class="status-pill num" id="anBreakTotalBadge"></span></div>
+<div id="anBreakPie"></div>
+</div>
+</div>
+
+<div class="box" style="margin-bottom:14px;">
+<div class="box-hd"><span>소스 DPS 순위 (가장 높은 데미지를 주는 스킬)</span><span style="font-size:11px;color:var(--muted);font-weight:600;">빗금 막대 = 동반 키보 스킬</span></div>
+<div id="anSourceBar" style="overflow-x:auto;"></div>
+</div>
+
+<div class="box" style="margin-bottom:14px;">
+<div class="box-hd"><span>카테고리별 유닛당 피해 분배</span></div>
+<div class="an-grid-3" id="anUnitCatDmg"></div>
+</div>
+
+<div class="box" style="margin-bottom:14px;">
+<div class="box-hd"><span>속성별 유닛당 피해 분배</span></div>
+<div class="an-grid-3" id="anUnitElDmg"></div>
+</div>
+
+<div class="box" style="margin-bottom:14px;">
+<div class="box-hd"><span>카테고리별 유닛당 아머 파괴 분배</span></div>
+<div class="an-grid-3" id="anUnitCatBreak"></div>
+</div>
+
+<div class="box" style="margin-bottom:14px;">
+<div class="box-hd"><span>시간별 누적 피해</span><span style="font-size:11px;color:var(--muted);font-weight:600;">타이머 기준 누적 데미지 추이</span></div>
+<div id="anCumDmgChart" style="overflow-x:auto;"></div>
+</div>
+
+<div class="box">
+<div class="box-hd"><span>시간별 누적 아머 파괴</span><span style="font-size:11px;color:var(--muted);font-weight:600;">타이머 기준 누적 강인성 파괴량 추이</span></div>
+<div id="anCumBreakChart" style="overflow-x:auto;"></div>
 </div>
 </div>
 
@@ -1207,7 +1268,7 @@ try { localStorage.setItem(LS_THEME_KEY, t); } catch {}
 function toggleTheme() {
 const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 applyTheme(cur === 'light' ? 'dark' : 'light');
-if (lastSim) renderTimeline(lastSim);
+if (lastSim) { renderTimeline(lastSim); if (document.getElementById('tab-analytics')?.classList.contains('active')) renderAnalyticsTab(lastSim); }
 }
 function initTheme() {
 try { applyTheme(localStorage.getItem(LS_THEME_KEY) || 'dark'); } catch { applyTheme('dark'); }
@@ -1704,9 +1765,13 @@ setAccVal: Math.max(0, +document.getElementById('setAccElVal')?.value || 0)
 }
 
 function sumConstStatic(h, cLv) {
-const out = { atkFlat:0, defFlat:0, hpFlat:0, mastFlat:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, pctPen:0, breakVal:0, breakEff:0 };
+const out = { atkFlat:0, defFlat:0, hpFlat:0, mastFlat:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, pctPen:0, breakVal:0, breakEff:0, elemDmgByEl:{} };
 Object.entries(h?.constStatic || {}).forEach(([step, b]) => {
-if (cLv >= +step) Object.entries(b).forEach(([k, v]) => { if (out[k] !== undefined) out[k] += v; });
+if (cLv >= +step) Object.entries(b).forEach(([k, v]) => {
+if (k === 'elemDmgByEl' && v && typeof v === 'object') {
+Object.entries(v).forEach(([ek, ev]) => { out.elemDmgByEl[ek] = (out.elemDmgByEl[ek] || 0) + ev; });
+} else if (out[k] !== undefined) out[k] += v;
+});
 });
 return out;
 }
@@ -1742,6 +1807,7 @@ olDmg: ((p.olDmg||0) * gSc)/100,
 pctPen: ((p.pctPen||0) * gSc)/100 + cs.pctPen,
 breakVal: (hs.breakV || 375) + (ss.poise || 0) * sSc + cs.breakVal,
 breakEff: (setP2.breakEff || 0) + cs.breakEff,
+constElemDmgByEl: cs.elemDmgByEl || {},
 setAccEl
 };
 }
@@ -2027,6 +2093,32 @@ sigTrig[si].alwaysOn = true; sigTrig[si].hits = 1;
 
 let curPoise = env.enemyPoise, breakCount = 0, breakEnd = -1;
 const slotDmg = [0,0,0];
+const heroDmg = [0,0,0], kiboDmg = [0,0,0], heroPoise = [0,0,0], kiboPoise = [0,0,0];
+const unitCatDmg = [{},{},{}], unitCatPoise = [{},{},{}], unitElDmg = [{},{},{}];
+const sourceMap = new Map(), anEvents = [];
+function tagToCat(tag, isKibo) {
+if (isKibo) return '키보';
+if (tag === 'normal') return '일반 공격';
+if (tag === 'ca') return '강공';
+if (tag === 'e') return '액티브 스킬';
+if (tag === 'r') return '궁극 스킬';
+if (tag === 'passive') return '패시브 스킬';
+return '기타';
+}
+function recAnalytics(si, isKibo, catName, srcLabel, dmg, poise, elMap, t) {
+if (isKibo) { kiboDmg[si] += dmg; kiboPoise[si] += poise; }
+else { heroDmg[si] += dmg; heroPoise[si] += poise; }
+if (dmg > 0) unitCatDmg[si][catName] = (unitCatDmg[si][catName] || 0) + dmg;
+if (poise > 0) unitCatPoise[si][catName] = (unitCatPoise[si][catName] || 0) + poise;
+if (elMap) Object.entries(elMap).forEach(([ek, dv]) => { if (dv > 0) unitElDmg[si][ek] = (unitElDmg[si][ek] || 0) + dv; });
+if (dmg > 0) {
+const skey = `${si}|${isKibo?1:0}|${srcLabel}`;
+let rec = sourceMap.get(skey);
+if (!rec) { rec = { si, isKibo, label:srcLabel, dmg:0, poise:0, casts:0 }; sourceMap.set(skey, rec); }
+rec.dmg += dmg; rec.poise += poise; rec.casts++;
+}
+if (dmg > 0 || poise > 0) anEvents.push({ t, si, dmg, poise });
+}
 let sumT1 = 0, sumT2 = 0, sumT3 = 0, totConsMarks = 0;
 const logs = [], markHistory = [{ t:0, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap:{...marks} }];
 
@@ -2313,6 +2405,7 @@ recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', c
 }
 }
 slotDmg[bestSi] += dmg; sumT1 += dmg;
+recAnalytics(bestSi, true, '키보', `${kb.name} - ${ns.name}`, dmg, pDealt, { [nsEl]: dmg }, bestT);
 const agg = kiboNsAgg[bestSi];
 agg.totalDmg += dmg; agg.totalPoise += pDealt; agg.castCount++;
 agg.casts[ns.name] = (agg.casts[ns.name] || 0) + 1;
@@ -2516,7 +2609,16 @@ if (hitOk) kbTrig[si].passives[ri].hits++;
 
 // On-consume triggers (Hero, Set, Sigil)
 if (totalCons > 0 && !sk.isKiboQ) {
-(h.onConsumeEffects || []).forEach((ef, ei) => applyEffect(ef, { si, t:hitT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:'self', keyPrefix:`h_oc_${si}_${ei}` }));
+(h.onConsumeEffects || []).forEach((ef, ei) => {
+if (ef.matchConsEl) {
+Object.keys(consMap).forEach(cEl => {
+if (ef.els && !ef.els.includes(cEl)) return;
+applyEffect({ ...ef, el: cEl, key: ef.key ? `${ef.key}_${cEl}` : undefined }, { si, t:hitT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:ef.kind==='debuff'?'debuff':'self', keyPrefix:`h_oc_${si}_${ei}_${cEl}` });
+});
+} else {
+applyEffect(ef, { si, t:hitT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:ef.kind==='debuff'?'debuff':'self', keyPrefix:`h_oc_${si}_${ei}` });
+}
+});
 if (p.set === 'changgong') addBuff({ key:`set_cg_${si}`, cat:'gear', label:'창공의 협주 초월피+8%×3', scope:'self', slot:si, stat:'olDmg', perStack:8, maxS:3, addS:Math.max(1, Object.keys(consMap).length), start:hitT, end:hitT+15, color:'#7c3aed' });
 if (p.set === 'seongwol') addBuff({ key:`set_swp_${si}`, cat:'gear', label:'별과 달의 소리 방관+8%', scope:'self', slot:si, stat:'pctPen', val:8, start:hitT, end:hitT+15, color:'#7c3aed' });
 if (curSigOn) {
@@ -2541,6 +2643,8 @@ if (curSigEff.onConsTagEl && hasTag(curSigEff.onConsTagEl.tag) && curSigEff.onCo
 
 // 3-Track Damage Calculation
 let directDmg = 0, olDmg = 0, trueDmg = 0, bd = {};
+const stepElDmg = {};
+const addStepEl = (ek, v) => { if (v > 0) stepElDmg[ek || 'none'] = (stepElDmg[ek || 'none'] || 0) + v; };
 const lvBase = 1000, dmgEl = sk.dmg?.el || 'none';
 
 if (sk.isKiboQ) {
@@ -2584,31 +2688,41 @@ const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'cri
 const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
 if (qM > 0) {
 directDmg = roundBanker(Math.max(1, kAtk * (qM/100) * defM * elM * genM * (1 + kMast/4000) * critM * rM) * brkM);
-if (extraHitMult > 0) directDmg += roundBanker(Math.max(1, kAtk * (extraHitMult/100) * defM * genM * (1 + kMast/4000) * critM) * brkM);
+addStepEl(dmgEl, directDmg);
+if (extraHitMult > 0) { const exD = roundBanker(Math.max(1, kAtk * (extraHitMult/100) * defM * genM * (1 + kMast/4000) * critM) * brkM); directDmg += exD; addStepEl('none', exD); }
 }
 const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
 const lElM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-olDmg += roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * brkM);
+const lqD = roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * brkM); olDmg += lqD; addStepEl('light', lqD);
 st.lightAuraIcd = hitT;
 }
 if (totalCons > 0) {
 const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
 Object.entries(consMap).forEach(([el, cnt]) => {
 const rEl = restraintMult(el, env.enemyElem);
-olDmg += roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM);
+const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM); olDmg += kOl; addStepEl(el, kOl);
 if (el === 'fire' && olRx.fire) {
 const fRx = olRx.fire;
-olDmg += roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM) * fRx.ticks;
+const kFd = roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM) * fRx.ticks;
+olDmg += kFd; addStepEl('fire', kFd);
 recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
 }
-if (el === 'light' && olRx.light) trueDmg += roundBanker(kAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + kMast/4000) * brkM);
+if (el === 'light' && olRx.light) { const kLt = roundBanker(kAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + kMast/4000) * brkM); trueDmg += kLt; addStepEl('light', kLt); }
 });
 applyOverlimitSideEffects(consMap, si, hitT);
 }
 bd = { atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM };
 } else {
-const multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
+let multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
+if (multPct > 0 && sk.dmg?.constMultPct) {
+let bonusPct = 0;
+Object.entries(sk.dmg.constMultPct).forEach(([reqC, v]) => { if (cLv >= +reqC) bonusPct += v; });
+if (bonusPct) multPct = multPct * (1 + bonusPct / 100);
+}
+if (sk.dmg?.constFlatMult) {
+Object.entries(sk.dmg.constFlatMult).forEach(([reqC, v]) => { if (cLv >= +reqC) multPct += v; });
+}
 const mods = collectMods(si, dmgEl, hitT, false, isBreak, isSookBond);
 if (curSigOn && curSigEff.custom === 'fierce_battle') {
 const totM = ALL_ELEMS.reduce((a, e) => a + marks[e], 0);
@@ -2635,7 +2749,7 @@ const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s
 const defM = lvBase / (lvBase + effDef);
 const hitElsCheck = sk.dmg?.hitEls || [dmgEl];
 const accElAdd = (s2.setAccEl?.el && (s2.setAccEl.el === dmgEl || (s2.setAccEl.type === 'sub' && hitElsCheck.length === 1 && hitElsCheck[0] === s2.setAccEl.el))) ? (s2.setAccEl.bonusPct / 100) : 0;
-const elM = Math.max(0, 1 + s2.elemDmg + accElAdd + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const elM = Math.max(0, 1 + s2.elemDmg + (s2.constElemDmgByEl?.[dmgEl] || 0) + accElAdd + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
 const tagAdd = (sk.tag === 'ca' ? mods.caDmg/100 : 0) + (sk.tag === 'normal' ? mods.normDmg/100 : 0);
 const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
 const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
@@ -2645,6 +2759,7 @@ const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
 if (multPct > 0) {
 const baseStat = sk.dmg?.scaleBy === 'def' ? s3Def : s3Atk;
 directDmg = roundBanker(Math.max(1, baseStat * (multPct/100) * defM * elM * genM * (1 + s3Mast/4000) * critM * rM) * brkM);
+addStepEl(dmgEl, directDmg);
 const baseHitEls = sk.dmg?.hitEls || [dmgEl];
 const normFirstEl = sk.tag === 'ca' ? h.skills.find(x => x.tag === 'normal')?.dmg?.el : null;
 const hitEls = (normFirstEl && normFirstEl !== 'none' && !baseHitEls.includes(normFirstEl)) ? [...baseHitEls, normFirstEl] : baseHitEls;
@@ -2668,32 +2783,33 @@ st.sigDmgElIcd[si] = hitT; sigTrig[si].hits++;
 const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
 const lAccAdd = (s2.setAccEl?.el === 'light') ? (s2.setAccEl.bonusPct / 100) : 0;
-const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + lAccAdd + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.light || 0) + lAccAdd + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
 const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl.light||0))/100);
-olDmg += roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM);
+const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM); olDmg += lhD; addStepEl('light', lhD);
 st.lightAuraIcd = hitT;
 }
 if (totalCons > 0) {
 const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
 Object.entries(consMap).forEach(([el, cnt]) => {
 const olAccAdd = (s2.setAccEl?.el === el) ? (s2.setAccEl.bonusPct / 100) : 0;
-const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + olAccAdd + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.constElemDmgByEl?.[el] || 0) + olAccAdd + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
 const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl[el]||0))/100);
 const rEl = restraintMult(el, env.enemyElem);
-olDmg += roundBanker(Math.max(1, s3Atk * mainM * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM);
+const hOl = roundBanker(Math.max(1, s3Atk * mainM * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM); olDmg += hOl; addStepEl(el, hOl);
 if (el === 'fire' && olRx.fire) {
 const fRx = olRx.fire;
-olDmg += roundBanker(Math.max(1, s3Atk * fRx.dotMultPerStack * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM) * fRx.ticks;
+const hFd = roundBanker(Math.max(1, s3Atk * fRx.dotMultPerStack * cnt * defM * oCritM * olElM * olGenM * Math.max(1, 1 + s3Mast/100) * rEl) * brkM) * fRx.ticks;
+olDmg += hFd; addStepEl('fire', hFd);
 recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
 }
-if (el === 'light' && olRx.light) trueDmg += roundBanker(s3Atk * olRx.light.trueDmgMultPerStack * cnt * (1 + s3Mast/4000) * brkM);
+if (el === 'light' && olRx.light) { const hLt = roundBanker(s3Atk * olRx.light.trueDmgMultPerStack * cnt * (1 + s3Mast/4000) * brkM); trueDmg += hLt; addStepEl('light', hLt); }
 });
 applyOverlimitSideEffects(consMap, si, hitT);
 }
 if (directDmg > 0 && hitT <= st.nyangEnd && st.nyangMapleIdx >= 0) {
 const mp = partyIn[st.nyangMapleIdx], mAtk = s2List[st.nyangMapleIdx].atk;
-trueDmg += roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * (1 + s3Mast/4000) * brkM);
-if (mp.constLv >= 2 && hitT >= st.nyangC2Cd) { trueDmg += roundBanker(mAtk * 2.50 * (1 + s3Mast/4000) * brkM); st.nyangC2Cd = hitT + 10; }
+const ny1 = roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * (1 + s3Mast/4000) * brkM); trueDmg += ny1; addStepEl('light', ny1);
+if (mp.constLv >= 2 && hitT >= st.nyangC2Cd) { const ny2 = roundBanker(mAtk * 2.50 * (1 + s3Mast/4000) * brkM); trueDmg += ny2; addStepEl('light', ny2); st.nyangC2Cd = hitT + 10; }
 }
 bd = { atk:s3Atk, mast:s3Mast, defM, elM, genM, critM, oCritM, brkM, mult:multPct };
 }
@@ -2717,6 +2833,7 @@ addBuff({ key:`sig_brk_${curSig.id}`, cat:'gear', label:curSig.short, scope:'par
 
 const total = directDmg + olDmg + trueDmg;
 slotDmg[si] += total; sumT1 += directDmg; sumT2 += olDmg; sumT3 += trueDmg;
+recAnalytics(si, !!sk.isKiboQ, tagToCat(sk.tag, !!sk.isKiboQ), sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${sk.name}`, total, poiseDealt, stepElDmg, hitT);
 const realStepDur = dur + cut, clockStepDur = env.cutsceneStop ? dur : realStepDur;
 logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, startT, endT:startT+clockStepDur, dur:clockStepDur, cut, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, bd });
 st.clock += clockStepDur; st.realClock += realStepDur;
@@ -2739,8 +2856,27 @@ isKiboNormalSummary: true
 });
 });
 const totalDmg = sumT1 + sumT2 + sumT3, totalTime = Math.max(0.1, st.clock), realTime = Math.max(0.1, st.realClock);
+anEvents.sort((a, b) => a.t - b.t);
+const cumSeries = [{ t:0, d:[0,0,0], tot:0, p:[0,0,0], pTot:0 }];
+const runD = [0,0,0], runP = [0,0,0];
+let runDT = 0, runPT = 0;
+anEvents.forEach(ev => {
+runD[ev.si] += ev.dmg; runDT += ev.dmg;
+runP[ev.si] += ev.poise; runPT += ev.poise;
+const last = cumSeries[cumSeries.length - 1];
+if (Math.abs(ev.t - last.t) < 1e-4) {
+last.d = [...runD]; last.tot = runDT; last.p = [...runP]; last.pTot = runPT;
+} else {
+cumSeries.push({ t:ev.t, d:[...runD], tot:runDT, p:[...runP], pTot:runPT });
+}
+});
+if (cumSeries[cumSeries.length - 1].t < totalTime - 1e-4) {
+cumSeries.push({ t:totalTime, d:[...runD], tot:runDT, p:[...runP], pTot:runPT });
+}
+const sources = Array.from(sourceMap.values()).sort((a, b) => b.dmg - a.dmg);
+const analytics = { heroDmg, kiboDmg, heroPoise, kiboPoise, unitCatDmg, unitCatPoise, unitElDmg, sources, cumSeries };
 const ganttTracks = Array.from(ganttMap.values()).sort((a,b) => ((TL_CAT_META[a.cat]?.order??9) - (TL_CAT_META[b.cat]?.order??9)) || ((a.segments[0]?.start??0) - (b.segments[0]?.start??0)));
-return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, dps:totalDmg/totalTime, realDps:totalDmg/realTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig };
+return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, dps:totalDmg/totalTime, realDps:totalDmg/realTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics };
 }
 
 function fmtSigilCondBadge(st) {
@@ -2786,6 +2922,7 @@ renderPartyCards(sim); renderSlotEditor(sim); renderKPIs(sim); renderTimeline(si
 if (!opts.skipTimingEditor) renderTimingEditor();
 else updateTimingSummary(sim);
 const activeTab = document.querySelector('.tab-panel.active')?.id;
+if (activeTab === 'tab-analytics') renderAnalyticsTab(sim);
 if (activeTab === 'tab-eff') renderEfficiencyTab();
 if (activeTab === 'tab-sets') renderSetsTab();
 if (!opts.skipAutoSave) autoSaveState();
@@ -3401,7 +3538,7 @@ if (del > bestDel) { bestDel = del; bestLv = lv; }
 prev = dl; if (lv === 6) d6 = dl;
 }
 return `<div class="p-card ${i===effSlot?'active':''}" style="flex-direction:row;align-items:center;padding:10px 12px;gap:11px;" onclick="selectActiveSlot(${i})">
-<div class="av-md" style="width:46px;height:46px;border-radius:9px;overflow:hidden;border:1px solid var(--border-strong);flex-shrink:0;">${avatarHtml(p.id)}</div>
+<div class="av-md">${avatarHtml(p.id)}</div>
 <div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;font-size:13px;"><span>${i+1}P ${escHtml(p.id)}</span><span class="num" style="color:var(--accent);">C0→C6 +${(d0>0?((d6/d0)-1)*100:0).toFixed(1)}%</span></div>
 <div style="font-size:11px;color:var(--muted);margin-top:2px;">현재 C${p.constLv} · 최고 단일 효율: ${bestDel>0.05?`C${bestLv} (+${bestDel.toFixed(1)}%)`:'변동 없음'}</div>
@@ -3607,7 +3744,182 @@ const mat = supSets.map(s2 => supSets.map(s3 => { const d = simulate(party.map((
 document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th class="nw">2P (${escHtml(party[1].id)}) \ 3P (${escHtml(party[2].id)})</th>${supSets.map(k=>`<th class="tr nw">${escHtml(SETS[k].full)}${mIco(h3,k)}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td class="nw" style="font-family:var(--sans);font-weight:700;">${escHtml(SETS[s2].full)}${mIco(h2,s2)}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5,isCur=party[1].set===s2&&party[2].set===s3;return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};${isCur?'outline:1.5px solid var(--accent);outline-offset:-2px;':''}" onclick="party[1].set='${s2}';party[2].set='${s3}';runAll();toast('2P ${escTip(SETS[s2].full)} · 3P ${escTip(SETS[s3].full)}')">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
-function switchTab(id) { document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-tab,.pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id)); if (id==='tab-eff') renderEfficiencyTab(); if (id==='tab-sets') renderSetsTab(); }
+
+const CAT_COLORS = {
+'일반 공격': '#3b82f6',
+'강공': '#f97316',
+'액티브 스킬': '#10b981',
+'궁극 스킬': '#eab308',
+'패시브 스킬': '#ec4899',
+'키보': '#a78bfa',
+'기타': '#94a3b8'
+};
+
+function buildPieSvg(slices, size = 166, uid = 'pie') {
+const tot = slices.reduce((a, s) => a + s.val, 0);
+if (tot <= 0) return '<div style="padding:28px 0;text-align:center;color:var(--subtle);font-size:11.5px;">데이터 없음</div>';
+const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+const strokeC = isLight ? '#ffffff' : '#121821';
+const cx = size / 2, cy = size / 2, r = size * 0.44;
+let defs = '<defs>';
+slices.forEach((s, idx) => {
+if (s.hatch) {
+defs += `<pattern id="ht_${uid}_${idx}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${s.color}" /><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(11,15,20,0.52)" stroke-width="2.6" /></pattern>`;
+}
+});
+defs += '</defs>';
+let angle = -Math.PI / 2, paths = '';
+const visible = slices.filter(s => s.val > 0);
+if (visible.length === 1) {
+const s = visible[0], fill = s.hatch ? `url(#ht_${uid}_${slices.indexOf(s)})` : s.color;
+const tip = escTip(`<b>${escHtml(s.label)}</b><br/>${s.tipSub || fmt(s.val)} (100.0%)`);
+paths = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${strokeC}" stroke-width="1.4" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+} else {
+slices.forEach((s, idx) => {
+if (s.val <= 0) return;
+const frac = s.val / tot, sweep = frac * Math.PI * 2;
+const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+const x2 = cx + r * Math.cos(angle + sweep), y2 = cy + r * Math.sin(angle + sweep);
+const large = sweep > Math.PI ? 1 : 0;
+const fill = s.hatch ? `url(#ht_${uid}_${idx})` : s.color;
+const tip = escTip(`<b>${escHtml(s.label)}</b><br/>${s.tipSub || fmt(s.val)} (${(frac*100).toFixed(1)}%)`);
+paths += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${fill}" stroke="${strokeC}" stroke-width="1.3" style="cursor:pointer;" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+angle += sweep;
+});
+}
+const legHtml = slices.filter(s => s.val > 0).map(s => {
+const pct = (s.val / tot) * 100;
+return `<div class="an-leg-row"><span class="an-leg-sw ${s.hatch?'hatch':''}" style="background-color:${s.color};"></span><span style="color:var(--text);font-weight:700;">${escHtml(s.label)}</span><span class="num" style="color:var(--muted);margin-left:auto;">${pct.toFixed(1)}%</span></div>`;
+}).join('');
+return `<div class="an-pie-wrap"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex-shrink:0;">${defs}${paths}</svg><div class="an-legend">${legHtml}</div></div>`;
+}
+
+function buildCumLineChart(series, keyField, arrField, maxT, slotCols, unitLbl) {
+if (!series || series.length < 2) return '<div style="padding:20px;text-align:center;color:var(--subtle);">데이터 없음</div>';
+const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+const gridC = isLight ? '#e4dfd5' : '#232d3d';
+const txtC = isLight ? '#686359' : '#8b96a6';
+const totC = isLight ? '#1c1a17' : '#f1f5f9';
+const W = 1120, H = 225, padL = 62, padR = 20, padT = 16, padB = 30;
+const maxVal = Math.max(1, series[series.length - 1][keyField] || 1);
+const sx = (t) => padL + (clamp(t, 0, maxT) / Math.max(0.1, maxT)) * (W - padL - padR);
+const sy = (v) => padT + (1 - clamp(v / maxVal, 0, 1)) * (H - padT - padB);
+const fmtAxis = (v) => v >= 1e6 ? `${(v/1e6).toFixed(1)}M` : (v >= 1e3 ? `${(v/1e3).toFixed(0)}k` : `${Math.round(v)}`);
+let grid = '';
+for (let i = 0; i <= 4; i++) {
+const v = (maxVal * i) / 4, y = sy(v);
+grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${gridC}" stroke-width="1" /><text x="${padL-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end" fill="${txtC}" font-size="10" class="num">${fmtAxis(v)}</text>`;
+}
+const step = maxT <= 10 ? 2 : (maxT <= 30 ? 5 : 10);
+for (let t = 0; t <= maxT + 0.01; t += step) {
+const x = sx(Math.min(t, maxT));
+grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H-padB}" stroke="${gridC}" stroke-width="0.7" stroke-opacity="0.6" /><text x="${x.toFixed(1)}" y="${H-10}" text-anchor="middle" fill="${txtC}" font-size="10" class="num">${t}s</text>`;
+}
+let lines = '';
+[0, 1, 2].forEach(si => {
+const pts = series.map(pt => `${sx(pt.t).toFixed(1)},${sy(pt[arrField][si]).toFixed(1)}`).join(' ');
+lines += `<polyline points="${pts}" fill="none" stroke="${slotCols[si]}" stroke-width="2" stroke-linejoin="round" />`;
+});
+const totPts = series.map(pt => `${sx(pt.t).toFixed(1)},${sy(pt[keyField]).toFixed(1)}`).join(' ');
+lines += `<polyline points="${totPts}" fill="none" stroke="${totC}" stroke-width="2.4" stroke-dasharray="5 3" stroke-linejoin="round" />`;
+let dots = '';
+series.forEach((pt, idx) => {
+if (idx === 0) return;
+const x = sx(pt.t), y = sy(pt[keyField]);
+const tip = escTip(`<b>${pt.t.toFixed(2)}s 누적 ${unitLbl}</b><br/>합계: <b>${fmt(pt[keyField])}</b><br/>${party.map((p,i)=>`${i+1}P ${escHtml(p.id)}: ${fmt(pt[arrField][i])}`).join('<br/>')}`);
+dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${totC}" fill-opacity="0" stroke="transparent" stroke-width="8" style="cursor:pointer;" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+});
+const leg = `<div class="an-line-legend">${party.map((p, i) => `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:3px;background:${slotCols[i]};border-radius:2px;"></span>${i+1}P ${escHtml(p.id)}</span>`).join('')}<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;border-top:2px dashed ${totC};"></span>합계</span></div>`;
+return `${leg}<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:720px;display:block;">${grid}${lines}${dots}</svg>`;
+}
+
+function renderAnalyticsTab(sim) {
+if (!sim || !sim.analytics) return;
+const an = sim.analytics, tSec = Math.max(0.1, sim.totalTime);
+const slotCols = ['#38bdf8', '#f97316', '#10b981'];
+
+const dpsSlices = [], brkSlices = [];
+let totBrk = 0;
+party.forEach((p, i) => {
+const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
+const hD = an.heroDmg[i] || 0, kD = an.kiboDmg[i] || 0;
+const hP = an.heroPoise[i] || 0, kP = an.kiboPoise[i] || 0;
+totBrk += hP + kP;
+if (hD > 0) dpsSlices.push({ label:p.id, val:hD, color:slotCols[i], hatch:false, tipSub:`${fmt(hD/tSec)} DPS · ${fmt(hD)} DMG` });
+if (kD > 0 && kb.id !== 'none') dpsSlices.push({ label:kb.name, val:kD, color:slotCols[i], hatch:true, tipSub:`${fmt(kD/tSec)} DPS · ${fmt(kD)} DMG` });
+if (hP > 0) brkSlices.push({ label:p.id, val:hP, color:slotCols[i], hatch:false, tipSub:`아머 파괴 ${fmt(hP)}` });
+if (kP > 0 && kb.id !== 'none') brkSlices.push({ label:kb.name, val:kP, color:slotCols[i], hatch:true, tipSub:`아머 파괴 ${fmt(kP)}` });
+});
+const dpsBadge = document.getElementById('anDpsTotalBadge');
+if (dpsBadge) dpsBadge.textContent = `총 ${fmt(sim.dps)} DPS (${fmt(sim.totalDmg)})`;
+const brkBadge = document.getElementById('anBreakTotalBadge');
+if (brkBadge) brkBadge.textContent = `총 파괴량 ${fmt(totBrk)} · 파괴 ${sim.breakCount}회`;
+document.getElementById('anDpsPie').innerHTML = buildPieSvg(dpsSlices, 176, 'dps');
+document.getElementById('anBreakPie').innerHTML = buildPieSvg(brkSlices, 176, 'brk');
+
+const topSources = an.sources.slice(0, 15);
+const barEl = document.getElementById('anSourceBar');
+if (!topSources.length) {
+barEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--subtle);">피해 기록 없음</div>';
+} else {
+const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+const gridC = isLight ? '#e4dfd5' : '#232d3d';
+const txtC = isLight ? '#1c1a17' : '#e6edf3';
+const subC = isLight ? '#686359' : '#8b96a6';
+const maxDps = Math.max(1, topSources[0].dmg / tSec);
+const W = 1120, padL = 225, padR = 76, rowH = 26, padT = 8, padB = 26;
+const H = padT + topSources.length * rowH + padB;
+const bx = (v) => padL + (v / maxDps) * (W - padL - padR);
+let defs = '<defs>';
+slotCols.forEach((c, i) => {
+defs += `<pattern id="sbar_h_${i}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${c}" /><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(11,15,20,0.48)" stroke-width="2.8" /></pattern>`;
+});
+defs += '</defs>';
+let grid = '';
+for (let i = 0; i <= 5; i++) {
+const v = (maxDps * i) / 5, x = bx(v);
+grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H-padB}" stroke="${gridC}" stroke-width="1" /><text x="${x.toFixed(1)}" y="${H-8}" text-anchor="middle" fill="${subC}" font-size="10" class="num">${fmt(v)}</text>`;
+}
+let bars = '';
+topSources.forEach((src, idx) => {
+const y = padT + idx * rowH, dps = src.dmg / tSec, bw = Math.max(3, bx(dps) - padL);
+const share = (src.dmg / Math.max(1, sim.totalDmg)) * 100;
+const fill = src.isKibo ? `url(#sbar_h_${src.si})` : slotCols[src.si];
+const shortLbl = src.label.length > 26 ? src.label.slice(0, 25) + '…' : src.label;
+const tip = escTip(`<b>${escHtml(src.label)}</b><br/>DPS: <b>${fmt(dps)}</b> (${share.toFixed(1)}%)<br/>총 피해: ${fmt(src.dmg)} · 발동 ${src.casts}회`);
+bars += `<text x="${padL-10}" y="${(y+16.5).toFixed(1)}" text-anchor="end" fill="${txtC}" font-size="11.5" font-weight="700">${escHtml(shortLbl)}</text>`;
+bars += `<rect x="${padL}" y="${y+4}" width="${bw.toFixed(1)}" height="${rowH-9}" rx="4" fill="${fill}" style="cursor:pointer;" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+bars += `<text x="${(padL+bw+7).toFixed(1)}" y="${(y+16.5).toFixed(1)}" fill="${subC}" font-size="10.5" font-weight="700" class="num">${fmt(dps)}</text>`;
+});
+barEl.innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:740px;display:block;">${defs}${grid}${bars}</svg>`;
+}
+
+document.getElementById('anUnitCatDmg').innerHTML = party.map((p, i) => {
+const entries = Object.entries(an.unitCatDmg[i] || {}).sort((a,b) => b[1] - a[1]);
+const slices = entries.map(([cat, v]) => ({ label:cat, val:v, color:CAT_COLORS[cat] || '#94a3b8', hatch:false, tipSub:`${fmt(v/tSec)} DPS · ${fmt(v)} DMG` }));
+return `<div class="an-subcard"><div class="an-subcard-title">${i+1}P ${escHtml(p.id)}</div>${buildPieSvg(slices, 138, `ucd_${i}`)}</div>`;
+}).join('');
+
+document.getElementById('anUnitElDmg').innerHTML = party.map((p, i) => {
+const entries = Object.entries(an.unitElDmg[i] || {}).sort((a,b) => b[1] - a[1]);
+const slices = entries.map(([ek, v]) => {
+const em = ELEM_META[ek] || ELEM_META.none;
+return { label:em.n, val:v, color:em.c, hatch:false, tipSub:`${fmt(v/tSec)} DPS · ${fmt(v)} DMG` };
+});
+return `<div class="an-subcard"><div class="an-subcard-title">${i+1}P ${escHtml(p.id)}</div>${buildPieSvg(slices, 138, `uel_${i}`)}</div>`;
+}).join('');
+
+document.getElementById('anUnitCatBreak').innerHTML = party.map((p, i) => {
+const entries = Object.entries(an.unitCatPoise[i] || {}).sort((a,b) => b[1] - a[1]);
+const slices = entries.map(([cat, v]) => ({ label:cat, val:v, color:CAT_COLORS[cat] || '#94a3b8', hatch:false, tipSub:`아머 파괴 ${fmt(v)}` }));
+return `<div class="an-subcard"><div class="an-subcard-title">${i+1}P ${escHtml(p.id)}</div>${buildPieSvg(slices, 138, `ucb_${i}`)}</div>`;
+}).join('');
+
+document.getElementById('anCumDmgChart').innerHTML = buildCumLineChart(an.cumSeries, 'tot', 'd', sim.totalTime, slotCols, '피해');
+document.getElementById('anCumBreakChart').innerHTML = buildCumLineChart(an.cumSeries, 'pTot', 'p', sim.totalTime, slotCols, '아머 파괴');
+}
+
+function switchTab(id) { document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-tab,.pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id)); if (id==='tab-analytics' && lastSim) renderAnalyticsTab(lastSim); if (id==='tab-eff') renderEfficiencyTab(); if (id==='tab-sets') renderSetsTab(); }
 function setEffSlot(i) { selectActiveSlot(i); }
 function setSigilRankFilter(r) { sigilRankFilter = r; document.querySelectorAll('#sigilRankSeg button').forEach(b=>b.classList.toggle('active',b.dataset.r===r)); renderEfficiencyTab(); }
 function setSigilShowMode(m) { sigilShowMode = m; document.querySelectorAll('#sigilTopSeg button').forEach(b=>b.classList.toggle('active',b.dataset.m===m)); renderSigilEffRows(); }
