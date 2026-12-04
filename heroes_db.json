@@ -137,7 +137,7 @@
         "short": "강2폭",
         "tag": "ca",
         "motion": {
-          "time": 1.2,
+          "time": 1.25,
           "cut": 0,
           "poise": 118.3,
           "en": 4.73
@@ -203,7 +203,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.1,
           "cut": 0,
           "poise": 83.3,
           "en": 3.33,
@@ -248,7 +248,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 1.7,
           "cut": 1.8,
           "poise": 200.8,
           "en": 0.0
@@ -314,7 +314,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 0.5,
           "cut": 0,
           "poise": 116.7,
           "en": 4.67,
@@ -404,7 +404,7 @@
         "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.3,
+          "time": 2.91,
           "cut": 0,
           "poise": 131.1,
           "en": 5.24
@@ -503,7 +503,7 @@
         "short": "연강",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.76,
           "cut": 0,
           "poise": 28.7,
           "en": 1.15
@@ -532,7 +532,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.13,
           "cut": 0,
           "poise": 169.9,
           "en": 6.8,
@@ -565,7 +565,7 @@
         "short": "강E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.13,
           "cut": 0,
           "poise": 169.9,
           "en": 6.8,
@@ -627,7 +627,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 3.15,
           "cut": 1.8,
           "poise": 268.3,
           "en": 0.0
@@ -698,7 +698,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 0.45,
           "cut": 0,
           "poise": 31.0,
           "en": 1.24,
@@ -1590,7 +1590,7 @@
         "short": "평4",
         "tag": "normal",
         "motion": {
-          "time": 2.3,
+          "time": 2.88,
           "cut": 0,
           "poise": 133.0,
           "en": 5.32
@@ -1649,7 +1649,7 @@
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 0.9,
+          "time": 0.95,
           "cut": 0,
           "poise": 50.0,
           "en": 2.0
@@ -1678,7 +1678,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 0.7,
           "cut": 0,
           "poise": 50.0,
           "en": 2.0,
@@ -1812,7 +1812,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 1.45,
           "cut": 1.8,
           "poise": 215.0,
           "en": 0.0
@@ -1888,7 +1888,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 0.45,
           "cut": 0,
           "poise": 99.2,
           "en": 3.97,
@@ -2023,7 +2023,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.44,
           "cut": 0,
           "poise": 77.3,
           "en": 3.09,
@@ -2067,7 +2067,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 2.25,
           "cut": 1.8,
           "poise": 191.6,
           "en": 0.0
@@ -2667,7 +2667,7 @@
       "dark"
     ],
     "role": "폭발",
-    "passiveType": "exit",
+    "passiveType": "entry",
     "stats": {
       "hp": 3650,
       "atk": 760,
@@ -2702,7 +2702,7 @@
         "short": "평5",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 3.2,
           "cut": 0,
           "poise": 237.3,
           "en": 9.49
@@ -2731,7 +2731,7 @@
         "short": "평5귀",
         "tag": "normal",
         "motion": {
-          "time": 3.2,
+          "time": 5.33,
           "cut": 0,
           "poise": 341.6,
           "en": 13.66
@@ -2818,7 +2818,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.34,
           "cut": 0,
           "poise": 86.2,
           "en": 3.45,
@@ -2850,7 +2850,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 3.61,
           "cut": 1.8,
           "poise": 200.0,
           "en": 0.0
@@ -2881,7 +2881,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 2.05,
           "cut": 0,
           "poise": 160.2,
           "en": 6.41,
@@ -2979,7 +2979,7 @@
         "short": "평3",
         "tag": "normal",
         "motion": {
-          "time": 1.6,
+          "time": 1.73,
           "cut": 0,
           "poise": 75.4,
           "en": 3.02
@@ -3008,7 +3008,7 @@
         "short": "이공",
         "tag": "normal",
         "motion": {
-          "time": 0.6,
+          "time": 0.56,
           "cut": 0,
           "poise": 30.0,
           "en": 1.2
@@ -3037,7 +3037,7 @@
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 0.85,
+          "time": 0.63,
           "cut": 0,
           "poise": 41.7,
           "en": 1.67
@@ -3079,7 +3079,7 @@
         "short": "강개화",
         "tag": "ca",
         "motion": {
-          "time": 1.1,
+          "time": 0.91,
           "cut": 0,
           "poise": 63.3,
           "en": 2.53
@@ -3124,7 +3124,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 0.91,
           "cut": 0,
           "poise": 54.2,
           "en": 2.17,
@@ -3162,7 +3162,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 0.75,
           "cut": 1.8,
           "poise": 85.0,
           "en": 0.0
@@ -3194,7 +3194,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 1.35,
           "cut": 0,
           "poise": 35.3,
           "en": 1.41,
@@ -3347,7 +3347,7 @@
         "short": "강공",
         "tag": "ca",
         "motion": {
-          "time": 1.0,
+          "time": 1.65,
           "cut": 0,
           "poise": 57.1,
           "en": 2.28
@@ -3419,7 +3419,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.82,
           "cut": 0,
           "poise": 119.9,
           "en": 4.8,
@@ -3451,7 +3451,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 2.19,
           "cut": 1.8,
           "poise": 180.0,
           "en": 0.0
@@ -4100,7 +4100,7 @@
         "short": "평5",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 4.66,
           "cut": 0,
           "poise": 165.0,
           "en": 6.6
@@ -4184,7 +4184,7 @@
         "short": "연강",
         "tag": "ca",
         "motion": {
-          "time": 1.35,
+          "time": 1.92,
           "cut": 0,
           "poise": 114.6,
           "en": 4.58
@@ -4230,7 +4230,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.66,
           "cut": 0,
           "poise": 69.1,
           "en": 2.76,
@@ -4291,7 +4291,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 1.1,
           "cut": 1.8,
           "poise": 116.6,
           "en": 0.0
@@ -4358,7 +4358,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 1.65,
           "cut": 0,
           "poise": 78.3,
           "en": 3.13,
@@ -4983,7 +4983,7 @@
         "short": "강3전",
         "tag": "ca",
         "motion": {
-          "time": 1.3,
+          "time": 2.4,
           "cut": 0,
           "poise": 164.1,
           "en": 6.56
@@ -5039,7 +5039,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.45,
           "cut": 0,
           "poise": 50.9,
           "en": 2.04,
@@ -5094,7 +5094,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 1.15,
           "cut": 1.8,
           "poise": 175.9,
           "en": 0.0
@@ -5325,7 +5325,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 0.8,
           "cut": 0,
           "poise": 112.5,
           "en": 4.5,
@@ -5373,7 +5373,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 1.38,
           "cut": 1.8,
           "poise": 210.0,
           "en": 0.0
@@ -5430,7 +5430,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 0.45,
           "cut": 0,
           "poise": 50.0,
           "en": 2.0,
@@ -5578,7 +5578,7 @@
         "short": "평5",
         "tag": "normal",
         "motion": {
-          "time": 2.5,
+          "time": 4.25,
           "cut": 0,
           "poise": 187.3,
           "en": 7.49
@@ -5612,7 +5612,7 @@
         "short": "평45",
         "tag": "normal",
         "motion": {
-          "time": 1.2,
+          "time": 2.25,
           "cut": 0,
           "poise": 92.7,
           "en": 3.71
@@ -5675,7 +5675,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 0.85,
+          "time": 0.81,
           "cut": 0,
           "poise": 33.3,
           "en": 1.33,
@@ -5705,7 +5705,7 @@
         "short": "E추",
         "tag": "e",
         "motion": {
-          "time": 0.75,
+          "time": 0.63,
           "cut": 0,
           "poise": 27.5,
           "en": 1.1
@@ -5749,7 +5749,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 1.77,
           "cut": 1.8,
           "poise": 130.5,
           "en": 0.0
@@ -5781,7 +5781,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 0.91,
           "cut": 0,
           "poise": 90.0,
           "en": 3.6,
@@ -5811,7 +5811,7 @@
         "short": "P추",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 0.63,
           "cut": 0,
           "poise": 27.5,
           "en": 1.1
@@ -6850,7 +6850,7 @@
         "short": "강2",
         "tag": "ca",
         "motion": {
-          "time": 1.05,
+          "time": 1.23,
           "cut": 0,
           "poise": 107.9,
           "en": 4.32
@@ -6905,7 +6905,7 @@
         "short": "강3",
         "tag": "ca",
         "motion": {
-          "time": 1.25,
+          "time": 2.0,
           "cut": 0,
           "poise": 153.6,
           "en": 6.14
@@ -6960,7 +6960,7 @@
         "short": "E",
         "tag": "e",
         "motion": {
-          "time": 1.0,
+          "time": 1.54,
           "cut": 0,
           "poise": 71.6,
           "en": 2.86,
@@ -7007,7 +7007,7 @@
         "short": "R",
         "tag": "r",
         "motion": {
-          "time": 1.25,
+          "time": 2.11,
           "cut": 1.8,
           "poise": 354.6,
           "en": 0.0
@@ -7061,7 +7061,7 @@
         "short": "P",
         "tag": "passive",
         "motion": {
-          "time": 0.75,
+          "time": 2.88,
           "cut": 0,
           "poise": 99.1,
           "en": 3.96,
