@@ -2394,7 +2394,8 @@ else if (el === 'ice') recordGantt('ol_freeze', { cat:'debuff', label:`${r.name}
 else if (el === 'wood') addBuff({ key:'ol_bloom', cat:'party', label:`${r.name} 초월+${(r.valPerStack*cnt).toFixed(1)}%`, scope:'party', stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#16a34a' });
 else if (el === 'earth') addBuff({ key:'ol_excess', cat:'debuff', label:`${r.name} 파괴취약+${(r.valPerStack*cnt).toFixed(1)}%`, scope:'enemy', stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#b45309' });
 else if (el === 'thunder') addBuff({ key:`ol_shock_${si}`, cat:'self', label:`${r.name} 방관+${(r.valPerStack*cnt).toFixed(1)}%`, scope:'self', slot:si, stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#7c3aed' });
-else if (el === 'dark') addBuff({ key:'ol_shatter', cat:'debuff', label:`${r.name} 내성-${(r.valPerStack*cnt).toFixed(1)}%`, scope:'enemy', stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#4f46e5' });
+else if (el === 'wind' && r.energyPerStack) { for (let j = 0; j < 3; j++) addHeroEn(j, r.energyPerStack * cnt, false, hitT); recordGantt('ol_wind_en', { cat:'party', label:`${r.name} 에너지+${(r.energyPerStack*cnt).toFixed(1)}%`, color:'#059669', scope:'party' }, { start:hitT, end:hitT+0.5, val:r.energyPerStack*cnt, stacks:cnt }); }
+      else if (el === 'dark') addBuff({ key:'ol_shatter', cat:'debuff', label:`${r.name} 내성-${(r.valPerStack*cnt).toFixed(1)}%`, scope:'enemy', stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#4f46e5' });
 });
 }
 
