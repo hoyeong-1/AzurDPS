@@ -1239,7 +1239,7 @@ atkPct:'공%', atkFlat:'공격력', defPct:'방%', mastPct:'초월%', mastFlat:'
 cr:'치확', cd:'치피', normCr:'평치확', normCd:'평치피', caCr:'강공치확', caCd:'강공치피',
 ocr:'초치확', elemDmg:'속피', genDmg:'피증', olDmg:'초월피', olEl:'초월속피',
 caDmg:'강공피', normDmg:'평타피', pctPen:'방관', breakEff:'아머파괴',
-caPoiseEff:'강공파괴', normPoiseEff:'평타파괴', defShred:'방감', vuln:'받피증', enemyPoiseTaken:'아머파괴취약', er:'에회', kiboEr:'키보에회'
+caPoiseEff:'강공파괴', normPoiseEff:'평타파괴', defShred:'방감', vuln:'받피증', enemyPoiseTaken:'아머파괴취약', fpBreak:'파괴피', er:'에회', kiboEr:'키보에회'
 };
 const TL_CAT_META = {
 debuff:{name:'적 디버프',order:0,color:'#dc2626'}, self:{name:'개인·기믹',order:1,color:'#059669'},
@@ -2190,12 +2190,53 @@ sigTrig[si].alwaysOn = true; sigTrig[si].hits = 1;
 }
 });
 
+const heroLvBase = 500 + 5 * (env.heroLv || 100);
+const kiboLvBase = 500 + 5 * (env.kiboLv || 100);
+const FP_SKILLS_FB = { '아비':['ca','r'], '파란타':['add2','add3','add_full','r'], '캐시벨':['ca2','ca','r'], '노노':['ca','r'] };
+const CONS_ANY_FB = {
+'아비': { ca:{els:['water','wood'],max:2}, r:{els:['water','wood'],max:2} },
+'파란타': { add2:{els:['wind','thunder'],max:1}, add3:{els:['wind','thunder'],max:1}, add_full:{els:['wind','thunder'],max:2}, r:{els:['wind','thunder'],max:2} },
+'캐시벨': { ca2:{els:['thunder','dark'],max:1}, ca:{els:['thunder','dark'],max:2}, r:{els:['thunder','dark'],max:2} }
+};
 let curPoise = env.enemyPoise, breakCount = 0, breakEnd = -1;
+let fiercePursuitStacks = 0, fiercePursuitStartT = -1, maxFiercePursuit = 0;
+let casUltBreakEnd = -1, casUltLvIdx = 2;
+function flushFiercePursuitGantt(endT) {
+if (fiercePursuitStacks > 0 && fiercePursuitStartT >= 0 && endT > fiercePursuitStartT + 1e-4) {
+recordGantt('enemy_fierce_pursuit', { cat:'debuff', label:'적 맹렬한 추격 (파괴피+10%×6)', color:'#f43f5e', scope:'enemy', stat:'fpBreak', maxS:6 }, { start:fiercePursuitStartT, end:endT, val:fiercePursuitStacks * 10, stacks:fiercePursuitStacks });
+}
+}
+function addFiercePursuit(cnt, t) {
+if (cnt <= 0) return;
+if (fiercePursuitStacks > 0 && fiercePursuitStartT >= 0 && t > fiercePursuitStartT + 1e-4) flushFiercePursuitGantt(t);
+fiercePursuitStacks = Math.min(6, fiercePursuitStacks + cnt);
+if (fiercePursuitStacks > maxFiercePursuit) maxFiercePursuit = fiercePursuitStacks;
+fiercePursuitStartT = t;
+}
+function checkBreakExpire(t) {
+if (breakEnd > 0 && t >= breakEnd) {
+if (fiercePursuitStacks > 0) {
+flushFiercePursuitGantt(breakEnd);
+fiercePursuitStacks = 0;
+fiercePursuitStartT = -1;
+}
+breakEnd = -1;
+curPoise = env.enemyPoise;
+}
+}
+function directBreakMult(isBrk) {
+return isBrk ? (1.5 * (1 + 0.1 * fiercePursuitStacks)) : 1.0;
+}
 function triggerArmorBreak(actorSi, t) {
 breakCount++;
 breakEnd = t + 12;
 curPoise = 0;
 recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:t, end:breakEnd, val:50, stacks:1 });
+if (t <= casUltBreakEnd + 1e-6) {
+const cAtk = [15, 21, 30][casUltLvIdx] ?? 30;
+addBuff({ key:'cas_r_brk_atk', cat:'party', label:`캐시벨R 파괴공+${cAtk}%`, scope:'party', stat:'atkPct', val:cAtk, start:t, end:t+15, color:'#7c3aed' });
+casUltBreakEnd = -1;
+}
 const ap = partyIn[actorSi];
 if (ap && HERO_DB[ap.id]) {
 const aSig = resolveSigil(ap.sigil);
@@ -2596,7 +2637,7 @@ const effCd = Math.max(2.0, (ns.cd || 10) / (1 + Math.max(-0.5, cdEff / 100)));
 kiboNsNext[bestSi][bestNi] = bestT + effCd;
 kiboLastNsT[bestSi] = bestT;
 
-if (breakEnd > 0 && bestT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(bestT);
 const isBrk = bestT < breakEnd;
 const nsEl = ns.el || kb.el || 'none';
 const nsMult = ns.mult?.[env.kiboLvIdx] || 0;
@@ -2640,11 +2681,11 @@ const kMast = f32(kbS2List[bestSi].mast * f32(1 + mods.mastPct/100));
 const kCr = clamp(kbS2List[bestSi].cr + mods.cr/100, 0, 1);
 const kCd = Math.max(1, kbS2List[bestSi].cd + mods.cd/100);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
-const defM = 1000 / (1000 + effDef);
+const defM = kiboLvBase / (kiboLvBase + effDef);
 const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
 const genM = Math.max(0, 1 + mods.genDmg/100);
 const critM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
-const brkM = isBrk ? 1.5 : 1.0, rM = restraintMult(nsEl, env.enemyElem);
+const brkM = directBreakMult(isBrk), rM = restraintMult(nsEl, env.enemyElem);
 let dmg = 0;
 if (nsMult > 0) {
 dmg = roundBanker(Math.max(1, kAtk * (nsMult/100) * defM * elM * genM * (1 + kMast/4000) * critM * rM) * brkM);
@@ -2669,7 +2710,7 @@ const pendingHits = [];
 function executeHeroHitTick(item) {
 const { si, t, w, multPct, skPoise, sk, dmgEl, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef, isFirst, catName, srcLabel } = item;
 const p = partyIn[si], h = HERO_DB[p.id], s2 = s2List[si];
-if (breakEnd > 0 && t >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(t);
 const isBrk = t < breakEnd;
 const isSookBondNow = p.id === '도산소옥' && t <= st.bondEnd + 1e-6;
 const stepTags = sk.tag === 'ca' ? ['normal', 'ca'] : [sk.tag];
@@ -2699,13 +2740,13 @@ const s3Cr = clamp(s2.cr + (mods.cr + extraCr)/100, 0, 1);
 const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
 const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
-const defM = 1000 / (1000 + effDef);
+const defM = heroLvBase / (heroLvBase + effDef);
 const elM = Math.max(0, 1 + s2.elemDmg + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
 const tagAdd = (sk.tag === 'ca' ? mods.caDmg/100 : 0) + (sk.tag === 'normal' ? mods.normDmg/100 : 0);
 const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
 const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
 const oCritM = env.critMode === 'expected' ? (1 + s3Ocr) : (env.critMode === 'crit' ? 2.0 : 1);
-const brkM = isBrk ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
+const brkM = directBreakMult(isBrk), olBrkM = isBrk ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
 
 let tickDirect = 0, tickOl = 0, tickTrue = 0;
 const tickElMap = {};
@@ -2737,16 +2778,16 @@ const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (tickDirect > 0 && marks.light > 0 && t >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
 const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.light || 0) + (s2.constElemDmgByEl?.light || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
 const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (mods.genDmg + mods.olDmg + (mods.olEl.light||0))/100);
-const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * brkM);
+const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * restraintMult('light', env.enemyElem)) * olBrkM);
 tickOl += lhD; addTickEl('light', lhD);
 st.lightAuraIcd = t;
 }
 if (tickDirect > 0 && t <= st.nyangEnd && st.nyangMapleIdx >= 0) {
 const mp = partyIn[st.nyangMapleIdx], mAtk = s2List[st.nyangMapleIdx].atk;
-const ny1 = roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * w * (1 + s3Mast/4000) * brkM);
+const ny1 = roundBanker(mAtk * (mp.constLv >= 1 ? 0.03 : 0.02) * 3 * w * (1 + s3Mast/4000) * olBrkM);
 tickTrue += ny1; addTickEl('light', ny1);
 if (mp.constLv >= 2 && t >= st.nyangC2Cd) {
-const ny2 = roundBanker(mAtk * 2.50 * (1 + s3Mast/4000) * brkM);
+const ny2 = roundBanker(mAtk * 2.50 * (1 + s3Mast/4000) * olBrkM);
 tickTrue += ny2; addTickEl('light', ny2); st.nyangC2Cd = t + 10;
 }
 }
@@ -2803,7 +2844,7 @@ flushPendingHitsUpTo(startW);
 const onFieldSi = st.lastSlot >= 0 ? st.lastSlot : si;
 if (durW > 0) { advanceEnergyTime(startW, endW, onFieldSi); processKiboNormalSkillsWindow(onFieldSi, startW, endW); }
 flushPendingHitsUpTo(endW);
-if (breakEnd > 0 && endW >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(endW);
 logs.push({ idx:stepIdx+1, si:onFieldSi, heroId:'공백', skillName:'공백 (이동·회피·기타)', short:'공백', isWait:true, startT:startW, endT:endW, hitEndT:endW, dur:durW, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:startW < breakEnd, breakTicks:0, tickDetails:[], enGain:0, petEnGain:0, ultAfter:ultEn[onFieldSi], kiboAfter:kiboEn[onFieldSi], enShort:false, bd:{ atk:0, mast:0, defM:1, elM:1, genM:1, critM:1, brkM:1, mult:0 } });
 st.clock += durW;
 st.realClock += durW;
@@ -2864,7 +2905,7 @@ const isSookBond = p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6;
 const stepTags = sk.isKiboQ ? ['kibo_q'] : (sk.tag === 'ca' ? ['normal', 'ca'] : [sk.tag]);
 const hasTag = (t) => stepTags.includes(t);
 if (dur > 0) processKiboNormalSkillsWindow(si, startT, Math.min(endT, hitT));
-if (breakEnd > 0 && startT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(startT);
 
 const markNotes = [];
 const curSig = resolveSigil(p.sigil), curSigOn = isSigilActive(curSig, h.role), curSigMul = sigilScale(p.sigilLv || 1);
@@ -2999,7 +3040,7 @@ enCdMap[cdK] = castT + 6; sigTrig[si].hits++;
 }
 }
 
-const lvBase = 1000, dmgEl = sk.dmg?.el || 'none';
+const lvBase = sk.isKiboQ ? kiboLvBase : heroLvBase, dmgEl = sk.dmg?.el || 'none';
 const skPoise = sk.motion?.poise || 0;
 const catName = tagToCat(sk.tag, !!sk.isKiboQ);
 const srcLabel = sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${sk.name}`;
@@ -3048,6 +3089,7 @@ if (hitOk) kbTrig[si].passives[ri].hits++;
 });
 }
 applyKiboGeneCombatTriggers(si, hitT, true, kb);
+checkBreakExpire(hitT);
 const isBreak = hitT < breakEnd;
 const qM = sk.dmg?.mult?.[env.kiboLvIdx] || 0;
 const mods = collectMods(si, dmgEl, hitT, true, isBreak, false);
@@ -3083,7 +3125,7 @@ const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100
 const genM = Math.max(0, 1 + mods.genDmg/100);
 const critM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
 const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'crit' ? 2.0 : 1);
-const brkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
+const brkM = directBreakMult(isBreak), olBrkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
 let directDmg = 0, olDmg = 0, trueDmg = 0;
 const stepElDmg = {};
 const addStepEl = (ek, v) => { if (v > 0) stepElDmg[ek || 'none'] = (stepElDmg[ek || 'none'] || 0) + v; };
@@ -3095,21 +3137,21 @@ if (extraHitMult > 0) { const exD = roundBanker(Math.max(1, kAtk * (extraHitMult
 const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
 const lElM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const lqD = roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * brkM); olDmg += lqD; addStepEl('light', lqD);
+const lqD = roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * restraintMult('light', env.enemyElem)) * olBrkM); olDmg += lqD; addStepEl('light', lqD);
 st.lightAuraIcd = hitT;
 }
 if (totalCons > 0) {
 const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
 Object.entries(consMap).forEach(([el, cnt]) => {
 const rEl = restraintMult(el, env.enemyElem);
-const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM); olDmg += kOl; addStepEl(el, kOl);
+const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * olBrkM); olDmg += kOl; addStepEl(el, kOl);
 if (el === 'fire' && olRx.fire) {
 const fRx = olRx.fire;
-const kFd = roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * brkM) * fRx.ticks;
+const kFd = roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * elM * genM * Math.max(1, 1 + kMast/100) * rEl) * olBrkM) * fRx.ticks;
 olDmg += kFd; addStepEl('fire', kFd);
 recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
 }
-if (el === 'light' && olRx.light) { const kLt = roundBanker(kAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + kMast/4000) * brkM); trueDmg += kLt; addStepEl('light', kLt); }
+if (el === 'light' && olRx.light) { const kLt = roundBanker(kAtk * olRx.light.trueDmgMultPerStack * cnt * (1 + kMast/4000) * olBrkM); trueDmg += kLt; addStepEl('light', kLt); }
 });
 applyOverlimitSideEffects(consMap, si, hitT);
 }
@@ -3179,7 +3221,20 @@ Object.entries(cc).forEach(([k, v]) => { if (k === 'refundOnFull') refundOnFull 
 }
 });
 }
-if (reqCons) {
+if (p.id === '캐시벨' && sk.tag === 'r') {
+casUltBreakEnd = hitT + 12;
+casUltLvIdx = env.heroLvIdx;
+}
+const consAny = sk.marks?.consAny || CONS_ANY_FB[p.id]?.[sk.id] || null;
+if (consAny && consAny.els?.length) {
+let bestEl = consAny.els[0], bestCnt = marks[bestEl] || 0;
+consAny.els.forEach(el => { if ((marks[el] || 0) > bestCnt) { bestCnt = marks[el] || 0; bestEl = el; } });
+const take = Math.min(bestCnt, consAny.max || 1);
+if (take > 0) {
+marks[bestEl] -= take; consMap[bestEl] = take; totalCons += take; totConsMarks += take;
+markNotes.push(`-${ELEM_META[bestEl].s}${take}`);
+}
+} else if (reqCons) {
 Object.entries(reqCons).forEach(([el, req]) => {
 const take = Math.min(marks[el] || 0, req);
 if (take > 0) {
@@ -3190,6 +3245,11 @@ if (refundOnFull && take === req) Object.entries(refundOnFull).forEach(([reEl, r
 });
 }
 if (totalCons > 0) {
+if (sk.flags?.fiercePursuit || (FP_SKILLS_FB[p.id]?.includes(sk.id))) {
+checkBreakExpire(hitT);
+addFiercePursuit(totalCons, hitT);
+markNotes.push(`추격×${fiercePursuitStacks}`);
+}
 (h.onConsumeEffects || []).forEach((ef, ei) => {
 if (ef.matchConsEl) {
 Object.keys(consMap).forEach(cEl => {
@@ -3220,7 +3280,7 @@ if (curSigEff.onConsEl?.els?.some(e => cEls.includes(e))) { const o = curSigEff.
 if (curSigEff.onConsAny) { const o = curSigEff.onConsAny; addBuff({ key:scopedKey(`sig_ca_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#0284c7' }); sigTrig[si].hits++; }
 if (curSigEff.onConsTagEl && hasTag(curSigEff.onConsTagEl.tag) && curSigEff.onConsTagEl.els.some(e => cEls.includes(e))) { const o = curSigEff.onConsTagEl; addBuff({ key:scopedKey(`sig_cte_${curSig.id}`, o.target, si), cat:'gear', label:curSig.short, scope:o.target, slot:si, stat:o.stat, val:o.v*curSigMul, start:hitT, end:hitT+o.dur, color:'#7c3aed' }); sigTrig[si].hits++; }
 }
-if (breakEnd > 0 && hitT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(hitT);
 const isOlBrk = hitT < breakEnd;
 const olMods = collectMods(si, dmgEl, hitT, false, isOlBrk, p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6);
 if (curSigOn && curSigEff.custom === 'fierce_battle') {
@@ -3264,7 +3324,7 @@ recAnalytics(si, false, catName, srcLabel, olTot, 0, olElMap, hitT);
 if (markNotes.length) logEntry.markNotes = (logEntry.markNotes ? logEntry.markNotes + ' ' : '') + markNotes.join(' ');
 flushPendingHitsUpTo(endT);
 if (sk.tag === 'joint' && env.jointBreakOnly) {
-if (breakEnd > 0 && hitT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(hitT);
 if (!(hitT < breakEnd)) {
 const remP = curPoise;
 triggerArmorBreak(si, hitT);
@@ -3321,7 +3381,7 @@ const cb = kb.combo;
 const cbEl = cb.el || kb.el || 'none';
 const cbMult = cb.mult?.[env.kiboLvIdx] ?? cb.mult?.[cb.mult.length - 1] ?? 0;
 const cbPoiseRate = cb.poise ?? 10.0;
-if (breakEnd > 0 && hitT >= breakEnd) { breakEnd = -1; curPoise = env.enemyPoise; }
+checkBreakExpire(hitT);
 const isCbBrk = hitT < breakEnd;
 applyKiboGeneCombatTriggers(si, hitT, false, kb);
 const cbMods = collectMods(si, cbEl, hitT, true, isCbBrk, false);
@@ -3347,11 +3407,11 @@ const kMast = f32(kbS2List[si].mast * f32(1 + cbMods.mastPct/100));
 const kCr = clamp(kbS2List[si].cr + cbMods.cr/100, 0, 1);
 const kCd = Math.max(1, kbS2List[si].cd + cbMods.cd/100);
 const cbEffDef = Math.max(0, env.enemyDef * (1 - cbMods.enemyDefShred/100) * (1 - cbMods.pctPen/100));
-const cbDefM = lvBase / (lvBase + cbEffDef);
+const cbDefM = kiboLvBase / (kiboLvBase + cbEffDef);
 const cbElM = Math.max(0, 1 + cbMods.elemDmg/100 - env.enemyRes + cbMods.enemyVuln/100);
 const cbGenM = Math.max(0, 1 + cbMods.genDmg/100);
 const cbCritM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
-const cbBrkM = isCbBrk ? 1.5 : 1.0, cbRM = restraintMult(cbEl, env.enemyElem);
+const cbBrkM = directBreakMult(isCbBrk), cbRM = restraintMult(cbEl, env.enemyElem);
 let cbDmg = 0;
 if (cbMult > 0) {
 cbDmg = roundBanker(Math.max(1, kAtk * (cbMult/100) * cbDefM * cbElM * cbGenM * (1 + kMast/4000) * cbCritM * cbRM) * cbBrkM);
@@ -3383,6 +3443,7 @@ markHistory.push({ t:st.clock, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap
 
 // Flush remaining lingering / off-field ticks after final step
 flushPendingHitsUpTo(Infinity);
+if (fiercePursuitStacks > 0) flushFiercePursuitGantt(Math.max(st.clock, fiercePursuitStartT + 0.1));
 logs.forEach(l => {
 if (l._wSum > 0 && Math.abs(l._wSum - 1) > 1e-4) {
 const inv = 1 / l._wSum;
@@ -3429,7 +3490,7 @@ const sources = Array.from(sourceMap.values()).sort((a, b) => b.dmg - a.dmg);
 const analytics = { heroDmg, kiboDmg, heroPoise, kiboPoise, unitCatDmg, unitCatPoise, unitElDmg, sources, cumSeries };
 const ganttTracks = Array.from(ganttMap.values()).sort((a,b) => ((TL_CAT_META[a.cat]?.order??9) - (TL_CAT_META[b.cat]?.order??9)) || ((a.segments[0]?.start??0) - (b.segments[0]?.start??0)));
 const energy = { ultEnd:[...ultEn], kiboEnd:[...kiboEn], ultDeficits, kiboDeficits, ultEarned, kiboEarned, history:energyHistory, events:energyEvents };
-const realTime = Math.max(0.1, st.realClock); return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, stoppedTime:st.stoppedTime, slowedTime:st.slowedTime, dps:totalDmg/realTime, worldDps:totalDmg/totalTime, breakCount, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy };
+const realTime = Math.max(0.1, st.realClock); return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, stoppedTime:st.stoppedTime, slowedTime:st.slowedTime, dps:totalDmg/realTime, worldDps:totalDmg/totalTime, breakCount, maxFiercePursuit, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy };
 }
 
 function fmtSigilCondBadge(st) {
@@ -3646,7 +3707,7 @@ const stepN = sim.logs.filter(l=>!l.isKiboNormalSummary && !l.isKiboCombo).lengt
 document.getElementById('kpiStepCnt').textContent = savedTot > 0.05
 ? `(${stepN}스텝 · 월드 ${sim.totalTime.toFixed(1)}s${sim.stoppedTime>0.05?` · ⏸-${sim.stoppedTime.toFixed(1)}s`:''}${sim.slowedTime>0.05?` · 🐢-${sim.slowedTime.toFixed(1)}s`:''})`
 : `(${stepN}스텝)`;
-document.getElementById('kpiBreak').textContent = `${sim.breakCount}회`;
+document.getElementById('kpiBreak').textContent = `${sim.breakCount}회${sim.maxFiercePursuit>0?` (추격×${sim.maxFiercePursuit})`:''}`;
 document.getElementById('kpiMarkCons').textContent = `${sim.totConsMarks}개`;
 const enEl = document.getElementById('kpiEnergy');
 if (enEl && sim.energy) {
@@ -3887,7 +3948,7 @@ box.innerHTML = `<div style="font-weight:800;font-size:12px;margin-bottom:4px;co
 <div class="num" style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;">
 <span class="tag tag-b">공격력 ${fmt(b.atk)}</span><span class="tag tag-v">초월강도 ${fmt(b.mast)}</span><span class="tag tag-g">배율 ${b.mult}%</span>
 <span class="tag tag-b">방어 ×${(b.defM||1).toFixed(4)}</span><span class="tag tag-g">속피 ×${(b.elM||1).toFixed(3)}</span><span class="tag tag-a">범용 ×${(b.genM||1).toFixed(3)}</span>
-<span class="tag tag-v">치명 ×${(b.critM||1).toFixed(3)}</span><span class="tag tag-a">아머파괴 ×${(b.brkM||1).toFixed(2)}</span></div>${ticksHtml}`;
+<span class="tag tag-v">치명 ×${(b.critM||1).toFixed(3)}</span><span class="tag tag-a">아머파괴 ×${(b.brkM||1).toFixed(2)}${(b.brkM||1)>1.501?` (추격 ×${((b.brkM||1)/1.5).toFixed(2)})`:''}</span></div>${ticksHtml}`;
 }
 function selectLog(i) { selectedLogIdx = i; if (lastSim) { renderTimeline(lastSim); renderLogs(lastSim); } }
 
