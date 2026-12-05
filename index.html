@@ -2051,6 +2051,55 @@ const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
 return { id:kb.id, qHits:0, qCondMiss:false, qMissReasons:[], qSelfOnly:false, qBuffs:[], passives:(kb.passives||[]).map(r => ({ name:r.name, trigger:r.trigger, condText:r.condText||'', hits:0, alwaysOn:false })) };
 });
 
+const HERO_GAUGE_META = {
+'도산소옥': { name:'인연도', max:100, unit:'pt', color:'#10b981', stateName:'인연 맺기' },
+'루비': { name:'탄약', max:12, unit:'발', color:'#ef4444', stateName:'무한 탄약' },
+'미나모토 치요': { name:'업화', max:6, unit:'스택', color:'#8b5cf6', stateName:'검심·명경' },
+'심포리아': { name:'바람의 속삭임', max:10, unit:'스택', color:'#22c55e', stateName:'바람의 숨결' },
+'테라라': { name:'타오르는 불길', max:3, unit:'스택', color:'#f97316', stateName:'최강 사냥꾼' },
+'난향자': { name:'목관 단계', max:3, unit:'형', color:'#06b6d4', stateName:'목관 활성' },
+'페페': { name:'음양의 기운', max:15, unit:'초', color:'#d97706', stateName:'각성 강공', isTimer:true },
+'샬레': { name:'용맹', max:8, unit:'초', color:'#eab308', stateName:'강화 투창', isTimer:true },
+'모르윈': { name:'찬란', max:8, unit:'초', color:'#a855f7', stateName:'찬란 활성', isTimer:true },
+'멧사': { name:'생장 씨앗', max:4, unit:'중첩', color:'#16a34a', stateName:'생장의 바람' },
+'한요요': { name:'불꽃', max:10, unit:'초', color:'#f43f5e', stateName:'불꽃 표식', isTimer:true },
+'미티': { name:'전기 충전', max:24, unit:'초', color:'#7c3aed', stateName:'강공3 강화', isTimer:true }
+};
+const SOOK_AFF_FB = {
+ca: { base:20, hits:4, c1PerHit:3 },
+ca_sp: { base:40, hits:8, c1PerHit:3 },
+counter: { base:16, hits:4, c1PerHit:0 },
+guard: { base:40, hits:1, c1PerHit:0 }
+};
+const gaugeStates = partyIn.map((p, si) => {
+const gm = HERO_GAUGE_META[p.id];
+if (!gm) return null;
+return { si, heroId:p.id, ...gm, val:0, subVal:0, stateEnd:-1, erWinEnd:-1, caMarkCd:-99, triggers:0, shortages:0, windows:[], history:[{ t:0, val:0, stateOn:false, subVal:0 }] };
+});
+function pushGauge(si, t, val, stateOn, subVal) {
+const g = gaugeStates[si];
+if (!g) return;
+const v = Math.max(0, Math.min(g.max, Number(val) || 0));
+const sv = subVal != null ? subVal : g.subVal;
+const prev = g.history[g.history.length - 1];
+if (prev && Math.abs(t - prev.t) < 1e-4) { prev.val = v; prev.stateOn = !!stateOn; prev.subVal = sv; }
+else g.history.push({ t, val:v, stateOn:!!stateOn, subVal:sv });
+}
+function syncGaugeExpiry(si, t) {
+const g = gaugeStates[si];
+if (!g) return;
+if (g.stateEnd > 0 && t > g.stateEnd + 1e-6) {
+const expT = g.stateEnd;
+g.stateEnd = -1;
+if (g.isTimer || g.heroId === '테라라' || g.heroId === '난향자' || g.heroId === '멧사') {
+g.val = 0;
+if (g.heroId === '난향자') g.subVal = 0;
+pushGauge(si, expT, 0, false, g.subVal);
+} else {
+pushGauge(si, expT, g.val, false, g.subVal);
+}
+}
+}
 const st = {
 clock:0, realClock:0, stoppedTime:0, slowedTime:0, bondPending:false, bondEnd:-1, nyangEnd:-1, nyangMapleIdx:-1, nyangC2Cd:0, lastSlot:-1,
 enemyLacerateEnd:-1, enemyPoisonEnd:-1, enemyCurseEnd:-1, lastMarkGainT:{}, lightAuraIcd:-99,
@@ -2201,6 +2250,17 @@ const CONS_ANY_FB = {
 let curPoise = env.enemyPoise, breakCount = 0, breakEnd = -1;
 let fiercePursuitStacks = 0, fiercePursuitStartT = -1, maxFiercePursuit = 0;
 let casUltBreakEnd = -1, casUltLvIdx = 2;
+const poiseHistory = [{ t:0, poise:env.enemyPoise, isBrk:false, fp:0 }];
+const poiseBreaks = [];
+function pushPoisePoint(t, poiseVal = curPoise, isBrk = (t < breakEnd), fp = fiercePursuitStacks) {
+const pInt = Math.max(0, Math.round(poiseVal));
+const prev = poiseHistory[poiseHistory.length - 1];
+if (prev && Math.abs(t - prev.t) < 1e-4) {
+prev.poise = pInt; prev.isBrk = isBrk; prev.fp = fp;
+} else {
+poiseHistory.push({ t, poise: pInt, isBrk, fp });
+}
+}
 function flushFiercePursuitGantt(endT) {
 if (fiercePursuitStacks > 0 && fiercePursuitStartT >= 0 && endT > fiercePursuitStartT + 1e-4) {
 recordGantt('enemy_fierce_pursuit', { cat:'debuff', label:'적 맹렬한 추격 (파괴피+10%×6)', color:'#f43f5e', scope:'enemy', stat:'fpBreak', maxS:6 }, { start:fiercePursuitStartT, end:endT, val:fiercePursuitStacks * 10, stacks:fiercePursuitStacks });
@@ -2215,13 +2275,17 @@ fiercePursuitStartT = t;
 }
 function checkBreakExpire(t) {
 if (breakEnd > 0 && t >= breakEnd) {
+const expT = breakEnd;
+const oldFp = fiercePursuitStacks;
 if (fiercePursuitStacks > 0) {
-flushFiercePursuitGantt(breakEnd);
+flushFiercePursuitGantt(expT);
 fiercePursuitStacks = 0;
 fiercePursuitStartT = -1;
 }
+pushPoisePoint(expT, 0, true, oldFp);
 breakEnd = -1;
 curPoise = env.enemyPoise;
+pushPoisePoint(expT + 0.001, curPoise, false, 0);
 }
 }
 function directBreakMult(isBrk) {
@@ -2231,6 +2295,8 @@ function triggerArmorBreak(actorSi, t) {
 breakCount++;
 breakEnd = t + 12;
 curPoise = 0;
+poiseBreaks.push({ start:t, end:breakEnd, actorSi, fpAtStart:fiercePursuitStacks });
+pushPoisePoint(t, 0, true, fiercePursuitStacks);
 recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:t, end:breakEnd, val:50, stacks:1 });
 if (t <= casUltBreakEnd + 1e-6) {
 const cAtk = [15, 21, 30][casUltLvIdx] ?? 30;
@@ -2695,6 +2761,7 @@ let pDealt = 0;
 if ((ns.poise || 0) > 0 && !isBrk) {
 pDealt = Math.round((ns.poise / 100) * (kbS2List[bestSi].poise || 264) * (1 + (mods.breakEff || 0)/100) * (1 + (mods.enemyPoiseTaken || 0)/100));
 curPoise = Math.max(0, curPoise - pDealt);
+pushPoisePoint(bestT, curPoise, false, fiercePursuitStacks);
 if (curPoise <= 0 && !env.jointBreakOnly) triggerArmorBreak(bestSi, bestT);
 }
 slotDmg[bestSi] += dmg; sumT1 += dmg;
@@ -2797,6 +2864,7 @@ const tagP = (sk.tag==='ca'?mods.caPoiseEff:0) + (sk.tag==='normal'?mods.normPoi
 tickPoise = roundBanker(((skPoise * w)/100) * s2.breakVal * (1 + s2.breakEff + (mods.breakEff + tagP)/100) * (1 + mods.enemyPoiseTaken/100));
 const prevP = curPoise;
 curPoise = Math.max(0, curPoise - tickPoise);
+pushPoisePoint(t, curPoise, false, fiercePursuitStacks);
 if (curPoise <= 0) {
 if (!env.jointBreakOnly) {
 triggerArmorBreak(si, t);
@@ -2896,9 +2964,12 @@ const castT = rawHits ? Math.min(hitT, startT + mapStepTime(rawCastOff, freezeDu
 
 flushPendingHitsUpTo(startT);
 
+syncGaugeExpiry(si, startT);
 if (st.bondPending && !sk.isKiboQ && p.id === '도산소옥') {
 st.bondPending = false;
 st.bondEnd = startT + 10.0;
+const sg = gaugeStates[si];
+if (sg) { sg.stateEnd = st.bondEnd; sg.triggers++; sg.windows.push({ start:startT, end:st.bondEnd, label:'인연 맺기 (R)' }); pushGauge(si, startT, sg.val, true); }
 recordGantt('sook_bond', { cat:'self', label:'도산소옥 인연 맺기 (초월+25%)', color:'#059669', scope:'self', slot:si, stat:'mastPct' }, { start:startT, end:st.bondEnd, val:25, stacks:1 });
 }
 const isSookBond = p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6;
@@ -2953,7 +3024,17 @@ addHeroEn(j, qev, false, castT);
 }
 }
 } else {
-if (sk.flags?.grantsBond) st.bondPending = true;
+const hg = gaugeStates[si];
+if (hg) syncGaugeExpiry(si, castT);
+if (sk.flags?.grantsBond) {
+if (p.id === '도산소옥' && castT <= st.bondEnd + 1e-6) {
+st.bondEnd = hitT + 10.0;
+if (hg) { hg.stateEnd = st.bondEnd; hg.triggers++; hg.windows.push({ start:hitT, end:st.bondEnd, label:'인연 맺기 (R갱신)' }); pushGauge(si, hitT, hg.val, true); }
+recordGantt('sook_bond', { cat:'self', label:'도산소옥 인연 맺기 (초월+25%)', color:'#059669', scope:'self', slot:si, stat:'mastPct' }, { start:hitT, end:st.bondEnd, val:25, stacks:1 });
+} else {
+st.bondPending = true;
+}
+}
 if (sk.flags?.grantsNyang) {
 const nyDur = cLv >= 1 ? 24 : 10;
 st.nyangEnd = castT + nyDur; st.nyangMapleIdx = si;
@@ -2963,7 +3044,102 @@ const isNyang = castT <= st.nyangEnd;
 (sk.effects || []).forEach((ef, ei) => {
 applyEffect(ef, { si, t:castT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:ef.target==='self'?'self':'party', keyPrefix:`h_${si}_${sk.id}_${ei}`, isBond:isSookBond, isNyang });
 });
-if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
+// Per-hero gauge & state triggers on cast
+if (p.id === '난향자' && hg) {
+if (sk.id === 'e') {
+hg.val = hg.val === 0 ? (cLv >= 4 ? 2 : 1) : Math.min(3, hg.val + 1);
+hg.stateEnd = castT + 18.0; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:`목관 ${hg.val}형` });
+recordGantt('nhz_coffin', { cat:'self', label:`난향자 목관 (${hg.val}형)`, color:'#06b6d4', scope:'self', slot:si, maxS:3 }, { start:castT, end:hg.stateEnd, val:hg.val, stacks:hg.val });
+markNotes.push(`목관${hg.val}형`);
+pushGauge(si, castT, hg.val, true);
+} else if (sk.id === 'r') {
+hg.val = Math.min(3, hg.val + 2);
+hg.stateEnd = castT + 18.0; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:`목관 ${hg.val}형` });
+recordGantt('nhz_coffin', { cat:'self', label:`난향자 목관 (${hg.val}형)`, color:'#06b6d4', scope:'self', slot:si, maxS:3 }, { start:castT, end:hg.stateEnd, val:hg.val, stacks:hg.val });
+markNotes.push(`목관${hg.val}형`);
+pushGauge(si, castT, hg.val, true);
+} else if ((sk.id === 'normal' || sk.id === 'passive') && hg.val > 0 && castT <= hg.stateEnd + 1e-6) {
+hg.val = Math.min(3, hg.val + 1);
+recordGantt('nhz_coffin', { cat:'self', label:`난향자 목관 (${hg.val}형)`, color:'#06b6d4', scope:'self', slot:si, maxS:3 }, { start:castT, end:hg.stateEnd, val:hg.val, stacks:hg.val });
+if (sk.id === 'passive') {
+applyEffect({ key:'nhz_tr', kind:'buff', target:'party', stat:'elemDmg', mode:'scale', by:'mast', step:240, base:5, sl:[1,1,1], cap:[10,10,10], constBase:{6:15}, constCap:{6:20}, maxS:3, dur:24, label:'난향자 모속피' }, { si, t:castT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:'party', keyPrefix:`h_${si}_p_nhztr` });
+}
+markNotes.push(`목관→${hg.val}형`);
+pushGauge(si, castT, hg.val, true);
+}
+} else if (p.id === '페페' && hg) {
+if (sk.id === 'e' || sk.id === 'r' || (sk.id === 'passive' && cLv >= 2)) {
+hg.stateEnd = castT + 15.0; hg.val = 15; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:'음양의 기운' });
+recordGantt('pepe_yinyang', { cat:'self', label:'페페 음양의 기운 (15s)', color:'#d97706', scope:'self', slot:si }, { start:castT, end:hg.stateEnd, val:1, stacks:1 });
+pushGauge(si, castT, 15, true);
+}
+if ((sk.id === 'ca' || sk.id === 'r') && ((marks.earth || 0) >= 2 || (marks.light || 0) >= 2)) {
+const bonusE = sk.id === 'r' ? 30 : 20;
+addBuff({ key:`pepe_m2_e_${si}`, cat:'self', label:`페페 각인2+ 땅+${bonusE}%`, scope:'self', slot:si, el:'earth', stat:'elemDmg', val:bonusE, start:startT, end:endT+0.08, color:'#b45309' });
+markNotes.push(`각인2+ 땅+${bonusE}%`);
+}
+} else if (p.id === '샬레' && hg) {
+if (sk.id === 'normal' || sk.id === 'normal56' || sk.id === 'e' || sk.id === 'r') {
+hg.stateEnd = castT + 8.0; hg.val = 8; hg.triggers++;
+if (sk.id === 'e' || sk.id === 'r') hg.erWinEnd = castT + 8.0;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:'용맹' });
+recordGantt('cha_valor', { cat:'self', label:'샬레 용맹 (8s)', color:'#eab308', scope:'self', slot:si }, { start:castT, end:hg.stateEnd, val:1, stacks:1 });
+pushGauge(si, castT, 8, true);
+}
+} else if (p.id === '모르윈' && hg) {
+if (sk.id === 'e_add' || sk.id === 'p_add' || sk.id === 'counter') {
+hg.stateEnd = castT + 8.0; hg.val = 8; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:'찬란' });
+recordGantt('mor_radiant', { cat:'self', label:'모르윈 찬란 (8s)', color:'#a855f7', scope:'self', slot:si }, { start:castT, end:hg.stateEnd, val:1, stacks:1 });
+pushGauge(si, castT, 8, true);
+}
+} else if (p.id === '테라라' && hg) {
+if (sk.id === 'normal' || sk.id === 'e' || sk.id === 'r' || sk.id === 'passive' || sk.id === 'guard') {
+if (castT > hg.stateEnd + 1e-6) hg.val = 0;
+hg.val = Math.min(3, hg.val + 1); hg.stateEnd = castT + 15.0;
+recordGantt('ter_flame', { cat:'self', label:'테라라 타오르는 불길', color:'#f97316', scope:'self', slot:si, maxS:3 }, { start:castT, end:hg.stateEnd, val:hg.val, stacks:hg.val });
+markNotes.push(`불길${hg.val}`);
+pushGauge(si, castT, hg.val, true);
+}
+} else if (p.id === '멧사' && hg) {
+const addSeed = sk.id === 'normal' ? 1 : (sk.id === 'e' || sk.id === 'r' ? 4 : 0);
+if (addSeed > 0) {
+hg.val = Math.min(4, (castT <= hg.stateEnd + 1e-6 ? hg.val : 0) + addSeed);
+hg.stateEnd = castT + 24.0; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:`씨앗×${hg.val}` });
+if (!(sk.effects || []).some(e => e.key === 'ms_tr_wood')) {
+applyEffect({ key:'ms_tr_wood', kind:'buff', target:'party', stat:'elemDmg', el:'wood', mode:'scale', by:'hp', step:4000, base:4, sl:[1,1,1], cap:[8,8,8], maxS:4, addS:addSeed, dur:24, label:'생장의 바람 나무+' }, { si, t:castT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:'party', keyPrefix:`h_${si}_mstw` });
+applyEffect({ key:'ms_tr_wind', kind:'buff', target:'party', stat:'elemDmg', el:'wind', mode:'scale', by:'hp', step:4000, base:4, sl:[1,1,1], cap:[8,8,8], maxS:4, addS:addSeed, dur:24, label:'생장의 바람 바람+' }, { si, t:castT, cLv, lvIdx:env.heroLvIdx, srcStats:s2, cat:'party', keyPrefix:`h_${si}_mstwi` });
+}
+markNotes.push(`씨앗×${hg.val}`);
+pushGauge(si, castT, hg.val, true);
+}
+} else if (p.id === '한요요' && hg) {
+if (sk.id === 'e') {
+hg.stateEnd = castT + 10.0; hg.val = 10; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:'불꽃' });
+recordGantt('hyy_flame', { cat:'debuff', label:'한요요 적 불꽃 (10s)', color:'#f43f5e', scope:'enemy' }, { start:castT, end:hg.stateEnd, val:1, stacks:1 });
+pushGauge(si, castT, 10, true);
+}
+} else if (p.id === '미티' && hg) {
+if (sk.id === 'e' || sk.id === 'r') {
+hg.stateEnd = castT + 24.0; hg.val = 24; hg.triggers++;
+hg.windows.push({ start:castT, end:hg.stateEnd, label:'전기 충전' });
+recordGantt('miti_charge', { cat:'self', label:'미티 전기 충전 (24s)', color:'#7c3aed', scope:'self', slot:si }, { start:castT, end:hg.stateEnd, val:1, stacks:1 });
+pushGauge(si, castT, 24, true);
+}
+}
+// Mark gain (with Ruby CA 10s ICD & Sook ca_awaken gating)
+const skipSookAwakenGain = (p.id === '도산소옥' && sk.id === 'ca_awaken' && !isSookBond);
+const skipRubyCaGain = (p.id === '루비' && sk.id === 'ca' && hg && castT < hg.caMarkCd - 1e-6);
+if (sk.marks?.gain && !skipSookAwakenGain && !skipRubyCaGain) {
+Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
+if (p.id === '루비' && sk.id === 'ca' && hg) hg.caMarkCd = castT + 10.0;
+}
+if (p.id === '도산소옥' && sk.id === 'ca' && isSookBond) addMark('wind', 2, markNotes, false, si);
 if (sk.marks?.constGain) {
 Object.entries(sk.marks.constGain).forEach(([reqC, gMap]) => {
 if (cLv >= +reqC) Object.entries(gMap).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
@@ -3161,6 +3337,7 @@ const pMods = collectMods(si, dmgEl, hitT, true, isBreak, false);
 poiseDealt = roundBanker((skPoise/100) * (kbS2List[si].poise||264) * (1 + s2.breakEff + pMods.breakEff/100) * (1 + pMods.enemyPoiseTaken/100));
 const prevPKq = curPoise;
 curPoise = Math.max(0, curPoise - poiseDealt);
+pushPoisePoint(hitT, curPoise, false, fiercePursuitStacks);
 if (curPoise <= 0) {
 if (!env.jointBreakOnly) triggerArmorBreak(si, hitT);
 else if (prevPKq > 0) markNotes.push('강인성0(협동가능)');
@@ -3172,8 +3349,99 @@ recAnalytics(si, true, catName, srcLabel, total, poiseDealt, stepElDmg, hitT);
 pushEnergyPoint(endT);
 logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, isKiboQ:true, startT, endT, hitEndT:endT, dur, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, breakTicks:isBreak?1:0, tickDetails:[], enGain:0, petEnGain:-100, ultAfter:ultEn[si], kiboAfter:kiboEn[si], enBefore:kbBefore, enShort:kbShort, bd:{ atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM } });
 } else {
-// Hero skill: compute total multPct & enqueue distributed direct hits
+// Hero skill: compute total multPct & apply hero gauge/resource rules
+const hgStep = gaugeStates[si];
 let multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
+let sookDowngradedTo = null;
+if (p.id === '도산소옥') {
+if (isSookBond) {
+if (sk.id === 'ca_sp') { multPct = [216, 302, 432][env.heroLvIdx]; markNotes.push('각특(인연)'); }
+else if (sk.id === 'ca') { multPct = [135, 189, 270][env.heroLvIdx]; markNotes.push('각강(인연)'); }
+else if (sk.id === 'normal') { multPct = [380, 532, 760][env.heroLvIdx]; markNotes.push('평3(인연)'); }
+} else {
+if (sk.id === 'ca_awaken_sp') { multPct = [160, 224, 320][env.heroLvIdx]; sookDowngradedTo = 'ca_sp'; if (hgStep) hgStep.shortages++; markNotes.push('인연없음→특강'); }
+else if (sk.id === 'ca_awaken') { multPct = [145, 203, 290][env.heroLvIdx]; sookDowngradedTo = 'ca'; if (hgStep) hgStep.shortages++; markNotes.push('인연없음→강공'); }
+else if (sk.id === 'normal_bond') { multPct = [358, 501, 716][env.heroLvIdx]; if (hgStep) hgStep.shortages++; markNotes.push('인연없음→평5'); }
+}
+} else if (p.id === '루비' && hgStep) {
+if (sk.id === 'ca' || sk.id === 'counter' || sk.id === 'guard') {
+hgStep.val = Math.min(12, hgStep.val + 1);
+markNotes.push(`탄약+1(${hgStep.val})`);
+pushGauge(si, hitT, hgStep.val, hitT <= hgStep.stateEnd + 1e-6);
+} else if (sk.id === 'normal_enh' || sk.id === 'normal_enh6') {
+const isInf = startT <= hgStep.stateEnd + 1e-6;
+if (isInf) {
+markNotes.push('무한탄약');
+pushGauge(si, hitT, hgStep.val, true);
+} else {
+const reqAmmo = sk.id === 'normal_enh' ? 12 : 6;
+const used = Math.min(reqAmmo, hgStep.val);
+hgStep.val -= used;
+if (used < reqAmmo) {
+hgStep.shortages++;
+if (used <= 0) { multPct = [90, 126, 180][env.heroLvIdx]; markNotes.push('⚠탄약0→일반평'); }
+else { multPct = multPct * (used / reqAmmo); markNotes.push(`⚠탄약${used}/${reqAmmo}`); }
+} else {
+markNotes.push(`탄약-${used}(${hgStep.val})`);
+}
+pushGauge(si, hitT, hgStep.val, false);
+}
+}
+} else if (p.id === '미나모토 치요' && hgStep) {
+const hGain = { ca:3, e:3, r:4, passive:2, guard:2 }[sk.id] || 0;
+if (hGain > 0) {
+hgStep.val = Math.min(6, hgStep.val + hGain);
+markNotes.push(`업화+${hGain}(${hgStep.val})`);
+pushGauge(si, hitT, hgStep.val, (marks.dark || 0) >= 2);
+} else if (sk.id === 'normal_kisu') {
+const used = Math.min(6, hgStep.val);
+hgStep.val -= used;
+const hasClarity = (marks.dark || 0) >= 2;
+const base5 = [591, 827, 1182][env.heroLvIdx], oniPer = [90, 126, 180][env.heroLvIdx];
+multPct = base5 + used * oniPer * (hasClarity ? 1.5 : 1.0);
+if (used > 0) { hgStep.triggers++; markNotes.push(`업화-${used}${hasClarity?' 명경+50%':''}`); }
+else { hgStep.shortages++; markNotes.push('⚠업화0'); }
+pushGauge(si, hitT, hgStep.val, hasClarity);
+}
+} else if (p.id === '테라라' && hgStep && (sk.id === 'ca' || sk.id === 'ca_s')) {
+if (startT > hgStep.stateEnd + 1e-6) hgStep.val = 0;
+if (hgStep.val > 0) {
+hgStep.val--; hgStep.triggers++;
+markNotes.push(`불길소모(${hgStep.val})`);
+if (hgStep.val === 0) hgStep.stateEnd = -1;
+} else {
+hgStep.shortages++;
+markNotes.push('⚠불길없음');
+}
+pushGauge(si, hitT, hgStep.val, hgStep.val > 0);
+} else if (p.id === '난향자' && hgStep && sk.id === 'coffin3') {
+if (startT > hgStep.stateEnd + 1e-6) { hgStep.val = 0; hgStep.subVal = 0; }
+if (hgStep.val <= 0) { multPct = 0; hgStep.shortages++; markNotes.push('⚠목관미소환'); }
+else if (hgStep.val === 1) { multPct = [19, 27, 38][env.heroLvIdx]; markNotes.push('목관1형'); }
+else if (hgStep.val === 2) { multPct = [38, 53, 76][env.heroLvIdx]; markNotes.push('목관2형'); }
+else {
+hgStep.subVal = (hgStep.subVal || 0) + 1;
+if (hgStep.subVal % 2 === 0) { addMark('ice', 1, markNotes, false, si); markNotes.push('목관3충격'); }
+}
+} else if (p.id === '페페' && hgStep && sk.id === 'ca') {
+if (startT > hgStep.stateEnd + 1e-6) { hgStep.shortages++; markNotes.push('⚠음양없음'); }
+} else if (p.id === '샬레' && hgStep && (sk.id === 'ca' || sk.id === 'ca2_enh')) {
+const hasVal = startT <= hgStep.stateEnd + 1e-6;
+if (hasVal) { hgStep.stateEnd = -1; hgStep.val = 0; pushGauge(si, hitT, 0, false); }
+else { hgStep.shortages++; markNotes.push('⚠용맹없음'); }
+if (sk.id === 'ca2_enh') {
+const inEr = startT <= (hgStep.erWinEnd || -1) + 1e-6;
+const has2M = (marks.water || 0) >= 2 || (marks.light || 0) >= 2;
+if (!inEr || !has2M) {
+multPct = [350, 490, 700][env.heroLvIdx];
+hgStep.shortages++;
+markNotes.push('⚠강화투창미충족→일반강2');
+}
+}
+} else if (p.id === '미티' && hgStep && sk.id === 'ca3_elec') {
+if (startT <= hgStep.stateEnd + 1e-6) { hgStep.stateEnd = -1; hgStep.val = 0; pushGauge(si, hitT, 0, false); }
+else { hgStep.shortages++; markNotes.push('⚠전기충전없음'); }
+}
 if (multPct > 0 && sk.dmg?.constMultPct) {
 let bonusPct = 0;
 Object.entries(sk.dmg.constMultPct).forEach(([reqC, v]) => { if (cLv >= +reqC) bonusPct += v; });
@@ -3225,7 +3493,65 @@ if (p.id === '캐시벨' && sk.tag === 'r') {
 casUltBreakEnd = hitT + 12;
 casUltLvIdx = env.heroLvIdx;
 }
-const consAny = sk.marks?.consAny || CONS_ANY_FB[p.id]?.[sk.id] || null;
+let sympBloomAutoCons = false;
+if (p.id === '도산소옥' && hgStep && !isSookBond) {
+const effSkId = sookDowngradedTo || sk.id;
+const aff = sk.flags?.affinity || SOOK_AFF_FB[effSkId] || null;
+if (aff && hitT > st.bondEnd + 1e-6) {
+const gain = aff.base + (cLv >= 1 ? (aff.c1PerHit || 0) * (aff.hits || 1) : 0);
+hgStep.val = Math.min(100, hgStep.val + gain);
+if (hgStep.val >= 100) {
+pushGauge(si, hitT, 100, false);
+hgStep.val = 0;
+st.bondEnd = hitT + 10.0;
+hgStep.stateEnd = st.bondEnd;
+hgStep.triggers++;
+hgStep.windows.push({ start:hitT, end:st.bondEnd, label:'인연 맺기 (인연도100)' });
+recordGantt('sook_bond', { cat:'self', label:'도산소옥 인연 맺기 (초월+25%)', color:'#059669', scope:'self', slot:si, stat:'mastPct' }, { start:hitT, end:st.bondEnd, val:25, stacks:1 });
+markNotes.push('인연100→인연맺기!');
+pushGauge(si, hitT + 0.001, 0, true);
+} else {
+markNotes.push(`인연+${gain}(${hgStep.val})`);
+pushGauge(si, hitT, hgStep.val, false);
+}
+}
+} else if (p.id === '심포리아' && hgStep) {
+const inBreath = hitT <= hgStep.stateEnd + 1e-6;
+if (!inBreath) {
+const wGain = sk.id === 'normal' ? 3 : ((sk.id === 'normal_move' && cLv >= 2) ? 1 : (sk.id === 'counter' ? 1 : 0));
+if (wGain > 0) {
+hgStep.val = Math.min(10, hgStep.val + wGain);
+if (hgStep.val >= 10) {
+pushGauge(si, hitT, 10, false);
+hgStep.val = 0;
+hgStep.stateEnd = hitT + 15.0;
+hgStep.triggers++;
+hgStep.windows.push({ start:hitT, end:hgStep.stateEnd, label:'바람의 숨결' });
+addBuff({ key:`symp_breath_ol_${si}`, cat:'self', label:'바람의 숨결 초월피+18%', scope:'self', slot:si, stat:'olDmg', val:18, start:hitT, end:hgStep.stateEnd, color:'#059669' });
+addMark('wind', 1, markNotes, false, si);
+if (cLv >= 2) addBuff({ key:`symp_c2_m_${si}`, cat:'self', label:'심포2돌 초월+150', scope:'self', slot:si, stat:'mastFlat', val:150, start:hitT, end:hgStep.stateEnd, color:'#059669' });
+markNotes.push('속삭임10→숨결!');
+pushGauge(si, hitT + 0.001, 0, true);
+} else {
+markNotes.push(`속삭임+${wGain}(${hgStep.val})`);
+pushGauge(si, hitT, hgStep.val, false);
+}
+}
+} else {
+if (sk.id === 'ca1' || sk.id === 'guard') {
+hgStep.subVal = (hgStep.subVal || 0) + 1;
+if (hgStep.subVal >= 4) { hgStep.subVal = 0; sympBloomAutoCons = true; markNotes.push('개화4폭발!'); }
+else markNotes.push(`개화${hgStep.subVal}/4`);
+pushGauge(si, hitT, hgStep.val, true, hgStep.subVal);
+} else if (sk.id === 'ca') {
+hgStep.subVal = 0;
+pushGauge(si, hitT, hgStep.val, true, 0);
+}
+}
+}
+const morNoRadiant = (p.id === '모르윈' && hgStep && (sk.id === 'normal' || sk.id === 'normal45' || sk.id === 'guard') && hitT > hgStep.stateEnd + 1e-6);
+if (morNoRadiant) { reqCons = null; markNotes.push('찬란없음'); }
+const consAny = sympBloomAutoCons ? { els:['wind','wood'], max:1 } : (p.id === '심포리아' && sk.id === 'ca' ? { els:['wind','wood'], max:1 } : (sk.marks?.consAny || CONS_ANY_FB[p.id]?.[sk.id] || null));
 if (consAny && consAny.els?.length) {
 let bestEl = consAny.els[0], bestCnt = marks[bestEl] || 0;
 consAny.els.forEach(el => { if ((marks[el] || 0) > bestCnt) { bestCnt = marks[el] || 0; bestEl = el; } });
@@ -3245,6 +3571,21 @@ if (refundOnFull && take === req) Object.entries(refundOnFull).forEach(([reEl, r
 });
 }
 if (totalCons > 0) {
+if (p.id === '루비' && hgStep) {
+hgStep.val = 12;
+if (sk.tag === 'r') {
+const infDur = totalCons * (cLv >= 2 ? 7 : 5);
+hgStep.stateEnd = Math.max(hgStep.stateEnd, hitT + infDur);
+hgStep.triggers++;
+hgStep.windows.push({ start:hitT, end:hgStep.stateEnd, label:`무한탄약(${infDur}s)` });
+recordGantt('ruby_inf_ammo', { cat:'self', label:`루비 무한 탄약 (${infDur}s)`, color:'#ef4444', scope:'self', slot:si }, { start:hitT, end:hgStep.stateEnd, val:12, stacks:1 });
+markNotes.push(`탄약12·무한${infDur}s`);
+pushGauge(si, hitT, 12, true);
+} else {
+markNotes.push('탄약12');
+pushGauge(si, hitT, 12, hitT <= hgStep.stateEnd + 1e-6);
+}
+}
 if (sk.flags?.fiercePursuit || (FP_SKILLS_FB[p.id]?.includes(sk.id))) {
 checkBreakExpire(hitT);
 addFiercePursuit(totalCons, hitT);
@@ -3323,6 +3664,10 @@ recAnalytics(si, false, catName, srcLabel, olTot, 0, olElMap, hitT);
 }
 if (markNotes.length) logEntry.markNotes = (logEntry.markNotes ? logEntry.markNotes + ' ' : '') + markNotes.join(' ');
 flushPendingHitsUpTo(endT);
+if (p.id === '모르윈' && sk.tag === 'r') {
+const m6b = buffs.find(b => b.key === `mor_c6_m_${si}`);
+if (m6b && m6b.end > endT) { m6b.end = endT; m6b.stacks = 0; }
+}
 if (sk.tag === 'joint' && env.jointBreakOnly) {
 checkBreakExpire(hitT);
 if (!(hitT < breakEnd)) {
@@ -3421,6 +3766,7 @@ let cbPoiseDealt = 0;
 if (!isCbBrk && cbPoiseRate > 0) {
 cbPoiseDealt = roundBanker((cbPoiseRate/100) * (kbS2List[si].poise || 160) * (1 + (cbMods.breakEff || 0)/100) * (1 + (cbMods.enemyPoiseTaken || 0)/100));
 curPoise = Math.max(0, curPoise - cbPoiseDealt);
+pushPoisePoint(hitT, curPoise, false, fiercePursuitStacks);
 if (curPoise <= 0 && !env.jointBreakOnly) triggerArmorBreak(si, hitT);
 }
 slotDmg[si] += cbDmg; sumT1 += cbDmg;
@@ -3489,8 +3835,19 @@ cumSeries.push({ t:totalTime, d:[...runD], tot:runDT, p:[...runP], pTot:runPT })
 const sources = Array.from(sourceMap.values()).sort((a, b) => b.dmg - a.dmg);
 const analytics = { heroDmg, kiboDmg, heroPoise, kiboPoise, unitCatDmg, unitCatPoise, unitElDmg, sources, cumSeries };
 const ganttTracks = Array.from(ganttMap.values()).sort((a,b) => ((TL_CAT_META[a.cat]?.order??9) - (TL_CAT_META[b.cat]?.order??9)) || ((a.segments[0]?.start??0) - (b.segments[0]?.start??0)));
+checkBreakExpire(st.clock);
+pushPoisePoint(st.clock, curPoise, st.clock < breakEnd, fiercePursuitStacks);
+poiseHistory.sort((a, b) => a.t - b.t);
+gaugeStates.forEach((g, si) => {
+if (!g) return;
+syncGaugeExpiry(si, st.clock);
+const stOn = g.stateEnd > 0 && st.clock <= g.stateEnd + 1e-6;
+pushGauge(si, st.clock, g.isTimer ? (stOn ? Math.max(0, g.stateEnd - st.clock) : 0) : g.val, stOn);
+g.history.sort((a, b) => a.t - b.t);
+});
+const poise = { max:env.enemyPoise, end:Math.round(curPoise), history:poiseHistory, breaks:poiseBreaks };
 const energy = { ultEnd:[...ultEn], kiboEnd:[...kiboEn], ultDeficits, kiboDeficits, ultEarned, kiboEarned, history:energyHistory, events:energyEvents };
-const realTime = Math.max(0.1, st.realClock); return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, stoppedTime:st.stoppedTime, slowedTime:st.slowedTime, dps:totalDmg/realTime, worldDps:totalDmg/totalTime, breakCount, maxFiercePursuit, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy };
+const realTime = Math.max(0.1, st.realClock); return { s2List, kbS2List, slotDmg, kiboNormalDmg, kiboNormalCasts, totalDmg, sumT1, sumT2, sumT3, totalTime, realTime, stoppedTime:st.stoppedTime, slowedTime:st.slowedTime, dps:totalDmg/realTime, worldDps:totalDmg/totalTime, breakCount, maxFiercePursuit, totConsMarks, logs, ganttTracks, markHistory, sigStatus:sigTrig, kbStatus:kbTrig, analytics, energy, poise, gauges:gaugeStates };
 }
 
 function fmtSigilCondBadge(st) {
@@ -3588,6 +3945,7 @@ ${sim.energy?`<div class="p-bot-row num" style="font-size:10px;">
 <span>궁극 수급 <b>+${Math.round(sim.energy.ultEarned[i])}</b> (잔여 ${Math.round(sim.energy.ultEnd[i])}) · 키보 <b>+${Math.round(sim.energy.kiboEarned[i])}</b> (${Math.round(sim.energy.kiboEnd[i])})</span>
 <span style="font-weight:800;color:${(sim.energy.ultDeficits[i]+sim.energy.kiboDeficits[i])>0?'var(--debuff)':'var(--wind)'};">${(sim.energy.ultDeficits[i]+sim.energy.kiboDeficits[i])>0?`⚠ 부족 R${sim.energy.ultDeficits[i]}·Q${sim.energy.kiboDeficits[i]}`:'✓ 에너지 정상'}</span>
 </div>`:''}
+${(()=>{const g=sim.gauges?.[i];if(!g)return '';return `<div class="p-bot-row num" style="font-size:10px;"><span><b style="color:${g.color};">${escHtml(g.name)}</b>: ${g.stateName} <b>${g.triggers}회</b>${!g.isTimer?` · 종료 ${Math.round(g.val)}/${g.max}${g.unit}`:''}</span><span style="font-weight:800;color:${g.shortages>0?'var(--debuff)':'var(--muted)'};">${g.shortages>0?`⚠ 조건 미충족 ${g.shortages}회`:'✓ 자원 정상'}</span></div>`;})()}
 <div class="p-bar-bg"><div class="p-bar-fg" style="width:${share.toFixed(1)}%;background:${cols[i]}"></div></div>
 </div>
 </div>`;
@@ -3739,7 +4097,11 @@ if (countEl) countEl.textContent = `표시 트랙 ${tracks.length}개`;
 const activeMarkEls = ALL_ELEMS.filter(e => (sim.markHistory || []).some(m => (m.snap?.[e] || 0) > 0));
 const rowH = 20, actY = 14, actH = 28, buffTopY = 52, buffAreaH = Math.max(24, tracks.length * rowH);
 const markRowH = 19, markTopY = buffTopY + buffAreaH + 14, markAreaH = Math.max(22, activeMarkEls.length * markRowH + 16);
-const ultTopY = markTopY + markAreaH + 14, enH = 66;
+const activeGauges = (sim.gauges || []).filter(g => g && ((g.history && g.history.length > 1) || g.triggers > 0));
+const gaugeRowH = 44, gaugeTopY = markTopY + markAreaH + (activeGauges.length ? 14 : 0);
+const gaugeAreaH = activeGauges.length ? (activeGauges.length * gaugeRowH + 8) : 0;
+const poiseTopY = gaugeTopY + gaugeAreaH + 14, poiseH = 64;
+const ultTopY = poiseTopY + poiseH + 16, enH = 66;
 const kiboTopY = ultTopY + enH + 16;
 const plotBotY = kiboTopY + enH;
 const axisY = plotBotY + 16, H = axisY + 8;
@@ -3879,10 +4241,115 @@ s += `<rect x="${(x-4).toFixed(1)}" y="${topPlotY}" width="8" height="${plotH}" 
 }
 return s;
 }
+// Enemy Armor (Poise / Toughness) Gauge Lane
+let poiseSvg = '';
+{
+const pInfo = sim.poise || { max:20000, end:20000, history:[], breaks:[] };
+const pMax = Math.max(1, pInfo.max || 20000);
+const baseY = poiseTopY + poiseH - 4, topPlotY = poiseTopY + 14, plotH = baseY - topPlotY;
+const syP = (v) => baseY - (clamp(v, 0, pMax) / pMax) * plotH;
+const armorCol = isLight ? '#d97706' : '#fbbf24';
+const brkCol = '#f97316';
+poiseSvg += `<line x1="0" y1="${poiseTopY-6}" x2="${W-padR}" y2="${poiseTopY-6}" stroke="${tlGridC}" stroke-width="1" />`;
+poiseSvg += `<text x="6" y="${poiseTopY+11}" fill="${tlTxtC}" font-size="10" font-weight="800">적 아머 게이지</text>`;
+poiseSvg += `<text x="6" y="${poiseTopY+24}" fill="${pInfo.breaks.length?brkCol:tlSubC}" font-size="9" font-weight="700" class="num">파괴 ${pInfo.breaks.length}회${sim.maxFiercePursuit>0?` · 추격×${sim.maxFiercePursuit}`:''}</text>`;
+poiseSvg += `<text x="6" y="${poiseTopY+37}" fill="${tlSubC}" font-size="8.8" class="num">최대 ${fmt(pMax)}</text>`;
+poiseSvg += `<text x="6" y="${poiseTopY+49}" fill="${tlSubC}" font-size="8.8" class="num">종료 ${fmt(pInfo.end)} (${Math.round((pInfo.end/pMax)*100)}%)</text>`;
+// Reference lines: 100%, 50%, 0%
+[100, 50, 0].forEach(pct => {
+const y = syP((pct / 100) * pMax);
+poiseSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${tlGridC}" stroke-opacity="0.8" stroke-width="0.8" ${pct>0?'stroke-dasharray="3 3"':''} /><text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" fill="${tlSubC}" font-size="8.5" class="num">${pct}%</text>`;
+});
+// Shaded Armor Break windows (12s orange countdown bar)
+(pInfo.breaks || []).forEach((bk, bi) => {
+const s = Math.max(0, bk.start), e = Math.min(maxT, bk.end);
+if (e <= s) return;
+const x1 = sx(s), x2 = sx(e), w = Math.max(3, x2 - x1);
+const brkDur = Math.max(0.1, bk.end - bk.start);
+const remFrac = clamp((bk.end - e) / brkDur, 0, 1);
+const yEnd = baseY - remFrac * plotH;
+const tip = escTip(`<b>아머 파괴 #${bi+1} (12초)</b><br/>${bk.start.toFixed(2)}~${bk.end.toFixed(2)}s<br/>기본 파괴 배율: <b>×1.50</b>${bk.fpAtStart>0?` · 개시 시 추격×${bk.fpAtStart} (×${(1.5*(1+0.1*bk.fpAtStart)).toFixed(2)})`:''}`);
+poiseSvg += `<rect x="${x1.toFixed(1)}" y="${topPlotY}" width="${w.toFixed(1)}" height="${plotH}" fill="${brkCol}" fill-opacity="0.16" stroke="${brkCol}" stroke-width="0.8" stroke-dasharray="2 2" style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+poiseSvg += `<polygon points="${x1.toFixed(1)},${baseY.toFixed(1)} ${x1.toFixed(1)},${topPlotY.toFixed(1)} ${x2.toFixed(1)},${yEnd.toFixed(1)} ${x2.toFixed(1)},${baseY.toFixed(1)}" fill="${brkCol}" fill-opacity="0.30" pointer-events="none" />`;
+poiseSvg += `<line x1="${x1.toFixed(1)}" y1="${topPlotY.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="${brkCol}" stroke-width="1.8" pointer-events="none" />`;
+if (w > 34) poiseSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${(topPlotY+12).toFixed(1)}" text-anchor="middle" fill="${brkCol}" font-size="8.8" font-weight="800" pointer-events="none">파괴</text>`;
+});
+// Remaining Armor step-area & polyline (outside break windows)
+const ph = pInfo.history || [];
+if (ph.length >= 2) {
+const stepPts = [];
+for (let k = 0; k < ph.length; k++) {
+const pt = ph[k], x = sx(pt.t), y = syP(pt.poise);
+if (k > 0) {
+const prev = ph[k - 1];
+stepPts.push(`${x.toFixed(1)},${syP(prev.poise).toFixed(1)}`);
+}
+stepPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+}
+const areaPts = `${sx(ph[0].t).toFixed(1)},${baseY.toFixed(1)} ${stepPts.join(' ')} ${sx(ph[ph.length-1].t).toFixed(1)},${baseY.toFixed(1)}`;
+poiseSvg += `<polygon points="${areaPts}" fill="${armorCol}" fill-opacity="0.16" pointer-events="none" />`;
+poiseSvg += `<polyline points="${stepPts.join(' ')}" fill="none" stroke="${armorCol}" stroke-width="1.8" stroke-linejoin="round" pointer-events="none" />`;
+// Interactive hover slices across poise history
+const pStep = Math.max(1, Math.floor(ph.length / 55));
+ph.forEach((pt, idx) => {
+if (idx % pStep !== 0 && idx !== ph.length - 1 && !pt.isBrk && pt.poise > 0) return;
+const x = sx(pt.t);
+const pct = (pt.poise / pMax) * 100;
+const multStr = pt.isBrk ? `×${(1.5*(1+0.1*(pt.fp||0))).toFixed(2)}` : '×1.00';
+const stTxt = pt.isBrk ? `<span style="color:#fb923c;font-weight:800;">아머 파괴 중 (${multStr})</span>` : (pt.poise <= 0 ? '<span style="color:#38bdf8;font-weight:800;">강인성 0 (협동 가능)</span>' : `잔여 아머: <b>${fmt(pt.poise)}</b> / ${fmt(pMax)} (${pct.toFixed(1)}%)`);
+const tip = escTip(`<b>${pt.t.toFixed(2)}s · 적 아머</b><br/>${stTxt}${pt.fp>0?`<br/>맹렬한 추격: <b>×${pt.fp}</b>`:''}`);
+poiseSvg += `<rect x="${(x-4).toFixed(1)}" y="${topPlotY}" width="8" height="${plotH}" fill="transparent" style="cursor:crosshair" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+});
+}
+}
 const ultSvg = buildEnergyLane(ultTopY, '궁극기 에너지', 'R 요구 100pt', 'ult', 'ult', sim.energy?.ultDeficits);
 const kiboSvg = buildEnergyLane(kiboTopY, '키보 에너지', 'Q 요구 100pt', 'kibo', 'kibo', sim.energy?.kiboDeficits);
 
-document.getElementById('timelineWrap').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:860px;display:block;">${grid}${selBand}${actSvg}${ganttSvg}${markSvg}${ultSvg}${kiboSvg}</svg>`;
+// Hero-specific Unique Gauge Lanes (도산소옥 인연도, 루비 탄약, 치요 업화, 심포리아 속삭임 등)
+let gaugeSvg = '';
+if (activeGauges.length) {
+gaugeSvg += `<line x1="0" y1="${gaugeTopY-6}" x2="${W-padR}" y2="${gaugeTopY-6}" stroke="${tlGridC}" stroke-width="1" />`;
+activeGauges.forEach((g, gi) => {
+const rowTop = gaugeTopY + gi * gaugeRowH;
+const baseY = rowTop + gaugeRowH - 6, topPlotY = rowTop + 8, plotH = baseY - topPlotY;
+const gMax = Math.max(1, g.max);
+const syG = (v) => baseY - (clamp(v, 0, gMax) / gMax) * plotH;
+if (gi % 2 === 1) gaugeSvg += `<rect x="0" y="${rowTop}" width="${W-padR}" height="${gaugeRowH}" fill="${tlStripeC}" />`;
+gaugeSvg += `<circle cx="10" cy="${rowTop+13}" r="3.6" fill="${g.color}" /><text x="18" y="${rowTop+16}" fill="${tlTxtC}" font-size="10" font-weight="800">${g.si+1}P ${escHtml(shortHeroTitle(g.heroId))} · ${escHtml(g.name)}</text>`;
+gaugeSvg += `<text x="18" y="${rowTop+29}" fill="${g.shortages>0?'#ef4444':tlSubC}" font-size="8.6" class="num">${escHtml(g.stateName)} ${g.triggers}회${g.shortages>0?` · ⚠미충족 ${g.shortages}`:''}</text>`;
+gaugeSvg += `<line x1="${padL}" y1="${topPlotY.toFixed(1)}" x2="${W-padR}" y2="${topPlotY.toFixed(1)}" stroke="${tlGridC}" stroke-opacity="0.55" stroke-width="0.7" stroke-dasharray="3 3" /><line x1="${padL}" y1="${baseY.toFixed(1)}" x2="${W-padR}" y2="${baseY.toFixed(1)}" stroke="${tlGridC}" stroke-width="0.8" />`;
+gaugeSvg += `<text x="${padL-6}" y="${(topPlotY+3).toFixed(1)}" text-anchor="end" fill="${tlSubC}" font-size="8" class="num">${g.max}${g.unit}</text><text x="${padL-6}" y="${(baseY+2).toFixed(1)}" text-anchor="end" fill="${tlSubC}" font-size="8" class="num">0</text>`;
+// Shaded powered-state windows
+(g.windows || []).forEach(win => {
+const s = Math.max(0, win.start), e = Math.min(maxT, win.end);
+if (e <= s) return;
+const x1 = sx(s), w = Math.max(3, sx(e) - x1);
+const tip = escTip(`<b>${g.si+1}P ${escHtml(g.heroId)} · ${escHtml(win.label)}</b><br/>${win.start.toFixed(2)}~${win.end.toFixed(2)}s (${(win.end-win.start).toFixed(1)}s)`);
+gaugeSvg += `<rect x="${x1.toFixed(1)}" y="${topPlotY.toFixed(1)}" width="${w.toFixed(1)}" height="${plotH.toFixed(1)}" rx="2" fill="${g.color}" fill-opacity="0.22" stroke="${g.color}" stroke-width="0.8" style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+if (w > 44) gaugeSvg += `<text x="${(x1+w/2).toFixed(1)}" y="${(topPlotY+11).toFixed(1)}" text-anchor="middle" fill="${g.color}" font-size="8.2" font-weight="800" pointer-events="none">${escHtml(g.stateName)}</text>`;
+});
+// Step polyline for numeric gauges
+if (!g.isTimer && g.history && g.history.length >= 2) {
+const pts = [];
+for (let k = 0; k < g.history.length; k++) {
+const pt = g.history[k], x = sx(pt.t), y = syG(pt.val);
+if (k > 0) pts.push(`${x.toFixed(1)},${syG(g.history[k-1].val).toFixed(1)}`);
+pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+}
+const area = `${sx(g.history[0].t).toFixed(1)},${baseY.toFixed(1)} ${pts.join(' ')} ${sx(g.history[g.history.length-1].t).toFixed(1)},${baseY.toFixed(1)}`;
+gaugeSvg += `<polygon points="${area}" fill="${g.color}" fill-opacity="0.14" pointer-events="none" />`;
+gaugeSvg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${g.color}" stroke-width="1.7" stroke-linejoin="round" pointer-events="none" />`;
+const gStep = Math.max(1, Math.floor(g.history.length / 45));
+g.history.forEach((pt, idx) => {
+if (idx % gStep !== 0 && idx !== g.history.length - 1) return;
+const x = sx(pt.t);
+const tip = escTip(`<b>${pt.t.toFixed(2)}s · ${g.si+1}P ${escHtml(g.heroId)} ${escHtml(g.name)}</b><br/>현재: <b>${Math.round(pt.val)} / ${g.max}${g.unit}</b>${pt.stateOn?`<br/><span style="color:${g.color};font-weight:800;">✓ ${escHtml(g.stateName)} 활성 중</span>`:''}`);
+gaugeSvg += `<rect x="${(x-4).toFixed(1)}" y="${topPlotY.toFixed(1)}" width="8" height="${plotH.toFixed(1)}" fill="transparent" style="cursor:crosshair" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+});
+}
+});
+}
+document.getElementById('timelineWrap').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:860px;display:block;">${grid}${selBand}${actSvg}${ganttSvg}${markSvg}${gaugeSvg}${poiseSvg}${ultSvg}${kiboSvg}</svg>`;
 const strip = document.getElementById('tlActiveStrip');
 if (!selLog) { strip.style.display = 'none'; }
 else {
@@ -3894,8 +4361,17 @@ const mOrbsHtml = mSnapObj ? ALL_ELEMS.filter(e => (mSnapObj.snap?.[e] || 0) > 0
 const cnt = mSnapObj.snap[e], em = ELEM_META[e];
 return `<span class="tl-chip" style="border-color:${em.c}66;"><span style="color:${em.c};letter-spacing:1px;">${'●'.repeat(cnt)}</span> <b>${em.n} ${cnt}</b></span>`;
 }).join('') : '';
+const pSnapObj = [...(sim.poise?.history || [])].reverse().find(pt => pt.t <= selLog.endT + 1e-4);
+const pMaxNow = Math.max(1, sim.poise?.max || 20000);
+const gChips = (sim.gauges || []).filter(Boolean).map(g => {
+const snap = [...(g.history || [])].reverse().find(pt => pt.t <= selLog.endT + 1e-4);
+if (!snap) return '';
+const valTxt = g.isTimer ? (snap.stateOn ? `${escHtml(g.stateName)} 활성` : '미활성') : `${Math.round(snap.val)}/${g.max}${g.unit}${snap.stateOn?` · ${escHtml(g.stateName)}`:''}`;
+return `<span class="tl-chip num" style="border-color:${g.color}88;"><span class="tl-chip-dot" style="background:${g.color}"></span>${escHtml(g.name)} <b style="color:${g.color}">${valTxt}</b></span>`;
+}).join('');
+const poiseChip = gChips + (pSnapObj ? `<span class="tl-chip num" style="border-color:${pSnapObj.isBrk?'#f97316':'var(--maple)'};">적 아머 ${pSnapObj.isBrk?`<b style="color:#f97316;">파괴중${pSnapObj.fp>0?` (×${(1.5*(1+0.1*pSnapObj.fp)).toFixed(2)})`:' (×1.50)'}</b>`:`<b style="color:var(--maple);">${fmt(pSnapObj.poise)}</b>/${fmt(pMaxNow)} (${Math.round(pSnapObj.poise/pMaxNow*100)}%)`}</span>` : '');
 const eSnapObj = [...(sim.energy?.history || [])].reverse().find(pt => pt.t <= selLog.endT + 1e-4);
-const enChips = eSnapObj ? `<span class="tl-chip num" style="border-color:var(--accent-border);">궁극 ${eSnapObj.ult.map((v,i)=>`<b style="color:${sCols[i]}">${i+1}P ${Math.round(v)}</b>`).join(' · ')}</span><span class="tl-chip num">키보 ${eSnapObj.kibo.map((v,i)=>`<b style="color:${sCols[i]}">${i+1}P ${Math.round(v)}</b>`).join(' · ')}</span>` : '';
+const enChips = poiseChip + (eSnapObj ? `<span class="tl-chip num" style="border-color:var(--accent-border);">궁극 ${eSnapObj.ult.map((v,i)=>`<b style="color:${sCols[i]}">${i+1}P ${Math.round(v)}</b>`).join(' · ')}</span><span class="tl-chip num">키보 ${eSnapObj.kibo.map((v,i)=>`<b style="color:${sCols[i]}">${i+1}P ${Math.round(v)}</b>`).join(' · ')}</span>` : '');
 strip.style.display = 'flex';
 strip.innerHTML = `<span style="font-weight:800;color:var(--accent);margin-right:4px;">#${selLog.idx} ${escHtml(selLog.heroId)} ${escHtml(selLog.short)} (${selLog.endT.toFixed(2)}s)</span>`
 + (mOrbsHtml ? mOrbsHtml : '<span class="tl-chip" style="color:var(--subtle);">각인 없음</span>')

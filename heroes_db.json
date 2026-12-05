@@ -1868,7 +1868,14 @@
             "dur": 8,
             "label": "옥의 빛"
           }
-        ]
+        ],
+        "flags": {
+          "affinity": {
+            "base": 20,
+            "hits": 4,
+            "c1PerHit": 3
+          }
+        }
       },
       {
         "id": "ca_awaken",
@@ -1993,7 +2000,14 @@
             "dur": 8,
             "label": "옥의 빛"
           }
-        ]
+        ],
+        "flags": {
+          "affinity": {
+            "base": 40,
+            "hits": 8,
+            "c1PerHit": 3
+          }
+        }
       },
       {
         "id": "ca_awaken_sp",
@@ -2305,7 +2319,14 @@
           "gain": null,
           "cons": null
         },
-        "effects": []
+        "effects": [],
+        "flags": {
+          "affinity": {
+            "base": 16,
+            "hits": 4,
+            "c1PerHit": 0
+          }
+        }
       },
       {
         "id": "guard",
@@ -2350,7 +2371,14 @@
             "dur": 8,
             "label": "옥의 빛"
           }
-        ]
+        ],
+        "flags": {
+          "affinity": {
+            "base": 40,
+            "hits": 1,
+            "c1PerHit": 0
+          }
+        }
       },
       {
         "id": "joint",
@@ -4718,17 +4746,6 @@
             "dur": 20,
             "reqConst": 6,
             "label": "심포6돌 초치확+5%×4"
-          },
-          {
-            "key": "symp_c2_m",
-            "kind": "buff",
-            "target": "self",
-            "stat": "mastFlat",
-            "mode": "flat",
-            "val": 150,
-            "dur": 15,
-            "reqConst": 2,
-            "label": "심포2돌 초월+150"
           }
         ]
       },
@@ -4769,19 +4786,7 @@
           },
           "consT": 0.05
         },
-        "effects": [
-          {
-            "key": "symp_c2_m",
-            "kind": "buff",
-            "target": "self",
-            "stat": "mastFlat",
-            "mode": "flat",
-            "val": 150,
-            "dur": 15,
-            "reqConst": 2,
-            "label": "심포2돌 초월+150"
-          }
-        ]
+        "effects": []
       },
       {
         "id": "r",
@@ -4835,19 +4840,7 @@
           },
           "consT": 1.2
         },
-        "effects": [
-          {
-            "key": "symp_c2_m",
-            "kind": "buff",
-            "target": "self",
-            "stat": "mastFlat",
-            "mode": "flat",
-            "val": 150,
-            "dur": 15,
-            "reqConst": 2,
-            "label": "심포2돌 초월+150"
-          }
-        ]
+        "effects": []
       },
       {
         "id": "passive",
@@ -5103,6 +5096,56 @@
             "dur": 24,
             "reqConst": 2,
             "label": "멧사2돌 바람받피+15%"
+          },
+          {
+            "key": "ms_tr_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "scale",
+            "by": "hp",
+            "step": 4000,
+            "base": 4,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              8,
+              8,
+              8
+            ],
+            "maxS": 4,
+            "addS": 1,
+            "dur": 24,
+            "label": "생장의 바람 나무+"
+          },
+          {
+            "key": "ms_tr_wind",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "scale",
+            "by": "hp",
+            "step": 4000,
+            "base": 4,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              8,
+              8,
+              8
+            ],
+            "maxS": 4,
+            "addS": 1,
+            "dur": 24,
+            "label": "생장의 바람 바람+"
           }
         ],
         "flags": {
@@ -5242,7 +5285,58 @@
           },
           "cons": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "key": "ms_tr_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "scale",
+            "by": "hp",
+            "step": 4000,
+            "base": 4,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              8,
+              8,
+              8
+            ],
+            "maxS": 4,
+            "addS": 4,
+            "dur": 24,
+            "label": "생장의 바람 나무+"
+          },
+          {
+            "key": "ms_tr_wind",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "scale",
+            "by": "hp",
+            "step": 4000,
+            "base": 4,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              8,
+              8,
+              8
+            ],
+            "maxS": 4,
+            "addS": 4,
+            "dur": 24,
+            "label": "생장의 바람 바람+"
+          }
+        ],
         "enBonus": [
           {
             "target": "party",
@@ -5390,6 +5484,56 @@
             "dur": 24,
             "reqConst": 6,
             "label": "멧사6돌 나무+4%×6"
+          },
+          {
+            "key": "ms_tr_wood",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wood",
+            "mode": "scale",
+            "by": "hp",
+            "step": 4000,
+            "base": 4,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              8,
+              8,
+              8
+            ],
+            "maxS": 4,
+            "addS": 4,
+            "dur": 24,
+            "label": "생장의 바람 나무+"
+          },
+          {
+            "key": "ms_tr_wind",
+            "kind": "buff",
+            "target": "party",
+            "stat": "elemDmg",
+            "el": "wind",
+            "mode": "scale",
+            "by": "hp",
+            "step": 4000,
+            "base": 4,
+            "sl": [
+              1,
+              1,
+              1
+            ],
+            "cap": [
+              8,
+              8,
+              8
+            ],
+            "maxS": 4,
+            "addS": 4,
+            "dur": 24,
+            "label": "생장의 바람 바람+"
           }
         ],
         "flags": {
@@ -6355,6 +6499,16 @@
             "dur": 24,
             "reqConst": 6,
             "label": "테라라6돌 초월+4%×3"
+          },
+          {
+            "key": "ter_tr_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "label": "최강사냥꾼 방+30%"
           }
         ],
         "enBonus": [
@@ -6636,6 +6790,16 @@
             "dur": 24,
             "reqConst": 6,
             "label": "테라라6돌 초월+4%×3"
+          },
+          {
+            "key": "ter_tr_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "label": "최강사냥꾼 방+30%"
           }
         ],
         "enBonus": [
@@ -6733,6 +6897,16 @@
             "dur": 24,
             "reqConst": 6,
             "label": "테라라6돌 초월+4%×3"
+          },
+          {
+            "key": "ter_tr_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "label": "최강사냥꾼 방+30%"
           }
         ],
         "enBonus": [
@@ -6814,6 +6988,16 @@
             "dur": 24,
             "reqConst": 6,
             "label": "테라라6돌 초월+4%×3"
+          },
+          {
+            "key": "ter_tr_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "label": "최강사냥꾼 방+30%"
           }
         ],
         "enBonus": [
@@ -6903,6 +7087,16 @@
             "dur": 24,
             "reqConst": 6,
             "label": "테라라6돌 초월+4%×3"
+          },
+          {
+            "key": "ter_tr_def",
+            "kind": "buff",
+            "target": "self",
+            "stat": "defPct",
+            "mode": "flat",
+            "val": 30,
+            "dur": 15,
+            "label": "최강사냥꾼 방+30%"
           }
         ],
         "enBonus": [
