@@ -814,6 +814,9 @@ width: 20px; height: 20px; border-radius: 5px; overflow: hidden; flex-shrink: 0;
 border: 1px solid var(--border);
 }
 .rec-step-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rec-rot-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.rec-rot-group:last-child { margin-bottom: 0; }
+.rec-rot-hd { font-size: 11px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
 
 </style>
 </head>
@@ -1400,7 +1403,7 @@ border: 1px solid var(--border);
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--border);">
 <div>
 <span style="font-weight:800;font-size:14.5px;">3인 파티 자동 빌드 · 사이클 추천</span>
-<span style="font-size:11.5px;color:var(--muted);margin-left:8px;">캐릭터 3명을 고르면 16초/24초 사이클과 최적 무기·장비 세트·영자·키보·인자를 실측 시뮬레이션으로 자동 탐색합니다.</span>
+<span style="font-size:11.5px;color:var(--muted);margin-left:8px;">캐릭터 3명을 고르면 24초·1분(60초)·2분(120초) 사이클과 최적 무기·장비 세트·영자·키보·인자를 실측 시뮬레이션으로 자동 탐색합니다.</span>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;">
 <button class="btn sm" onclick="recLoadFromSim()">현재 시뮬 파티 불러오기</button>
@@ -1413,9 +1416,10 @@ border: 1px solid var(--border);
 <div style="display:inline-flex;align-items:center;gap:6px;">
 <span class="rk-lbl">사이클 길이</span>
 <div class="seg" id="recCycleSeg">
-<button class="active" data-c="auto" onclick="setRecCycleMode('auto')">자동 (16s·24s 비교)</button>
-<button data-c="16" onclick="setRecCycleMode('16')">16초 사이클</button>
-<button data-c="24" onclick="setRecCycleMode('24')">24초 사이클</button>
+<button class="active" data-c="auto" onclick="setRecCycleMode('auto')">1분·2분 비교</button>
+<button data-c="24" onclick="setRecCycleMode('24')" title="타임라인(월드) 24초 쿨타임 정렬 1사이클">1사이클 (24s)</button>
+<button data-c="60" onclick="setRecCycleMode('60')">1분 (60s)</button>
+<button data-c="120" onclick="setRecCycleMode('120')">2분 (120s)</button>
 </div>
 </div>
 <div style="display:inline-flex;align-items:center;gap:6px;">
@@ -1429,7 +1433,7 @@ border: 1px solid var(--border);
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:11.5px;color:var(--muted);">
 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecAutoOrder" checked onchange="runBuildRecommendation()" />역할 자동 배치 (메인딜→1P)</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="1P 폭딜 직전 스타링크 협동(아머 파괴 12초)을 포함해 사이클을 구성합니다."><input type="checkbox" id="chkRecJoint" onchange="runBuildRecommendation()" />아머 파괴(협동) 포함</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="1P 폭딜 직전 스타링크 협동(아머 파괴 12초)을 포함해 사이클을 구성합니다."><input type="checkbox" id="chkRecJoint" checked onchange="runBuildRecommendation()" />아머 파괴(협동) 포함</label>
 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecNoDupKibo" checked onchange="runBuildRecommendation()" />키보 중복 금지</label>
 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecNoDupSigil" checked onchange="runBuildRecommendation()" />영자 중복 금지</label>
 </div>
@@ -5518,7 +5522,7 @@ bar.innerHTML = `<span class="ps-label">내 프리셋</span>
 <div class="ps-save-grp">
 <input type="text" id="presetNameInp" class="ps-inp" value="${escHtml(curVal)}" placeholder="프리셋 이름 (비우면 자동)" onkeydown="if(event.key==='Enter')saveCurrentPreset()" />
 <button class="btn primary sm" onclick="saveCurrentPreset()">+ 현재 저장</button>
-<button class="btn sm" onclick="openRecWithSimParty()" title="현재 파티 3명으로 16s/24s 사이클과 최적 세트·영자·키보를 자동 추천합니다.">✨ 빌드 추천</button>
+<button class="btn sm" onclick="openRecWithSimParty()" title="현재 파티 3명으로 24초·1분·2분 사이클과 최적 세트·영자·키보를 자동 추천합니다.">✨ 빌드 추천</button>
 </div>`;
 }
 function shortHeroTitle(id) {
@@ -7739,18 +7743,30 @@ ${(g.tiers||[]).map(t=>`<tr><td style="font-weight:800;">${escHtml(t.tier)}</td>
 
 
 /* =========================================================================
-   AUTO BUILD & ROTATION RECOMMENDER (16s / 24s Cycle + Set/Weapon/Sigil/Kibo/Genes)
+   AUTO BUILD & ROTATION RECOMMENDER (24s / 1m(60s) / 2m(120s) Cycle + Build)
    ========================================================================= */
 let recSlots = [
 { id: '루비', constLv: 0 },
 { id: '노노', constLv: 6 },
 { id: '난향자', constLv: 0 }
 ];
-let recCycleMode = 'auto'; // 'auto' | '16' | '24'
+let recCycleMode = 'auto'; // 'auto' (60s vs 120s) | '24' | '60' | '120'
 let recSigilMode = 'std';  // 'std' | 'r1' | 'r5'
-let recResults = null;     // { '16': res16, '24': res24, activeKey: '24' }
+let recResults = null;     // { '24'?, '60'?, '120'?, activeKey }
 let recComputing = false;
 
+function fmtRecTargetLabel(sec) {
+const n = Number(sec) || 24;
+if (n === 60) return '1분 (60초)';
+if (n === 120) return '2분 (120초)';
+return `${n}초`;
+}
+function fmtRecTargetShort(sec) {
+const n = Number(sec) || 24;
+if (n === 60) return '1분';
+if (n === 120) return '2분';
+return `${n}s`;
+}
 function openRecWithSimParty() {
 recLoadFromSim(false);
 switchPage('view-rec');
@@ -7802,178 +7818,332 @@ const rest = arr.slice(1).sort((a, b) => recHeroRoleScoreSub(b.id) - recHeroRole
 return [main, rest[0], rest[1]];
 }
 
-function recSkillTime(hid, skId) {
-if (skId === 'kibo_q') return 0;
-if (skId === 'wait') return 1.0;
-const sk = (HERO_DB[hid]?.skills || []).find(x => x.id === skId);
-return Number(sk?.motion?.time || 0);
+function recGetSkill(hid, skId) {
+return (HERO_DB[hid]?.skills || []).find(x => x.id === skId) || null;
 }
 function recHasSkill(hid, skId) {
-if (skId === 'kibo_q') return true;
-return !!(HERO_DB[hid]?.skills || []).some(x => x.id === skId);
+return skId === 'kibo_q' || !!recGetSkill(hid, skId);
 }
-function buildSupportSeq(hid, si, targetSec) {
-const h = HERO_DB[hid];
-if (!h) return [];
-const isExit = h.passiveType === 'exit';
-const is16 = targetSec <= 18;
+function recSkillDurs(hid, skId, env) {
+if (skId === 'kibo_q') return { realDt: 0, worldDt: 0 };
+if (skId === 'wait') return { realDt: 1.0, worldDt: 1.0 };
+const sk = recGetSkill(hid, skId);
+const realDt = Number(sk?.motion?.time || 0);
+if (!sk || realDt <= 0) return { realDt, worldDt: realDt };
+let freeze = 0, slowD = 0, slowS = 1.0;
+if (env.ultTimeStop && (sk.tag === 'r' || (sk.tag === 'passive' && (sk.motion?.cutscene || 0) > 0))) {
+const hc = sk.tag === 'r' ? (sk.motion?.cutscene != null ? sk.motion.cutscene : env.ultStopSec) : (sk.motion?.cutscene || 0);
+freeze = Math.min(realDt, Math.max(0, hc));
+} else if (env.slowMoOn) {
+if (sk.tag === 'joint' && env.jointSlowDur > 0 && env.jointSlowScale < 0.999) { slowD = Math.min(realDt, env.jointSlowDur); slowS = env.jointSlowScale; }
+else if (sk.tag === 'counter' && env.counterSlowDur > 0 && env.counterSlowScale < 0.999) { slowD = Math.min(realDt, env.counterSlowDur); slowS = env.counterSlowScale; }
+else if (sk.tag === 'guard' && env.guardSlowDur > 0 && env.guardSlowScale < 0.999) { slowD = Math.min(realDt, env.guardSlowDur); slowS = env.guardSlowScale; }
+}
+const worldDt = freeze > 0 ? Math.max(0, realDt - freeze) : (slowD > 0 ? Math.min(realDt, slowD) * slowS + Math.max(0, realDt - slowD) : realDt);
+return { realDt, worldDt };
+}
+
+function generateRecCycle(orderedIds, targetSec, includeJoint, env, partyRef = null) {
+const isSingleWorld = targetSec <= 26;
 const seq = [];
-const add = (k) => { if (recHasSkill(hid, k)) seq.push({ s: si, k }); };
+const rotMeta = [];
+let realT = 0, worldT = 0;
+const ultEn = [env.initUltEn ?? 100, env.initUltEn ?? 100, env.initUltEn ?? 100];
+const kiboEn = [env.initKiboEn ?? 100, env.initKiboEn ?? 100, env.initKiboEn ?? 100];
+const eCdEnd = [-99, -99, -99];
+const pCdEnd = [-99, -99, -99];
+const qCdEnd = [-99, -99, -99];
+const marksEst = {};
+ALL_ELEMS.forEach(e => { marksEst[e] = clamp(initMarks[e] || 0, 0, 5); });
+const enemyPoise = Math.max(100, env.enemyPoise || 20000);
+const jointThresh = enemyPoise * 0.2;
+let curPoise = enemyPoise, breakEnd = -1;
 
-if (!isExit) {
-add('passive');
-if (hid === '노노') {
-if (is16) { add('e'); add('ca'); add('kibo_q'); }
-else { add('r'); add('ca'); add('e'); add('ca'); add('kibo_q'); }
-} else if (hid === '캐시벨') {
-if (is16) { add('e'); add('ca2'); add('kibo_q'); }
-else { add('e'); add('ca'); add('r'); add('ca2'); add('kibo_q'); }
-} else if (hid === '아비') {
-if (is16) { add('e'); add('ca'); add('kibo_q'); }
-else { add('e'); add('ca'); add('r'); add('kibo_q'); }
-} else if (hid === '파란타') {
-if (is16) { add('e'); add('add_full'); add('kibo_q'); }
-else { add('e'); add('add_full'); add('r'); add('kibo_q'); }
-} else {
-add('e');
-if (!is16) add('r');
-add('kibo_q');
-}
-} else {
-if (hid === '메이플') {
-if (is16) { add('e1'); add('e2'); add('kibo_q'); add('passive'); }
-else { add('r'); add('e1'); add('e2'); add('kibo_q'); add('passive'); }
-} else if (hid === '난향자') {
-if (is16) { add('e'); add('kibo_q'); add('passive'); }
-else { add('e'); add('r'); add('kibo_q'); add('passive'); }
-} else if (hid === '한요요') {
-if (is16) { add('e'); add('ca'); add('kibo_q'); add('passive'); }
-else { add('e'); add('ca'); add('r'); add('kibo_q'); add('passive'); }
-} else if (hid === '미티') {
-if (is16) { add('e'); add('ca3_elec'); add('kibo_q'); add('passive'); }
-else { add('r'); add('e'); add('ca3_elec'); add('kibo_q'); add('passive'); }
-} else if (hid === '루루카' || hid === '멧사') {
-if (is16) { add('e'); add('ca'); add('kibo_q'); add('passive'); }
-else { add('r'); add('e'); add('ca'); add('kibo_q'); add('passive'); }
-} else if (hid === '카타루' || hid === '성림자 (여)' || hid === '성림자 (남)') {
-if (is16) { add('e'); add('kibo_q'); add('passive'); }
-else { add('r'); add('e'); add('kibo_q'); add('passive'); }
-} else {
-add('e');
-if (!is16) add('r');
-add('kibo_q'); add('passive');
-}
-}
-return seq;
-}
+const s2Est = partyRef ? partyRef.map(p => calcHeroStage2(p, env)) : null;
+const erList = [0, 1, 2].map(i => (s2Est?.[i]?.er || 0) + (has4pcSet(partyRef?.[i], 'bokju') ? 0.15 : 0));
+const breakVals = [0, 1, 2].map(i => (s2Est?.[i]?.breakVal || HERO_DB[orderedIds[i]]?.stats?.breakV || 375) * (1 + (s2Est?.[i]?.breakEff || 0)));
+const constLvs = [0, 1, 2].map(i => partyRef?.[i]?.constLv || 0);
+const sigCustoms = [0, 1, 2].map(i => {
+const p = partyRef?.[i], h = HERO_DB[orderedIds[i]];
+if (!p || !h) return null;
+const sg = resolveSigil(p.sigil);
+return isSigilActive(sg, h.role) ? (sg.eff?.custom || null) : null;
+});
+const qCds = [0, 1, 2].map(i => Number((KIBOS[partyRef?.[i]?.kibo || 'none'] || KIBOS.none).q?.cd || 24));
+const qMarkGains = [0, 1, 2].map(i => (KIBOS[partyRef?.[i]?.kibo || 'none'] || KIBOS.none).q?.marks?.gain || null);
+const eCds = [0, 1, 2].map(i => Number((HERO_DB[orderedIds[i]]?.skills || []).find(x => x.tag === 'e')?.motion?.cd || 16));
+const pCds = [0, 1, 2].map(i => Number((HERO_DB[orderedIds[i]]?.skills || []).find(x => x.tag === 'passive')?.motion?.cd || 24));
 
-function generateRecCycle(orderedIds, targetSec, includeJoint) {
-const seq = [];
-// 3P buff/mark setup -> 2P breaker/sub -> (optional Starlink Joint) -> 1P main burst + filler
-seq.push(...buildSupportSeq(orderedIds[2], 2, targetSec));
-seq.push(...buildSupportSeq(orderedIds[1], 1, targetSec));
-if (includeJoint) {
-const jSlot = HERO_DB[orderedIds[1]]?.role === '파괴' ? 1 : 0;
-if (recHasSkill(orderedIds[jSlot], 'joint')) seq.push({ s: jSlot, k: 'joint' });
+const checkBrkExp = () => {
+if (breakEnd > 0 && worldT >= breakEnd) { breakEnd = -1; curPoise = enemyPoise; }
+};
+const canAdd = (si, k, allowOver = 0.6) => {
+if (!recHasSkill(orderedIds[si], k)) return false;
+const { realDt, worldDt } = recSkillDurs(orderedIds[si], k, env);
+if (isSingleWorld) {
+if (worldT + worldDt > targetSec + allowOver + 1.8) return false;
+} else {
+if (realT + realDt > targetSec + allowOver) return false;
 }
-let curT = seq.reduce((a, st) => a + recSkillTime(orderedIds[st.s], st.k), 0);
-const mId = orderedIds[0], mH = HERO_DB[mId];
-if (!mH) return seq;
-const eSk = (mH.skills || []).find(x => x.tag === 'e');
-const eCd = Number(eSk?.motion?.cd || 16);
-let lastET = -999;
-
-const tryAdd = (k, allowOver = 0.75) => {
-if (!recHasSkill(mId, k)) return false;
-const dt = recSkillTime(mId, k);
-if (curT + dt > targetSec + allowOver) return false;
-if ((k === 'e' || k === 'e1' || k === 'e_enh') && (curT - lastET) < eCd - 0.5) return false;
-seq.push({ s: 0, k });
-if (k === 'e' || k === 'e1' || k === 'e_enh') lastET = curT;
-curT += dt;
+if (k === 'kibo_q') {
+if (kiboEn[si] < 97.5 || worldT < qCdEnd[si] - 0.1) return false;
+} else {
+const sk = recGetSkill(orderedIds[si], k);
+if (!sk) return false;
+if (sk.tag === 'r' && ultEn[si] < 97.5) return false;
+if (sk.tag === 'e' && !['e2','e_add','coffin3'].includes(k) && worldT < eCdEnd[si] - 0.15) return false;
+if (sk.tag === 'passive' && k !== 'p_add' && worldT < pCdEnd[si] - 0.15) return false;
+}
+return true;
+};
+const addStep = (si, k, allowOver = 0.6) => {
+if (!canAdd(si, k, allowOver)) return false;
+checkBrkExp();
+const { realDt, worldDt } = recSkillDurs(orderedIds[si], k, env);
+seq.push({ s: si, k });
+if (k === 'kibo_q') {
+kiboEn[si] = Math.max(0, kiboEn[si] - 100);
+qCdEnd[si] = worldT + qCds[si];
+if (qMarkGains[si]) Object.entries(qMarkGains[si]).forEach(([el, c]) => { marksEst[el] = Math.min(5, (marksEst[el] || 0) + c); });
+if (worldT >= breakEnd) curPoise = Math.max(0, curPoise - 120);
+} else {
+const sk = recGetSkill(orderedIds[si], k);
+if (sk.tag === 'r') ultEn[si] = Math.max(0, ultEn[si] - 100);
+if (sk.tag === 'e' && !['e2','e_add','coffin3'].includes(k)) eCdEnd[si] = worldT + eCds[si];
+if (sk.tag === 'passive' && k !== 'p_add') pCdEnd[si] = worldT + pCds[si];
+if (sk.tag === 'joint' && worldT >= breakEnd) { breakEnd = worldT + 12; curPoise = 0; }
+if (worldDt > 0) {
+for (let j = 0; j < 3; j++) ultEn[j] = Math.min(100, ultEn[j] + worldDt * (j === si ? 0.4170 : 0.2084));
+if (env.kiboNormalOn && worldT >= breakEnd) curPoise = Math.max(0, curPoise - worldDt * 75);
+}
+const sp = Number(sk.motion?.en || 0), psp = Number(sk.motion?.petEn || 0);
+const erM = 1 + (erList[si] || 0);
+for (let j = 0; j < 3; j++) {
+if (sp > 0) ultEn[j] = Math.min(100, ultEn[j] + sp * (j === si ? 1.0 : 0.5) * erM);
+if (psp > 0) kiboEn[j] = Math.min(100, kiboEn[j] + psp);
+}
+(sk.enBonus || []).forEach(eb => {
+if (eb.reqConst && constLvs[si] < eb.reqConst) return;
+const v = eb.perSec ? (eb.perSec * (eb.dur || 10)) : resolveConstMap(eb.constVal, constLvs[si], eb.val || 0);
+if (v > 0) {
+if (eb.target === 'party') { for (let j = 0; j < 3; j++) ultEn[j] = Math.min(100, ultEn[j] + v); }
+else ultEn[si] = Math.min(100, ultEn[si] + v);
+}
+});
+if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([el, c]) => { marksEst[el] = Math.min(5, (marksEst[el] || 0) + c); });
+if (sk.marks?.cons) Object.entries(sk.marks.cons).forEach(([el, c]) => { marksEst[el] = Math.max(0, (marksEst[el] || 0) - c); });
+const pPct = Number(sk.motion?.poise || 0);
+if (pPct > 0 && worldT >= breakEnd) {
+curPoise = Math.max(0, curPoise - (pPct / 100) * breakVals[si]);
+}
+}
+realT += realDt;
+worldT += worldDt;
 return true;
 };
 
-if (mH.passiveType === 'entry') tryAdd('passive', 2.5);
-tryAdd('kibo_q', 2.5);
+// Decide whether E before R is strictly better for slot si (e.g. peaceful_day/owl_whisper sigil, or R needs marks that E supplies)
+const needEBeforeR = (si) => {
+const hid = orderedIds[si];
+if (sigCustoms[si] === 'peaceful_day' || sigCustoms[si] === 'owl_whisper') return true;
+if (hid === '성림자 (여)' || hid === '성림자 (남)') return false; // 성림자는 마지막 각인 복사: Q -> R -> E -> P 고정!
+const sks = HERO_DB[hid]?.skills || [];
+const eSk = sks.find(x => x.tag === 'e'), rSk = sks.find(x => x.tag === 'r');
+const eGain = eSk?.marks?.gain || {}, rCons = rSk?.marks?.cons || {};
+return Object.entries(rCons).some(([el, req]) => eGain[el] && (marksEst[el] || 0) < req);
+};
 
-if (mId === '루비') {
-tryAdd('r', 2.0);
-tryAdd('normal_enh', 1.2);
-tryAdd('e', 1.2);
-tryAdd('normal_enh', 1.0);
-for (let i = 0; i < 6 && targetSec - curT >= 1.2; i++) {
-if (!tryAdd('normal_enh6', 0.8)) { if (!tryAdd('ca', 0.6)) break; }
-}
-} else if (mId === '도산소옥') {
-tryAdd('r', 2.0);
-tryAdd('ca_awaken_sp', 1.2);
-tryAdd('e', 1.2);
-tryAdd('ca_awaken_sp', 1.0);
-tryAdd('normal_bond', 0.9);
-for (let i = 0; i < 6 && targetSec - curT >= 1.0; i++) {
-if (!tryAdd('ca_awaken', 0.8)) break;
-tryAdd('normal_bond', 0.8);
-}
-} else if (mId === '테라라') {
-tryAdd('e', 2.0);
-tryAdd('ca', 1.5);
-tryAdd('r', 1.5);
-tryAdd('ca', 1.0);
-for (let i = 0; i < 5 && targetSec - curT >= 1.2; i++) {
-if (!tryAdd('e', 0.8)) { if (!tryAdd('guard', 0.8)) break; }
-if (!tryAdd('ca_s', 0.9)) tryAdd('ca1', 0.6);
-}
-} else if (mId === '페페') {
-tryAdd('e', 2.0);
-tryAdd('r', 2.0);
-tryAdd('ca', 1.2);
-for (let i = 0; i < 5 && targetSec - curT >= 1.2; i++) {
-tryAdd('e', 0.9);
-if (!tryAdd('ca', 1.0)) {
-if (!tryAdd('normal', 0.8)) { if (!tryAdd('ca1', 0.6)) break; }
-}
-}
-} else if (mId === '샬레') {
-tryAdd('e', 2.0); tryAdd('ca1', 1.5); tryAdd('ca2_enh', 1.5);
-tryAdd('r', 1.5); tryAdd('ca1', 1.0); tryAdd('ca2_enh', 1.0);
-for (let i = 0; i < 5 && targetSec - curT >= 1.3; i++) {
-if (!tryAdd('normal56', 0.8)) break;
-tryAdd('ca1', 0.8); tryAdd('ca2_enh', 0.8);
-}
-} else if (mId === '미나모토 치요') {
-tryAdd('e', 2.0); tryAdd('r', 2.0); tryAdd('normal_kisu', 1.2);
-for (let i = 0; i < 4 && targetSec - curT >= 1.2; i++) {
-if (!tryAdd('e', 0.8)) { if (!tryAdd('ca', 0.8)) { if (!tryAdd('ca1', 0.6)) break; } }
-tryAdd('normal_kisu', 1.0);
-}
-} else if (mId === '심포리아') {
-for (let i = 0; i < 4; i++) { if (!tryAdd('normal', 1.5)) break; }
-tryAdd('e', 1.5); tryAdd('r', 1.5);
-for (let i = 0; i < 8 && targetSec - curT >= 0.7; i++) {
-tryAdd('e', 0.7);
-if (!tryAdd('ca1', 0.7)) break;
-if (!tryAdd('ca', 0.7)) break;
-}
-} else if (mId === '모르윈') {
-tryAdd('p_add', 2.0); tryAdd('e', 2.0); tryAdd('e_add', 1.5);
-tryAdd('r', 1.5); tryAdd('normal45', 1.0);
-for (let i = 0; i < 6 && targetSec - curT >= 0.8; i++) {
-if (tryAdd('e', 0.8)) tryAdd('e_add', 0.8);
-if (!tryAdd('normal45', 0.8)) { if (!tryAdd('guard', 0.6)) break; }
+// Default Q -> R -> E order (minimizes Kibo/Ult energy overflow & cooldown loss, optimal for 성림자 mark copy)
+const runSupport = (si) => {
+const hid = orderedIds[si], h = HERO_DB[hid];
+if (!h) return;
+const isExit = h.passiveType === 'exit';
+// 1) Cast Q first (0s, drains 100 KiboEn & starts Q CD + supplies Kibo Q marks before R/E/P!)
+addStep(si, 'kibo_q', 0.6);
+const eFirst = needEBeforeR(si);
+if (!isExit) {
+addStep(si, 'passive', 0.6);
+if (hid === '노노') {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'ca', 0.6);
+} else if (hid === '캐시벨') {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'ca2', 0.6);
+} else if (hid === '아비') {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'ca', 0.6);
+} else if (hid === '파란타') {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'add_full', 0.6);
+} else {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
 }
 } else {
-if (recHasSkill(mId, 'e1')) { tryAdd('r', 2.0); tryAdd('e1', 1.5); tryAdd('e2', 1.5); }
-else { tryAdd('e', 2.0); tryAdd('r', 2.0); }
-for (let i = 0; i < 6 && targetSec - curT >= 0.9; i++) {
-if (recHasSkill(mId, 'add_full')) { if (!tryAdd('add_full', 0.8)) break; }
-else if (!tryAdd('ca', 0.8)) { if (!tryAdd('normal', 0.8)) break; }
-else { tryAdd('normal', 0.8); }
+if (hid === '메이플') {
+if (eFirst) { if (addStep(si, 'e1', 0.6)) addStep(si, 'e2', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); if (addStep(si, 'e1', 0.6)) addStep(si, 'e2', 0.6); }
+addStep(si, 'passive', 0.6);
+} else if (hid === '미티') {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'ca3_elec', 0.6); addStep(si, 'passive', 0.6);
+} else if (hid === '한요요' || hid === '루루카' || hid === '멧사') {
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'ca', 0.6); addStep(si, 'passive', 0.6);
+} else {
+// 성림자, 난향자, 카타루, 애니스, 펭펭, 릴리: Q -> R -> E -> P (or Q -> E -> R -> P if sigil/mark needs E first)
+if (eFirst) { addStep(si, 'e', 0.6); addStep(si, 'r', 0.6); }
+else { addStep(si, 'r', 0.6); addStep(si, 'e', 0.6); }
+addStep(si, 'passive', 0.6);
 }
+}
+};
+
+const tryJointIfReady = (rotIdx) => {
+if (!includeJoint) return false;
+checkBrkExp();
+const isReady = (worldT >= breakEnd) && (curPoise <= jointThresh * 1.15 || (isSingleWorld && rotIdx === 1));
+if (!isReady) return false;
+const jSlot = HERO_DB[orderedIds[1]]?.role === '파괴' ? 1 : 0;
+return addStep(jSlot, 'joint', 0.6);
+};
+
+const mId = orderedIds[0], mH = HERO_DB[mId];
+if (!mH) return { seq, rotMeta };
+const est3pWorld = recSkillDurs(orderedIds[2], recHasSkill(orderedIds[2], 'e1') ? 'e1' : 'e', env).worldDt + 0.3;
+let rotIdx = 0;
+const maxRots = isSingleWorld ? 1 : Math.max(2, Math.ceil(targetSec / 22) + 2);
+
+while (rotIdx < maxRots) {
+if (isSingleWorld && rotIdx >= 1) break;
+if (!isSingleWorld && realT >= targetSec - 1.2) break;
+rotIdx++;
+const rotStartIdx = seq.length;
+const rotStartReal = realT, rotStartWorld = worldT;
+
+if (isSingleWorld || (targetSec - realT >= 9.0) || rotIdx === 1) {
+runSupport(2);
+runSupport(1);
+}
+tryJointIfReady(rotIdx);
+
+// Gate rotation end by WORLD TIME >= support 24s CDs so 24s skills NEVER miss in rotation 2/3/4!
+const need3pWorld = Math.max(eCdEnd[2], pCdEnd[2]);
+const need2pWorld = Math.max(eCdEnd[1], pCdEnd[1]) - est3pWorld;
+const supReadyWorld = Math.max(need3pWorld, need2pWorld, rotStartWorld + 24.0);
+const remReal = targetSec - realT;
+const isLastRot = isSingleWorld || (remReal <= 27.5);
+const rotWorldGoal = isSingleWorld ? (rotStartWorld + targetSec) : (isLastRot ? 9999 : supReadyWorld);
+
+const mainBudgetOk = (k, allowOver = 0.55) => {
+if (!recHasSkill(mId, k)) return false;
+const { realDt, worldDt } = recSkillDurs(mId, k, env);
+if (isSingleWorld) return (worldT < rotWorldGoal - 0.15) && (worldT + worldDt <= rotWorldGoal + 1.8);
+if (realT + realDt > targetSec + allowOver) return false;
+return isLastRot ? true : (worldT < rotWorldGoal - 0.05);
+};
+const tryMain = (k, allowOver = 0.55) => {
+if (!mainBudgetOk(k, allowOver)) return false;
+const ok = addStep(0, k, allowOver);
+if (ok && !isSingleWorld) tryJointIfReady(rotIdx);
+return ok;
+};
+
+// 1P Opener: Q first -> P(entry) -> R -> E (unless hero kit prefers E->R like Pepe)
+tryMain('kibo_q', 0.8);
+if (mH.passiveType === 'entry') tryMain('passive', 0.8);
+
+if (mId === '루비') {
+tryMain('r', 0.8); tryMain('normal_enh', 0.7); tryMain('e', 0.7); tryMain('normal_enh', 0.7);
+for (let i = 0; i < 14 && mainBudgetOk('ca', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (tryMain('r', 0.6)) { tryMain('normal_enh', 0.6); continue; }
+if (tryMain('e', 0.6)) { tryMain('normal_enh', 0.6); continue; }
+if (!tryMain('normal_enh6', 0.6)) { if (!tryMain('ca', 0.5)) break; }
+}
+} else if (mId === '도산소옥') {
+tryMain('r', 0.8); tryMain('ca_awaken_sp', 0.7); tryMain('e', 0.7); tryMain('ca_awaken_sp', 0.7); tryMain('normal_bond', 0.6);
+for (let i = 0; i < 14 && mainBudgetOk('ca_awaken', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (tryMain('r', 0.6)) { tryMain('ca_awaken_sp', 0.6); continue; }
+if (tryMain('e', 0.6)) { tryMain('ca_awaken_sp', 0.6); continue; }
+if (!tryMain('ca_awaken', 0.6)) break;
+tryMain('normal_bond', 0.6);
+}
+} else if (mId === '테라라') {
+if (needEBeforeR(0)) { tryMain('e', 0.8); tryMain('r', 0.8); tryMain('ca', 0.7); }
+else { tryMain('r', 0.8); tryMain('e', 0.8); tryMain('ca', 0.7); }
+for (let i = 0; i < 12 && mainBudgetOk('ca1', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (tryMain('r', 0.6)) { tryMain('ca', 0.6); continue; }
+if (tryMain('e', 0.6)) { tryMain('ca', 0.6); continue; }
+if (!tryMain('guard', 0.5)) break;
+if (!tryMain('ca_s', 0.6)) tryMain('ca1', 0.5);
+}
+} else if (mId === '페페') {
+// 페페: E(방감+공+치피, 12s 쿨) -> R -> 각강이 DPS 우위
+tryMain('e', 0.8); tryMain('r', 0.8); tryMain('ca', 0.8);
+for (let i = 0; i < 12 && mainBudgetOk('ca1', 0.5); i++) {
+tryMain('kibo_q', 0.5); tryMain('e', 0.7);
+if (!tryMain('ca', 0.8)) { if (!tryMain('normal', 0.6)) { if (!tryMain('ca1', 0.5)) break; } }
+}
+} else if (mId === '샬레') {
+tryMain('r', 0.8); tryMain('ca1', 0.7); tryMain('ca2_enh', 0.7);
+tryMain('e', 0.8); tryMain('ca1', 0.7); tryMain('ca2_enh', 0.7);
+for (let i = 0; i < 12 && mainBudgetOk('ca1', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (!tryMain('normal56', 0.6)) break;
+tryMain('ca1', 0.6); tryMain('ca2_enh', 0.6);
+}
+} else if (mId === '미나모토 치요') {
+// P(+2) -> R(+4=6 풀스택) -> 기수평5 -> E(+3) -> 강공(+3) -> 기수평5 (업화 초과 방지 + R 선시전)
+tryMain('r', 0.8); tryMain('normal_kisu', 0.8); tryMain('e', 0.8);
+for (let i = 0; i < 12 && mainBudgetOk('ca1', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (!tryMain('e', 0.7)) { if (!tryMain('ca', 0.7)) { if (!tryMain('ca1', 0.5)) break; } }
+tryMain('normal_kisu', 0.7);
+}
+} else if (mId === '심포리아') {
+for (let i = 0; i < 4; i++) { if (!tryMain('normal', 0.7)) break; }
+tryMain('r', 0.7); tryMain('e', 0.7);
+for (let i = 0; i < 16 && mainBudgetOk('ca1', 0.5); i++) {
+tryMain('kibo_q', 0.5); tryMain('e', 0.6);
+if (!tryMain('ca1', 0.5)) break;
+if (!tryMain('ca', 0.5)) break;
+}
+} else if (mId === '모르윈') {
+tryMain('p_add', 0.8); tryMain('r', 0.8); tryMain('e', 0.8); tryMain('e_add', 0.7); tryMain('normal45', 0.7);
+for (let i = 0; i < 14 && mainBudgetOk('guard', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (tryMain('e', 0.6)) tryMain('e_add', 0.6);
+if (!tryMain('normal45', 0.6)) { if (!tryMain('guard', 0.5)) break; }
+}
+} else {
+if (recHasSkill(mId, 'e1')) { tryMain('r', 0.8); if (tryMain('e1', 0.7)) tryMain('e2', 0.7); }
+else { tryMain('r', 0.8); tryMain('e', 0.8); }
+for (let i = 0; i < 12 && mainBudgetOk('normal', 0.5); i++) {
+tryMain('kibo_q', 0.5);
+if (recHasSkill(mId, 'add_full')) { if (!tryMain('add_full', 0.6)) break; }
+else if (!tryMain('ca', 0.6)) { if (!tryMain('normal', 0.6)) break; }
+else { tryMain('normal', 0.6); }
+}
+}
+if (mH.passiveType === 'exit') tryMain('passive', 0.5);
+
+if (seq.length > rotStartIdx) {
+rotMeta.push({ rot: rotIdx, startIdx: rotStartIdx, endIdx: seq.length, startT: rotStartReal, endT: realT, startW: rotStartWorld, endW: worldT });
+}
+if (realT <= rotStartReal + 0.1) break;
 }
 
-// Fill remaining small gap cleanly with partial normal combo stage
-const rem = targetSec - curT;
+// Fill remaining small gap cleanly up to target boundary with partial normal combo stage
+const rem = isSingleWorld ? (targetSec - worldT) : (targetSec - realT);
 if (rem >= 0.45) {
 const normSk = (mH.skills || []).find(x => x.id === 'normal' && Array.isArray(x.comboStages) && x.comboStages.length);
 if (normSk) {
@@ -7987,12 +8157,16 @@ if (bestTo >= 1) {
 const stObj = { s: 0, k: 'normal' };
 if (bestTo < normSk.comboStages.length) { stObj.stFrom = 1; stObj.stTo = bestTo; }
 seq.push(stObj);
-curT += acc;
+realT += acc; worldT += acc;
+if (rotMeta.length) {
+rotMeta[rotMeta.length - 1].endIdx = seq.length;
+rotMeta[rotMeta.length - 1].endT = realT;
+rotMeta[rotMeta.length - 1].endW = worldT;
 }
 }
 }
-if (mH.passiveType === 'exit' && recHasSkill(mId, 'passive')) seq.push({ s: 0, k: 'passive' });
-return seq;
+}
+return { seq, rotMeta };
 }
 
 function simWithTempCycle(pArr, env, tmpCycle) {
@@ -8018,7 +8192,6 @@ return sig.star >= 5 ? 1 : 5;
 function optimizePartyForTarget(orderedSlots, targetSec, opts) {
 const env = readEnv();
 const ids = orderedSlots.map(x => x.id);
-const recCycle = generateRecCycle(ids, targetSec, opts.includeJoint);
 const pArr = orderedSlots.map(sl => {
 const h = HERO_DB[sl.id], hs = h?.stats || {};
 return {
@@ -8032,6 +8205,9 @@ subMode: 'extra', kiboGenes: null
 };
 });
 pArr.forEach(normalizePartyGear);
+
+let genObj = generateRecCycle(ids, targetSec, opts.includeJoint, env, pArr);
+let recCycle = genObj.seq;
 
 const evalP = (cand) => simWithTempCycle(cand, env, recCycle).dps;
 const setKeys = Object.keys(SETS).filter(k => k !== 'none');
@@ -8051,9 +8227,7 @@ pArr[si].weapon = bestW;
 
 // Helper: optimize Armor Set (4pc + element-matched 2+2) + Helm/Bracers for slot si
 const optSetForSlot = (si) => {
-const h = HERO_DB[pArr[si].id];
 const cands = setKeys.map(k => ({ set: k, set2: 'same' }));
-// Add element-matched 2+2 hybrids (high value for DPS slots)
 const dps2Bases = ['changgong', 'seongwol', 'jangbong', 'angyang', 'choebong'];
 const elMatchedSets = setKeys.filter(k => getSetElemInfo(pArr[si].id, k, env).bestEl);
 dps2Bases.forEach(a => {
@@ -8068,7 +8242,6 @@ const d = evalP(pArr);
 if (d > bestD + 0.01) { bestD = d; best = c; }
 }
 pArr[si].set = best.set; pArr[si].set2 = best.set2; pArr[si].helm = null; pArr[si].bracers = null;
-// Fine-tune helm & bracers pieces within chosen set2
 const effS2 = getEffectiveSet2(pArr[si]), pcs = SETS[effS2]?.pieces;
 if (pcs?.helm?.length > 1) {
 let bestH = null, bHd = -1;
@@ -8090,7 +8263,6 @@ pArr[si].bracers = bestB;
 }
 };
 
-// Helper: optimize Sigil for slot si
 const optSigilForSlot = (si) => {
 const h = HERO_DB[pArr[si].id];
 const used = new Set(opts.noDupSigil ? pArr.filter((_, i) => i !== si).map(x => x.sigil).filter(x => x && x !== 'none') : []);
@@ -8105,7 +8277,6 @@ if (d > bestD + 0.01) { bestD = d; bestId = s.id; bestLv = lv; }
 pArr[si].sigil = bestId; pArr[si].sigilLv = bestLv;
 };
 
-// Helper: optimize Kibo for slot si (full scan or shortlist)
 const kiboShortlists = [[], [], []];
 const optKiboForSlot = (si, useShortlist = false) => {
 const used = new Set(opts.noDupKibo ? pArr.filter((_, i) => i !== si).map(x => x.kibo).filter(x => x && x !== 'none') : []);
@@ -8121,12 +8292,11 @@ if (d > bestD + 0.01) { bestD = d; bestId = kb.id; }
 }
 if (!useShortlist) {
 scored.sort((a, b) => b.d - a.d);
-kiboShortlists[si] = scored.slice(0, 14).map(x => x.kb);
+kiboShortlists[si] = scored.slice(0, 12).map(x => x.kb);
 }
 pArr[si].kibo = bestId; pArr[si].kiboGenes = null;
 };
 
-// Helper: optimize Kibo Gene Preset for slot si
 const genePresetLabel = { default:'키보 추천', crit:'실전 치명딜', ol:'실전 초월딜', party:'파티 버프' };
 const chosenGenePreset = ['default', 'default', 'default'];
 const optGenePresetForSlot = (si) => {
@@ -8143,40 +8313,35 @@ pArr[si].kiboGenes = bestGenes;
 chosenGenePreset[si] = bestMode;
 };
 
-// Pass 1: 1P -> 2P -> 3P (Sets -> Sigils -> Kibos -> Gene Presets)
+// Pass 1: Sets -> Sigils -> Kibos -> Gene Presets
 for (let si = 0; si < 3; si++) optSetForSlot(si);
 for (let si = 0; si < 3; si++) optSigilForSlot(si);
 for (let si = 0; si < 3; si++) optKiboForSlot(si, false);
 for (let si = 0; si < 3; si++) optGenePresetForSlot(si);
 
-// Pass 2: Joint refinement (re-optimize sets, sigils, top-14 kibos & gene presets with full party synergies active)
+// Regenerate cycle with actual equipped ER, Kibo Q CDs, Sigil order & break values before Pass 2 refinement
+genObj = generateRecCycle(ids, targetSec, opts.includeJoint, env, pArr);
+recCycle = genObj.seq;
+
+// Pass 2: Joint refinement with full party synergies & updated multi-rotation timing
 for (let si = 0; si < 3; si++) optSetForSlot(si);
 for (let si = 0; si < 3; si++) optSigilForSlot(si);
 for (let si = 0; si < 3; si++) { optKiboForSlot(si, true); optGenePresetForSlot(si); }
 
 const sim = simWithTempCycle(pArr, env, recCycle);
-const maxCd = Math.max(...pArr.map(p => {
-const h = HERO_DB[p.id];
-const eCd = (h?.skills || []).find(x => x.tag === 'e')?.motion?.cd || 16;
-const pCd = (h?.skills || []).find(x => x.tag === 'passive')?.motion?.cd || 16;
-return Math.max(eCd, pCd);
-}));
-const cdAligned = targetSec >= maxCd - 1;
 return {
 targetSec,
 party: pArr,
 cycle: recCycle,
+rotMeta: genObj.rotMeta,
 sim,
-genePresets: chosenGenePreset.map(m => genePresetLabel[m] || m),
-cdAligned,
-maxCd
+genePresets: chosenGenePreset.map(m => genePresetLabel[m] || m)
 };
 }
 
 function renderRecPicker() {
 const grid = document.getElementById('recPickGrid');
 if (!grid || !HERO_LIST.length) return;
-const slotLabels = ['1P · 메인 후보', '2P · 서브/파괴 후보', '3P · 서폿 후보'];
 const sCols = ['var(--wind)', 'var(--water)', 'var(--maple)'];
 grid.innerHTML = recSlots.map((sl, i) => {
 const h = HERO_DB[sl.id] || HERO_LIST[0];
@@ -8208,25 +8373,23 @@ const wrap = document.getElementById('recResultWrap');
 const btn = document.getElementById('recRunBtn');
 recComputing = true;
 if (btn) btn.textContent = '계산 중...';
-if (wrap) wrap.innerHTML = `<div class="box" style="text-align:center;padding:34px;color:var(--muted);"><div class="spinner" style="margin:0 auto 10px;"></div><div style="font-weight:800;">선택한 3인 조합의 최적 사이클 · 세트 · 영자 · 키보를 계산 중입니다...</div></div>`;
+const modeTxt = recCycleMode === 'auto' ? '1분·2분 사이클' : `${fmtRecTargetLabel(recCycleMode)} 사이클`;
+if (wrap) wrap.innerHTML = `<div class="box" style="text-align:center;padding:34px;color:var(--muted);"><div class="spinner" style="margin:0 auto 10px;"></div><div style="font-weight:800;">선택한 3인 조합의 ${modeTxt} 및 최적 세트 · 영자 · 키보를 계산 중입니다...</div></div>`;
 
 setTimeout(() => {
 try {
 const opts = {
 autoOrder: document.getElementById('chkRecAutoOrder')?.checked ?? true,
-includeJoint: document.getElementById('chkRecJoint')?.checked ?? false,
+includeJoint: document.getElementById('chkRecJoint')?.checked ?? true,
 noDupKibo: document.getElementById('chkRecNoDupKibo')?.checked ?? true,
 noDupSigil: document.getElementById('chkRecNoDupSigil')?.checked ?? true,
 sigilMode: recSigilMode
 };
 const ordered = orderRecSlots(recSlots, opts.autoOrder);
-const out = { activeKey: recCycleMode === '16' ? '16' : '24' };
-if (recCycleMode === 'auto' || recCycleMode === '16') out['16'] = optimizePartyForTarget(ordered, 16, opts);
-if (recCycleMode === 'auto' || recCycleMode === '24') out['24'] = optimizePartyForTarget(ordered, 24, opts);
-if (recCycleMode === 'auto' && out['16'] && out['24']) {
-// Prefer 24s if DPS is higher or within 2% when 24s aligns cooldowns
-out.activeKey = (out['16'].sim.dps > out['24'].sim.dps * (out['24'].cdAligned && !out['16'].cdAligned ? 1.02 : 1.0)) ? '16' : '24';
-}
+const out = { activeKey: recCycleMode === 'auto' ? '120' : recCycleMode };
+if (recCycleMode === '24') out['24'] = optimizePartyForTarget(ordered, 24, opts);
+if (recCycleMode === 'auto' || recCycleMode === '60') out['60'] = optimizePartyForTarget(ordered, 60, opts);
+if (recCycleMode === 'auto' || recCycleMode === '120') out['120'] = optimizePartyForTarget(ordered, 120, opts);
 recResults = out;
 renderRecResult();
 } catch (err) {
@@ -8244,25 +8407,29 @@ const wrap = document.getElementById('recResultWrap');
 if (!wrap || !recResults) return;
 const cur = recResults[recResults.activeKey];
 if (!cur) return;
-const { party: pArr, cycle: cyc, sim, targetSec, genePresets } = cur;
+const { party: pArr, cycle: cyc, rotMeta, sim, targetSec, genePresets } = cur;
 const tot = Math.max(1, sim.totalDmg);
 const sCols = ['var(--wind)', 'var(--water)', 'var(--maple)'];
 const slotRoles = ['1P 메인 딜러', '2P 서브 / 파괴', '3P 서폿 / 증폭'];
 
-// 16s vs 24s Comparison Cards (when in auto mode)
+// 1m (60s) vs 2m (120s) Comparison Cards (when in auto mode)
 let cmpHtml = '';
-if (recResults['16'] && recResults['24']) {
-const bestKey = recResults['16'].sim.dps >= recResults['24'].sim.dps ? '16' : '24';
-cmpHtml = `<div class="rec-compare-grid">${['16', '24'].map(k => {
+if (recResults['60'] && recResults['120']) {
+const bestKey = recResults['60'].sim.dps >= recResults['120'].sim.dps ? '60' : '120';
+cmpHtml = `<div class="rec-compare-grid">${['60', '120'].map(k => {
 const r = recResults[k], isAct = recResults.activeKey === k, isBest = k === bestKey;
+const uD = r.sim.energy?.ultDeficits?.reduce((a,b)=>a+b, 0) || 0;
+const kD = r.sim.energy?.kiboDeficits?.reduce((a,b)=>a+b, 0) || 0;
+const rots = r.rotMeta?.length || 1;
 return `<div class="rec-cmp-card ${isAct?'active':''}" onclick="selectRecResultKey('${k}')">
 <div>
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-<span style="font-weight:800;font-size:14px;">${k}초 사이클</span>
+<span style="font-weight:800;font-size:14px;">${fmtRecTargetLabel(k)} 전투</span>
 ${isBest?'<span class="cbadge ok">★ 최고 DPS</span>':''}
-<span class="cbadge ${r.cdAligned?'ok':'part'}">${r.cdAligned?'쿨타임 정렬 ✓':`일부 ${r.maxCd}s 쿨`}</span>
+<span class="cbadge ${uD+kD===0?'ok':'part'}">${uD+kD===0?'에너지 충족 ✓':`⚠ 부족 R${uD}·Q${kD}`}</span>
+${r.sim.breakCount>0?`<span class="cbadge dim num">파괴 ${r.sim.breakCount}회</span>`:''}
 </div>
-<div class="num" style="font-size:11px;color:var(--muted);margin-top:4px;">실측 길이 ${r.sim.realTime.toFixed(2)}s · ${r.cycle.length}스텝 · 총 피해 ${fmt(r.sim.totalDmg)}</div>
+<div class="num" style="font-size:11px;color:var(--muted);margin-top:4px;">스테이지 ${r.sim.realTime.toFixed(1)}s · 타임라인 ${r.sim.totalTime.toFixed(1)}s · ${rots}로테이션 (${r.cycle.length}스텝)</div>
 </div>
 <div style="text-align:right;" class="num">
 <div style="font-size:18px;font-weight:800;color:var(--accent);">${fmt(r.sim.dps)}</div>
@@ -8276,11 +8443,12 @@ ${isBest?'<span class="cbadge ok">★ 최고 DPS</span>':''}
 const uDef = sim.energy?.ultDeficits?.reduce((a,b)=>a+b, 0) || 0;
 const kDef = sim.energy?.kiboDeficits?.reduce((a,b)=>a+b, 0) || 0;
 const enTxt = (uDef + kDef) > 0 ? `<span style="color:var(--debuff);font-weight:800;">⚠ 부족 R${uDef}·Q${kDef}</span>` : `<span style="color:var(--wind);font-weight:800;">✓ 에너지 충족</span>`;
+const rotCnt = rotMeta?.length || 1;
 const bannerHtml = `<div class="rec-res-banner">
 <div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
 <span style="font-weight:800;font-size:16px;">${pArr.map(p=>shortHeroTitle(p.id)).join(' · ')}</span>
-<span class="tag tag-b num">${targetSec}초 사이클 (실측 ${sim.realTime.toFixed(2)}s)</span>
+<span class="tag tag-b num">${targetSec<=26?'1사이클 (24s 쿨정렬)':fmtRecTargetLabel(targetSec)} · ${rotCnt}로테이션 (타임라인 ${sim.totalTime.toFixed(1)}s · 실제 ${sim.realTime.toFixed(1)}s)</span>
 ${sim.breakCount>0?`<span class="tag tag-a num">아머 파괴 ${sim.breakCount}회</span>`:''}
 </div>
 <div class="num" style="font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;flex-wrap:wrap;gap:12px;">
@@ -8318,12 +8486,14 @@ const totElPct = el0 ? Math.round((s2?.setElemDmgByEl?.[el0] || 0) * 100) : 0;
 const setDesc = p.set2 && p.set2 !== 'same' && p.set2 !== p.set
 ? `2+2 혼합 (${(SETS[p.set]?.desc||'').split('·')[0].trim()} + ${(SETS[p.set2]?.desc||'').split('·')[0].trim()})`
 : (SETS[p.set]?.desc || '');
+const castR = cyc.filter(st => st.s === si && st.k === 'r').length;
+const castQ = cyc.filter(st => st.s === si && st.k === 'kibo_q').length;
 return `<div class="p-card" style="cursor:default;">
 <div class="p-card-top" style="background:linear-gradient(115deg, ${elCol}28 0%, ${elCol}0c 55%, transparent 100%);">
 <div class="p-card-head-left">
 <div style="font-size:10px;font-weight:800;color:${sCols[si]};">${slotRoles[si]}</div>
 <div class="p-card-name-row"><span class="p-const-tag num">C${p.constLv}</span><span>${escHtml(p.id)}</span></div>
-<div class="p-card-meta"><span>${escHtml(h?.role||'')}</span><span>·</span>${(h?.els||[]).map(e=>`<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}`).join(' ')}</div>
+<div class="p-card-meta"><span>${escHtml(h?.role||'')}</span><span>·</span>${(h?.els||[]).map(e=>`<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}`).join(' ')}<span class="num">· R${castR} Q${castQ}</span></div>
 <div class="p-card-dps num" style="color:${sCols[si]};">${share.toFixed(1)}% <span style="color:var(--text);font-weight:700;">(${fmt(dps)} DPS)</span></div>
 </div>
 <div class="av-lg">${avatarHtml(p.id, `<span class="av-slot-tag">${si+1}P</span>`)}</div>
@@ -8363,9 +8533,9 @@ ${kb.id!=='none'?`<div style="border-top:1px dashed var(--border);padding-top:5p
 </div>`;
 }).join('')}</div></div>`;
 
-// Generated Rotation Sequence Preview
+// Generated Rotation Sequence Preview (grouped by rotation for 1m / 2m readability)
 const fieldDur = [0, 0, 0];
-const stepChips = cyc.map((st, idx) => {
+const makeStepChip = (st, idx) => {
 const p = pArr[st.s];
 const sk = st.k === 'kibo_q' ? { short:'Q', name:'키보 Q' } : ((HERO_DB[p.id]?.skills || []).find(x => x.id === st.k) || { short:st.k, name:st.k });
 const tm = getEffectiveTiming(p.id, st.k, st);
@@ -8377,7 +8547,20 @@ return `<div class="rec-step-chip" style="border-left-color:${sCols[st.s]};" tit
 <span style="font-weight:800;">${escHtml(lbl)}</span>
 <span class="num" style="font-size:9.5px;color:var(--muted);">${tm.time>0?`${tm.time.toFixed(1)}s`:'즉시'}</span>
 </div>`;
+};
+
+let seqHtml = '';
+if (rotMeta && rotMeta.length > 1) {
+seqHtml = rotMeta.map(rm => {
+const chips = cyc.slice(rm.startIdx, rm.endIdx).map((st, off) => makeStepChip(st, rm.startIdx + off)).join('');
+return `<div class="rec-rot-group">
+<div class="rec-rot-hd num"><span>${rm.rot}회차 로테이션</span><span style="color:var(--muted);font-weight:600;">타임라인 ${(rm.startW??0).toFixed(1)}~${(rm.endW??0).toFixed(1)}s (Δ${((rm.endW??0)-(rm.startW??0)).toFixed(1)}s) · 실제 ${rm.startT.toFixed(1)}~${rm.endT.toFixed(1)}s · ${rm.endIdx - rm.startIdx}스텝</span></div>
+<div class="rec-seq-strip">${chips}</div>
+</div>`;
 }).join('');
+} else {
+seqHtml = `<div class="rec-seq-strip">${cyc.map((st, idx) => makeStepChip(st, idx)).join('')}</div>`;
+}
 
 // Top 6 Damage Sources bar
 const topSrc = (sim.analytics?.sources || []).slice(0, 6);
@@ -8394,10 +8577,10 @@ return `<div style="display:flex;align-items:center;gap:8px;font-size:11px;margi
 
 const rotBoxHtml = `<div class="box" style="margin-bottom:14px;">
 <div class="box-hd">
-<span>추천 ${targetSec}초 스킬 사이클 (${cyc.length}스텝 · 실측 ${sim.realTime.toFixed(2)}s)</span>
+<span>추천 ${targetSec<=26?'1사이클 (24s 쿨정렬)':fmtRecTargetLabel(targetSec)} 스킬 사이클 (${cyc.length}스텝 · 타임라인 ${sim.totalTime.toFixed(1)}s / 실제 ${sim.realTime.toFixed(1)}s)</span>
 <span class="num" style="font-size:11px;color:var(--muted);">온필드: ${pArr.map((p,i)=>`<b style="color:${sCols[i]};">${i+1}P ${shortHeroTitle(p.id)} ${fieldDur[i].toFixed(1)}s</b>`).join(' · ')}</span>
 </div>
-<div class="rec-seq-strip">${stepChips}</div>
+${seqHtml}
 </div>
 <div class="box">
 <div class="box-hd"><span>추천 빌드 주요 딜 비중 TOP 6</span><span class="num" style="font-size:11px;color:var(--muted);">현재 환경(Lv.${readEnv().heroLv} · 적 Lv.${readEnv().enemyLv}) 기준</span></div>
@@ -8420,7 +8603,7 @@ selectedBoardStep = -1;
 selectedLogIdx = -1;
 switchPage('view-sim');
 runAll();
-toast(`추천 ${cur.targetSec}초 빌드(${party.map(p=>shortHeroTitle(p.id)).join('·')})를 시뮬레이터에 적용했습니다.`);
+toast(`추천 ${fmtRecTargetLabel(cur.targetSec)} 빌드(${party.map(p=>shortHeroTitle(p.id)).join('·')})를 시뮬레이터에 적용했습니다.`);
 }
 
 function saveRecAsPreset() {
@@ -8431,7 +8614,7 @@ snap.party = JSON.parse(JSON.stringify(cur.party));
 snap.cycle = JSON.parse(JSON.stringify(cur.cycle));
 snap.skillTimingOverrides = {};
 snap.skillComboOverrides = {};
-const name = `[추천 ${cur.targetSec}s] ${cur.party.map(p=>shortHeroTitle(p.id)).join('·')}`;
+const name = `[추천 ${fmtRecTargetShort(cur.targetSec)}] ${cur.party.map(p=>shortHeroTitle(p.id)).join('·')}`;
 const id = `u_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 savedPresets.push({ id, name, heroes: cur.party.map(p => p.id), savedAt: Date.now(), data: snap });
 activeSavedPresetId = id;
@@ -8442,7 +8625,6 @@ toast(`"${name}" 프리셋으로 저장했습니다.`);
 
 function renderRecView() {
 if (!HERO_LIST.length) return;
-// Ensure valid hero IDs
 recSlots.forEach((sl, idx) => {
 if (!HERO_DB[sl.id]) sl.id = party[idx]?.id || HERO_LIST[idx]?.id;
 });
