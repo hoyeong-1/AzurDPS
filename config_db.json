@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "sets": {
     "none": {
       "full": "없음",
@@ -5773,7 +5773,7 @@
           },
           {
             "s": 0,
-            "k": "normal_enh6",
+            "k": "normal",
             "tOv": 0.69
           },
           {
@@ -5928,7 +5928,7 @@
           },
           {
             "s": 0,
-            "k": "normal_enh6",
+            "k": "normal",
             "tOv": 1.04
           },
           {
@@ -6074,7 +6074,8 @@
           "chkKiboNormal": true,
           "chkMultiHit": true,
           "chkBossEnemy": true,
-          "chkJointBreak": false
+          "chkJointBreak": false,
+          "chkLvPressExempt": true
         }
       }
     },
