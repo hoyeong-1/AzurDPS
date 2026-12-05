@@ -1,1 +1,1737 @@
-{"수행 중":{"star":5,"role":"폭발","designHero":"페페","stats":{"hp":3492,"atk":650,"def":160,"cd":0.5},"eff":{"custom":"in_training","v0":25.0,"v1":20.0,"condText":"땅 피해→빛 / 빛 피해→강공"},"desc":"착용자가 땅 속성 피해를 입히면 자신의 빛 속성 피해 +25% (5초 지속), 착용자가 빛 속성 피해를 입히면 자신의 강공 피해 +20% (5초 지속)","gameId":10021,"icon":"/icons/soulessence/tex_icon_soulessenceb_101008_021.png"},"영령 소환":{"star":5,"role":"부여","designHero":"루루카","stats":{"hp":3708,"atk":635,"def":148,"hpPct":0.3},"eff":{"onSkill":{"tag":"passive","reqPassiveType":"exit","target":"party","stat":"atkPct","v":13.0,"dur":24},"condText":"잔류형(퇴장) P 전용"},"desc":"착용자가 잔류형 패시브 스킬 시전 시 파티 전원이 HP를 착용자 최대 HP의 13%만큼 회복, 공격력 +13% (24초 지속)","gameId":10032,"icon":"/icons/soulessence/tex_icon_soulessenceb_108002_032.png"},"주방의 비밀":{"star":5,"role":"맹공","designHero":"모르윈","stats":{"hp":3600,"atk":650,"def":148,"mastFlat":270},"eff":{"onSkill":{"tag":"e","target":"self","stat":"mastPct","v":7.5,"maxS":3,"dur":20},"condText":"E 시전(×3)"},"desc":"착용자가 액티브 스킬 시전 시 자신의 초월 강도 +7.5% (20초 지속, 최대 3회 중첩 가능)","gameId":10037,"icon":"/icons/soulessence/tex_icon_soulessenceb_109001_037.png"},"밤의 그리움":{"star":5,"role":"폭발","designHero":"샬레","stats":{"hp":3600,"atk":650,"def":148,"atkPct":0.24},"eff":{"condMarks":{"els":["water","light"],"min":2,"caCr":10.0,"caDmg":20.0},"condText":"물/빛 각인 2+ · 강공"},"desc":"물 또는 빛 각인 2개 이상 보유 시 착용자의 강공 치명타율 +10%, 강공 피해 +20%","gameId":10071,"icon":"/icons/soulessence/tex_icon_soulessenceb_109002_071.png"},"하늘 아래":{"star":5,"role":"파괴","designHero":"파란타","stats":{"hp":3708,"atk":635,"def":148,"poise":180},"eff":{"custom":"under_sky","v0":10.0,"v1":10.0,"condText":"평타2회(3s)→바람각인 소모"},"desc":"착용자가 일반 공격 시전 시 자신에게 「위세」 효과 1회 중첩, 아머 파괴 효율 +10% (3초 지속, 최대 2회 중첩 가능). 착용자가 바람 각인 소모 시 「위세」 중첩을 2회 소모하여 파티 전원의 공격력 +10% (24초 지속)","gameId":10076,"icon":"/icons/soulessence/tex_icon_soulessenceb_111001_076.png"},"천 시카의 꿈":{"star":5,"role":"증폭","designHero":"난향자","stats":{"hp":3492,"atk":635,"def":173,"mastFlat":270},"eff":{"onDmgEl":{"el":"dark","target":"party","stat":"atkPct","v":4.4,"maxS":5,"dur":20,"icd":2.8},"condText":"어둠 피해(2.8s 쿨×5)"},"desc":"착용자가 어둠 속성 피해를 입힌 후 파티 전원의 공격력 +4.4% (20초 지속, 최대 5회 중첩 가능, 2.8초마다 1회 발동)","gameId":10083,"icon":"/icons/soulessence/tex_icon_soulessenceb_101014_083.png"},"꽃의 춤사위":{"star":5,"role":"맹공","designHero":"도산소옥","stats":{"hp":3600,"atk":650,"def":148,"mastFlat":270},"eff":{"custom":"flower_dance","v0":20.0,"v1":6.5,"condText":"바람/빛 초월 · 평타/E/R"},"desc":"착용자가 바람 또는 빛 초월 피해를 입히면 자신의 초월 강도 +20% (8초 지속). 일반 공격 시전 시 「화무」 효과 1회 중첩, 자신의 초월 치명타율 +6.5% (4초 지속, 최대 3회 중첩 가능). 액티브 스킬 또는 궁극 스킬 시전 후 즉시 「화무」 효과 3회 중첩","gameId":10122,"icon":"/icons/soulessence/tex_icon_soulessenceb_101010_122.png"},"새로운 삶":{"star":5,"role":"부여","designHero":"멧사","stats":{"hp":3708,"atk":620,"def":160,"hpPct":0.3},"eff":{"custom":"new_life","v0":18.0,"condText":"나무/바람 각인 후 6s 내 강공"},"desc":"나무 또는 바람 각인 획득 후 착용자가 6초 내에 강공 시전 시 파티 전원의 공격력 +18% (20초 지속)","gameId":10146,"icon":"/icons/soulessence/tex_icon_soulessenceb_107002_146.png"},"충전 시간":{"star":5,"role":"파괴","designHero":"아비","stats":{"hp":3600,"atk":635,"def":160,"poise":180},"eff":{"custom":"charge_time","v0":18.0,"v1":14.0,"condText":"등장형 P · 물/나무 소모"},"desc":"착용자가 등장형 패시브 스킬 시전 시 6초간 자신의 강공 아머 파괴 효율 +18%, 착용자가 물 또는 나무 각인 소모 시 파티 전원의 강공 피해 +14% (24초 지속)","gameId":10147,"icon":"/icons/soulessence/tex_icon_soulessenceb_107003_147.png"},"달 아래의 미스터리":{"star":5,"role":"맹공","designHero":"루비","stats":{"hp":3600,"atk":650,"def":148,"cd":0.5},"eff":{"custom":"moon_mystery","v0":10.0,"v1":6.0,"condText":"불 각인 소모·평타 전용"},"desc":"착용자가 불 각인 소모 시 자신의 일반 공격 치명타율 +10% (20초 지속), 일반 공격을 시전할 때마다 자신의 일반 공격 치명타 피해 +6% (5초 지속, 최대 5회 중첩 가능)","gameId":10154,"icon":"/icons/soulessence/tex_icon_soulessenceb_103002_154.png"},"푸른 물결":{"star":5,"role":"폭발","designHero":"페페","stats":{"hp":3420,"atk":604,"def":152,"cd":0.475},"eff":{"onHit":{"target":"self","stat":"genDmg","v":5.0,"maxS":3,"dur":15},"condText":"치명타 피해 시(×3)"},"desc":"착용자가 치명타 피해를 입힐 때마다 자신의 피해 +5% (15초 지속, 최대 3회 중첩 가능)","gameId":10237,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_237.png"},"파괴의 제왕":{"star":5,"role":"파괴","designHero":"아비","stats":{"hp":3420,"atk":604,"def":152,"poise":171},"eff":{"onBreak":{"target":"party","stat":"atkPct","v":15.0,"dur":24},"condText":"착용자 아머 파괴 시"},"desc":"착용자가 적의 아머 게이지 파괴 시 파티 전원의 공격력 +15% (24초 지속)","gameId":10238,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_238.png"},"맹공 대전":{"star":5,"role":"맹공","designHero":"도산소옥","stats":{"hp":3420,"atk":604,"def":152,"mastFlat":255},"eff":{"custom":"fierce_battle","v0":15.0,"condText":"각인 3개+ 보유"},"desc":"각인 3개 이상 보유 시 착용자의 초월 강도 +15%, 각인 3개 미만 보유 시 8초 후 해당 버프 해제","gameId":10239,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_239.png"},"숲의 무도회":{"star":5,"role":"부여","designHero":"멧사","stats":{"hp":3420,"atk":604,"def":152,"hpPct":0.285},"eff":{"onSkill":{"tag":"passive","target":"party","stat":"genDmg","v":10.0,"dur":24},"condText":"P 시전 시"},"desc":"착용자가 패시브 스킬 시전 시 파티 전원이 받는 피해 -10%, 입히는 피해 +10% (24초 지속)","gameId":10240,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_240.png"},"올빼미의 속삭임":{"star":5,"role":"증폭","designHero":"한요요","stats":{"hp":3420,"atk":604,"def":152,"atkPct":0.228},"eff":{"custom":"owl_whisper","v0":3.0,"condText":"출전 각인 획득→R 소모"},"desc":"착용자가 출전 중에 각인 획득 시 「직감」 효과 1회 중첩 (최대 5회 중첩 가능). 궁극 스킬 시전 시 「직감」 중첩을 전부 소모하며 중첩당 파티 전원의 초월 치명타율 +3% (24초 지속)","gameId":10241,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_241.png"},"전부 정리하기!":{"star":5,"role":"파괴","designHero":"캐시벨","stats":{"hp":3708,"atk":635,"def":148,"poise":180},"eff":{"custom":"clean_all","v0":9.0,"v1":12.0,"condText":"강공/R 번개·어둠 소모"},"desc":"착용자가 강공으로 번개 또는 어둠 각인 소모 시 자신의 아머 파괴 효율 +9% (24초 지속). 궁극 스킬로 번개 또는 어둠 각인 소모 시 파티 전원의 치명타율 +12% (24초 지속)","gameId":10255,"icon":"/icons/soulessence/tex_icon_soulessenceb_112001_255.png"},"치솟는 열기":{"star":5,"role":"공통","designHero":"한요요","stats":{"hp":3060,"atk":540,"def":136,"atkPct":0.205},"eff":{"custom":"rising_heat","v0":3.2,"condText":"각 속성 각인 획득 시"},"desc":"한 가지 속성의 각인을 획득할 때마다 파티 전원의 공격력 +3.2% (24초 지속, 각 속성 각인이 부여하는 효과의 지속 시간은 별도로 계산)","gameId":10196,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_196.png"},"소소한 축적":{"star":5,"role":"공통","designHero":"페페","stats":{"hp":3060,"atk":555,"def":124,"atkPct":0.205},"eff":{"custom":"small_stack","v0":3.2,"condText":"전투 경과 초당+1(×5)"},"desc":"착용자가 전투 진입 후 초당 「축적」 효과 1회 중첩, 중첩당 공격력 +3.2% (최대 5회 중첩 가능), 전투 이탈 5초 후 「축적」 효과의 중첩 수 초기화","gameId":10218,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_218.png"},"다급한 마음":{"star":5,"role":"공통","designHero":"도산소옥","stats":{"hp":3060,"atk":555,"def":124,"mastFlat":230},"eff":{"custom":"urgent_heart","v0":10.0,"condText":"각인 2개 소모마다"},"desc":"착용자가 각인을 2개 소모할 때마다 자신의 초월 강도 +10% (15초 지속)","gameId":10219,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_219.png"},"「샤이닝」 포착":{"star":5,"role":"공통","designHero":"페페","stats":{"hp":2952,"atk":555,"def":136,"atkPct":0.205},"eff":{"custom":"shining_capture","v0":16.0,"condText":"전투 진입 상시(무피격)"},"desc":"착용자가 전투 진입 후 자신의 공격력 +16%, 피해를 받으면 해당 버프 해제, 2초 후 재획득","gameId":10220,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_220.png"},"예리한 화살과 칼날":{"star":5,"role":"공통","designHero":"페페","stats":{"hp":2952,"atk":555,"def":136,"cd":0.425},"eff":{"custom":"sharp_blade","v0":16.0,"condText":"평+강+E+R 4종 표식"},"desc":"착용자가 일반 공격, 강공, 액티브 스킬, 궁극 스킬 시전 시 각각 「표식」 1가지 획득, 4가지의 「표식」 보유 시 모든 「표식」을 소모하여 자신이 입히는 피해 +16% (24초 지속)","gameId":10221,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_221.png"},"단단함이 곧 힘":{"star":4,"role":"파괴","designHero":"노노","stats":{"hp":2592,"atk":477,"def":133,"poise":135},"eff":{"onSkill":{"tag":"ca","target":"self","stat":"breakEff","v":12.0,"dur":10},"condText":"강공 시전 시"},"desc":"착용자가 강공을 시전할 때마다 자신의 아머 파괴 효율 +12% (10초 지속)","gameId":10001,"icon":"/icons/soulessence/tex_icon_soulessenceb_199003_001.png"},"먹을 수 있어?":{"star":4,"role":"파괴","designHero":"아비","stats":{"hp":2808,"atk":477,"def":108,"poise":135},"eff":{"onConsTagEl":{"tag":"ca","els":["water","wood"],"target":"self","stat":"breakEff","v":15.0,"dur":12},"condText":"강공 물/나무 소모 시"},"desc":"착용자가 강공으로 물 또는 나무 각인 소모 시 자신의 아머 파괴 효율 +15% (12초 지속)","gameId":10008,"icon":"/icons/soulessence/tex_icon_soulessenceb_107003_008.png"},"무공이란 이런 것!":{"star":4,"role":"증폭","designHero":"펭펭","stats":{"hp":2700,"atk":492,"def":108,"hpPct":0.225},"eff":{"onSkill":{"tag":"e","reqMarkEl":"earth","reqMarkMin":2,"target":"party","stat":"atkPct","v":9.0,"dur":12},"condText":"E 후 땅 각인 2+ 보유"},"desc":"착용자가 액티브 스킬 시전 후 땅 각인 2개 이상 보유 시 파티 전원의 공격력 +9% (12초 지속)","gameId":10011,"icon":"/icons/soulessence/tex_icon_soulessenceb_101007_011.png"},"비행 시험":{"star":4,"role":"증폭","designHero":"미티","stats":{"hp":2592,"atk":492,"def":120,"mastFlat":205},"eff":{"onSkill":{"tag":"ca","reqMarkEl":"thunder","reqMarkMin":2,"target":"party","el":"thunder","stat":"elemDmg","v":2.8,"maxS":5,"dur":12},"condText":"번개 각인 2+ · 강공"},"desc":"번개 각인 2개 이상 보유 시 착용자의 강공이 적에게 명중할 때마다 파티 전원의 번개 속성 피해 +2.8% (12초 지속, 최대 5회 중첩 가능)","gameId":10018,"icon":"/icons/soulessence/tex_icon_soulessenceb_108003_018.png"},"수렵의 자태":{"star":4,"role":"맹공","designHero":"테라라","stats":{"hp":2700,"atk":492,"def":108,"mastFlat":205},"eff":{"onConsEl":{"els":["fire","wind"],"target":"self","el":"fire","stat":"elemDmg","v":15.0,"dur":16},"condText":"불/바람 초월 시"},"desc":"착용자가 불 또는 바람 초월 피해를 입히면 자신의 불 속성 피해 +15% (16초 지속)","gameId":10044,"icon":"/icons/soulessence/tex_icon_soulessenceb_108001_044.png"},"별밤의 추억":{"star":4,"role":"맹공","designHero":"모르윈","stats":{"hp":2700,"atk":492,"def":108,"mastFlat":205},"eff":{"condMarks":{"els":["thunder"],"min":2,"erDmg":13.5},"condText":"번개 각인 2+ · E/R"},"desc":"번개 각인 2개 이상 보유 시 착용자의 액티브 스킬과 궁극 스킬 피해 +13.5%","gameId":10078,"icon":"/icons/soulessence/tex_icon_soulessenceb_109001_078.png"},"바람에 실린 소원":{"star":4,"role":"맹공","designHero":"심포리아","stats":{"hp":2592,"atk":492,"def":120,"mastFlat":205},"eff":{"onSkill":{"tag":"ca","target":"self","stat":"mastPct","v":3.0,"maxS":4,"dur":6},"condText":"강공 시전(×4)"},"desc":"착용자가 강공 시전 시 자신의 초월 피해 강도 +3% (6초 지속, 최대 4회 중첩 가능)","gameId":10084,"icon":"/icons/soulessence/tex_icon_soulessenceb_107001_084.png"},"함께하는 것":{"star":4,"role":"폭발","designHero":"샬레","stats":{"hp":2592,"atk":492,"def":120,"atkPct":0.18},"eff":{"onSkill":{"tag":"e","target":"self","stat":"caDmg","v":12.5,"dur":15},"condText":"E 시전 시"},"desc":"착용자가 액티브 스킬 시전 시 자신의 강공 피해 +12.5% (15초 지속)","gameId":10094,"icon":"/icons/soulessence/tex_icon_soulessenceb_109002_094.png"},"디저트 타임":{"star":4,"role":"증폭","designHero":"릴리","stats":{"hp":2592,"atk":492,"def":120,"atkPct":0.18},"eff":{"custom":"dessert_time","v0":10.0,"condText":"가드 성공 5s 내 바람 각인"},"desc":"착용자가 가드 성공 후 5초 내에 바람 각인 1개 획득 시 파티 전원의 공격력 +10% (16초 지속)","gameId":10095,"icon":"/icons/soulessence/tex_icon_soulessenceb_102001_095.png"},"귀환":{"star":4,"role":"파괴","designHero":"파란타","stats":{"hp":2700,"atk":492,"def":108,"poise":135},"eff":{"onSkill":{"tag":"normal","target":"self","stat":"normPoiseEff","v":3.4,"maxS":5,"dur":4},"condText":"평타 적중(×5, 4s)"},"desc":"착용자가 일반 공격이 적에게 명중할 때마다 자신의 일반 공격 아머 파괴 효율 +3.4% (4초 지속, 최대 5회 중첩 가능)","gameId":10101,"icon":"/icons/soulessence/tex_icon_soulessenceb_111001_101.png"},"약초 풍년":{"star":4,"role":"부여","designHero":"루루카","stats":{"hp":2808,"atk":477,"def":108,"hpPct":0.225},"eff":{"onSkill":{"tag":"e","target":"party","stat":"cd","v":12.0,"dur":15},"condText":"E 시전 시"},"desc":"착용자가 액티브 스킬을 시전할 때마다 파티 전원이 HP를 각자 최대 HP의 6%만큼 회복, 파티 전원의 치명타 피해 +12% (15초 지속)","gameId":10107,"icon":"/icons/soulessence/tex_icon_soulessenceb_108002_107.png"},"누구십니까?":{"star":4,"role":"증폭","designHero":"난향자","stats":{"hp":2592,"atk":492,"def":120,"mastFlat":205},"eff":{"onDmgEl":{"el":"ice","target":"party","stat":"mastPct","v":6.0,"dur":12},"condText":"얼음 피해 시"},"desc":"착용자가 얼음 속성 피해를 입히면 파티 전원의 초월 강도 +6% (12초 지속)","gameId":10120,"icon":"/icons/soulessence/tex_icon_soulessenceb_101014_120.png"},"종이접기에 담긴 마음":{"star":4,"role":"맹공","designHero":"도산소옥","stats":{"hp":2700,"atk":492,"def":108,"mastFlat":205},"eff":{"custom":"origami_heart","v0":5.0,"condText":"평/강/E/R 각 20s"},"desc":"착용자가 일반 공격, 강공, 액티브 스킬, 궁극 스킬 시전 시 각각 「부채 바람」 효과 1가지 획득, 효과당 바람 속성 피해 +5% (20초 지속, 효과별 지속 시간 별도로 계산)","gameId":10121,"icon":"/icons/soulessence/tex_icon_soulessenceb_101010_121.png"},"메이드의 휴일":{"star":4,"role":"파괴","designHero":"캐시벨","stats":{"hp":2700,"atk":477,"def":120,"poise":135},"eff":{"onDmgEl":{"el":"thunder","target":"self","stat":"caDmg","v":12.0,"dur":5},"condText":"번개 피해→강공(5s)"},"desc":"착용자가 번개 속성 피해를 입히면 자신의 강공 피해 +12% (5초 지속)","gameId":10130,"icon":"/icons/soulessence/tex_icon_soulessenceb_112001_130.png"},"은밀한 시선":{"star":4,"role":"부여","designHero":"멧사","stats":{"hp":2808,"atk":462,"def":120,"hpPct":0.225},"eff":{"onHeal":{"target":"party","stat":"atkPct","v":9.0,"dur":8},"condText":"치료 스킬 시전 시"},"desc":"착용자가 치료 시전 시 치료를 받는 캐릭터의 공격력 +9% (8초 지속)","gameId":10132,"icon":"/icons/soulessence/tex_icon_soulessenceb_107002_132.png"},"우당탕탕 비행":{"star":4,"role":"증폭","designHero":"한요요","stats":{"hp":2592,"atk":492,"def":120,"mastFlat":205},"eff":{"onGainEl":{"els":["fire"],"target":"party","stat":"mastPct","v":7.0,"dur":24},"condText":"출전 중 불 각인 획득 시"},"desc":"착용자가 출전 중에 불 각인 획득 시 파티 전원의 초월 강도 +7% (24초 지속)","gameId":10149,"icon":"/icons/soulessence/tex_icon_soulessenceb_101003_149.png"},"장난의 전주":{"star":4,"role":"맹공","designHero":"루비","stats":{"hp":2700,"atk":477,"def":120,"cd":0.375},"eff":{"onSkill":{"tag":"normal","target":"self","el":"fire","stat":"elemDmg","v":3.2,"maxS":5,"dur":5},"condText":"평타 적중(×5, 5s)"},"desc":"착용자가 일반 공격이 적에게 명중할 때마다 자신의 불 속성 피해 +3.2% (5초 지속, 최대 5회 중첩 가능)","gameId":10155,"icon":"/icons/soulessence/tex_icon_soulessenceb_103002_155.png"},"높이 오른 어린 키보":{"star":4,"role":"부여","designHero":"카타루","stats":{"hp":2700,"atk":492,"def":108,"defPct":0.18},"eff":{"onShield":{"target":"party","stat":"atkPct","v":10.0,"dur":20},"condText":"출전 중 실드 획득 시"},"desc":"착용자가 출전 중에 실드 획득 시 파티 전원의 공격력 +10% (20초 지속)","gameId":10170,"icon":"/icons/soulessence/tex_icon_soulessenceb_108005_170.png"},"하나도 안 아파":{"star":4,"role":"부여","designHero":"애니스","stats":{"hp":2700,"atk":477,"def":120,"hpPct":0.225},"eff":{"onHeal":{"reqTag":"r","target":"party","stat":"atkPct","v":10.0,"dur":20},"condText":"R 치료 시전 시"},"desc":"착용자가 궁극 스킬로 치료 시 치료받는 캐릭터의 공격력 +10% (20초 지속)","gameId":10175,"icon":"/icons/soulessence/tex_icon_soulessenceb_112002_175.png"},"미래의 스타":{"star":4,"role":"증폭","designHero":"메이플","stats":{"hp":2808,"atk":477,"def":108,"hpPct":0.225},"eff":{"onSkill":{"tag":"e","target":"party","stat":"atkPct","v":5.4,"maxS":2,"dur":15},"condText":"E 시전(×2)"},"desc":"착용자가 액티브 스킬 시전 시 파티 전원의 공격력 +5.4% (15초 지속, 최대 2회 중첩 가능)","gameId":10200,"icon":"/icons/soulessence/tex_icon_soulessenceb_199008_200.png"},"알뜰살뜰":{"star":4,"role":"폭발","designHero":"페페","stats":{"hp":2700,"atk":477,"def":120,"atkPct":0.18},"eff":{"onSkill":{"tag":"ca","target":"self","el":"earth","stat":"elemDmg","v":3.2,"maxS":4,"dur":5},"condText":"강공 시전(×4, 5s)"},"desc":"착용자가 강공 시전 시 자신의 땅 속성 피해 +3.2% (5초 지속, 최대 4회 중첩 가능)","gameId":10248,"icon":"/icons/soulessence/tex_icon_soulessenceb_101008_248.png"},"별의 의지":{"star":4,"role":"증폭","designHero":"성림자 (여)","stats":{"hp":2412,"atk":475,"def":100,"atkPct":0.168},"eff":{"unmetOnly":"궁극 에너지 회복 보조","condText":"에너지 보조"},"desc":"착용자가 출전 중에 각인 획득 시 자신의 궁극 에너지 1.6pt 회복","gameId":10253,"icon":"/icons/soulessence/tex_icon_soulessenceb_199001_253.png"},"잘자렴, 아가":{"star":4,"role":"공통","designHero":null,"stats":{"hp":2520,"atk":460,"def":100,"atkPct":0.168},"eff":{"kiboDmg":14.0,"condText":"파트너 키보 피해 상시"},"desc":"착용자의 파트너 키보가 입히는 피해 +14%","gameId":10197,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_197.png"},"별의 씨앗":{"star":4,"role":"공통","designHero":"테라라","stats":{"hp":2520,"atk":445,"def":112,"cr":0.175},"eff":{"custom":"star_seed","v0":7.0,"condText":"E 또는 키보 Q 시전"},"desc":"착용자가 액티브 스킬을 시전하거나 파트너 키보가 키보 특수 스킬 시전 시 자신과 파트너 키보의 불 속성 피해 +7% (8초 지속)","gameId":10198,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_198.png"},"경작의 시기":{"star":4,"role":"공통","designHero":"한요요","stats":{"hp":2628,"atk":445,"def":100,"hpPct":0.21},"eff":{"unmetOnly":"P 시전 시 실드(비딜)","condText":"실드 보조"},"desc":"착용자가 패시브 스킬 시전 시 파티 전원이 착용자 최대 HP의 6.5%에 해당하는 실드를 획득한다.","gameId":10216,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_216.png"},"온기 엮기":{"star":4,"role":"공통","designHero":"카타루","stats":{"hp":2520,"atk":445,"def":112,"defPct":0.168},"eff":{"unmetOnly":"피격 시 발동(방어/치유)","condText":"피격 시(비딜)"},"desc":"착용자가 피해를 받으면 자신의 방어력 +6%, 받는 치료 효과 +5% (8초 지속)","gameId":10217,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_217.png"},"톱질! 시작!":{"star":4,"role":"공통","designHero":"페페","stats":{"hp":2412,"atk":460,"def":112,"atkPct":0.168},"eff":{"onEntry":{"target":"self","stat":"atkPct","v":9.0,"dur":15,"icd":12},"condText":"교체 등장(12s 쿨)"},"desc":"착용자 교체 등장 시 자신의 공격력 +9% (15초 지속, 쿨타임 12초)","gameId":10222,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_222.png"},"뚜루의 자기 수양":{"star":4,"role":"공통","designHero":"멧사","stats":{"hp":2628,"atk":430,"def":112,"hpPct":0.21},"eff":{"unmetOnly":"궁극 에너지 회복 보조","condText":"에너지 보조"},"desc":"착용자가 치료 효과가 포함된 스킬을 시전할 때마다 자신의 궁극 에너지 1.6pt 회복 (쿨타임 6초)","gameId":10223,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_223.png"},"화력 강화":{"star":4,"role":"공통","designHero":"아비","stats":{"hp":2520,"atk":445,"def":112,"poise":126},"eff":{"onSkill":{"tag":"e","target":"self","stat":"breakEff","v":6.0,"dur":16},"condText":"E 시전 시"},"desc":"착용자가 액티브 스킬 시전 시 자신의 아머 파괴 효율 +6% (16초 지속)","gameId":10224,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_224.png"},"기다림의 시간":{"star":4,"role":"공통","designHero":"아비","stats":{"hp":2520,"atk":445,"def":112,"mastFlat":190},"eff":{"onConsAny":{"target":"party","stat":"atkPct","v":4.5,"dur":24},"condText":"착용자 각인 소모 시"},"desc":"착용자가 각인을 소모할 때마다 파티 전원의 공격력 +4.5% (24초 지속)","gameId":10225,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_225.png"},"평온한 하루":{"star":4,"role":"공통","designHero":null,"stats":{"hp":2520,"atk":445,"def":112,"atkPct":0.168},"eff":{"custom":"peaceful_day","v0":4.5,"v1":4.5,"condText":"E 후 15s 내 R"},"desc":"착용자가 액티브 스킬 시전 시 파티 전원의 공격력 +4.5% (15초 지속), 효과가 지속되는 동안 궁극 스킬 시전 시 파티 전원의 피해 +4.5% (15초 지속)","gameId":10252,"icon":"/icons/soulessence/tex_icon_soulessenceb_1_252.png"},"이 몸이 곧 창":{"star":4,"role":"폭발","designHero":"샬레","stats":{"hp":2520,"atk":445,"def":112,"atkPct":0.168},"eff":{"onSkill":{"tag":"ca","target":"self","stat":"caDmg","v":8.6,"dur":4},"condText":"강공 적중 시"},"desc":"착용자의 강공이 적에게 명중할 때마다 자신의 강공 피해 +8.6% (4초 지속)","gameId":10098,"icon":"/icons/soulessence/tex_icon_soulessenceb_109002_098.png"},"분홍빛 편지지":{"star":4,"role":"맹공","designHero":"도산소옥","stats":{"hp":2520,"atk":445,"def":112,"atkPct":0.168},"eff":{"onConsEl":{"els":["wind"],"target":"self","el":"wind","stat":"elemDmg","v":10.0,"dur":12},"condText":"바람 초월 시"},"desc":"착용자가 바람 초월 피해를 입히면 자신의 바람 속성 피해 +10% (12초 지속)","gameId":10123,"icon":"/icons/soulessence/tex_icon_soulessenceb_101010_123.png"},"의심":{"star":3,"role":"공통","designHero":"페페","stats":{"hp":2052,"atk":396,"def":96,"mastFlat":160},"eff":{"always":{"target":"self","stat":"genDmg","v":3.0},"condText":"상시"},"desc":"착용자가 입히는 피해 +3%","gameId":10014,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_014.png"},"암흑의 별꽃":{"star":3,"role":"공통","designHero":"페페","stats":{"hp":2052,"atk":396,"def":96,"cr":0.15},"eff":{"always":{"target":"self","stat":"pctPen","v":4.5},"condText":"상시"},"desc":"착용자의 방어 관통 +4.5%","gameId":10015,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_015.png"},"오곡의 풍년":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"light","stat":"elemDmg","v":5.0},"condText":"빛 피해 상시"},"desc":"착용자의 빛 속성 피해 +5%","gameId":10034,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_034.png"},"전승":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"fire","stat":"elemDmg","v":5.0},"condText":"불 피해 상시"},"desc":"착용자의 불 속성 피해 +5%","gameId":10047,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_047.png"},"회전 코어":{"star":3,"role":"공통","designHero":"페페","stats":{"hp":2160,"atk":396,"def":84,"atkPct":0.145},"eff":{"onEntry":{"target":"self","stat":"atkPct","v":4.8,"dur":8},"condText":"교체 등장 시"},"desc":"착용자 교체 등장 시 자신의 공격력 +4.8% (8초 지속)","gameId":10048,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_048.png"},"영혼의 인도":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"dark","stat":"elemDmg","v":5.0},"condText":"어둠 피해 상시"},"desc":"착용자의 어둠 속성 피해 +5%","gameId":10050,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_050.png"},"조그만 나무 조각":{"star":3,"role":"공통","designHero":"멧사","stats":{"hp":2268,"atk":366,"def":96,"hpPct":0.18},"eff":{"unmetOnly":"치료 효과 보조(비딜)","condText":"치유 보조"},"desc":"착용자가 각인 획득 시 자신이 부여하는 치료 효과 +5.4% (10초 지속)","gameId":10052,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_052.png"},"고대의 비밀열쇠":{"star":3,"role":"공통","designHero":"한요요","stats":{"hp":2268,"atk":381,"def":84,"mastFlat":160},"eff":{"onSkill":{"tag":"r","target":"party","stat":"mastPct","v":2.7,"dur":20},"condText":"R 시전 시"},"desc":"착용자가 궁극 스킬 시전 시 파티 전원의 초월 강도 +2.7% (20초 지속)","gameId":10055,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_055.png"},"순박한 울림":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"wind","stat":"elemDmg","v":5.0},"condText":"바람 피해 상시"},"desc":"착용자의 바람 속성 피해 +5%","gameId":10056,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_056.png"},"생명의 흙":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"wood","stat":"elemDmg","v":5.0},"condText":"나무 피해 상시"},"desc":"착용자의 나무 속성 피해 +5%","gameId":10057,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_057.png"},"지난 이야기":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"earth","stat":"elemDmg","v":5.0},"condText":"땅 피해 상시"},"desc":"착용자의 땅 속성 피해 +5%","gameId":10058,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_058.png"},"금단의 주문":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"thunder","stat":"elemDmg","v":5.0},"condText":"번개 피해 상시"},"desc":"착용자의 번개 속성 피해 +5%","gameId":10059,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_059.png"},"밤의 축원":{"star":3,"role":"공통","designHero":"루비","stats":{"hp":2160,"atk":396,"def":84,"cr":0.15},"eff":{"onSkill":{"tag":"e","target":"self","stat":"normDmg","v":4.0,"dur":24},"condText":"E 시전 시"},"desc":"착용자가 액티브 스킬 시전 시 자신의 일반 공격 피해 +4% (24초 지속)","gameId":10060,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_060.png"},"종반전":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"ice","stat":"elemDmg","v":5.0},"condText":"얼음 피해 상시"},"desc":"착용자의 얼음 속성 피해 +5%","gameId":10061,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_061.png"},"각자의 여정":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":381,"def":96,"atkPct":0.145},"eff":{"always":{"target":"self","el":"water","stat":"elemDmg","v":5.0},"condText":"물 피해 상시"},"desc":"착용자의 물 속성 피해 +5%","gameId":10062,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_062.png"},"저주 인형":{"star":3,"role":"공통","designHero":null,"stats":{"hp":2160,"atk":396,"def":84,"hpPct":0.18},"eff":{"unmetOnly":"적 처치 시 HP 회복","condText":"처치 시(비딜)"},"desc":"착용자가 적 처치 시 자신 최대 HP의 8%만큼 HP 회복","gameId":10063,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_063.png"},"숲의 정령":{"star":3,"role":"공통","designHero":"아비","stats":{"hp":2160,"atk":381,"def":96,"poise":108},"eff":{"always":{"target":"self","stat":"breakEff","v":3.0},"condText":"상시"},"desc":"착용자의 아머 파괴 효율 +3%","gameId":10066,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_066.png"},"물의 정령":{"star":3,"role":"공통","designHero":"멧사","stats":{"hp":2160,"atk":366,"def":109,"hpPct":0.18},"eff":{"unmetOnly":"치료 효과 보조(비딜)","condText":"치유 보조"},"desc":"착용자가 부여하는 치료 효과 +3.6%","gameId":10067,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_067.png"},"참매 토템":{"star":3,"role":"공통","designHero":"도산소옥","stats":{"hp":2160,"atk":381,"def":96,"mastFlat":160},"eff":{"always":{"target":"self","stat":"mastPct","v":3.0},"condText":"상시"},"desc":"착용자의 초월 강도 +3%","gameId":10068,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_068.png"},"늑대혼 토템":{"star":3,"role":"공통","designHero":"도산소옥","stats":{"hp":2160,"atk":381,"def":96,"mastFlat":160},"eff":{"always":{"target":"self","stat":"ocr","v":3.6},"condText":"상시"},"desc":"착용자의 초월 치명타율 +3.6%","gameId":10069,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_069.png"},"부엉이 토템":{"star":3,"role":"공통","designHero":"페페","stats":{"hp":2160,"atk":381,"def":96,"cr":0.15},"eff":{"always":{"target":"self","stat":"cr","v":5.0},"condText":"상시"},"desc":"착용자의 치명타율 +5%","gameId":10070,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_070.png"},"바람의 정령":{"star":3,"role":"공통","designHero":"아비","stats":{"hp":2160,"atk":381,"def":96,"hpPct":0.18},"eff":{"unmetOnly":"궁극 에너지 회복 보조","condText":"에너지 보조"},"desc":"착용자의 궁극 에너지 회복 속도 +4%","gameId":10073,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_073.png"},"화염의 정령":{"star":3,"role":"공통","designHero":"페페","stats":{"hp":2160,"atk":381,"def":96,"cd":0.3},"eff":{"always":{"target":"self","stat":"cd","v":10.0},"condText":"상시"},"desc":"착용자의 치명타 피해 +10%","gameId":10074,"icon":"/icons/soulessence/tex_icon_soulessenceb_0_074.png"},"환영 베기":{"star":5,"role":"폭발","designHero":"미나모토 치요","stats":{"hp":3600,"atk":650,"def":148,"cd":0.5},"eff":{"custom":"phantom_slaying","v0":5.0,"v1":14.0,"condText":"어둠2+ 강공/E/R(×4)"},"desc":"어둠 각인 2개 이상 보유 시 강공/액티브/궁극 스킬로 피해를 입히면 「예리한 칼날」 1/2/3중첩 획득(최대 4중첩, 12초 지속, 각 방식별 쿨타임 3초). 중첩당 치명타율 +5%, 치명타 피해 +14%","gameId":10164,"icon":"/icons/soulessence/tex_icon_soulessenceb_104001_164.png"}}
+{
+  "수행 중": {
+    "star": 5,
+    "role": "폭발",
+    "designHero": "페페",
+    "stats": {
+      "hp": 3492,
+      "atk": 650,
+      "def": 160,
+      "cd": 0.5
+    },
+    "eff": {
+      "custom": "in_training",
+      "v0": 25.0,
+      "v1": 20.0,
+      "condText": "땅 피해→빛 / 빛 피해→강공"
+    },
+    "desc": "착용자가 땅 속성 피해를 입히면 자신의 빛 속성 피해 +25% (5초 지속), 착용자가 빛 속성 피해를 입히면 자신의 강공 피해 +20% (5초 지속)",
+    "gameId": 10021,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101008_021.png"
+  },
+  "영령 소환": {
+    "star": 5,
+    "role": "부여",
+    "designHero": "루루카",
+    "stats": {
+      "hp": 3708,
+      "atk": 635,
+      "def": 148,
+      "hpPct": 0.3
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "passive",
+        "reqPassiveType": "exit",
+        "target": "party",
+        "stat": "atkPct",
+        "v": 13.0,
+        "dur": 24
+      },
+      "condText": "잔류형(퇴장) P 전용"
+    },
+    "desc": "착용자가 잔류형 패시브 스킬 시전 시 파티 전원이 HP를 착용자 최대 HP의 13%만큼 회복, 공격력 +13% (24초 지속)",
+    "gameId": 10032,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_108002_032.png"
+  },
+  "주방의 비밀": {
+    "star": 5,
+    "role": "맹공",
+    "designHero": "모르윈",
+    "stats": {
+      "hp": 3600,
+      "atk": 650,
+      "def": 148,
+      "mastFlat": 270
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "target": "self",
+        "stat": "mastPct",
+        "v": 7.5,
+        "maxS": 3,
+        "dur": 20
+      },
+      "condText": "E 시전(×3)"
+    },
+    "desc": "착용자가 액티브 스킬 시전 시 자신의 초월 강도 +7.5% (20초 지속, 최대 3회 중첩 가능)",
+    "gameId": 10037,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_109001_037.png"
+  },
+  "밤의 그리움": {
+    "star": 5,
+    "role": "폭발",
+    "designHero": "샬레",
+    "stats": {
+      "hp": 3600,
+      "atk": 650,
+      "def": 148,
+      "atkPct": 0.24
+    },
+    "eff": {
+      "condMarks": {
+        "els": [
+          "water",
+          "light"
+        ],
+        "min": 2,
+        "caCr": 10.0,
+        "caDmg": 20.0
+      },
+      "condText": "물/빛 각인 2+ · 강공"
+    },
+    "desc": "물 또는 빛 각인 2개 이상 보유 시 착용자의 강공 치명타율 +10%, 강공 피해 +20%",
+    "gameId": 10071,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_109002_071.png"
+  },
+  "하늘 아래": {
+    "star": 5,
+    "role": "파괴",
+    "designHero": "파란타",
+    "stats": {
+      "hp": 3708,
+      "atk": 635,
+      "def": 148,
+      "poise": 180
+    },
+    "eff": {
+      "custom": "under_sky",
+      "v0": 10.0,
+      "v1": 10.0,
+      "condText": "평타2회(3s)→바람각인 소모"
+    },
+    "desc": "착용자가 일반 공격 시전 시 자신에게 「위세」 효과 1회 중첩, 아머 파괴 효율 +10% (3초 지속, 최대 2회 중첩 가능). 착용자가 바람 각인 소모 시 「위세」 중첩을 2회 소모하여 파티 전원의 공격력 +10% (24초 지속)",
+    "gameId": 10076,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_111001_076.png"
+  },
+  "천 시카의 꿈": {
+    "star": 5,
+    "role": "증폭",
+    "designHero": "난향자",
+    "stats": {
+      "hp": 3492,
+      "atk": 635,
+      "def": 173,
+      "mastFlat": 270
+    },
+    "eff": {
+      "onDmgEl": {
+        "el": "dark",
+        "target": "party",
+        "stat": "atkPct",
+        "v": 4.4,
+        "maxS": 5,
+        "dur": 20,
+        "icd": 2.8
+      },
+      "condText": "어둠 피해(2.8s 쿨×5)"
+    },
+    "desc": "착용자가 어둠 속성 피해를 입힌 후 파티 전원의 공격력 +4.4% (20초 지속, 최대 5회 중첩 가능, 2.8초마다 1회 발동)",
+    "gameId": 10083,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101014_083.png"
+  },
+  "꽃의 춤사위": {
+    "star": 5,
+    "role": "맹공",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 3600,
+      "atk": 650,
+      "def": 148,
+      "mastFlat": 270
+    },
+    "eff": {
+      "custom": "flower_dance",
+      "v0": 20.0,
+      "v1": 6.5,
+      "condText": "바람/빛 초월 · 평타/E/R"
+    },
+    "desc": "착용자가 바람 또는 빛 초월 피해를 입히면 자신의 초월 강도 +20% (8초 지속). 일반 공격 시전 시 「화무」 효과 1회 중첩, 자신의 초월 치명타율 +6.5% (4초 지속, 최대 3회 중첩 가능). 액티브 스킬 또는 궁극 스킬 시전 후 즉시 「화무」 효과 3회 중첩",
+    "gameId": 10122,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101010_122.png"
+  },
+  "새로운 삶": {
+    "star": 5,
+    "role": "부여",
+    "designHero": "멧사",
+    "stats": {
+      "hp": 3708,
+      "atk": 620,
+      "def": 160,
+      "hpPct": 0.3
+    },
+    "eff": {
+      "custom": "new_life",
+      "v0": 18.0,
+      "condText": "나무/바람 각인 후 6s 내 강공"
+    },
+    "desc": "나무 또는 바람 각인 획득 후 착용자가 6초 내에 강공 시전 시 파티 전원의 공격력 +18% (20초 지속)",
+    "gameId": 10146,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_107002_146.png"
+  },
+  "충전 시간": {
+    "star": 5,
+    "role": "파괴",
+    "designHero": "아비",
+    "stats": {
+      "hp": 3600,
+      "atk": 635,
+      "def": 160,
+      "poise": 180
+    },
+    "eff": {
+      "custom": "charge_time",
+      "v0": 18.0,
+      "v1": 14.0,
+      "condText": "등장형 P · 물/나무 소모"
+    },
+    "desc": "착용자가 등장형 패시브 스킬 시전 시 6초간 자신의 강공 아머 파괴 효율 +18%, 착용자가 물 또는 나무 각인 소모 시 파티 전원의 강공 피해 +14% (24초 지속)",
+    "gameId": 10147,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_107003_147.png"
+  },
+  "달 아래의 미스터리": {
+    "star": 5,
+    "role": "맹공",
+    "designHero": "루비",
+    "stats": {
+      "hp": 3600,
+      "atk": 650,
+      "def": 148,
+      "cd": 0.5
+    },
+    "eff": {
+      "custom": "moon_mystery",
+      "v0": 10.0,
+      "v1": 6.0,
+      "condText": "불 각인 소모·평타 전용"
+    },
+    "desc": "착용자가 불 각인 소모 시 자신의 일반 공격 치명타율 +10% (20초 지속), 일반 공격을 시전할 때마다 자신의 일반 공격 치명타 피해 +6% (5초 지속, 최대 5회 중첩 가능)",
+    "gameId": 10154,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_103002_154.png"
+  },
+  "푸른 물결": {
+    "star": 5,
+    "role": "폭발",
+    "designHero": "페페",
+    "stats": {
+      "hp": 3420,
+      "atk": 604,
+      "def": 152,
+      "cd": 0.475
+    },
+    "eff": {
+      "onHit": {
+        "target": "self",
+        "stat": "genDmg",
+        "v": 5.0,
+        "maxS": 3,
+        "dur": 15
+      },
+      "condText": "치명타 피해 시(×3)"
+    },
+    "desc": "착용자가 치명타 피해를 입힐 때마다 자신의 피해 +5% (15초 지속, 최대 3회 중첩 가능)",
+    "gameId": 10237,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_237.png"
+  },
+  "파괴의 제왕": {
+    "star": 5,
+    "role": "파괴",
+    "designHero": "아비",
+    "stats": {
+      "hp": 3420,
+      "atk": 604,
+      "def": 152,
+      "poise": 171
+    },
+    "eff": {
+      "onBreak": {
+        "target": "party",
+        "stat": "atkPct",
+        "v": 15.0,
+        "dur": 24
+      },
+      "condText": "착용자 아머 파괴 시"
+    },
+    "desc": "착용자가 적의 아머 게이지 파괴 시 파티 전원의 공격력 +15% (24초 지속)",
+    "gameId": 10238,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_238.png"
+  },
+  "맹공 대전": {
+    "star": 5,
+    "role": "맹공",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 3420,
+      "atk": 604,
+      "def": 152,
+      "mastFlat": 255
+    },
+    "eff": {
+      "custom": "fierce_battle",
+      "v0": 15.0,
+      "condText": "각인 3개+ 보유"
+    },
+    "desc": "각인 3개 이상 보유 시 착용자의 초월 강도 +15%, 각인 3개 미만 보유 시 8초 후 해당 버프 해제",
+    "gameId": 10239,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_239.png"
+  },
+  "숲의 무도회": {
+    "star": 5,
+    "role": "부여",
+    "designHero": "멧사",
+    "stats": {
+      "hp": 3420,
+      "atk": 604,
+      "def": 152,
+      "hpPct": 0.285
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "passive",
+        "target": "party",
+        "stat": "genDmg",
+        "v": 10.0,
+        "dur": 24
+      },
+      "condText": "P 시전 시"
+    },
+    "desc": "착용자가 패시브 스킬 시전 시 파티 전원이 받는 피해 -10%, 입히는 피해 +10% (24초 지속)",
+    "gameId": 10240,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_240.png"
+  },
+  "올빼미의 속삭임": {
+    "star": 5,
+    "role": "증폭",
+    "designHero": "한요요",
+    "stats": {
+      "hp": 3420,
+      "atk": 604,
+      "def": 152,
+      "atkPct": 0.228
+    },
+    "eff": {
+      "custom": "owl_whisper",
+      "v0": 3.0,
+      "condText": "출전 각인 획득→R 소모"
+    },
+    "desc": "착용자가 출전 중에 각인 획득 시 「직감」 효과 1회 중첩 (최대 5회 중첩 가능). 궁극 스킬 시전 시 「직감」 중첩을 전부 소모하며 중첩당 파티 전원의 초월 치명타율 +3% (24초 지속)",
+    "gameId": 10241,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_241.png"
+  },
+  "전부 정리하기!": {
+    "star": 5,
+    "role": "파괴",
+    "designHero": "캐시벨",
+    "stats": {
+      "hp": 3708,
+      "atk": 635,
+      "def": 148,
+      "poise": 180
+    },
+    "eff": {
+      "custom": "clean_all",
+      "v0": 9.0,
+      "v1": 12.0,
+      "condText": "강공/R 번개·어둠 소모"
+    },
+    "desc": "착용자가 강공으로 번개 또는 어둠 각인 소모 시 자신의 아머 파괴 효율 +9% (24초 지속). 궁극 스킬로 번개 또는 어둠 각인 소모 시 파티 전원의 치명타율 +12% (24초 지속)",
+    "gameId": 10255,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_112001_255.png"
+  },
+  "치솟는 열기": {
+    "star": 5,
+    "role": "공통",
+    "designHero": "한요요",
+    "stats": {
+      "hp": 3060,
+      "atk": 540,
+      "def": 136,
+      "atkPct": 0.205
+    },
+    "eff": {
+      "custom": "rising_heat",
+      "v0": 3.2,
+      "condText": "각 속성 각인 획득 시"
+    },
+    "desc": "한 가지 속성의 각인을 획득할 때마다 파티 전원의 공격력 +3.2% (24초 지속, 각 속성 각인이 부여하는 효과의 지속 시간은 별도로 계산)",
+    "gameId": 10196,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_196.png"
+  },
+  "소소한 축적": {
+    "star": 5,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 3060,
+      "atk": 555,
+      "def": 124,
+      "atkPct": 0.205
+    },
+    "eff": {
+      "custom": "small_stack",
+      "v0": 3.2,
+      "condText": "전투 경과 초당+1(×5)"
+    },
+    "desc": "착용자가 전투 진입 후 초당 「축적」 효과 1회 중첩, 중첩당 공격력 +3.2% (최대 5회 중첩 가능), 전투 이탈 5초 후 「축적」 효과의 중첩 수 초기화",
+    "gameId": 10218,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_218.png"
+  },
+  "다급한 마음": {
+    "star": 5,
+    "role": "공통",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 3060,
+      "atk": 555,
+      "def": 124,
+      "mastFlat": 230
+    },
+    "eff": {
+      "custom": "urgent_heart",
+      "v0": 10.0,
+      "condText": "각인 2개 소모마다"
+    },
+    "desc": "착용자가 각인을 2개 소모할 때마다 자신의 초월 강도 +10% (15초 지속)",
+    "gameId": 10219,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_219.png"
+  },
+  "「샤이닝」 포착": {
+    "star": 5,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2952,
+      "atk": 555,
+      "def": 136,
+      "atkPct": 0.205
+    },
+    "eff": {
+      "custom": "shining_capture",
+      "v0": 16.0,
+      "condText": "전투 진입 상시(무피격)"
+    },
+    "desc": "착용자가 전투 진입 후 자신의 공격력 +16%, 피해를 받으면 해당 버프 해제, 2초 후 재획득",
+    "gameId": 10220,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_220.png"
+  },
+  "예리한 화살과 칼날": {
+    "star": 5,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2952,
+      "atk": 555,
+      "def": 136,
+      "cd": 0.425
+    },
+    "eff": {
+      "custom": "sharp_blade",
+      "v0": 16.0,
+      "condText": "평+강+E+R 4종 표식"
+    },
+    "desc": "착용자가 일반 공격, 강공, 액티브 스킬, 궁극 스킬 시전 시 각각 「표식」 1가지 획득, 4가지의 「표식」 보유 시 모든 「표식」을 소모하여 자신이 입히는 피해 +16% (24초 지속)",
+    "gameId": 10221,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_221.png"
+  },
+  "단단함이 곧 힘": {
+    "star": 4,
+    "role": "파괴",
+    "designHero": "노노",
+    "stats": {
+      "hp": 2592,
+      "atk": 477,
+      "def": 133,
+      "poise": 135
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "ca",
+        "target": "self",
+        "stat": "breakEff",
+        "v": 12.0,
+        "dur": 10
+      },
+      "condText": "강공 시전 시"
+    },
+    "desc": "착용자가 강공을 시전할 때마다 자신의 아머 파괴 효율 +12% (10초 지속)",
+    "gameId": 10001,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_199003_001.png"
+  },
+  "먹을 수 있어?": {
+    "star": 4,
+    "role": "파괴",
+    "designHero": "아비",
+    "stats": {
+      "hp": 2808,
+      "atk": 477,
+      "def": 108,
+      "poise": 135
+    },
+    "eff": {
+      "onConsTagEl": {
+        "tag": "ca",
+        "els": [
+          "water",
+          "wood"
+        ],
+        "target": "self",
+        "stat": "breakEff",
+        "v": 15.0,
+        "dur": 12
+      },
+      "condText": "강공 물/나무 소모 시"
+    },
+    "desc": "착용자가 강공으로 물 또는 나무 각인 소모 시 자신의 아머 파괴 효율 +15% (12초 지속)",
+    "gameId": 10008,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_107003_008.png"
+  },
+  "무공이란 이런 것!": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "펭펭",
+    "stats": {
+      "hp": 2700,
+      "atk": 492,
+      "def": 108,
+      "hpPct": 0.225
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "reqMarkEl": "earth",
+        "reqMarkMin": 2,
+        "target": "party",
+        "stat": "atkPct",
+        "v": 9.0,
+        "dur": 12
+      },
+      "condText": "E 후 땅 각인 2+ 보유"
+    },
+    "desc": "착용자가 액티브 스킬 시전 후 땅 각인 2개 이상 보유 시 파티 전원의 공격력 +9% (12초 지속)",
+    "gameId": 10011,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101007_011.png"
+  },
+  "비행 시험": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "미티",
+    "stats": {
+      "hp": 2592,
+      "atk": 492,
+      "def": 120,
+      "mastFlat": 205
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "ca",
+        "reqMarkEl": "thunder",
+        "reqMarkMin": 2,
+        "target": "party",
+        "el": "thunder",
+        "stat": "elemDmg",
+        "v": 2.8,
+        "maxS": 5,
+        "dur": 12
+      },
+      "condText": "번개 각인 2+ · 강공"
+    },
+    "desc": "번개 각인 2개 이상 보유 시 착용자의 강공이 적에게 명중할 때마다 파티 전원의 번개 속성 피해 +2.8% (12초 지속, 최대 5회 중첩 가능)",
+    "gameId": 10018,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_108003_018.png"
+  },
+  "수렵의 자태": {
+    "star": 4,
+    "role": "맹공",
+    "designHero": "테라라",
+    "stats": {
+      "hp": 2700,
+      "atk": 492,
+      "def": 108,
+      "mastFlat": 205
+    },
+    "eff": {
+      "onConsEl": {
+        "els": [
+          "fire",
+          "wind"
+        ],
+        "target": "self",
+        "el": "fire",
+        "stat": "elemDmg",
+        "v": 15.0,
+        "dur": 16
+      },
+      "condText": "불/바람 초월 시"
+    },
+    "desc": "착용자가 불 또는 바람 초월 피해를 입히면 자신의 불 속성 피해 +15% (16초 지속)",
+    "gameId": 10044,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_108001_044.png"
+  },
+  "별밤의 추억": {
+    "star": 4,
+    "role": "맹공",
+    "designHero": "모르윈",
+    "stats": {
+      "hp": 2700,
+      "atk": 492,
+      "def": 108,
+      "mastFlat": 205
+    },
+    "eff": {
+      "condMarks": {
+        "els": [
+          "thunder"
+        ],
+        "min": 2,
+        "erDmg": 13.5
+      },
+      "condText": "번개 각인 2+ · E/R"
+    },
+    "desc": "번개 각인 2개 이상 보유 시 착용자의 액티브 스킬과 궁극 스킬 피해 +13.5%",
+    "gameId": 10078,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_109001_078.png"
+  },
+  "바람에 실린 소원": {
+    "star": 4,
+    "role": "맹공",
+    "designHero": "심포리아",
+    "stats": {
+      "hp": 2592,
+      "atk": 492,
+      "def": 120,
+      "mastFlat": 205
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "ca",
+        "target": "self",
+        "stat": "mastPct",
+        "v": 3.0,
+        "maxS": 4,
+        "dur": 6
+      },
+      "condText": "강공 시전(×4)"
+    },
+    "desc": "착용자가 강공 시전 시 자신의 초월 피해 강도 +3% (6초 지속, 최대 4회 중첩 가능)",
+    "gameId": 10084,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_107001_084.png"
+  },
+  "함께하는 것": {
+    "star": 4,
+    "role": "폭발",
+    "designHero": "샬레",
+    "stats": {
+      "hp": 2592,
+      "atk": 492,
+      "def": 120,
+      "atkPct": 0.18
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "target": "self",
+        "stat": "caDmg",
+        "v": 12.5,
+        "dur": 15
+      },
+      "condText": "E 시전 시"
+    },
+    "desc": "착용자가 액티브 스킬 시전 시 자신의 강공 피해 +12.5% (15초 지속)",
+    "gameId": 10094,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_109002_094.png"
+  },
+  "디저트 타임": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "릴리",
+    "stats": {
+      "hp": 2592,
+      "atk": 492,
+      "def": 120,
+      "atkPct": 0.18
+    },
+    "eff": {
+      "custom": "dessert_time",
+      "v0": 10.0,
+      "condText": "가드 성공 5s 내 바람 각인"
+    },
+    "desc": "착용자가 가드 성공 후 5초 내에 바람 각인 1개 획득 시 파티 전원의 공격력 +10% (16초 지속)",
+    "gameId": 10095,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_102001_095.png"
+  },
+  "귀환": {
+    "star": 4,
+    "role": "파괴",
+    "designHero": "파란타",
+    "stats": {
+      "hp": 2700,
+      "atk": 492,
+      "def": 108,
+      "poise": 135
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "normal",
+        "target": "self",
+        "stat": "normPoiseEff",
+        "v": 3.4,
+        "maxS": 5,
+        "dur": 4
+      },
+      "condText": "평타 적중(×5, 4s)"
+    },
+    "desc": "착용자가 일반 공격이 적에게 명중할 때마다 자신의 일반 공격 아머 파괴 효율 +3.4% (4초 지속, 최대 5회 중첩 가능)",
+    "gameId": 10101,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_111001_101.png"
+  },
+  "약초 풍년": {
+    "star": 4,
+    "role": "부여",
+    "designHero": "루루카",
+    "stats": {
+      "hp": 2808,
+      "atk": 477,
+      "def": 108,
+      "hpPct": 0.225
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "target": "party",
+        "stat": "cd",
+        "v": 12.0,
+        "dur": 15
+      },
+      "condText": "E 시전 시"
+    },
+    "desc": "착용자가 액티브 스킬을 시전할 때마다 파티 전원이 HP를 각자 최대 HP의 6%만큼 회복, 파티 전원의 치명타 피해 +12% (15초 지속)",
+    "gameId": 10107,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_108002_107.png"
+  },
+  "누구십니까?": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "난향자",
+    "stats": {
+      "hp": 2592,
+      "atk": 492,
+      "def": 120,
+      "mastFlat": 205
+    },
+    "eff": {
+      "onDmgEl": {
+        "el": "ice",
+        "target": "party",
+        "stat": "mastPct",
+        "v": 6.0,
+        "dur": 12
+      },
+      "condText": "얼음 피해 시"
+    },
+    "desc": "착용자가 얼음 속성 피해를 입히면 파티 전원의 초월 강도 +6% (12초 지속)",
+    "gameId": 10120,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101014_120.png"
+  },
+  "종이접기에 담긴 마음": {
+    "star": 4,
+    "role": "맹공",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 2700,
+      "atk": 492,
+      "def": 108,
+      "mastFlat": 205
+    },
+    "eff": {
+      "custom": "origami_heart",
+      "v0": 5.0,
+      "condText": "평/강/E/R 각 20s"
+    },
+    "desc": "착용자가 일반 공격, 강공, 액티브 스킬, 궁극 스킬 시전 시 각각 「부채 바람」 효과 1가지 획득, 효과당 바람 속성 피해 +5% (20초 지속, 효과별 지속 시간 별도로 계산)",
+    "gameId": 10121,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101010_121.png"
+  },
+  "메이드의 휴일": {
+    "star": 4,
+    "role": "파괴",
+    "designHero": "캐시벨",
+    "stats": {
+      "hp": 2700,
+      "atk": 477,
+      "def": 120,
+      "poise": 135
+    },
+    "eff": {
+      "onDmgEl": {
+        "el": "thunder",
+        "target": "self",
+        "stat": "caDmg",
+        "v": 12.0,
+        "dur": 5
+      },
+      "condText": "번개 피해→강공(5s)"
+    },
+    "desc": "착용자가 번개 속성 피해를 입히면 자신의 강공 피해 +12% (5초 지속)",
+    "gameId": 10130,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_112001_130.png"
+  },
+  "은밀한 시선": {
+    "star": 4,
+    "role": "부여",
+    "designHero": "멧사",
+    "stats": {
+      "hp": 2808,
+      "atk": 462,
+      "def": 120,
+      "hpPct": 0.225
+    },
+    "eff": {
+      "onHeal": {
+        "target": "party",
+        "stat": "atkPct",
+        "v": 9.0,
+        "dur": 8
+      },
+      "condText": "치료 스킬 시전 시"
+    },
+    "desc": "착용자가 치료 시전 시 치료를 받는 캐릭터의 공격력 +9% (8초 지속)",
+    "gameId": 10132,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_107002_132.png"
+  },
+  "우당탕탕 비행": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "한요요",
+    "stats": {
+      "hp": 2592,
+      "atk": 492,
+      "def": 120,
+      "mastFlat": 205
+    },
+    "eff": {
+      "onGainEl": {
+        "els": [
+          "fire"
+        ],
+        "target": "party",
+        "stat": "mastPct",
+        "v": 7.0,
+        "dur": 24
+      },
+      "condText": "출전 중 불 각인 획득 시"
+    },
+    "desc": "착용자가 출전 중에 불 각인 획득 시 파티 전원의 초월 강도 +7% (24초 지속)",
+    "gameId": 10149,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101003_149.png"
+  },
+  "장난의 전주": {
+    "star": 4,
+    "role": "맹공",
+    "designHero": "루비",
+    "stats": {
+      "hp": 2700,
+      "atk": 477,
+      "def": 120,
+      "cd": 0.375
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "normal",
+        "target": "self",
+        "el": "fire",
+        "stat": "elemDmg",
+        "v": 3.2,
+        "maxS": 5,
+        "dur": 5
+      },
+      "condText": "평타 적중(×5, 5s)"
+    },
+    "desc": "착용자가 일반 공격이 적에게 명중할 때마다 자신의 불 속성 피해 +3.2% (5초 지속, 최대 5회 중첩 가능)",
+    "gameId": 10155,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_103002_155.png"
+  },
+  "높이 오른 어린 키보": {
+    "star": 4,
+    "role": "부여",
+    "designHero": "카타루",
+    "stats": {
+      "hp": 2700,
+      "atk": 492,
+      "def": 108,
+      "defPct": 0.18
+    },
+    "eff": {
+      "onShield": {
+        "target": "party",
+        "stat": "atkPct",
+        "v": 10.0,
+        "dur": 20
+      },
+      "condText": "출전 중 실드 획득 시"
+    },
+    "desc": "착용자가 출전 중에 실드 획득 시 파티 전원의 공격력 +10% (20초 지속)",
+    "gameId": 10170,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_108005_170.png"
+  },
+  "하나도 안 아파": {
+    "star": 4,
+    "role": "부여",
+    "designHero": "애니스",
+    "stats": {
+      "hp": 2700,
+      "atk": 477,
+      "def": 120,
+      "hpPct": 0.225
+    },
+    "eff": {
+      "onHeal": {
+        "reqTag": "r",
+        "target": "party",
+        "stat": "atkPct",
+        "v": 10.0,
+        "dur": 20
+      },
+      "condText": "R 치료 시전 시"
+    },
+    "desc": "착용자가 궁극 스킬로 치료 시 치료받는 캐릭터의 공격력 +10% (20초 지속)",
+    "gameId": 10175,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_112002_175.png"
+  },
+  "미래의 스타": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "메이플",
+    "stats": {
+      "hp": 2808,
+      "atk": 477,
+      "def": 108,
+      "hpPct": 0.225
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "target": "party",
+        "stat": "atkPct",
+        "v": 5.4,
+        "maxS": 2,
+        "dur": 15
+      },
+      "condText": "E 시전(×2)"
+    },
+    "desc": "착용자가 액티브 스킬 시전 시 파티 전원의 공격력 +5.4% (15초 지속, 최대 2회 중첩 가능)",
+    "gameId": 10200,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_199008_200.png"
+  },
+  "알뜰살뜰": {
+    "star": 4,
+    "role": "폭발",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2700,
+      "atk": 477,
+      "def": 120,
+      "atkPct": 0.18
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "ca",
+        "target": "self",
+        "el": "earth",
+        "stat": "elemDmg",
+        "v": 3.2,
+        "maxS": 4,
+        "dur": 5
+      },
+      "condText": "강공 시전(×4, 5s)"
+    },
+    "desc": "착용자가 강공 시전 시 자신의 땅 속성 피해 +3.2% (5초 지속, 최대 4회 중첩 가능)",
+    "gameId": 10248,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101008_248.png"
+  },
+  "별의 의지": {
+    "star": 4,
+    "role": "증폭",
+    "designHero": "성림자 (여)",
+    "stats": {
+      "hp": 2412,
+      "atk": 475,
+      "def": 100,
+      "atkPct": 0.168
+    },
+    "eff": {
+      "unmetOnly": "궁극 에너지 회복 보조",
+      "condText": "에너지 보조"
+    },
+    "desc": "착용자가 출전 중에 각인 획득 시 자신의 궁극 에너지 1.6pt 회복",
+    "gameId": 10253,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_199001_253.png"
+  },
+  "잘자렴, 아가": {
+    "star": 4,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2520,
+      "atk": 460,
+      "def": 100,
+      "atkPct": 0.168
+    },
+    "eff": {
+      "kiboDmg": 14.0,
+      "condText": "파트너 키보 피해 상시"
+    },
+    "desc": "착용자의 파트너 키보가 입히는 피해 +14%",
+    "gameId": 10197,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_197.png"
+  },
+  "별의 씨앗": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "테라라",
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "cr": 0.175
+    },
+    "eff": {
+      "custom": "star_seed",
+      "v0": 7.0,
+      "condText": "E 또는 키보 Q 시전"
+    },
+    "desc": "착용자가 액티브 스킬을 시전하거나 파트너 키보가 키보 특수 스킬 시전 시 자신과 파트너 키보의 불 속성 피해 +7% (8초 지속)",
+    "gameId": 10198,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_198.png"
+  },
+  "경작의 시기": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "한요요",
+    "stats": {
+      "hp": 2628,
+      "atk": 445,
+      "def": 100,
+      "hpPct": 0.21
+    },
+    "eff": {
+      "unmetOnly": "P 시전 시 실드(비딜)",
+      "condText": "실드 보조"
+    },
+    "desc": "착용자가 패시브 스킬 시전 시 파티 전원이 착용자 최대 HP의 6.5%에 해당하는 실드를 획득한다.",
+    "gameId": 10216,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_216.png"
+  },
+  "온기 엮기": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "카타루",
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "defPct": 0.168
+    },
+    "eff": {
+      "unmetOnly": "피격 시 발동(방어/치유)",
+      "condText": "피격 시(비딜)"
+    },
+    "desc": "착용자가 피해를 받으면 자신의 방어력 +6%, 받는 치료 효과 +5% (8초 지속)",
+    "gameId": 10217,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_217.png"
+  },
+  "톱질! 시작!": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2412,
+      "atk": 460,
+      "def": 112,
+      "atkPct": 0.168
+    },
+    "eff": {
+      "onEntry": {
+        "target": "self",
+        "stat": "atkPct",
+        "v": 9.0,
+        "dur": 15,
+        "icd": 12
+      },
+      "condText": "교체 등장(12s 쿨)"
+    },
+    "desc": "착용자 교체 등장 시 자신의 공격력 +9% (15초 지속, 쿨타임 12초)",
+    "gameId": 10222,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_222.png"
+  },
+  "뚜루의 자기 수양": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "멧사",
+    "stats": {
+      "hp": 2628,
+      "atk": 430,
+      "def": 112,
+      "hpPct": 0.21
+    },
+    "eff": {
+      "unmetOnly": "궁극 에너지 회복 보조",
+      "condText": "에너지 보조"
+    },
+    "desc": "착용자가 치료 효과가 포함된 스킬을 시전할 때마다 자신의 궁극 에너지 1.6pt 회복 (쿨타임 6초)",
+    "gameId": 10223,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_223.png"
+  },
+  "화력 강화": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "아비",
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "poise": 126
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "target": "self",
+        "stat": "breakEff",
+        "v": 6.0,
+        "dur": 16
+      },
+      "condText": "E 시전 시"
+    },
+    "desc": "착용자가 액티브 스킬 시전 시 자신의 아머 파괴 효율 +6% (16초 지속)",
+    "gameId": 10224,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_224.png"
+  },
+  "기다림의 시간": {
+    "star": 4,
+    "role": "공통",
+    "designHero": "아비",
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "mastFlat": 190
+    },
+    "eff": {
+      "onConsAny": {
+        "target": "party",
+        "stat": "atkPct",
+        "v": 4.5,
+        "dur": 24
+      },
+      "condText": "착용자 각인 소모 시"
+    },
+    "desc": "착용자가 각인을 소모할 때마다 파티 전원의 공격력 +4.5% (24초 지속)",
+    "gameId": 10225,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_225.png"
+  },
+  "평온한 하루": {
+    "star": 4,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "atkPct": 0.168
+    },
+    "eff": {
+      "custom": "peaceful_day",
+      "v0": 4.5,
+      "v1": 4.5,
+      "condText": "E 후 15s 내 R"
+    },
+    "desc": "착용자가 액티브 스킬 시전 시 파티 전원의 공격력 +4.5% (15초 지속), 효과가 지속되는 동안 궁극 스킬 시전 시 파티 전원의 피해 +4.5% (15초 지속)",
+    "gameId": 10252,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_1_252.png"
+  },
+  "이 몸이 곧 창": {
+    "star": 4,
+    "role": "폭발",
+    "designHero": "샬레",
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "atkPct": 0.168
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "ca",
+        "target": "self",
+        "stat": "caDmg",
+        "v": 8.6,
+        "dur": 4
+      },
+      "condText": "강공 적중 시"
+    },
+    "desc": "착용자의 강공이 적에게 명중할 때마다 자신의 강공 피해 +8.6% (4초 지속)",
+    "gameId": 10098,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_109002_098.png"
+  },
+  "분홍빛 편지지": {
+    "star": 4,
+    "role": "맹공",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 2520,
+      "atk": 445,
+      "def": 112,
+      "atkPct": 0.168
+    },
+    "eff": {
+      "onConsEl": {
+        "els": [
+          "wind"
+        ],
+        "target": "self",
+        "el": "wind",
+        "stat": "elemDmg",
+        "v": 10.0,
+        "dur": 12
+      },
+      "condText": "바람 초월 시"
+    },
+    "desc": "착용자가 바람 초월 피해를 입히면 자신의 바람 속성 피해 +10% (12초 지속)",
+    "gameId": 10123,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_101010_123.png"
+  },
+  "의심": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2052,
+      "atk": 396,
+      "def": 96,
+      "mastFlat": 160
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "genDmg",
+        "v": 3.0
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자가 입히는 피해 +3%",
+    "gameId": 10014,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_014.png"
+  },
+  "암흑의 별꽃": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2052,
+      "atk": 396,
+      "def": 96,
+      "cr": 0.15
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "pctPen",
+        "v": 4.5
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자의 방어 관통 +4.5%",
+    "gameId": 10015,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_015.png"
+  },
+  "오곡의 풍년": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "light",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "빛 피해 상시"
+    },
+    "desc": "착용자의 빛 속성 피해 +5%",
+    "gameId": 10034,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_034.png"
+  },
+  "전승": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "fire",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "불 피해 상시"
+    },
+    "desc": "착용자의 불 속성 피해 +5%",
+    "gameId": 10047,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_047.png"
+  },
+  "회전 코어": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2160,
+      "atk": 396,
+      "def": 84,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "onEntry": {
+        "target": "self",
+        "stat": "atkPct",
+        "v": 4.8,
+        "dur": 8
+      },
+      "condText": "교체 등장 시"
+    },
+    "desc": "착용자 교체 등장 시 자신의 공격력 +4.8% (8초 지속)",
+    "gameId": 10048,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_048.png"
+  },
+  "영혼의 인도": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "dark",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "어둠 피해 상시"
+    },
+    "desc": "착용자의 어둠 속성 피해 +5%",
+    "gameId": 10050,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_050.png"
+  },
+  "조그만 나무 조각": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "멧사",
+    "stats": {
+      "hp": 2268,
+      "atk": 366,
+      "def": 96,
+      "hpPct": 0.18
+    },
+    "eff": {
+      "unmetOnly": "치료 효과 보조(비딜)",
+      "condText": "치유 보조"
+    },
+    "desc": "착용자가 각인 획득 시 자신이 부여하는 치료 효과 +5.4% (10초 지속)",
+    "gameId": 10052,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_052.png"
+  },
+  "고대의 비밀열쇠": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "한요요",
+    "stats": {
+      "hp": 2268,
+      "atk": 381,
+      "def": 84,
+      "mastFlat": 160
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "r",
+        "target": "party",
+        "stat": "mastPct",
+        "v": 2.7,
+        "dur": 20
+      },
+      "condText": "R 시전 시"
+    },
+    "desc": "착용자가 궁극 스킬 시전 시 파티 전원의 초월 강도 +2.7% (20초 지속)",
+    "gameId": 10055,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_055.png"
+  },
+  "순박한 울림": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "wind",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "바람 피해 상시"
+    },
+    "desc": "착용자의 바람 속성 피해 +5%",
+    "gameId": 10056,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_056.png"
+  },
+  "생명의 흙": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "wood",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "나무 피해 상시"
+    },
+    "desc": "착용자의 나무 속성 피해 +5%",
+    "gameId": 10057,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_057.png"
+  },
+  "지난 이야기": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "earth",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "땅 피해 상시"
+    },
+    "desc": "착용자의 땅 속성 피해 +5%",
+    "gameId": 10058,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_058.png"
+  },
+  "금단의 주문": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "thunder",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "번개 피해 상시"
+    },
+    "desc": "착용자의 번개 속성 피해 +5%",
+    "gameId": 10059,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_059.png"
+  },
+  "밤의 축원": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "루비",
+    "stats": {
+      "hp": 2160,
+      "atk": 396,
+      "def": 84,
+      "cr": 0.15
+    },
+    "eff": {
+      "onSkill": {
+        "tag": "e",
+        "target": "self",
+        "stat": "normDmg",
+        "v": 4.0,
+        "dur": 24
+      },
+      "condText": "E 시전 시"
+    },
+    "desc": "착용자가 액티브 스킬 시전 시 자신의 일반 공격 피해 +4% (24초 지속)",
+    "gameId": 10060,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_060.png"
+  },
+  "종반전": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "ice",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "얼음 피해 상시"
+    },
+    "desc": "착용자의 얼음 속성 피해 +5%",
+    "gameId": 10061,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_061.png"
+  },
+  "각자의 여정": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "atkPct": 0.145
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "el": "water",
+        "stat": "elemDmg",
+        "v": 5.0
+      },
+      "condText": "물 피해 상시"
+    },
+    "desc": "착용자의 물 속성 피해 +5%",
+    "gameId": 10062,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_062.png"
+  },
+  "저주 인형": {
+    "star": 3,
+    "role": "공통",
+    "designHero": null,
+    "stats": {
+      "hp": 2160,
+      "atk": 396,
+      "def": 84,
+      "hpPct": 0.18
+    },
+    "eff": {
+      "unmetOnly": "적 처치 시 HP 회복",
+      "condText": "처치 시(비딜)"
+    },
+    "desc": "착용자가 적 처치 시 자신 최대 HP의 8%만큼 HP 회복",
+    "gameId": 10063,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_063.png"
+  },
+  "숲의 정령": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "아비",
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "poise": 108
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "breakEff",
+        "v": 3.0
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자의 아머 파괴 효율 +3%",
+    "gameId": 10066,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_066.png"
+  },
+  "물의 정령": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "멧사",
+    "stats": {
+      "hp": 2160,
+      "atk": 366,
+      "def": 109,
+      "hpPct": 0.18
+    },
+    "eff": {
+      "unmetOnly": "치료 효과 보조(비딜)",
+      "condText": "치유 보조"
+    },
+    "desc": "착용자가 부여하는 치료 효과 +3.6%",
+    "gameId": 10067,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_067.png"
+  },
+  "참매 토템": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "mastFlat": 160
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "mastPct",
+        "v": 3.0
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자의 초월 강도 +3%",
+    "gameId": 10068,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_068.png"
+  },
+  "늑대혼 토템": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "도산소옥",
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "mastFlat": 160
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "ocr",
+        "v": 3.6
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자의 초월 치명타율 +3.6%",
+    "gameId": 10069,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_069.png"
+  },
+  "부엉이 토템": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "cr": 0.15
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "cr",
+        "v": 5.0
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자의 치명타율 +5%",
+    "gameId": 10070,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_070.png"
+  },
+  "바람의 정령": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "아비",
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "hpPct": 0.18
+    },
+    "eff": {
+      "unmetOnly": "궁극 에너지 회복 보조",
+      "condText": "에너지 보조"
+    },
+    "desc": "착용자의 궁극 에너지 회복 속도 +4%",
+    "gameId": 10073,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_073.png"
+  },
+  "화염의 정령": {
+    "star": 3,
+    "role": "공통",
+    "designHero": "페페",
+    "stats": {
+      "hp": 2160,
+      "atk": 381,
+      "def": 96,
+      "cd": 0.3
+    },
+    "eff": {
+      "always": {
+        "target": "self",
+        "stat": "cd",
+        "v": 10.0
+      },
+      "condText": "상시"
+    },
+    "desc": "착용자의 치명타 피해 +10%",
+    "gameId": 10074,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_0_074.png"
+  },
+  "환영 베기": {
+    "star": 5,
+    "role": "폭발",
+    "designHero": "미나모토 치요",
+    "stats": {
+      "hp": 3600,
+      "atk": 650,
+      "def": 148,
+      "cd": 0.5
+    },
+    "eff": {
+      "custom": "phantom_slaying",
+      "v0": 5.0,
+      "v1": 14.0,
+      "condText": "어둠2+ 강공/E/R(×4)"
+    },
+    "desc": "어둠 각인 2개 이상 보유 시 강공/액티브/궁극 스킬로 피해를 입히면 「예리한 칼날」 1/2/3중첩 획득(최대 4중첩, 12초 지속, 각 방식별 쿨타임 3초). 중첩당 치명타율 +5%, 치명타 피해 +14%",
+    "gameId": 10164,
+    "icon": "/icons/soulessence/tex_icon_soulessenceb_104001_164.png"
+  }
+}
