@@ -1292,22 +1292,14 @@ display: flex; align-items: center; justify-content: center; font-weight: 800; f
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
 <span class="rk-lbl">정렬</span>
 <div class="seg" id="rkSortSeg">
-<button class="active" data-s="simDps" onclick="setRkSort('simDps')">시뮬 DPS</button>
-<button data-s="simScore" onclick="setRkSort('simScore')">시뮬 점수</button>
-<button data-s="realScore" onclick="setRkSort('realScore')">실측 점수</button>
+<button class="active" data-s="realScore" onclick="setRkSort('realScore')">실측 점수</button>
+<button data-s="realDps" onclick="setRkSort('realDps')">실측 DPS</button>
 <button data-s="breakCnt" onclick="setRkSort('breakCnt')">아머 파괴</button>
+<button data-s="best5s" onclick="setRkSort('best5s')">5초 최대폭딜</button>
 </div>
-<span class="rk-lbl" style="margin-left:4px;">구분</span>
-<div class="seg" id="rkSrcSeg">
-<button class="active" data-src="all" onclick="setRkSource('all')">전체</button>
-<button data-src="log" onclick="setRkSource('log')">실측 로그</button>
-<button data-src="theory" onclick="setRkSource('theory')">이론 사이클</button>
-</div>
+<span class="cbadge ok" style="margin-left:4px;">전투 로그 실측 기반</span>
 </div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-<label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);cursor:pointer;font-weight:700;" title="체크 시 각 랭킹의 원본 육성·적 설정 대신 현재 시뮬레이터 상단 환경으로 통일해 계산합니다.">
-<input type="checkbox" id="chkRkUniformEnv" onchange="invalidateRankingCache();renderRankingView()" />현재 환경 통일
-</label>
 <span class="status-pill num" id="rkCountBadge">0개 파티</span>
 <button class="btn sm" onclick="resetRankingFilters()">필터 초기화</button>
 </div>
@@ -3284,7 +3276,8 @@ agg.lastBd = { atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:nsMult }
 
 const pendingHits = [];
 function executeHeroHitTick(item) {
-const { si, t, w, multPct, skPoise, sk, dmgEl, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef, isFirst, catName, srcLabel } = item;
+const { si, t, w, multPct, skPoise, sk, dmgEl: baseDmgEl, tickEl, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef, isFirst, catName, srcLabel } = item;
+const dmgEl = tickEl || baseDmgEl;
 const p = partyIn[si], h = HERO_DB[p.id], s2 = s2List[si];
 checkBreakExpire(t);
 const isBrk = t < breakEnd;
@@ -3317,7 +3310,7 @@ const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
 const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
 const defM = heroLvBase / (heroLvBase + effDef);
-const elM = Math.max(0, 1 + s2.elemDmg + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const elM = Math.max(0, 1 + (dmgEl === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
 const gsd = s2.gearSkillDmg || {};
 const tagAdd = (sk.tag === 'ca' ? (mods.caDmg/100 + (gsd.caDmg||0)) : 0) + (sk.tag === 'normal' ? (mods.normDmg/100 + (gsd.normDmg||0)) : 0) + (sk.tag === 'e' ? (gsd.eDmg||0) : 0) + (sk.tag === 'r' ? (gsd.rDmg||0) : 0);
 const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
@@ -3407,15 +3400,78 @@ logRef.bd.oCritM += oCritM * w; logRef.bd.brkM += brkM * w;
 recAnalytics(si, false, catName, srcLabel, tickTot, tickPoise, tickElMap, t);
 }
 
+let pendingFireDots = [];
+function scheduleFireOverlimitDot(spec) {
+// New fire overlimit overwrites active burn DoT (remaining ticks cancelled)
+pendingFireDots = [];
+const ticks = spec.ticks || 6;
+for (let k = 1; k <= ticks; k++) {
+pendingFireDots.push({ ...spec, t: spec.startT + k * 1.0 });
+}
+}
+function executeFireDotTick(item) {
+const { si, t, isKibo, cnt, dotMultPerStack, logRef, catName, srcLabel } = item;
+const p = partyIn[si], h = HERO_DB[p.id], s2 = s2List[si];
+checkBreakExpire(t);
+const isBrk = t < breakEnd;
+const olBrkM = isBrk ? 1.5 : 1.0;
+const rEl = restraintMult('fire', env.enemyElem);
+let tickD = 0;
+if (isKibo) {
+const mods = collectMods(si, 'fire', t, true, isBrk, false);
+const kAtk = f32(f32(kbS2List[si].atk * f32(1 + mods.atkPct/100)) + mods.atkFlat);
+const kMast = f32(kbS2List[si].mast * f32(1 + mods.mastPct/100));
+const kOcr = clamp((kbS2List[si].ocr || 0) + mods.ocr/100, 0, 1);
+const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
+const defM = kiboLvBase / (kiboLvBase + effDef);
+const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const dotGenM = Math.max(0, 1 + mods.genDmg/100);
+const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'crit' ? 2.0 : 1);
+const kLvP = getLvPress(env.kiboLv || 100, false);
+tickD = roundBanker(Math.max(1, kAtk * dotMultPerStack * cnt * defM * oCritM * elM * dotGenM * Math.max(1, 1 + kMast/100) * kLvP * rEl) * olBrkM);
+} else {
+const mods = collectMods(si, 'fire', t, false, isBrk, p.id === '도산소옥' && t <= st.bondEnd + 1e-6);
+const curSig = resolveSigil(p.sigil);
+const curSigOn = isSigilActive(curSig, h.role), curSigMul = sigilScale(p.sigilLv || 1), curSigEff = curSig.eff || {};
+if (curSigOn && curSigEff.custom === 'fierce_battle') {
+const totM = ALL_ELEMS.reduce((a, e) => a + marks[e], 0);
+if (totM >= 3 || t <= st.sigFierceDropEnd[si]) mods.mastPct += curSigEff.v0 * curSigMul;
+}
+const olAtk = f32(f32(s2.atk * f32(1 + mods.atkPct/100)) + mods.atkFlat);
+const olMast = f32(f32(s2.mast * f32(1 + mods.mastPct/100)) + mods.mastFlat);
+const olOcr = clamp(s2.ocr + mods.ocr/100, 0, 1);
+const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
+const defM = heroLvBase / (heroLvBase + effDef);
+const elM = Math.max(0, 1 + ('fire' === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.fire || 0) + (s2.constElemDmgByEl?.fire || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+// Empirical log verification (fe1738cd / bf60718d): ecfg=197 fire burn DoT excludes olDmg (general_out only)
+const dotGenM = Math.max(0, 1 + s2.genDmg + (mods.genDmg/100));
+const oCritM = env.critMode === 'expected' ? (1 + olOcr) : (env.critMode === 'crit' ? 2.0 : 1);
+const hLvP = getLvPress(env.heroLv || 100, false);
+tickD = roundBanker(Math.max(1, olAtk * dotMultPerStack * cnt * defM * oCritM * elM * dotGenM * Math.max(1, 1 + olMast/100) * hLvP * rEl) * olBrkM);
+}
+if (tickD > 0) {
+slotDmg[si] += tickD; sumT2 += tickD;
+if (logRef) { logRef.olDmg += tickD; logRef.total += tickD; }
+recAnalytics(si, isKibo, catName, srcLabel, tickD, 0, { fire: tickD }, t);
+}
+}
 function flushPendingHitsUpTo(limitT) {
-while (pendingHits.length) {
-let minIdx = -1, minT = Infinity;
+while (pendingHits.length || pendingFireDots.length) {
+let minIdx = -1, minT = Infinity, isDot = false;
 for (let i = 0; i < pendingHits.length; i++) {
-if (pendingHits[i].t <= limitT + 1e-6 && pendingHits[i].t < minT) { minT = pendingHits[i].t; minIdx = i; }
+if (pendingHits[i].t <= limitT + 1e-6 && pendingHits[i].t < minT) { minT = pendingHits[i].t; minIdx = i; isDot = false; }
+}
+for (let i = 0; i < pendingFireDots.length; i++) {
+if (pendingFireDots[i].t <= limitT + 1e-6 && pendingFireDots[i].t < minT) { minT = pendingFireDots[i].t; minIdx = i; isDot = true; }
 }
 if (minIdx < 0) break;
+if (isDot) {
+const [dotItem] = pendingFireDots.splice(minIdx, 1);
+executeFireDotTick(dotItem);
+} else {
 const [item] = pendingHits.splice(minIdx, 1);
 executeHeroHitTick(item);
+}
 }
 }
 
@@ -3664,7 +3720,8 @@ pushGauge(si, castT, 24, true);
 // Mark gain (with Ruby CA 10s ICD & Sook ca_awaken gating)
 const skipSookAwakenGain = (p.id === '도산소옥' && sk.id === 'ca_awaken' && !isSookBond);
 const skipRubyCaGain = (p.id === '루비' && sk.id === 'ca' && hg && castT < hg.caMarkCd - 1e-6);
-if (sk.marks?.gain && !skipSookAwakenGain && !skipRubyCaGain) {
+const skipGainStage = (sk.marks?.gainStage != null && _cs && (_cs.stFrom > sk.marks.gainStage || _cs.stTo < sk.marks.gainStage));
+if (sk.marks?.gain && !skipSookAwakenGain && !skipRubyCaGain && !skipGainStage) {
 Object.entries(sk.marks.gain).forEach(([el, cnt]) => addMark(el, cnt, markNotes, false, si));
 if (p.id === '루비' && sk.id === 'ca' && hg) hg.caMarkCd = castT + 10.0;
 }
@@ -3866,8 +3923,7 @@ const rEl = restraintMult(el, env.enemyElem);
 const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * kOlElM * genM * Math.max(1, 1 + kMast/100) * kiboLvPress * rEl) * olBrkM); olDmg += kOl; addStepEl(el, kOl);
 if (el === 'fire' && olRx.fire) {
 const fRx = olRx.fire;
-const kFd = roundBanker(Math.max(1, kAtk * fRx.dotMultPerStack * cnt * defM * oCritM * kOlElM * genM * Math.max(1, 1 + kMast/100) * kiboLvPress * rEl) * olBrkM) * fRx.ticks;
-olDmg += kFd; addStepEl('fire', kFd);
+scheduleFireOverlimitDot({ si, startT:hitT, isKibo:true, cnt, dotMultPerStack:fRx.dotMultPerStack, ticks:fRx.ticks, logRef:null, catName, srcLabel });
 recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
 }
 if (el === 'light' && olRx.light) { const kLt = roundBanker(Math.max(1, kAtk * olRx.light.trueDmgMultPerStack * cnt) * (1 + kMast/4000) * brkM); trueDmg += kLt; addStepEl('light', kLt); }
@@ -4013,9 +4069,9 @@ logs.push(logEntry);
 
 const hitList = rawHits || [[realDur * 0.5, 1.0]];
 if (multPct > 0 || skPoise > 0) {
-hitList.forEach(([tOff, w], hi) => {
+hitList.forEach(([tOff, w, hEl], hi) => {
 const gOff = mapStepTime(tOff, freezeDur, slowDur, slowScale);
-pendingHits.push({ si, t:startT + gOff, w, multPct, skPoise, sk, dmgEl, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef:logEntry, isFirst:hi === 0, catName, srcLabel, stepStartT:startT, stepEndT:endT });
+pendingHits.push({ si, t:startT + gOff, w, multPct, skPoise, sk, dmgEl, tickEl:hEl || null, hitEls, curSig, curSigOn, curSigMul, curSigEff, logRef:logEntry, isFirst:hi === 0, catName, srcLabel, stepStartT:startT, stepEndT:endT });
 });
 }
 
@@ -4025,7 +4081,8 @@ flushPendingHitsUpTo(hitT - 1e-5);
 // Mark consumption & Overlimit burst at hitT
 const consMap = {};
 let totalCons = 0;
-let reqCons = sk.marks?.cons ? { ...sk.marks.cons } : null;
+const skipConsStage = (sk.marks?.consStage != null && _cs && (_cs.stFrom > sk.marks.consStage || _cs.stTo < sk.marks.consStage));
+let reqCons = (sk.marks?.cons && !skipConsStage) ? { ...sk.marks.cons } : null;
 let refundOnFull = null;
 if (sk.marks?.constCons) {
 Object.entries(sk.marks.constCons).forEach(([reqC, cc]) => {
@@ -4194,8 +4251,7 @@ const hOl = roundBanker(Math.max(1, olAtk * mainM * cnt * olDefM * olOCritM * ol
 stepOl += hOl; olElMap[el] = (olElMap[el] || 0) + hOl;
 if (el === 'fire' && olRx.fire) {
 const fRx = olRx.fire;
-const hFd = roundBanker(Math.max(1, olAtk * fRx.dotMultPerStack * cnt * olDefM * olOCritM * olElM * olGenM * Math.max(1, 1 + olMast/100) * olLvP * rEl) * olBrkM) * fRx.ticks;
-stepOl += hFd; olElMap.fire = (olElMap.fire || 0) + hFd;
+scheduleFireOverlimitDot({ si, startT:hitT, isKibo:false, cnt, dotMultPerStack:fRx.dotMultPerStack, ticks:fRx.ticks, logRef:logEntry, catName, srcLabel });
 recordGantt('ol_blast_dot', { cat:'debuff', label:`${fRx.name} 화상 (${Math.round(fRx.dotMultPerStack*100)*cnt}%×${fRx.ticks}틱)`, color:'#dc2626', scope:'enemy' }, { start:hitT, end:hitT+fRx.dur, val:fRx.dotMultPerStack*100*cnt, stacks:cnt });
 }
 if (el === 'light' && olRx.light) {
@@ -4336,7 +4392,7 @@ markHistory.push({ t:st.clock, total:ALL_ELEMS.reduce((a,e)=>a+marks[e],0), snap
 }
 
 // Flush remaining lingering / off-field ticks after final step
-flushPendingHitsUpTo(Infinity);
+flushPendingHitsUpTo(st.clock); pendingFireDots = []; flushPendingHitsUpTo(Infinity);
 if (fiercePursuitStacks > 0) flushFiercePursuitGantt(Math.max(st.clock, fiercePursuitStartT + 0.1));
 logs.forEach(l => {
 if (l._wSum > 0 && Math.abs(l._wSum - 1) > 1e-4) {
@@ -5285,7 +5341,7 @@ if (Array.isArray(snap.party) && snap.party.length === 3) {
 party = JSON.parse(JSON.stringify(snap.party));
 party.forEach(normalizePartyGear);
 }
-if (Array.isArray(snap.cycle)) cycle = JSON.parse(JSON.stringify(snap.cycle));
+if (Array.isArray(snap.cycle) && snap.cycle.length) cycle = JSON.parse(JSON.stringify(snap.cycle)); else cycle = buildDefaultCycle(party);
 if (snap.initMarks) {
 ALL_ELEMS.forEach(e => { initMarks[e] = clamp(parseInt(snap.initMarks[e], 10) || 0, 0, 5); });
 renderInitMarksGrid();
@@ -6348,117 +6404,45 @@ window.scrollTo({ top: 0, behavior: 'instant' });
 /* =========================================================================
    RANKING LEADERBOARD (랭킹 탭 — azur.analytics.moe 스타일)
    ========================================================================= */
-let rkSort = 'simDps', rkSource = 'all', rkIncMode = 'and';
+let rkSort = 'realScore', rkIncMode = 'and';
 let rkIncHeroes = [], rkExcHeroes = [], rkExpandedIds = new Set();
-let rkCache = null, rkCacheEnvSig = '';
+let rkCache = null;
 
 function getRankingEntries() {
-if (Array.isArray(CONFIG_DB.rankings) && CONFIG_DB.rankings.length) return CONFIG_DB.rankings;
-if (Array.isArray(CONFIG_DB.savedPresets) && CONFIG_DB.savedPresets.length) return CONFIG_DB.savedPresets;
+if (Array.isArray(CONFIG_DB.rankings) && CONFIG_DB.rankings.length) {
+return CONFIG_DB.rankings.filter(e => e && (e.logStats || e.realScore));
+}
 return [];
 }
-function invalidateRankingCache() { rkCache = null; rkCacheEnvSig = ''; }
+function invalidateRankingCache() { rkCache = null; }
 
-function buildEnvFromBuildCfg(b) {
-const base = readEnv();
-if (!b) return base;
-const heroLv = clamp(+(b.heroLv ?? base.heroLv) || 100, 1, 100);
-const sigilLvNum = clamp(+(b.sigilLvNum ?? base.sigilLvNum) || 100, 1, 100);
-const kiboLv = clamp(+(b.kiboLv ?? base.kiboLv) || 100, 1, 100);
-const enhMin = GEAR_CFG.min ?? 0, enhMax = GEAR_CFG.max ?? 15;
-const gearEnh = clamp(b.gearEnh == null ? enhMax : +b.gearEnh, enhMin, enhMax);
-const gearGrade = b.gearGrade || base.gearGrade || 'legend';
-const gearGradeMeta = GEAR_GRADE_META[gearGrade] || Object.values(GEAR_GRADE_META)[0] || { name:'전설', pct:200, mult:1.0 };
-const kiboPot = b.kiboPot || base.kiboPot || 'SSS';
-const kiboPotMult = KIBO_POT_CFG[kiboPot]?.mult ?? 1.0;
-const hLv = b.heroSkillLv || 'lv11';
-const kLv = b.kiboSkillLv || 'lv5';
-return {
-...base,
-heroLv, sigilLvNum, kiboLv, gearEnh, gearGrade,
-gearGradeName: gearGradeMeta.name, gearGradeMult: gearGradeMeta.mult, kiboPot,
-heroScale: lvStatScale(heroLv), sigilScaleNum: lvStatScale(sigilLvNum), kiboScale: lvStatScale(kiboLv),
-gearScale: gearEnhScale(gearEnh) * gearGradeMeta.mult,
-gearHp: gearTopHp(gearEnh, gearGradeMeta.mult), gearDef: gearBotDef(gearEnh, gearGradeMeta.mult),
-kiboPotMult,
-heroLvIdx: hLv === 'lv1' ? 0 : (hLv === 'lv5' ? 1 : 2),
-kiboLvIdx: kLv === 'lv1' ? 0 : 1,
-kiboBuildMode: b.kiboBuildMode || 'genes',
-critMode: b.critMode || 'expected',
-enemyLv: +(b.enemyLv ?? 110),
-enemyDef: +(b.enemyDef ?? 1207.5),
-enemyRes: (+(b.enemyRes ?? 0)) / 100,
-enemyPoise: Math.max(100, +(b.enemyPoise ?? 20000)),
-enemyElem: b.enemyElem || 'none',
-initLastMark: b.initLastMark || 'none',
-initUltEn: clamp(+(b.initUltEn ?? 100), 0, 100),
-initKiboEn: clamp(+(b.initKiboEn ?? 100), 0, 100),
-kiboPassiveOn: b.chkKiboPassive != null ? !!b.chkKiboPassive : true,
-kiboNormalOn: b.chkKiboNormal != null ? !!b.chkKiboNormal : true,
-multiHitOn: b.chkMultiHit != null ? !!b.chkMultiHit : true,
-isBoss: b.chkBossEnemy != null ? !!b.chkBossEnemy : true,
-setElemBonusOn: b.chkSetElemBonus != null ? !!b.chkSetElemBonus : true,
-jointBreakOnly: b.chkJointBreak != null ? !!b.chkJointBreak : true,
-lvPressExempt: b.chkLvPressExempt != null ? !!b.chkLvPressExempt : true,
-ultTimeStop: b.chkUltTimeStop != null ? !!b.chkUltTimeStop : true,
-slowMoOn: b.chkSlowMo != null ? !!b.chkSlowMo : true,
-ultStopSec: clamp(+(b.ultStopSec ?? base.ultStopSec), 0, 10),
-jointSlowDur: clamp(+(b.jointSlowDur ?? base.jointSlowDur), 0, 4),
-jointSlowScale: clamp(+(b.jointSlowScale ?? base.jointSlowScale), 0.01, 1),
-counterSlowDur: clamp(+(b.counterSlowDur ?? base.counterSlowDur), 0, 3),
-counterSlowScale: clamp(+(b.counterSlowScale ?? base.counterSlowScale), 0.01, 1),
-guardSlowDur: clamp(+(b.guardSlowDur ?? base.guardSlowDur), 0, 2),
-guardSlowScale: clamp(+(b.guardSlowScale ?? base.guardSlowScale), 0.01, 1)
-};
-}
-
-function simulateRankingEntry(entry, useUniformEnv) {
+function buildRankingItem(entry) {
 const d = entry.data || {};
 const pClone = JSON.parse(JSON.stringify(d.party || []));
 pClone.forEach(normalizePartyGear);
-const envObj = useUniformEnv ? readEnv() : buildEnvFromBuildCfg(d.build);
-const savedCycle = cycle, savedTiming = skillTimingOverrides, savedCombo = skillComboOverrides;
-const savedMarks = { ...initMarks };
-let sim;
-try {
-cycle = Array.isArray(d.cycle) && d.cycle.length ? JSON.parse(JSON.stringify(d.cycle)) : buildDefaultCycle(pClone);
-skillTimingOverrides = d.skillTimingOverrides ? JSON.parse(JSON.stringify(d.skillTimingOverrides)) : {};
-skillComboOverrides = d.skillComboOverrides ? JSON.parse(JSON.stringify(d.skillComboOverrides)) : {};
-ALL_ELEMS.forEach(e => { initMarks[e] = clamp(parseInt(d.initMarks?.[e], 10) || 0, 0, 5); });
-sim = simulate(pClone, envObj);
-} finally {
-cycle = savedCycle;
-skillTimingOverrides = savedTiming;
-skillComboOverrides = savedCombo;
-ALL_ELEMS.forEach(e => { initMarks[e] = savedMarks[e]; });
-}
+const ls = entry.logStats || {};
+const totalDmg = ls.totalDmg || entry.realDmg || 0;
+const activeSec = Math.max(0.1, ls.activeSec || 120);
+const dps = ls.dps || entry.realDps || Math.round(totalDmg / activeSec);
+const realScore = ls.score || entry.realScore || Math.floor(totalDmg / 5000);
+const gearList = pClone.map(p => resolveGearLoadout(p, readEnv()));
 return {
-entry, party: pClone, env: envObj, sim,
-simScore: Math.floor((sim.totalDmg || 0) / 5000),
-realScore: entry.realScore || null,
-realDps: entry.realDps || null,
-source: entry.source || (entry.realScore ? 'log' : 'theory')
+entry, party: pClone, gearList, ls,
+realScore, totalDmg, dps, activeSec,
+breakCount: ls.breakCount || 0,
+best5sDmg: ls.best5sDmg || 0
 };
 }
 
 function ensureRankingComputed() {
-const useUniform = !!document.getElementById('chkRkUniformEnv')?.checked;
-const sig = useUniform ? JSON.stringify(readEnv()) : 'native';
-if (rkCache && rkCacheEnvSig === sig) return rkCache;
-const entries = getRankingEntries();
-rkCache = entries.map(e => simulateRankingEntry(e, useUniform));
-rkCacheEnvSig = sig;
+if (rkCache) return rkCache;
+rkCache = getRankingEntries().map(e => buildRankingItem(e));
 return rkCache;
 }
 
 function setRkSort(s) {
 rkSort = s;
 document.querySelectorAll('#rkSortSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === s));
-renderRankingView();
-}
-function setRkSource(src) {
-rkSource = src;
-document.querySelectorAll('#rkSrcSeg button').forEach(b => b.classList.toggle('active', b.dataset.src === src));
 renderRankingView();
 }
 function setRkIncMode(m) {
@@ -6478,12 +6462,9 @@ else rkExcHeroes = rkExcHeroes.filter(x => x !== hid);
 renderRankingView();
 }
 function resetRankingFilters() {
-rkIncHeroes = []; rkExcHeroes = []; rkSource = 'all'; rkIncMode = 'and'; rkSort = 'simDps';
+rkIncHeroes = []; rkExcHeroes = []; rkIncMode = 'and'; rkSort = 'realScore';
 const inp = document.getElementById('rkSearchInp'); if (inp) inp.value = '';
-const chk = document.getElementById('chkRkUniformEnv'); if (chk) chk.checked = false;
-invalidateRankingCache();
 document.querySelectorAll('#rkSortSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === rkSort));
-document.querySelectorAll('#rkSrcSeg button').forEach(b => b.classList.toggle('active', b.dataset.src === rkSource));
 document.querySelectorAll('#rkIncModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.m === rkIncMode));
 renderRankingView();
 }
@@ -6498,46 +6479,49 @@ if (!entry || !entry.data) return;
 activeSavedPresetId = null;
 applySnapshot(entry.data);
 switchPage('view-sim');
-toast(`랭킹 "${entry.name}" 세팅을 시뮬레이터로 불러왔습니다.`);
+toast(`랭킹 "${entry.name}" 파티 빌드를 시뮬레이터로 불러왔습니다.`);
 }
 
 function buildRankingDetailHtml(item, uid) {
-const { party: pArr, sim } = item;
-const an = sim.analytics, tSec = Math.max(0.1, sim.realTime || sim.totalTime);
+const { party: pArr, ls, totalDmg, dps, activeSec } = item;
 const slotCols = ['#38bdf8', '#f97316', '#10b981'];
 const dpsSlices = [], brkSlices = [];
 let totBrk = 0;
 pArr.forEach((p, i) => {
 const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
-const hD = an.heroDmg[i] || 0, kD = an.kiboDmg[i] || 0;
-const hP = an.heroPoise[i] || 0, kP = an.kiboPoise[i] || 0;
+const hD = ls.heroDmg?.[i] || 0, kD = ls.kiboDmg?.[i] || 0;
+const hP = ls.heroPoise?.[i] || 0, kP = ls.kiboPoise?.[i] || 0;
 totBrk += hP + kP;
-if (hD > 0) dpsSlices.push({ label:p.id, val:hD, color:slotCols[i], hatch:false, tipSub:`${fmt(hD/tSec)} DPS · ${fmt(hD)} DMG` });
-if (kD > 0 && kb.id !== 'none') dpsSlices.push({ label:kb.name, val:kD, color:slotCols[i], hatch:true, tipSub:`${fmt(kD/tSec)} DPS · ${fmt(kD)} DMG` });
+if (hD > 0) dpsSlices.push({ label:p.id, val:hD, color:slotCols[i], hatch:false, tipSub:`${fmt(hD/activeSec)} DPS · ${fmt(hD)} DMG` });
+if (kD > 0 && kb.id !== 'none') dpsSlices.push({ label:kb.name, val:kD, color:slotCols[i], hatch:true, tipSub:`${fmt(kD/activeSec)} DPS · ${fmt(kD)} DMG` });
 if (hP > 0) brkSlices.push({ label:p.id, val:hP, color:slotCols[i], hatch:false, tipSub:`아머 파괴 ${fmt(hP)}` });
 if (kP > 0 && kb.id !== 'none') brkSlices.push({ label:kb.name, val:kP, color:slotCols[i], hatch:true, tipSub:`아머 파괴 ${fmt(kP)}` });
 });
-const topSrc = (an.sources || []).slice(0, 8);
+const topSrc = (ls.topSkills || []).slice(0, 8);
 const maxSrc = Math.max(1, topSrc[0]?.dmg || 1);
+const tot = Math.max(1, totalDmg);
 const barsHtml = topSrc.map(s => {
 const pct = (s.dmg / maxSrc) * 100;
-const share = (s.dmg / Math.max(1, sim.totalDmg)) * 100;
+const share = (s.dmg / tot) * 100;
+const crTxt = s.critRate != null ? ` · 치명 ${s.critRate.toFixed(0)}%` : '';
 return `<div style="display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:5px;">
-<span style="width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--text);" title="${escHtml(s.label)}">${escHtml(s.label)}</span>
+<span style="width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--text);" title="${escHtml(s.label)} (${s.hits}타${crTxt})">${escHtml(s.label)}</span>
 <div style="flex:1;height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;"><div style="width:${pct.toFixed(1)}%;height:100%;background:${slotCols[s.si]};opacity:${s.isKibo?0.72:1};border-radius:999px;"></div></div>
-<span class="num" style="width:118px;text-align:right;color:var(--muted);"><b style="color:var(--text);">${fmt(s.dmg/tSec)}</b> (${share.toFixed(1)}%)</span>
+<span class="num" style="width:136px;text-align:right;color:var(--muted);"><b style="color:var(--text);">${fmt(s.dmg/activeSec)}</b> (${share.toFixed(1)}%)</span>
 </div>`;
 }).join('');
-const tot = Math.max(1, sim.totalDmg);
+const dirPct = ((ls.directDmg || 0) / tot * 100).toFixed(1);
+const olPct = ((ls.olDmg || 0) / tot * 100).toFixed(1);
+const brkPct = (ls.breakShare != null ? ls.breakShare : ((ls.breakDmg || 0) / tot * 100)).toFixed(1);
 return `<div class="rk-detail-drawer">
 <div class="an-grid-2" style="margin-bottom:10px;">
-<div class="an-subcard"><div class="an-subcard-title">캐릭터 DPS 분포 (${fmt(sim.dps)} DPS)</div>${buildPieSvg(dpsSlices, 148, `rkd_${uid}`)}</div>
-<div class="an-subcard"><div class="an-subcard-title">아머 파괴 분포 (${fmt(totBrk)} · ${sim.breakCount}회)</div>${buildPieSvg(brkSlices, 148, `rkb_${uid}`)}</div>
+<div class="an-subcard"><div class="an-subcard-title">캐릭터 · 키보 실측 DPS 분포 (${fmt(dps)} DPS)</div>${buildPieSvg(dpsSlices, 148, `rkd_${uid}`)}</div>
+<div class="an-subcard"><div class="an-subcard-title">아머 파괴 기여도 분포 (${fmt(totBrk)} · ${ls.breakCount||0}회)</div>${buildPieSvg(brkSlices, 148, `rkb_${uid}`)}</div>
 </div>
 <div class="an-subcard">
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-<span style="font-weight:800;font-size:12px;">주요 스킬 DPS TOP 8</span>
-<span class="num" style="font-size:11px;color:var(--muted);">총 피해 <b style="color:var(--text);">${fmt(sim.totalDmg)}</b> · 직타 ${(sim.sumT1/tot*100).toFixed(1)}% · 초월 ${(sim.sumT2/tot*100).toFixed(1)}% · 소모 각인 ${sim.totConsMarks}개 · ${sim.realTime.toFixed(1)}s</span>
+<span style="font-weight:800;font-size:12px;">실측 주요 스킬 DPS TOP 8</span>
+<span class="num" style="font-size:11px;color:var(--muted);">총 피해 <b style="color:var(--text);">${fmt(totalDmg)}</b> · 직타 ${dirPct}% · 초월 ${olPct}% · 파괴구간 ${brkPct}% · 각인소모 ${ls.consMarks||0}개 · 5초폭딜 ${fmt(ls.best5sDmg||0)}</span>
 </div>
 ${barsHtml}
 </div>
@@ -6559,7 +6543,6 @@ document.getElementById('rkExcChips').innerHTML = rkExcHeroes.map(h => `<span cl
 const all = ensureRankingComputed();
 const q = (document.getElementById('rkSearchInp')?.value || '').trim().toLowerCase();
 let filtered = all.filter(item => {
-if (rkSource !== 'all' && item.source !== rkSource) return false;
 const hIds = item.party.map(p => p.id);
 if (rkIncHeroes.length) {
 if (rkIncMode === 'and' && !rkIncHeroes.every(x => hIds.includes(x))) return false;
@@ -6577,10 +6560,10 @@ return true;
 });
 
 filtered.sort((a, b) => {
-if (rkSort === 'simScore') return (b.simScore - a.simScore) || (b.sim.dps - a.sim.dps);
-if (rkSort === 'realScore') return ((b.realScore || -1) - (a.realScore || -1)) || (b.sim.dps - a.sim.dps);
-if (rkSort === 'breakCnt') return (b.sim.breakCount - a.sim.breakCount) || (b.sim.dps - a.sim.dps);
-return b.sim.dps - a.sim.dps;
+if (rkSort === 'realDps') return (b.dps - a.dps) || (b.totalDmg - a.totalDmg);
+if (rkSort === 'breakCnt') return (b.breakCount - a.breakCount) || (b.realScore - a.realScore);
+if (rkSort === 'best5s') return (b.best5sDmg - a.best5sDmg) || (b.realScore - a.realScore);
+return (b.realScore - a.realScore) || (b.totalDmg - a.totalDmg);
 });
 
 const badge = document.getElementById('rkCountBadge');
@@ -6593,8 +6576,8 @@ return;
 
 const slotCols = ['var(--wind)', 'var(--water)', 'var(--maple)'];
 listEl.innerHTML = filtered.map((item, idx) => {
-const { entry, party: pArr, sim, env, simScore, realScore, source } = item;
-const tot = Math.max(1, sim.totalDmg), tSec = Math.max(0.1, sim.realTime || sim.totalTime);
+const { entry, party: pArr, gearList, ls, realScore, totalDmg, dps, activeSec } = item;
+const tot = Math.max(1, totalDmg);
 const rankNum = idx + 1;
 const rCls = rankNum === 1 ? 'r1' : (rankNum === 2 ? 'r2' : (rankNum === 3 ? 'r3' : ''));
 const isExp = rkExpandedIds.has(entry.id);
@@ -6604,16 +6587,18 @@ const slotsHtml = pArr.map((p, si) => {
 const h = HERO_DB[p.id];
 const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
 const sig = resolveSigil(p.sigil);
-const s2 = sim.s2List[si];
+const gear = gearList[si];
 const elCol = ELEM_META[h?.els?.[0] || 'none']?.c || '#64748b';
-const share = (sim.slotDmg[si] / tot) * 100;
-const dps = sim.slotDmg[si] / tSec;
+const sDmg = ls.slotDmg?.[si] || 0;
+const share = (sDmg / tot) * 100;
+const sDps = sDmg / activeSec;
+const ftS = ls.fieldTime?.[si];
 const gSlots = getEffectiveKiboGenes(p, kb);
 const topGene = resolveGeneTier(gSlots[0])?.gene?.name || '';
-const wName = s2?.gear?.weapon?.nameKo || '무기 미장착';
+const wName = gear?.weapon?.nameKo || '무기 미장착';
 const setLbl = fmtPartySetLabel(p);
-const hName = s2?.gear?.helm?.nameKo || '';
-const bName = s2?.gear?.bracers?.nameKo || '';
+const hName = gear?.helm?.nameKo || '';
+const bName = gear?.bracers?.nameKo || '';
 const accStr = (hName || bName) ? ` · 머리: ${hName||'-'} · 손: ${bName||'-'}` : '';
 return `<div class="rk-slot">
 <div class="rk-slot-top" style="background:linear-gradient(115deg, ${elCol}28 0%, ${elCol}0c 55%, transparent 100%);">
@@ -6621,9 +6606,9 @@ return `<div class="rk-slot">
 <div class="rk-slot-name"><span class="p-const-tag num">C${p.constLv}</span><span>${escHtml(p.id)}</span></div>
 <div class="rk-slot-meta">
 ${(h?.els||[]).map(e => `<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}`).join(' ')}
-<span>· ${escHtml(h?.role||'')}</span>
+<span>· ${escHtml(h?.role||'')}</span>${ftS != null ? `<span class="num">· 필드 ${ftS.toFixed(1)}s</span>` : ''}
 </div>
-<div class="rk-slot-dps num" style="color:${slotCols[si]};">${share.toFixed(1)}% 피해 <span style="color:var(--text);font-weight:700;">(${fmt(dps)} DPS)</span></div>
+<div class="rk-slot-dps num" style="color:${slotCols[si]};">${share.toFixed(1)}% 피해 <span style="color:var(--text);font-weight:700;">(${fmt(sDps)} DPS)</span></div>
 </div>
 <div class="rk-av">${avatarHtml(p.id)}</div>
 </div>
@@ -6656,15 +6641,14 @@ return `<article class="rk-card">
 <div class="rk-foot-left">
 <span class="rk-rank-badge num ${rCls}">#${rankNum}</span>
 <span style="font-weight:800;font-size:13px;">${escHtml(entry.name)}</span>
-<span class="cbadge ${source==='log'?'ok':'dim'}">${source==='log'?'실측 로그':'이론 사이클'}</span>
-<span class="status-pill num" style="padding:2px 8px;font-size:10px;">적 Lv.${env.enemyLv} · ${sim.realTime.toFixed(1)}s · 파괴 ${sim.breakCount}회</span>
+<span class="cbadge ok">전투 로그</span>
+<span class="status-pill num" style="padding:2px 8px;font-size:10px;">적 Lv.${ls.enemyLv||110} · ${activeSec.toFixed(1)}s · 파괴 ${ls.breakCount||0}회 · 5초폭딜 ${fmt(ls.best5sDmg||0)}</span>
 <button class="btn primary sm" onclick="openRankingInSim('${idEsc}')">시뮬레이터 열기</button>
 <button class="btn sm" onclick="toggleRkDetail('${idEsc}')">${isExp?'전투 분석 접기 ▴':'전투 분석 ▾'}</button>
 </div>
 <div class="rk-foot-right num">
-<span class="rk-dps-big">DPS: ${fmt(sim.dps)}</span>
-<span class="rk-score-big">${fmt(simScore)} <span style="font-size:11.5px;font-weight:700;color:var(--muted);">점수</span></span>
-${realScore?`<span class="cbadge ok" title="실제 전투로그 기록: ${fmt(item.realDps)} DPS / ${fmt(entry.realDmg)} DMG">실측 ${fmt(realScore)}점</span>`:''}
+<span class="rk-dps-big">DPS: ${fmt(dps)}</span>
+<span class="rk-score-big">${fmt(realScore)} <span style="font-size:11.5px;font-weight:700;color:var(--muted);">점수</span></span>
 </div>
 </div>
 ${isExp ? buildRankingDetailHtml(item, idx) : ''}
