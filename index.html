@@ -7460,11 +7460,14 @@ const marksArr = [];
 if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([e,c]) => marksArr.push(`+${ELEM_META[e]?.n||e}${c}`));
 if (sk.marks?.cons) Object.entries(sk.marks.cons).forEach(([e,c]) => marksArr.push(`-${ELEM_META[e]?.n||e}${c}`));
 const csTxt = (sk.comboStages || []).length ? `<div style="font-size:10px;color:var(--subtle);margin-top:2px;">타수별(Lv.12): ${sk.comboStages.map(st=>`${st.label} ${st.mult}% (${st.time}s)`).join(' · ')}</div>` : '';
+const cleanSkName = (/^(?:E[12]?|R|P)$/.test(sk.short || '') && sk.name.startsWith(sk.short + ' ')) ? sk.name.slice(sk.short.length + 1) : sk.name;
+const cdVal = sk.motion?.cd;
 return `<tr>
-<td style="font-weight:800;">${escHtml(sk.name)} <span class="cbadge dim">${escHtml(sk.short)}</span>${csTxt}</td>
+<td style="font-weight:800;"><span class="cbadge dim" style="min-width:34px;justify-content:center;margin-right:6px;">${escHtml(sk.short)}</span>${escHtml(cleanSkName)}${csTxt}</td>
 <td class="tc"><span class="el-dot" style="background:${mEl.c};margin-right:3px;"></span>${mEl.n}</td>
 <td class="tr num" style="font-weight:800;color:var(--accent);">${m>0?`${m}%`:'-'}</td>
 <td class="tr num">${(sk.motion?.time??0).toFixed(2)}s${sk.motion?.cutscene?`<div style="font-size:9.5px;color:var(--ol);">컷신 ${sk.motion.cutscene}s</div>`:''}</td>
+<td class="tr num" style="color:${cdVal?'var(--text)':'var(--subtle)'};">${cdVal?`${cdVal}s`:'-'}</td>
 <td class="tr num">${sk.motion?.poise?sk.motion.poise:'-'}</td>
 <td class="tr num">${sk.motion?.en?sk.motion.en:'-'} / ${sk.motion?.petEn?sk.motion.petEn:'-'}</td>
 <td style="font-size:10.5px;color:var(--ol);">${marksArr.join(' ') || '-'}</td>
@@ -7493,7 +7496,7 @@ bodyEl.innerHTML = `
 ${[['0','Lv.1'],['1','Lv.5'],['2','Lv.12']].map(([li,lbl])=>`<button class="${docsDetailHeroSkLv===+li?'active':''}" onclick="docsDetailHeroSkLv=${li};openDocsDetail('hero','${escTip(h.id)}')">${lbl}</button>`).join('')}
 </div>
 </div>
-<div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>스킬</th><th class="tc">속성</th><th class="tr">배율</th><th class="tr">모션시간</th><th class="tr">파괴%</th><th class="tr">궁/키 에너</th><th>각인</th></tr></thead><tbody>${skRows}</tbody></table></div>
+<div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>스킬</th><th class="tc">속성</th><th class="tr">배율</th><th class="tr">모션시간</th><th class="tr">쿨타임</th><th class="tr">파괴%</th><th class="tr">궁/키 에너</th><th>각인</th></tr></thead><tbody>${skRows}</tbody></table></div>
 </div>
 <div class="docs-sec">
 <div class="docs-sec-hd"><span>돌파 효과 (C1 ~ C6)</span></div>
@@ -7585,7 +7588,7 @@ bodyEl.innerHTML = `
 <div class="docs-stat-box"><div class="docs-stat-k">파괴치</div><div class="docs-stat-v">${fmt((ks.poise||264)+(gp.poise||0))}</div></div>
 </div>
 <div class="docs-sec">
-<div class="docs-sec-hd"><span>Q · ${escHtml(k.q?.name||'-')}</span><span class="cbadge dim num">배율 ${k.q?.dmg?.mult?.[docsDetailKiboLv]??0}% · 파괴 ${k.q?.poise??0}%</span></div>
+<div class="docs-sec-hd"><span><span class="cbadge dim" style="margin-right:6px;">Q</span>${escHtml(k.q?.name||'-')}</span><span class="cbadge dim num">배율 ${k.q?.dmg?.mult?.[docsDetailKiboLv]??0}%${k.q?.cd?` · 쿨타임 ${k.q.cd}s`:''} · 파괴 ${k.q?.poise??0}%</span></div>
 <div style="font-size:12.5px;line-height:1.55;">${escHtml(fmtKiboQShort(k, docsDetailKiboLv))}</div>
 ${k.q?.desc?`<div style="margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.45;">${escHtml(k.q.desc)}</div>`:''}
 </div>
