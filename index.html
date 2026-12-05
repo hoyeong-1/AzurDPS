@@ -580,6 +580,173 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 .an-subcard { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
 .an-subcard-title { font-weight: 800; font-size: 12.5px; text-align: center; margin-bottom: 8px; color: var(--text); }
 .an-line-legend { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
+
+/* Top-Level Page Views */
+.page-view { display: none; }
+.page-view.active { display: block; }
+
+/* Ranking Leaderboard View (azur.analytics.moe style) */
+.rk-filter-box {
+background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+display: flex; flex-direction: column; gap: 10px;
+}
+.rk-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rk-lbl { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.rk-sel {
+border: 1px solid var(--border-strong); border-radius: 8px; padding: 5px 10px;
+background: var(--bg); color: var(--text); font-size: 11.5px; min-width: 140px;
+}
+.rk-sel:focus { outline: none; border-color: var(--accent); }
+.rk-chip {
+display: inline-flex; align-items: center; gap: 5px;
+padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
+}
+.rk-chip.ex { background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.38); color: var(--debuff); }
+.rk-chip button { border: none; background: transparent; color: inherit; font-weight: 800; padding: 0 2px; line-height: 1; }
+.rk-list { display: flex; flex-direction: column; gap: 14px; }
+.rk-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+overflow: hidden; box-shadow: var(--shadow); transition: border-color .15s;
+}
+.rk-card:hover { border-color: var(--border-strong); }
+.rk-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; }
+@media (max-width: 960px) { .rk-grid-3 { grid-template-columns: 1fr; } }
+.rk-slot {
+background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+overflow: hidden; display: flex; flex-direction: column;
+}
+.rk-slot-top {
+padding: 10px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+border-bottom: 1px solid var(--border);
+}
+.rk-slot-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.rk-slot-name { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13.5px; }
+.rk-slot-meta { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.rk-slot-dps { font-size: 12px; font-weight: 800; margin-top: 2px; }
+.rk-av { width: 58px; height: 58px; border-radius: 9px; overflow: hidden; flex-shrink: 0; border: 1.5px solid var(--border-strong); background: var(--surface-2); }
+.rk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rk-slot-mid {
+padding: 7px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.rk-mini-item { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rk-mini-item.right { flex-direction: row-reverse; text-align: right; }
+.rk-mini-ico { width: 32px; height: 32px; border-radius: 7px; overflow: hidden; flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; }
+.rk-mini-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rk-mini-txt { min-width: 0; flex: 1; }
+.rk-mini-title { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-mini-sub { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-slot-gear {
+padding: 6px 10px 7px; font-size: 10.5px; color: var(--muted); background: var(--surface);
+display: flex; flex-direction: column; gap: 2px; line-height: 1.38;
+}
+.rk-slot-gear b { color: var(--text); font-weight: 700; }
+.rk-foot {
+padding: 9px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.rk-foot-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rk-foot-right { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.rk-rank-badge {
+display: inline-flex; align-items: center; justify-content: center;
+min-width: 30px; padding: 2px 8px; border-radius: 7px;
+font-size: 12px; font-weight: 800; background: var(--bg); border: 1px solid var(--border-strong); color: var(--muted);
+}
+.rk-rank-badge.r1 { background: rgba(251,191,36,0.18); border-color: rgba(251,191,36,0.55); color: #fbbf24; }
+.rk-rank-badge.r2 { background: rgba(203,213,225,0.18); border-color: rgba(203,213,225,0.5); color: #cbd5e1; }
+.rk-rank-badge.r3 { background: rgba(249,115,22,0.18); border-color: rgba(249,115,22,0.5); color: #fb923c; }
+[data-theme="light"] .rk-rank-badge.r1 { color: #b45309; }
+[data-theme="light"] .rk-rank-badge.r2 { color: #475569; }
+[data-theme="light"] .rk-rank-badge.r3 { color: #c2410c; }
+.rk-score-big { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+.rk-dps-big { font-size: 13px; font-weight: 800; color: var(--accent); }
+.rk-detail-drawer {
+padding: 14px; border-top: 1px solid var(--border); background: var(--bg);
+}
+
+/* Docs / Wiki View (azur.analytics.moe/wiki style) */
+.docs-header {
+display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+margin-bottom: 12px;
+}
+.docs-cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.docs-cat-btn {
+border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+border-radius: 999px; padding: 6px 15px; font-size: 12.5px; font-weight: 800;
+transition: all .15s;
+}
+.docs-cat-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.docs-cat-btn.active { background: var(--accent); border-color: var(--accent); color: #09111a; }
+[data-theme="light"] .docs-cat-btn.active { color: #fff; }
+.docs-filter-bar {
+background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.docs-portrait-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px;
+}
+.docs-portrait-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+transition: transform .13s, border-color .13s, box-shadow .13s;
+}
+.docs-portrait-card:hover {
+border-color: var(--accent); transform: translateY(-2px);
+box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 2px var(--accent-soft);
+}
+.docs-portrait-img {
+width: 100%; aspect-ratio: 1 / 1; position: relative; background: var(--surface-2); overflow: hidden;
+}
+.docs-portrait-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.docs-corner-tl {
+position: absolute; top: 6px; left: 6px; display: flex; gap: 3px;
+background: rgba(11,15,20,0.78); padding: 3px 5px; border-radius: 6px; backdrop-filter: blur(4px);
+}
+.docs-corner-bl {
+position: absolute; bottom: 6px; left: 6px;
+background: rgba(11,15,20,0.82); color: #e6edf3; font-size: 9.5px; font-weight: 800;
+padding: 2px 6px; border-radius: 5px; backdrop-filter: blur(4px);
+}
+.docs-corner-tr {
+position: absolute; top: 6px; right: 6px;
+background: rgba(11,15,20,0.82); color: #fbbf24; font-size: 9.5px; font-weight: 800;
+padding: 2px 6px; border-radius: 5px;
+}
+.docs-portrait-foot {
+padding: 8px 6px 9px; text-align: center; background: var(--surface);
+}
+.docs-portrait-name { font-weight: 800; font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docs-portrait-sub { font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.docs-card-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px;
+}
+.docs-item-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px;
+padding: 11px 12px; cursor: pointer; display: flex; gap: 11px; align-items: flex-start;
+transition: border-color .13s, transform .12s, background .13s;
+}
+.docs-item-card:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-1px); }
+.docs-item-ico {
+width: 50px; height: 50px; border-radius: 9px; overflow: hidden; flex-shrink: 0;
+background: var(--surface-2); border: 1px solid var(--border-strong);
+display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
+}
+.docs-item-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.docs-item-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.docs-item-title { font-weight: 800; font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.docs-item-desc { font-size: 11px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.docs-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.docs-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+.docs-stat-k { font-size: 10px; font-weight: 700; color: var(--muted); }
+.docs-stat-v { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
+.docs-sec { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.docs-sec-hd { font-weight: 800; font-size: 13px; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+
 </style>
 </head>
 <body>
@@ -604,12 +771,10 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <span class="brand-sub">3P DPS LAB</span>
 </div>
 </div>
-<nav class="nav-tabs">
-<button class="nav-tab active" data-t="tab-combat" onclick="switchTab('tab-combat')">전투 · 타임라인</button>
-<button class="nav-tab" data-t="tab-analytics" onclick="switchTab('tab-analytics')">분석 · 차트</button>
-<button class="nav-tab" data-t="tab-eff" onclick="switchTab('tab-eff')">영자 · 키보 · 인자 · 돌파</button>
-<button class="nav-tab" data-t="tab-board" onclick="switchTab('tab-board')">사이클 보드</button>
-<button class="nav-tab" data-t="tab-sets" onclick="switchTab('tab-sets')">세트 · 민감도</button>
+<nav class="nav-tabs" id="topPageNav">
+<button class="nav-tab" data-page="view-ranking" onclick="switchPage('view-ranking')">랭킹</button>
+<button class="nav-tab active" data-page="view-sim" onclick="switchPage('view-sim')">시뮬레이터</button>
+<button class="nav-tab" data-page="view-docs" onclick="switchPage('view-docs')">도감</button>
 </nav>
 </div>
 <div class="top-actions">
@@ -625,6 +790,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 </header>
 
 <div class="page-shell">
+<div id="view-sim" class="page-view active">
 <!-- Saved Presets Strip -->
 <section class="preset-bar" id="savedPresetBar"></section>
 
@@ -1119,6 +1285,76 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 </main>
 </div>
 
+<!-- TOP-LEVEL VIEW: RANKING LEADERBOARD -->
+<div id="view-ranking" class="page-view">
+<section class="rk-filter-box">
+<div class="rk-filter-row" style="justify-content:space-between;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<span class="rk-lbl">정렬</span>
+<div class="seg" id="rkSortSeg">
+<button class="active" data-s="simDps" onclick="setRkSort('simDps')">시뮬 DPS</button>
+<button data-s="simScore" onclick="setRkSort('simScore')">시뮬 점수</button>
+<button data-s="realScore" onclick="setRkSort('realScore')">실측 점수</button>
+<button data-s="breakCnt" onclick="setRkSort('breakCnt')">아머 파괴</button>
+</div>
+<span class="rk-lbl" style="margin-left:4px;">구분</span>
+<div class="seg" id="rkSrcSeg">
+<button class="active" data-src="all" onclick="setRkSource('all')">전체</button>
+<button data-src="log" onclick="setRkSource('log')">실측 로그</button>
+<button data-src="theory" onclick="setRkSource('theory')">이론 사이클</button>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+<label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);cursor:pointer;font-weight:700;" title="체크 시 각 랭킹의 원본 육성·적 설정 대신 현재 시뮬레이터 상단 환경으로 통일해 계산합니다.">
+<input type="checkbox" id="chkRkUniformEnv" onchange="invalidateRankingCache();renderRankingView()" />현재 환경 통일
+</label>
+<span class="status-pill num" id="rkCountBadge">0개 파티</span>
+<button class="btn sm" onclick="resetRankingFilters()">필터 초기화</button>
+</div>
+</div>
+<div class="rk-filter-row">
+<span class="rk-lbl">포함</span>
+<select class="rk-sel" id="rkIncSel" onchange="addRkFilterHero('inc', this.value);this.value=''"></select>
+<div class="seg" id="rkIncModeSeg">
+<button class="active" data-m="and" onclick="setRkIncMode('and')">AND</button>
+<button data-m="or" onclick="setRkIncMode('or')">OR</button>
+</div>
+<div id="rkIncChips" style="display:inline-flex;flex-wrap:wrap;gap:5px;"></div>
+<span class="rk-lbl" style="margin-left:6px;">제외</span>
+<select class="rk-sel" id="rkExcSel" onchange="addRkFilterHero('exc', this.value);this.value=''"></select>
+<div id="rkExcChips" style="display:inline-flex;flex-wrap:wrap;gap:5px;"></div>
+<input type="text" class="search-inp" id="rkSearchInp" placeholder="파티명 · 영자 · 키보 · 세트 검색..." oninput="renderRankingView()" />
+</div>
+</section>
+<div class="rk-list" id="rankingList"></div>
+</div>
+
+<!-- TOP-LEVEL VIEW: DOCS / WIKI -->
+<div id="view-docs" class="page-view">
+<div class="docs-header">
+<div class="docs-cat-tabs" id="docsCatTabs">
+<button class="docs-cat-btn active" data-c="hero" onclick="setDocsCat('hero')">캐릭터</button>
+<button class="docs-cat-btn" data-c="sigil" onclick="setDocsCat('sigil')">영자</button>
+<button class="docs-cat-btn" data-c="weapon" onclick="setDocsCat('weapon')">무기</button>
+<button class="docs-cat-btn" data-c="set" onclick="setDocsCat('set')">장비</button>
+<button class="docs-cat-btn" data-c="kibo" onclick="setDocsCat('kibo')">키보</button>
+<button class="docs-cat-btn" data-c="gene" onclick="setDocsCat('gene')">인자</button>
+</div>
+<span class="status-pill num" id="docsCountBadge">0개</span>
+</div>
+<div class="docs-filter-bar" id="docsFilterBar"></div>
+<div id="docsGridWrap"></div>
+</div>
+</div>
+
+<!-- Docs Detail Modal -->
+<div class="modal-bg" id="docsDetailModal" onclick="if(event.target===this)closeDocsModal()">
+<div class="modal-card" style="max-width:960px;">
+<div class="modal-hd"><span id="docsModalTitle">상세 정보</span><button class="btn sm" onclick="closeDocsModal()">닫기</button></div>
+<div class="modal-bd" id="docsModalBody"></div>
+</div>
+</div>
+
 <!-- Wide Modals -->
 <div class="modal-bg" id="heroModal" onclick="if(event.target===this)closeHeroModal()">
 <div class="modal-card">
@@ -1320,6 +1556,7 @@ function toggleTheme() {
 const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 applyTheme(cur === 'light' ? 'dark' : 'light');
 if (lastSim) { renderTimeline(lastSim); if (document.getElementById('tab-analytics')?.classList.contains('active')) renderAnalyticsTab(lastSim); }
+if (activePage === 'view-ranking') renderRankingView();
 }
 function initTheme() {
 try { applyTheme(localStorage.getItem(LS_THEME_KEY) || 'dark'); } catch { applyTheme('dark'); }
@@ -5095,8 +5332,7 @@ return true;
 } catch { return false; }
 }
 function getAllDisplayPresets() {
-const shared = Array.isArray(CONFIG_DB.savedPresets) ? CONFIG_DB.savedPresets.map((p, i) => ({ ...p, id: p.id || `cfg_${i}`, shared: true })) : [];
-return [...shared, ...savedPresets];
+return [...savedPresets];
 }
 function renderSavedPresetBar() {
 const bar = document.getElementById('savedPresetBar');
@@ -5112,11 +5348,11 @@ return `<div class="ps-chip ${isAct?'active':''}" onclick="loadSavedPreset('${id
 <div class="ps-avs">${avs}</div>
 <span class="ps-name">${escHtml(pr.name)}</span>
 ${lvTag?`<span class="ps-tag num">${lvTag}</span>`:''}
-${pr.shared?`<span class="ps-tag">공유</span>`:`<div class="ps-acts"><button class="ps-ico" title="현재 세팅으로 덮어쓰기" onclick="event.stopPropagation();overwriteSavedPreset('${idEsc}')">↻</button><button class="ps-ico del" title="삭제" onclick="event.stopPropagation();deleteSavedPreset('${idEsc}')">×</button></div>`}
+<div class="ps-acts"><button class="ps-ico" title="현재 세팅으로 덮어쓰기" onclick="event.stopPropagation();overwriteSavedPreset('${idEsc}')">↻</button><button class="ps-ico del" title="삭제" onclick="event.stopPropagation();deleteSavedPreset('${idEsc}')">×</button></div>
 </div>`;
-}).join('') : `<span style="font-size:11px;color:var(--subtle);">저장된 프리셋이 없습니다 — 파티 · 사이클 · 딜레이를 브라우저에 바로 저장해 두고 클릭 한 번으로 전환하세요.</span>`;
+}).join('') : `<span style="font-size:11px;color:var(--subtle);">내 저장 프리셋이 없습니다 — 공유 파티 목록은 상단 <b style="color:var(--accent);cursor:pointer;" onclick="switchPage('view-ranking')">랭킹</b> 탭에서 바로 불러올 수 있습니다.</span>`;
 const curVal = document.getElementById('presetNameInp')?.value || '';
-bar.innerHTML = `<span class="ps-label">저장 프리셋</span>
+bar.innerHTML = `<span class="ps-label">내 프리셋</span>
 <div class="ps-list">${chipsHtml}</div>
 <div class="ps-save-grp">
 <input type="text" id="presetNameInp" class="ps-inp" value="${escHtml(curVal)}" placeholder="프리셋 이름 (비우면 자동)" onkeydown="if(event.key==='Enter')saveCurrentPreset()" />
@@ -5757,7 +5993,7 @@ document.getElementById('anCumDmgChart').innerHTML = buildCumLineChart(an.cumSer
 document.getElementById('anCumBreakChart').innerHTML = buildCumLineChart(an.cumSeries, 'pTot', 'p', sim.totalTime, slotCols, '아머 파괴');
 }
 
-function switchTab(id) { document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-tab,.pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id)); if (id==='tab-analytics' && lastSim) renderAnalyticsTab(lastSim); if (id==='tab-eff') renderEfficiencyTab(); if (id==='tab-sets') renderSetsTab(); }
+function switchTab(id) { document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.pill-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===id)); if (id==='tab-analytics' && lastSim) renderAnalyticsTab(lastSim); if (id==='tab-eff') renderEfficiencyTab(); if (id==='tab-sets') renderSetsTab(); }
 function setEffSlot(i) { selectActiveSlot(i); }
 function setSigilRankFilter(r) { sigilRankFilter = r; document.querySelectorAll('#sigilRankSeg button').forEach(b=>b.classList.toggle('active',b.dataset.r===r)); renderEfficiencyTab(); }
 function setSigilShowMode(m) { sigilShowMode = m; document.querySelectorAll('#sigilTopSeg button').forEach(b=>b.classList.toggle('active',b.dataset.m===m)); renderSigilEffRows(); }
@@ -6091,6 +6327,694 @@ const grid = document.getElementById('initMarksGrid');
 if (grid) grid.innerHTML = ALL_ELEMS.map(e => `<div class="field"><label style="color:${ELEM_META[e].c}">${ELEM_META[e].n}</label><input type="number" min="0" max="5" value="${initMarks[e]||0}" oninput="initMarks['${e}']=clamp(parseInt(this.value,10)||0,0,5);runAll()" /></div>`).join('');
 }
 
+
+/* =========================================================================
+   TOP-LEVEL PAGE NAVIGATION (랭킹 / 시뮬레이터 / 도감)
+   ========================================================================= */
+let activePage = 'view-sim';
+function switchPage(pageId) {
+activePage = pageId;
+document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.id === pageId));
+document.querySelectorAll('#topPageNav .nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+if (pageId === 'view-ranking') renderRankingView();
+else if (pageId === 'view-docs') renderDocsView();
+else if (pageId === 'view-sim' && lastSim) {
+const activeTab = document.querySelector('.tab-panel.active')?.id;
+if (activeTab === 'tab-analytics') renderAnalyticsTab(lastSim);
+}
+window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* =========================================================================
+   RANKING LEADERBOARD (랭킹 탭 — azur.analytics.moe 스타일)
+   ========================================================================= */
+let rkSort = 'simDps', rkSource = 'all', rkIncMode = 'and';
+let rkIncHeroes = [], rkExcHeroes = [], rkExpandedIds = new Set();
+let rkCache = null, rkCacheEnvSig = '';
+
+function getRankingEntries() {
+if (Array.isArray(CONFIG_DB.rankings) && CONFIG_DB.rankings.length) return CONFIG_DB.rankings;
+if (Array.isArray(CONFIG_DB.savedPresets) && CONFIG_DB.savedPresets.length) return CONFIG_DB.savedPresets;
+return [];
+}
+function invalidateRankingCache() { rkCache = null; rkCacheEnvSig = ''; }
+
+function buildEnvFromBuildCfg(b) {
+const base = readEnv();
+if (!b) return base;
+const heroLv = clamp(+(b.heroLv ?? base.heroLv) || 100, 1, 100);
+const sigilLvNum = clamp(+(b.sigilLvNum ?? base.sigilLvNum) || 100, 1, 100);
+const kiboLv = clamp(+(b.kiboLv ?? base.kiboLv) || 100, 1, 100);
+const enhMin = GEAR_CFG.min ?? 0, enhMax = GEAR_CFG.max ?? 15;
+const gearEnh = clamp(b.gearEnh == null ? enhMax : +b.gearEnh, enhMin, enhMax);
+const gearGrade = b.gearGrade || base.gearGrade || 'legend';
+const gearGradeMeta = GEAR_GRADE_META[gearGrade] || Object.values(GEAR_GRADE_META)[0] || { name:'전설', pct:200, mult:1.0 };
+const kiboPot = b.kiboPot || base.kiboPot || 'SSS';
+const kiboPotMult = KIBO_POT_CFG[kiboPot]?.mult ?? 1.0;
+const hLv = b.heroSkillLv || 'lv11';
+const kLv = b.kiboSkillLv || 'lv5';
+return {
+...base,
+heroLv, sigilLvNum, kiboLv, gearEnh, gearGrade,
+gearGradeName: gearGradeMeta.name, gearGradeMult: gearGradeMeta.mult, kiboPot,
+heroScale: lvStatScale(heroLv), sigilScaleNum: lvStatScale(sigilLvNum), kiboScale: lvStatScale(kiboLv),
+gearScale: gearEnhScale(gearEnh) * gearGradeMeta.mult,
+gearHp: gearTopHp(gearEnh, gearGradeMeta.mult), gearDef: gearBotDef(gearEnh, gearGradeMeta.mult),
+kiboPotMult,
+heroLvIdx: hLv === 'lv1' ? 0 : (hLv === 'lv5' ? 1 : 2),
+kiboLvIdx: kLv === 'lv1' ? 0 : 1,
+kiboBuildMode: b.kiboBuildMode || 'genes',
+critMode: b.critMode || 'expected',
+enemyLv: +(b.enemyLv ?? 110),
+enemyDef: +(b.enemyDef ?? 1207.5),
+enemyRes: (+(b.enemyRes ?? 0)) / 100,
+enemyPoise: Math.max(100, +(b.enemyPoise ?? 20000)),
+enemyElem: b.enemyElem || 'none',
+initLastMark: b.initLastMark || 'none',
+initUltEn: clamp(+(b.initUltEn ?? 100), 0, 100),
+initKiboEn: clamp(+(b.initKiboEn ?? 100), 0, 100),
+kiboPassiveOn: b.chkKiboPassive != null ? !!b.chkKiboPassive : true,
+kiboNormalOn: b.chkKiboNormal != null ? !!b.chkKiboNormal : true,
+multiHitOn: b.chkMultiHit != null ? !!b.chkMultiHit : true,
+isBoss: b.chkBossEnemy != null ? !!b.chkBossEnemy : true,
+setElemBonusOn: b.chkSetElemBonus != null ? !!b.chkSetElemBonus : true,
+jointBreakOnly: b.chkJointBreak != null ? !!b.chkJointBreak : true,
+lvPressExempt: b.chkLvPressExempt != null ? !!b.chkLvPressExempt : true,
+ultTimeStop: b.chkUltTimeStop != null ? !!b.chkUltTimeStop : true,
+slowMoOn: b.chkSlowMo != null ? !!b.chkSlowMo : true,
+ultStopSec: clamp(+(b.ultStopSec ?? base.ultStopSec), 0, 10),
+jointSlowDur: clamp(+(b.jointSlowDur ?? base.jointSlowDur), 0, 4),
+jointSlowScale: clamp(+(b.jointSlowScale ?? base.jointSlowScale), 0.01, 1),
+counterSlowDur: clamp(+(b.counterSlowDur ?? base.counterSlowDur), 0, 3),
+counterSlowScale: clamp(+(b.counterSlowScale ?? base.counterSlowScale), 0.01, 1),
+guardSlowDur: clamp(+(b.guardSlowDur ?? base.guardSlowDur), 0, 2),
+guardSlowScale: clamp(+(b.guardSlowScale ?? base.guardSlowScale), 0.01, 1)
+};
+}
+
+function simulateRankingEntry(entry, useUniformEnv) {
+const d = entry.data || {};
+const pClone = JSON.parse(JSON.stringify(d.party || []));
+pClone.forEach(normalizePartyGear);
+const envObj = useUniformEnv ? readEnv() : buildEnvFromBuildCfg(d.build);
+const savedCycle = cycle, savedTiming = skillTimingOverrides, savedCombo = skillComboOverrides;
+const savedMarks = { ...initMarks };
+let sim;
+try {
+cycle = Array.isArray(d.cycle) && d.cycle.length ? JSON.parse(JSON.stringify(d.cycle)) : buildDefaultCycle(pClone);
+skillTimingOverrides = d.skillTimingOverrides ? JSON.parse(JSON.stringify(d.skillTimingOverrides)) : {};
+skillComboOverrides = d.skillComboOverrides ? JSON.parse(JSON.stringify(d.skillComboOverrides)) : {};
+ALL_ELEMS.forEach(e => { initMarks[e] = clamp(parseInt(d.initMarks?.[e], 10) || 0, 0, 5); });
+sim = simulate(pClone, envObj);
+} finally {
+cycle = savedCycle;
+skillTimingOverrides = savedTiming;
+skillComboOverrides = savedCombo;
+ALL_ELEMS.forEach(e => { initMarks[e] = savedMarks[e]; });
+}
+return {
+entry, party: pClone, env: envObj, sim,
+simScore: Math.floor((sim.totalDmg || 0) / 5000),
+realScore: entry.realScore || null,
+realDps: entry.realDps || null,
+source: entry.source || (entry.realScore ? 'log' : 'theory')
+};
+}
+
+function ensureRankingComputed() {
+const useUniform = !!document.getElementById('chkRkUniformEnv')?.checked;
+const sig = useUniform ? JSON.stringify(readEnv()) : 'native';
+if (rkCache && rkCacheEnvSig === sig) return rkCache;
+const entries = getRankingEntries();
+rkCache = entries.map(e => simulateRankingEntry(e, useUniform));
+rkCacheEnvSig = sig;
+return rkCache;
+}
+
+function setRkSort(s) {
+rkSort = s;
+document.querySelectorAll('#rkSortSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === s));
+renderRankingView();
+}
+function setRkSource(src) {
+rkSource = src;
+document.querySelectorAll('#rkSrcSeg button').forEach(b => b.classList.toggle('active', b.dataset.src === src));
+renderRankingView();
+}
+function setRkIncMode(m) {
+rkIncMode = m;
+document.querySelectorAll('#rkIncModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+renderRankingView();
+}
+function addRkFilterHero(type, hid) {
+if (!hid) return;
+const arr = type === 'inc' ? rkIncHeroes : rkExcHeroes;
+if (!arr.includes(hid)) arr.push(hid);
+renderRankingView();
+}
+function removeRkFilterHero(type, hid) {
+if (type === 'inc') rkIncHeroes = rkIncHeroes.filter(x => x !== hid);
+else rkExcHeroes = rkExcHeroes.filter(x => x !== hid);
+renderRankingView();
+}
+function resetRankingFilters() {
+rkIncHeroes = []; rkExcHeroes = []; rkSource = 'all'; rkIncMode = 'and'; rkSort = 'simDps';
+const inp = document.getElementById('rkSearchInp'); if (inp) inp.value = '';
+const chk = document.getElementById('chkRkUniformEnv'); if (chk) chk.checked = false;
+invalidateRankingCache();
+document.querySelectorAll('#rkSortSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === rkSort));
+document.querySelectorAll('#rkSrcSeg button').forEach(b => b.classList.toggle('active', b.dataset.src === rkSource));
+document.querySelectorAll('#rkIncModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.m === rkIncMode));
+renderRankingView();
+}
+function toggleRkDetail(id) {
+if (rkExpandedIds.has(id)) rkExpandedIds.delete(id);
+else rkExpandedIds.add(id);
+renderRankingView();
+}
+function openRankingInSim(id) {
+const entry = getRankingEntries().find(e => e.id === id);
+if (!entry || !entry.data) return;
+activeSavedPresetId = null;
+applySnapshot(entry.data);
+switchPage('view-sim');
+toast(`랭킹 "${entry.name}" 세팅을 시뮬레이터로 불러왔습니다.`);
+}
+
+function buildRankingDetailHtml(item, uid) {
+const { party: pArr, sim } = item;
+const an = sim.analytics, tSec = Math.max(0.1, sim.realTime || sim.totalTime);
+const slotCols = ['#38bdf8', '#f97316', '#10b981'];
+const dpsSlices = [], brkSlices = [];
+let totBrk = 0;
+pArr.forEach((p, i) => {
+const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
+const hD = an.heroDmg[i] || 0, kD = an.kiboDmg[i] || 0;
+const hP = an.heroPoise[i] || 0, kP = an.kiboPoise[i] || 0;
+totBrk += hP + kP;
+if (hD > 0) dpsSlices.push({ label:p.id, val:hD, color:slotCols[i], hatch:false, tipSub:`${fmt(hD/tSec)} DPS · ${fmt(hD)} DMG` });
+if (kD > 0 && kb.id !== 'none') dpsSlices.push({ label:kb.name, val:kD, color:slotCols[i], hatch:true, tipSub:`${fmt(kD/tSec)} DPS · ${fmt(kD)} DMG` });
+if (hP > 0) brkSlices.push({ label:p.id, val:hP, color:slotCols[i], hatch:false, tipSub:`아머 파괴 ${fmt(hP)}` });
+if (kP > 0 && kb.id !== 'none') brkSlices.push({ label:kb.name, val:kP, color:slotCols[i], hatch:true, tipSub:`아머 파괴 ${fmt(kP)}` });
+});
+const topSrc = (an.sources || []).slice(0, 8);
+const maxSrc = Math.max(1, topSrc[0]?.dmg || 1);
+const barsHtml = topSrc.map(s => {
+const pct = (s.dmg / maxSrc) * 100;
+const share = (s.dmg / Math.max(1, sim.totalDmg)) * 100;
+return `<div style="display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:5px;">
+<span style="width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--text);" title="${escHtml(s.label)}">${escHtml(s.label)}</span>
+<div style="flex:1;height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;"><div style="width:${pct.toFixed(1)}%;height:100%;background:${slotCols[s.si]};opacity:${s.isKibo?0.72:1};border-radius:999px;"></div></div>
+<span class="num" style="width:118px;text-align:right;color:var(--muted);"><b style="color:var(--text);">${fmt(s.dmg/tSec)}</b> (${share.toFixed(1)}%)</span>
+</div>`;
+}).join('');
+const tot = Math.max(1, sim.totalDmg);
+return `<div class="rk-detail-drawer">
+<div class="an-grid-2" style="margin-bottom:10px;">
+<div class="an-subcard"><div class="an-subcard-title">캐릭터 DPS 분포 (${fmt(sim.dps)} DPS)</div>${buildPieSvg(dpsSlices, 148, `rkd_${uid}`)}</div>
+<div class="an-subcard"><div class="an-subcard-title">아머 파괴 분포 (${fmt(totBrk)} · ${sim.breakCount}회)</div>${buildPieSvg(brkSlices, 148, `rkb_${uid}`)}</div>
+</div>
+<div class="an-subcard">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+<span style="font-weight:800;font-size:12px;">주요 스킬 DPS TOP 8</span>
+<span class="num" style="font-size:11px;color:var(--muted);">총 피해 <b style="color:var(--text);">${fmt(sim.totalDmg)}</b> · 직타 ${(sim.sumT1/tot*100).toFixed(1)}% · 초월 ${(sim.sumT2/tot*100).toFixed(1)}% · 소모 각인 ${sim.totConsMarks}개 · ${sim.realTime.toFixed(1)}s</span>
+</div>
+${barsHtml}
+</div>
+</div>`;
+}
+
+function renderRankingView() {
+const listEl = document.getElementById('rankingList');
+if (!listEl) return;
+const incSel = document.getElementById('rkIncSel'), excSel = document.getElementById('rkExcSel');
+if (incSel && incSel.options.length <= 1 && HERO_LIST.length) {
+const hOpts = '<option value="">캐릭터 선택...</option>' + HERO_LIST.map(h => `<option value="${escHtml(h.id)}">${escHtml(h.id)} (${h.role})</option>`).join('');
+incSel.innerHTML = hOpts;
+if (excSel) excSel.innerHTML = hOpts;
+}
+document.getElementById('rkIncChips').innerHTML = rkIncHeroes.map(h => `<span class="rk-chip">${escHtml(h)}<button onclick="removeRkFilterHero('inc','${escTip(h)}')">×</button></span>`).join('');
+document.getElementById('rkExcChips').innerHTML = rkExcHeroes.map(h => `<span class="rk-chip ex">${escHtml(h)}<button onclick="removeRkFilterHero('exc','${escTip(h)}')">×</button></span>`).join('');
+
+const all = ensureRankingComputed();
+const q = (document.getElementById('rkSearchInp')?.value || '').trim().toLowerCase();
+let filtered = all.filter(item => {
+if (rkSource !== 'all' && item.source !== rkSource) return false;
+const hIds = item.party.map(p => p.id);
+if (rkIncHeroes.length) {
+if (rkIncMode === 'and' && !rkIncHeroes.every(x => hIds.includes(x))) return false;
+if (rkIncMode === 'or' && !rkIncHeroes.some(x => hIds.includes(x))) return false;
+}
+if (rkExcHeroes.length && rkExcHeroes.some(x => hIds.includes(x))) return false;
+if (q) {
+const hay = [
+item.entry.name,
+...item.party.map(p => `${p.id} ${resolveSigil(p.sigil).name} ${p.kibo||''} ${fmtPartySetLabel(p)} ${WEAPON_MAP[String(p.weapon)]?.nameKo||''}`)
+].join(' ').toLowerCase();
+if (!hay.includes(q)) return false;
+}
+return true;
+});
+
+filtered.sort((a, b) => {
+if (rkSort === 'simScore') return (b.simScore - a.simScore) || (b.sim.dps - a.sim.dps);
+if (rkSort === 'realScore') return ((b.realScore || -1) - (a.realScore || -1)) || (b.sim.dps - a.sim.dps);
+if (rkSort === 'breakCnt') return (b.sim.breakCount - a.sim.breakCount) || (b.sim.dps - a.sim.dps);
+return b.sim.dps - a.sim.dps;
+});
+
+const badge = document.getElementById('rkCountBadge');
+if (badge) badge.textContent = `${filtered.length} / ${all.length} 파티`;
+
+if (!filtered.length) {
+listEl.innerHTML = `<div class="box" style="text-align:center;padding:36px;color:var(--muted);">조건에 일치하는 랭킹 파티가 없습니다.</div>`;
+return;
+}
+
+const slotCols = ['var(--wind)', 'var(--water)', 'var(--maple)'];
+listEl.innerHTML = filtered.map((item, idx) => {
+const { entry, party: pArr, sim, env, simScore, realScore, source } = item;
+const tot = Math.max(1, sim.totalDmg), tSec = Math.max(0.1, sim.realTime || sim.totalTime);
+const rankNum = idx + 1;
+const rCls = rankNum === 1 ? 'r1' : (rankNum === 2 ? 'r2' : (rankNum === 3 ? 'r3' : ''));
+const isExp = rkExpandedIds.has(entry.id);
+const idEsc = escTip(entry.id);
+
+const slotsHtml = pArr.map((p, si) => {
+const h = HERO_DB[p.id];
+const kb = KIBOS[p.kibo || 'none'] || KIBOS.none;
+const sig = resolveSigil(p.sigil);
+const s2 = sim.s2List[si];
+const elCol = ELEM_META[h?.els?.[0] || 'none']?.c || '#64748b';
+const share = (sim.slotDmg[si] / tot) * 100;
+const dps = sim.slotDmg[si] / tSec;
+const gSlots = getEffectiveKiboGenes(p, kb);
+const topGene = resolveGeneTier(gSlots[0])?.gene?.name || '';
+const wName = s2?.gear?.weapon?.nameKo || '무기 미장착';
+const setLbl = fmtPartySetLabel(p);
+const hName = s2?.gear?.helm?.nameKo || '';
+const bName = s2?.gear?.bracers?.nameKo || '';
+const accStr = (hName || bName) ? ` · 머리: ${hName||'-'} · 손: ${bName||'-'}` : '';
+return `<div class="rk-slot">
+<div class="rk-slot-top" style="background:linear-gradient(115deg, ${elCol}28 0%, ${elCol}0c 55%, transparent 100%);">
+<div class="rk-slot-info">
+<div class="rk-slot-name"><span class="p-const-tag num">C${p.constLv}</span><span>${escHtml(p.id)}</span></div>
+<div class="rk-slot-meta">
+${(h?.els||[]).map(e => `<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}`).join(' ')}
+<span>· ${escHtml(h?.role||'')}</span>
+</div>
+<div class="rk-slot-dps num" style="color:${slotCols[si]};">${share.toFixed(1)}% 피해 <span style="color:var(--text);font-weight:700;">(${fmt(dps)} DPS)</span></div>
+</div>
+<div class="rk-av">${avatarHtml(p.id)}</div>
+</div>
+<div class="rk-slot-mid">
+<div class="rk-mini-item">
+<div class="rk-mini-ico">${sigilIconHtml(sig)}</div>
+<div class="rk-mini-txt">
+<div class="rk-mini-title">${escHtml(sig.name)} <span class="num" style="color:var(--accent);">R${p.sigilLv}</span></div>
+<div class="rk-mini-sub">${sig.id==='none'?'-':`${sig.star}★ ${sig.role}`}</div>
+</div>
+</div>
+<div class="rk-mini-item right">
+<div class="rk-mini-ico">${kiboIconHtml(kb)}</div>
+<div class="rk-mini-txt">
+<div class="rk-mini-title">${kb.id==='none'?'미장착':escHtml(kb.name)}</div>
+<div class="rk-mini-sub" style="color:var(--accent);">${kb.id==='none'?'-':escHtml(topGene || kb.q.name)}</div>
+</div>
+</div>
+</div>
+<div class="rk-slot-gear">
+<div><b>무기:</b> ${escHtml(wName)}</div>
+<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escHtml(setLbl + accStr)}"><b>세트:</b> ${escHtml(setLbl)}${escHtml(accStr)}</div>
+</div>
+</div>`;
+}).join('');
+
+return `<article class="rk-card">
+<div class="rk-grid-3">${slotsHtml}</div>
+<div class="rk-foot">
+<div class="rk-foot-left">
+<span class="rk-rank-badge num ${rCls}">#${rankNum}</span>
+<span style="font-weight:800;font-size:13px;">${escHtml(entry.name)}</span>
+<span class="cbadge ${source==='log'?'ok':'dim'}">${source==='log'?'실측 로그':'이론 사이클'}</span>
+<span class="status-pill num" style="padding:2px 8px;font-size:10px;">적 Lv.${env.enemyLv} · ${sim.realTime.toFixed(1)}s · 파괴 ${sim.breakCount}회</span>
+<button class="btn primary sm" onclick="openRankingInSim('${idEsc}')">시뮬레이터 열기</button>
+<button class="btn sm" onclick="toggleRkDetail('${idEsc}')">${isExp?'전투 분석 접기 ▴':'전투 분석 ▾'}</button>
+</div>
+<div class="rk-foot-right num">
+<span class="rk-dps-big">DPS: ${fmt(sim.dps)}</span>
+<span class="rk-score-big">${fmt(simScore)} <span style="font-size:11.5px;font-weight:700;color:var(--muted);">점수</span></span>
+${realScore?`<span class="cbadge ok" title="실제 전투로그 기록: ${fmt(item.realDps)} DPS / ${fmt(entry.realDmg)} DMG">실측 ${fmt(realScore)}점</span>`:''}
+</div>
+</div>
+${isExp ? buildRankingDetailHtml(item, idx) : ''}
+</article>`;
+}).join('');
+}
+
+/* =========================================================================
+   DOCS / WIKI VIEW (도감 탭 — azur.analytics.moe/wiki 스타일)
+   ========================================================================= */
+let docsCat = 'hero', docsElem = 'all', docsSubFilter = 'all', docsQuery = '';
+let docsDetailHeroSkLv = 2, docsDetailSigilR = 1, docsDetailKiboLv = 1;
+
+function setDocsCat(c) {
+docsCat = c; docsElem = 'all'; docsSubFilter = 'all'; docsQuery = '';
+document.querySelectorAll('#docsCatTabs .docs-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.c === c));
+renderDocsView();
+}
+function setDocsElem(el) { docsElem = el; renderDocsView(); }
+function setDocsSub(v) { docsSubFilter = v; renderDocsView(); }
+
+function renderDocsView() {
+const fBar = document.getElementById('docsFilterBar'), wrap = document.getElementById('docsGridWrap'), cBadge = document.getElementById('docsCountBadge');
+if (!fBar || !wrap) return;
+const phMap = { hero:'캐릭터 검색...', sigil:'영자명 · 효과 · 설계 캐릭터 검색...', weapon:'무기명 · 옵션 검색...', set:'세트명 · 파츠 · 효과 검색...', kibo:'키보명 · Q 스킬 · 패시브 검색...', gene:'인자명 · 효과 검색...' };
+const needElem = ['hero','weapon','set','kibo'].includes(docsCat);
+let subHtml = '';
+if (docsCat === 'hero') {
+subHtml = [['all','전체 역할'],['맹공','맹공'],['폭발','폭발'],['파괴','파괴'],['증폭','증폭'],['부여','부여']]
+.map(([k,l]) => `<button class="f-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l}</button>`).join('');
+} else if (docsCat === 'sigil') {
+subHtml = [['all','전체'],['5','5★'],['4','4★'],['3','3★'],['맹공','맹공'],['폭발','폭발'],['파괴','파괴'],['증폭','증폭'],['부여','부여'],['공통','공통']]
+.map(([k,l]) => `<button class="f-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l}</button>`).join('');
+} else if (docsCat === 'weapon') {
+subHtml = [['all','전체 주옵'],['atkPct','공격력%'],['mastFlat','초월 강도'],['er','에너지 회복']]
+.map(([k,l]) => `<button class="f-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l}</button>`).join('');
+} else if (docsCat === 'gene') {
+subHtml = [['all','전체 분류'],['talent','선천(고유)'],['normal','일반'],['shiny','반짝 ★6'],['drawback','디버프']]
+.map(([k,l]) => `<button class="f-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l}</button>`).join('');
+}
+const elemHtml = needElem ? [['all','전체',null], ...ALL_ELEMS.map(e => [e, ELEM_META[e].n, ELEM_META[e].c])]
+.map(([k,l,c]) => `<button class="f-pill ${docsElem===k?'active':''}" onclick="setDocsElem('${k}')">${c?`<span class="el-dot" style="background:${c}"></span>`:''}${l}</button>`).join('') : '';
+
+fBar.innerHTML = `<input type="text" class="search-inp" style="margin-left:0;min-width:220px;" id="docsSearchInp" value="${escHtml(docsQuery)}" placeholder="${phMap[docsCat]||'검색...'}" oninput="docsQuery=this.value;renderDocsGridOnly()" />
+${elemHtml ? `<div style="display:flex;flex-wrap:wrap;gap:5px;">${elemHtml}</div>` : ''}
+${subHtml ? `<div style="display:flex;flex-wrap:wrap;gap:5px;border-left:1px solid var(--border);padding-left:8px;">${subHtml}</div>` : ''}`;
+renderDocsGridOnly();
+}
+
+function renderDocsGridOnly() {
+const wrap = document.getElementById('docsGridWrap'), cBadge = document.getElementById('docsCountBadge');
+if (!wrap) return;
+const q = (docsQuery || '').trim().toLowerCase();
+
+if (docsCat === 'hero') {
+const list = HERO_LIST.filter(h =>
+(docsElem === 'all' || (h.els || []).includes(docsElem)) &&
+(docsSubFilter === 'all' || h.role === docsSubFilter) &&
+(!q || `${h.id} ${h.role} ${h.trait||''} ${(h.els||[]).map(e=>ELEM_META[e]?.n||'').join(' ')}`.toLowerCase().includes(q))
+);
+if (cBadge) cBadge.textContent = `${list.length} 캐릭터`;
+wrap.innerHTML = `<div class="docs-portrait-grid">${list.map(h => {
+const el0 = ELEM_META[h.els?.[0] || 'none']?.c || '#64748b';
+const dots = (h.els || []).map(e => `<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'};width:8px;height:8px;"></span>`).join('');
+return `<div class="docs-portrait-card" onclick="openDocsDetail('hero','${escTip(h.id)}')">
+<div class="docs-portrait-img" style="background:radial-gradient(circle at 50% 25%, ${el0}33, var(--surface-2) 80%);">
+${avatarHtml(h.id)}
+<div class="docs-corner-tl">${dots}</div>
+<div class="docs-corner-bl">${escHtml(h.role)}</div>
+</div>
+<div class="docs-portrait-foot">
+<div class="docs-portrait-name">${escHtml(h.id)}</div>
+<div class="docs-portrait-sub">${(h.els||[]).map(e=>ELEM_META[e]?.n||'무').join(' · ')} · ${h.passiveType==='exit'?'잔류P':'등장P'}</div>
+</div>
+</div>`;
+}).join('')}</div>`;
+} else if (docsCat === 'sigil') {
+const list = SIGIL_LIST.filter(s =>
+(docsSubFilter === 'all' || String(s.star) === docsSubFilter || s.role === docsSubFilter) &&
+(!q || `${s.name} ${s.role} ${s.designHero||''} ${s.desc||''}`.toLowerCase().includes(q))
+).sort((a,b) => (b.star - a.star) || a.name.localeCompare(b.name, 'ko'));
+if (cBadge) cBadge.textContent = `${list.length} 영자`;
+wrap.innerHTML = `<div class="docs-card-grid">${list.map(s => `<div class="docs-item-card" onclick="openDocsDetail('sigil','${escTip(s.id)}')">
+<div class="docs-item-ico">${sigilIconHtml(s)}</div>
+<div class="docs-item-body">
+<div class="docs-item-title"><span>${escHtml(s.name)}</span><span class="tag ${s.star===5?'tag-a':(s.star===4?'tag-v':'tag-b')} num">${s.star}★</span><span class="cbadge dim">${escHtml(s.role)}</span>${s.designHero?`<span class="cbadge ok">${escHtml(s.designHero)}</span>`:''}</div>
+<div class="docs-item-desc">${escHtml(s.desc || '-')}</div>
+</div>
+</div>`).join('')}</div>`;
+} else if (docsCat === 'weapon') {
+const list = WEAPONS.filter(w =>
+(docsElem === 'all' || w.el === docsElem) &&
+(docsSubFilter === 'all' || !!(w.mains && w.mains[docsSubFilter])) &&
+(!q || `${w.nameKo||''} ${w.name||''} ${fmtGearStatBrief(w)}`.toLowerCase().includes(q))
+);
+if (cBadge) cBadge.textContent = `${list.length} 무기`;
+wrap.innerHTML = `<div class="docs-card-grid">${list.map(w => {
+const em = ELEM_META[w.el || 'none'] || ELEM_META.none;
+return `<div class="docs-item-card" onclick="openDocsDetail('weapon','${w.id}')">
+<div class="docs-item-ico" style="background:${em.c}22;color:${em.c};border-color:${em.c}55;">${w.el==='none'?'무속':em.n}</div>
+<div class="docs-item-body">
+<div class="docs-item-title"><span>${escHtml(w.nameKo || w.name)}</span><span class="tag tag-a num">5★</span><span class="cbadge dim">${escHtml(w.name)}</span></div>
+<div class="docs-item-desc num">${escHtml(fmtGearStatBrief(w))}</div>
+</div>
+</div>`;
+}).join('')}</div>`;
+} else if (docsCat === 'set') {
+const list = Object.entries(SETS).filter(([k, s]) =>
+k !== 'none' &&
+(docsElem === 'all' || (s.els || []).includes(docsElem)) &&
+(!q || `${s.full} ${s.desc||''} ${fmtSetElsText(s.els)}`.toLowerCase().includes(q))
+);
+if (cBadge) cBadge.textContent = `${list.length} 장비 세트`;
+wrap.innerHTML = `<div class="docs-card-grid">${list.map(([k, s]) => {
+const el0 = ELEM_META[s.els?.[0] || 'none']?.c || '#64748b';
+const hCnt = s.pieces?.helm?.length || 0, bCnt = s.pieces?.bracers?.length || 0;
+return `<div class="docs-item-card" onclick="openDocsDetail('set','${escTip(k)}')">
+<div class="docs-item-ico" style="background:${el0}22;color:${el0};border-color:${el0}55;font-size:13px;">${escHtml(s.full.slice(0,2))}</div>
+<div class="docs-item-body">
+<div class="docs-item-title"><span>${escHtml(s.full)}</span><span class="cbadge dim num">머리${hCnt}·손${bCnt}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:3px;">${fmtSetElsDotsHtml(s.els || [])}</div>
+<div class="docs-item-desc">${escHtml(s.desc || '-')}</div>
+</div>
+</div>`;
+}).join('')}</div>`;
+} else if (docsCat === 'kibo') {
+const list = KIBO_LIST.filter(k =>
+(docsElem === 'all' || k.el === docsElem) &&
+(!q || `${k.name} ${k.dexNo||''} ${k.q?.name||''} ${k.q?.desc||''} ${k.pName||''} ${k.pSummary||''}`.toLowerCase().includes(q))
+);
+if (cBadge) cBadge.textContent = `${list.length} 키보`;
+wrap.innerHTML = `<div class="docs-portrait-grid">${list.map(k => {
+const em = ELEM_META[k.el || 'none'] || ELEM_META.none;
+return `<div class="docs-portrait-card" onclick="openDocsDetail('kibo','${escTip(k.id)}')">
+<div class="docs-portrait-img" style="background:radial-gradient(circle at 50% 25%, ${em.c}33, var(--surface-2) 80%);">
+${kiboIconHtml(k)}
+<div class="docs-corner-tl"><span class="el-dot" style="background:${em.c};width:8px;height:8px;"></span></div>
+<div class="docs-corner-tr num">${escHtml(k.dexNo || '')}</div>
+</div>
+<div class="docs-portrait-foot">
+<div class="docs-portrait-name">${escHtml(k.name)}</div>
+<div class="docs-portrait-sub">${escHtml(k.q?.name || '-')}</div>
+</div>
+</div>`;
+}).join('')}</div>`;
+} else if (docsCat === 'gene') {
+const list = KIBO_GENE_LIST.filter(g =>
+(docsSubFilter === 'all' || g.cat === docsSubFilter) &&
+(!q || `${g.name} ${g.nameEn||''} ${g.key} ${(g.tiers||[]).map(t=>t.desc).join(' ')}`.toLowerCase().includes(q))
+);
+if (cBadge) cBadge.textContent = `${list.length} 인자`;
+wrap.innerHTML = `<div class="docs-card-grid">${list.map(g => {
+const topT = g.tiers[g.tiers.length - 1] || {};
+const badgeCls = g.cat === 'talent' ? 't' : (g.cat === 'shiny' ? 's' : (g.cat === 'drawback' ? 'd' : 'n'));
+const catLbl = g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '반짝 ★6' : (g.cat === 'drawback' ? '디버프' : '일반'));
+return `<div class="docs-item-card" onclick="openDocsDetail('gene','${escTip(g.key)}')">
+<div class="docs-item-ico num">★${topT.rarity||3}</div>
+<div class="docs-item-body">
+<div class="docs-item-title"><span>${escHtml(g.name)}</span><span class="gene-pill ${badgeCls}">${catLbl}</span><span class="cbadge dim">${g.tiers.length}단계</span></div>
+<div class="docs-item-desc">${escHtml(topT.desc || '-')}</div>
+</div>
+</div>`;
+}).join('')}</div>`;
+}
+}
+
+function closeDocsModal() { document.getElementById('docsDetailModal')?.classList.remove('open'); }
+function openDocsDetail(cat, id) {
+const modal = document.getElementById('docsDetailModal'), titleEl = document.getElementById('docsModalTitle'), bodyEl = document.getElementById('docsModalBody');
+if (!modal || !bodyEl) return;
+modal.classList.add('open');
+
+if (cat === 'hero') {
+const h = HERO_DB[id]; if (!h) return;
+const hs = h.stats || {};
+const totHp = (hs.hp||0)+(hs.ascHp??600)+(hs.runeHp??1780);
+const totAtk = (hs.atk||0)+(hs.ascAtk??120)+(hs.runeAtk??232);
+const totDef = (hs.def||0)+(hs.ascDef??30)+(hs.runeDef??82);
+const totMast = (hs.mast||0)+(hs.runeMast||0);
+titleEl.textContent = `캐릭터 도감 · ${h.id}`;
+const skRows = (h.skills || []).map(sk => {
+const m = sk.dmg?.mult?.[docsDetailHeroSkLv] ?? 0;
+const mEl = ELEM_META[sk.dmg?.el || 'none'] || ELEM_META.none;
+const marksArr = [];
+if (sk.marks?.gain) Object.entries(sk.marks.gain).forEach(([e,c]) => marksArr.push(`+${ELEM_META[e]?.n||e}${c}`));
+if (sk.marks?.cons) Object.entries(sk.marks.cons).forEach(([e,c]) => marksArr.push(`-${ELEM_META[e]?.n||e}${c}`));
+const csTxt = (sk.comboStages || []).length ? `<div style="font-size:10px;color:var(--subtle);margin-top:2px;">타수별(Lv.12): ${sk.comboStages.map(st=>`${st.label} ${st.mult}% (${st.time}s)`).join(' · ')}</div>` : '';
+return `<tr>
+<td style="font-weight:800;">${escHtml(sk.name)} <span class="cbadge dim">${escHtml(sk.short)}</span>${csTxt}</td>
+<td class="tc"><span class="el-dot" style="background:${mEl.c};margin-right:3px;"></span>${mEl.n}</td>
+<td class="tr num" style="font-weight:800;color:var(--accent);">${m>0?`${m}%`:'-'}</td>
+<td class="tr num">${(sk.motion?.time??0).toFixed(2)}s${sk.motion?.cutscene?`<div style="font-size:9.5px;color:var(--ol);">컷신 ${sk.motion.cutscene}s</div>`:''}</td>
+<td class="tr num">${sk.motion?.poise?sk.motion.poise:'-'}</td>
+<td class="tr num">${sk.motion?.en?sk.motion.en:'-'} / ${sk.motion?.petEn?sk.motion.petEn:'-'}</td>
+<td style="font-size:10.5px;color:var(--ol);">${marksArr.join(' ') || '-'}</td>
+</tr>`;
+}).join('');
+bodyEl.innerHTML = `
+<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+<div class="av-lg" style="width:84px;height:84px;">${avatarHtml(h.id)}</div>
+<div style="flex:1;min-width:220px;">
+<div style="font-size:19px;font-weight:800;">${escHtml(h.id)} <span class="tag tag-b">${escHtml(h.role)}</span> <span class="cbadge dim">${h.passiveType==='exit'?'잔류 패시브':'등장 패시브'}</span></div>
+<div style="margin-top:5px;display:flex;gap:6px;align-items:center;">${(h.els||[]).map(e=>`<span class="cbadge ok"><span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}</span>`).join('')}</div>
+<div style="margin-top:7px;font-size:12px;color:var(--muted);line-height:1.45;"><b>고유 특성:</b> ${escHtml(h.trait || '-')}</div>
+</div>
+</div>
+<div class="docs-stat-grid num">
+<div class="docs-stat-box"><div class="docs-stat-k">Lv.100 공격력 (기본+돌파+룬)</div><div class="docs-stat-v">${fmt(totAtk)}</div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">Lv.100 최대 HP</div><div class="docs-stat-v">${fmt(totHp)}</div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">Lv.100 방어력</div><div class="docs-stat-v">${fmt(totDef)}</div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">Lv.100 초월 강도</div><div class="docs-stat-v">${fmt(totMast)}</div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">기본 강인성 파괴치</div><div class="docs-stat-v">${fmt(hs.breakV||375)}</div></div>
+</div>
+<div class="docs-sec">
+<div class="docs-sec-hd">
+<span>스킬 목록</span>
+<div class="seg">
+${[['0','Lv.1'],['1','Lv.5'],['2','Lv.12']].map(([li,lbl])=>`<button class="${docsDetailHeroSkLv===+li?'active':''}" onclick="docsDetailHeroSkLv=${li};openDocsDetail('hero','${escTip(h.id)}')">${lbl}</button>`).join('')}
+</div>
+</div>
+<div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>스킬</th><th class="tc">속성</th><th class="tr">배율</th><th class="tr">모션시간</th><th class="tr">파괴%</th><th class="tr">궁/키 에너</th><th>각인</th></tr></thead><tbody>${skRows}</tbody></table></div>
+</div>
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>돌파 효과 (C1 ~ C6)</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+${(h.consts || []).slice(1).map((c, idx) => `<div style="padding:7px 9px;background:var(--bg);border:1px solid var(--border);border-radius:8px;"><b style="color:var(--accent);">C${idx+1}</b> · ${escHtml(c)}</div>`).join('')}
+</div>
+</div>`;
+} else if (cat === 'sigil') {
+const s = SIGILS[id]; if (!s) return;
+titleEl.textContent = `영자 도감 · ${s.name}`;
+const ss = s.stats || {};
+bodyEl.innerHTML = `
+<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;">
+<div class="wb-ico-lg" style="width:74px;height:74px;">${sigilIconHtml(s)}</div>
+<div style="flex:1;">
+<div style="font-size:18px;font-weight:800;">${escHtml(s.name)} <span class="tag ${s.star===5?'tag-a':(s.star===4?'tag-v':'tag-b')} num">${s.star}★</span> <span class="cbadge dim">${escHtml(s.role)}</span></div>
+<div style="margin-top:5px;font-size:12px;color:var(--muted);">${s.designHero?`전용 설계 캐릭터: <b style="color:var(--text);">${escHtml(s.designHero)}</b>`:'범용 영자'} · ID: <span class="num">${s.gameId||'-'}</span></div>
+<div class="pill-row" style="margin-top:8px;">${[1,2,3,4,5].map(r=>`<button class="r-pill num ${docsDetailSigilR===r?'active':''}" onclick="docsDetailSigilR=${r};openDocsDetail('sigil','${escTip(s.id)}')">R${r}</button>`).join('')}</div>
+</div>
+</div>
+<div class="docs-stat-grid num">
+${ss.atk?`<div class="docs-stat-box"><div class="docs-stat-k">공격력 (Lv.100)</div><div class="docs-stat-v">+${fmt(ss.atk)}</div></div>`:''}
+${ss.hp?`<div class="docs-stat-box"><div class="docs-stat-k">HP (Lv.100)</div><div class="docs-stat-v">+${fmt(ss.hp)}</div></div>`:''}
+${ss.def?`<div class="docs-stat-box"><div class="docs-stat-k">방어력 (Lv.100)</div><div class="docs-stat-v">+${fmt(ss.def)}</div></div>`:''}
+${ss.atkPct?`<div class="docs-stat-box"><div class="docs-stat-k">공격력%</div><div class="docs-stat-v">+${(ss.atkPct*100).toFixed(1)}%</div></div>`:''}
+${ss.mastFlat?`<div class="docs-stat-box"><div class="docs-stat-k">초월 강도</div><div class="docs-stat-v">+${fmt(ss.mastFlat)}</div></div>`:''}
+${ss.cr?`<div class="docs-stat-box"><div class="docs-stat-k">치명타율</div><div class="docs-stat-v">+${(ss.cr*100).toFixed(1)}%</div></div>`:''}
+${ss.cd?`<div class="docs-stat-box"><div class="docs-stat-k">치명타 피해</div><div class="docs-stat-v">+${(ss.cd*100).toFixed(1)}%</div></div>`:''}
+${ss.poise?`<div class="docs-stat-box"><div class="docs-stat-k">강인성 파괴치</div><div class="docs-stat-v">+${fmt(ss.poise)}</div></div>`:''}
+</div>
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>고유 효과 (R${docsDetailSigilR})</span></div>
+<div style="font-size:13px;line-height:1.6;">${escHtml(fmtSigilDesc(s.desc || '-', docsDetailSigilR))}</div>
+</div>`;
+} else if (cat === 'weapon') {
+const w = WEAPON_MAP[String(id)]; if (!w) return;
+const em = ELEM_META[w.el || 'none'] || ELEM_META.none;
+titleEl.textContent = `무기 도감 · ${w.nameKo || w.name}`;
+bodyEl.innerHTML = `
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>${escHtml(w.nameKo || w.name)} <span class="cbadge dim">${escHtml(w.name)}</span></span><span class="cbadge ok"><span class="el-dot" style="background:${em.c}"></span>${w.el==='none'?'무속성':em.n}</span></div>
+<div style="font-size:12.5px;line-height:1.6;"><b>옵션 요약 (+15강 기준):</b> <span class="num">${escHtml(fmtGearStatBrief(w))}</span></div>
+${(w.triggered||[]).length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12px;"><b>발동 효과:</b> ${w.triggered.map(t=>`${escHtml(t.name)} (${t.type}, ${t.dur}s)`).join(', ')}</div>` : ''}
+</div>`;
+} else if (cat === 'set') {
+const s = SETS[id]; if (!s) return;
+titleEl.textContent = `장비 세트 도감 · ${s.full}`;
+const pTypes = [['chest','상의'],['greaves','신발'],['helm','머리 장식'],['bracers','손 장식']];
+const rows = [];
+pTypes.forEach(([pk, pl]) => {
+(s.pieces?.[pk] || []).forEach(it => {
+const em = it.el ? (ELEM_META[it.el] || ELEM_META.none) : null;
+rows.push(`<tr><td style="font-weight:700;">${pl}</td><td style="font-weight:800;">${escHtml(it.nameKo||it.name)} <span style="font-size:10px;color:var(--subtle);">${escHtml(it.name)}</span></td><td class="tc">${em?`<span class="el-dot" style="background:${em.c};margin-right:3px;"></span>${it.el==='none'?'무속':em.n}`:'공용'}</td><td class="num" style="font-size:11.5px;">${escHtml(fmtGearStatBrief(it))}</td></tr>`);
+});
+});
+bodyEl.innerHTML = `
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>${escHtml(s.full)}</span><div style="display:flex;gap:4px;flex-wrap:wrap;">${fmtSetElsDotsHtml(s.els||[])}</div></div>
+<div style="font-size:13px;line-height:1.55;"><b>2세트 / 4세트 효과:</b> ${escHtml(s.desc || '-')}</div>
+</div>
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>부위별 전설 장비 파츠 (+15강 기준)</span></div>
+<div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>부위</th><th>파츠명</th><th class="tc">속성</th><th>주옵 · 고정 · 발동 옵션</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+</div>`;
+} else if (cat === 'kibo') {
+const k = KIBOS[id]; if (!k) return;
+const em = ELEM_META[k.el || 'none'] || ELEM_META.none;
+const ks = k.stats || {}, gp = k.genesisPulse || {};
+titleEl.textContent = `키보 도감 · ${k.name}`;
+const tGenes = (k.talentPool || []).map(gk => KIBO_GENES[gk]).filter(Boolean);
+const rGenes = (k.recPool || []).map(gk => KIBO_GENES[gk]).filter(Boolean);
+bodyEl.innerHTML = `
+<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+<div class="wb-ico-lg" style="width:80px;height:80px;">${kiboIconHtml(k)}</div>
+<div style="flex:1;">
+<div style="font-size:18px;font-weight:800;">${escHtml(k.name)} <span class="cbadge dim num">${escHtml(k.dexNo||'')}</span> <span class="cbadge ok"><span class="el-dot" style="background:${em.c}"></span>${em.n}</span></div>
+<div class="seg" style="margin-top:8px;">
+<button class="${docsDetailKiboLv===0?'active':''}" onclick="docsDetailKiboLv=0;openDocsDetail('kibo','${escTip(k.id)}')">스킬 Lv.1</button>
+<button class="${docsDetailKiboLv===1?'active':''}" onclick="docsDetailKiboLv=1;openDocsDetail('kibo','${escTip(k.id)}')">스킬 Lv.5</button>
+</div>
+</div>
+</div>
+<div class="docs-stat-grid num">
+<div class="docs-stat-box"><div class="docs-stat-k">공격력 (+원맥)</div><div class="docs-stat-v">${fmt(ks.atk||0)} <span style="font-size:11px;color:var(--wind);">+${fmt(gp.atk||450)}</span></div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">HP (+원맥)</div><div class="docs-stat-v">${fmt(ks.hp||0)} <span style="font-size:11px;color:var(--wind);">+${fmt(gp.hp||13500)}</span></div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">방어력 (+원맥)</div><div class="docs-stat-v">${fmt(ks.def||0)} <span style="font-size:11px;color:var(--wind);">+${fmt(gp.def||338)}</span></div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">초월 강도</div><div class="docs-stat-v">${fmt((ks.mast||0)+(gp.mast||0))}</div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">치확 / 치피</div><div class="docs-stat-v">${((ks.cr||0)+(gp.cr||33.75)).toFixed(1)}% / ${ks.cd||150}%</div></div>
+<div class="docs-stat-box"><div class="docs-stat-k">파괴치</div><div class="docs-stat-v">${fmt((ks.poise||264)+(gp.poise||0))}</div></div>
+</div>
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>Q · ${escHtml(k.q?.name||'-')}</span><span class="cbadge dim num">배율 ${k.q?.dmg?.mult?.[docsDetailKiboLv]??0}% · 파괴 ${k.q?.poise??0}%</span></div>
+<div style="font-size:12.5px;line-height:1.55;">${escHtml(fmtKiboQShort(k, docsDetailKiboLv))}</div>
+${k.q?.desc?`<div style="margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.45;">${escHtml(k.q.desc)}</div>`:''}
+</div>
+${(k.normalSkills||[]).length || k.combo ? `<div class="docs-sec">
+<div class="docs-sec-hd"><span>일반 스킬 · 협동 스킬</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+${(k.normalSkills||[]).map(ns=>`<div style="padding:6px 9px;background:var(--bg);border:1px solid var(--border);border-radius:7px;"><b>${escHtml(ns.name)}</b> <span class="num" style="color:var(--accent);">${ns.mult?.[docsDetailKiboLv]??0}%</span> · 쿨타임 ${ns.cd}s · 아머 파괴 ${ns.poise||0}%</div>`).join('')}
+${k.combo?`<div style="padding:6px 9px;background:var(--bg);border:1px solid var(--accent-border);border-radius:7px;"><b>[협동] ${escHtml(k.combo.name)}</b> <span class="num" style="color:var(--accent);">${k.combo.mult?.[docsDetailKiboLv]??0}%</span> · 아머 파괴 ${k.combo.poise||10}%</div>`:''}
+</div>
+</div>`:''}
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>고유 패시브</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+${(k.passives||[]).map(p=>`<div style="padding:6px 9px;background:var(--bg);border:1px solid var(--border);border-radius:7px;"><b>${escHtml(p.name)}</b><div style="color:var(--muted);margin-top:2px;">${escHtml(fmtKiboPassiveShort(p, docsDetailKiboLv))}</div></div>`).join('') || '<span style="color:var(--subtle);">패시브 정보 없음</span>'}
+</div>
+</div>
+${(tGenes.length || rGenes.length) ? `<div class="docs-sec">
+<div class="docs-sec-hd"><span>선천 · 추천 인자</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;">
+${tGenes.map(g=>`<span class="gene-pill t" style="cursor:pointer;" onclick="openDocsDetail('gene','${escTip(g.key)}')">★ ${escHtml(g.name)}</span>`).join('')}
+${rGenes.map(g=>`<span class="gene-pill n" style="cursor:pointer;" onclick="openDocsDetail('gene','${escTip(g.key)}')">${escHtml(g.name)}</span>`).join('')}
+</div>
+</div>`:''}`;
+} else if (cat === 'gene') {
+const g = KIBO_GENES[id]; if (!g) return;
+const catLbl = g.cat === 'talent' ? '선천(고유)' : (g.cat === 'shiny' ? '반짝 ★6' : (g.cat === 'drawback' ? '디버프' : '일반'));
+titleEl.textContent = `인자 도감 · ${g.name}`;
+bodyEl.innerHTML = `
+<div class="docs-sec">
+<div class="docs-sec-hd"><span>${escHtml(g.name)} <span style="font-size:11.5px;color:var(--muted);font-weight:600;">${escHtml(g.nameEn||'')}</span></span><span class="cbadge ok">${catLbl} · #${escHtml(g.key)}</span></div>
+<table class="tbl"><thead><tr><th style="width:90px;">등급</th><th style="width:70px;" class="tc">성급</th><th>효과 설명</th></tr></thead><tbody>
+${(g.tiers||[]).map(t=>`<tr><td style="font-weight:800;">${escHtml(t.tier)}</td><td class="tc num" style="color:var(--maple);font-weight:800;">★${t.rarity}</td><td style="line-height:1.5;">${escHtml(t.desc)}</td></tr>`).join('')}
+</tbody></table>
+</div>`;
+}
+}
+
 async function bootApp(forceRefresh = false) {
 const overlay = document.getElementById('loadingOverlay'), errBox = document.getElementById('loadingErr'), errText = document.getElementById('loadingErrText');
 overlay.classList.remove('hidden'); errBox.style.display = 'none';
@@ -6111,8 +7035,11 @@ renderInitMarksGrid();
 renderSavedPresetBar();
 const badge = document.getElementById('dataStatusBadge');
 if (badge) badge.textContent = `${HERO_LIST.length}캐릭 · ${KIBO_LIST.length}키보 · ${SIGIL_LIST.length}영자 · ${KIBO_GENE_LIST.length}인자`;
+invalidateRankingCache();
 overlay.classList.add('hidden');
 runAll();
+if (activePage === 'view-ranking') renderRankingView();
+else if (activePage === 'view-docs') renderDocsView();
 if (forceRefresh) toast('GitHub 최신 데이터를 다시 불러왔습니다.');
 } catch (err) {
 console.error('[bootApp]', err);
