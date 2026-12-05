@@ -531,6 +531,16 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 .tm-inp:focus { outline: none; border-color: var(--accent); }
 .tm-inp.ov { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .tm-hero-hd { font-weight: 800; font-size: 11.5px; padding: 6px 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); color: var(--text); }
+.combo-sub { background: var(--bg); padding: 8px 12px; border-top: 1px dashed var(--border); }
+.combo-sub-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+.combo-sub-tbl th, .combo-sub-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--row-sep); }
+.combo-sub-tbl th { color: var(--muted); font-weight: 700; font-size: 10.5px; text-align: left; }
+.combo-sub-tbl th.tr, .combo-sub-tbl td.tr { text-align: right; }
+.combo-sub-tbl th.tc, .combo-sub-tbl td.tc { text-align: center; }
+.combo-badge { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 9.5px; font-weight: 700; background: var(--accent-soft); color: var(--accent); margin-left: 4px; vertical-align: middle; }
+.combo-badge.meas { background: rgba(52,211,153,0.14); color: var(--wind); }
+.st-rng-sel { font-size: 10.5px; padding: 2px 4px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-family: var(--mono); }
+.st-rng-sel.ov { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 
 /* Gene System UI */
 .gene-strip { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
@@ -663,7 +673,7 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <select id="heroSkillLv" onchange="markCustomPreset();runAll()">
 <option value="lv1">Lv.1</option>
 <option value="lv5">Lv.5</option>
-<option value="lv11" selected>Lv.11 (풀육성)</option>
+<option value="lv11" selected>Lv.12 (실측 풀육성)</option>
 </select>
 </div>
 </div>
@@ -710,8 +720,8 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-bottom:7px;">
 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="보스 아머 80% 파괴(잔여 20% ✦ 사각별) 기준 — 스타링크 협동(joint) 시전 시 아머 파괴(1.50×, 12초) 발동"><input type="checkbox" id="chkJointBreak" checked onchange="runAll()" />협동 시 파괴(✦80%·12s)</label>
 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="아레나·심연·던전 등 레벨 압박(0.96^ΔLv) 면제 스테이지. 해제 시 적 Lv > 공격자 Lv일 때 피해·강인도 감쇠 적용"><input type="checkbox" id="chkLvPressExempt" checked onchange="runAll()" />레벨압박 면제</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="궁극기(R) 컷신 동안 버프·아머파괴·키보 쿨타임 정지 (DPS 분모인 스테이지 타이머는 1.0× 유지)"><input type="checkbox" id="chkUltTimeStop" checked onchange="runAll()" />궁 컷신 정지</label>
-<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="스타링크 협동(1.20s @ 0.15×) · 극한 반격(1.05s @ 0.15×) · 완벽 가드(0.48s @ 0.20×) 월드 감속 반영"><input type="checkbox" id="chkSlowMo" checked onchange="runAll()" />협동·반격·가드 슬로우</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="궁극기(R) 컷신 동안 버프·아머파괴·키보 쿨타임 정지 (DPS 분모인 스테이지 타이머는 1.0× 유지)"><input type="checkbox" id="chkUltTimeStop" onchange="runAll()" />궁 컷신 정지</label>
+<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700;" title="스타링크 협동(1.20s @ 0.15×) · 극한 반격(1.05s @ 0.15×) · 완벽 가드(0.48s @ 0.20×) 월드 감속 반영"><input type="checkbox" id="chkSlowMo" onchange="runAll()" />협동·반격·가드 슬로우</label>
 </div>
 <div class="f-grid-3" style="margin-bottom:6px;">
 <div class="field"><label>궁 컷신 정지(초)</label><input type="number" id="ultStopSec" value="1.7" min="0" max="6" step="0.1" oninput="runAll()" /></div>
@@ -1185,6 +1195,16 @@ font-family: var(--mono); font-variant-numeric: tabular-nums;
 <div class="field"><label>캐릭터 슬롯</label><select id="smSlot" onchange="populateStepModalSkills()"></select></div>
 <div class="field"><label>스킬</label><select id="smSkill" onchange="onStepModalSkillChange()"></select></div>
 </div>
+<div id="smComboRow" style="display:none;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+<span style="font-size:11px;font-weight:700;color:var(--text);">평타 타수 범위 (부분타 캔슬·연계)</span>
+<span id="smComboPreview" class="num" style="font-size:11px;color:var(--accent);font-weight:700;"></span>
+</div>
+<div class="f-grid-2">
+<div class="field"><label>시작 타수</label><select id="smStFrom" onchange="onStepModalComboChange()"></select></div>
+<div class="field"><label>종료 타수</label><select id="smStTo" onchange="onStepModalComboChange()"></select></div>
+</div>
+</div>
 <div class="field"><label>모션 시간(초)</label><input type="number" id="smTime" step="0.05" min="0" /></div>
 <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;">
 <button class="btn sm" onclick="closeStepModal()">취소</button>
@@ -1648,12 +1668,78 @@ let tlFilter = 'all', tlShowAlways = false, lastSim = null;
 let cachedSigilRows = [], cachedKiboRows = [], cachedGeneRows = [];
 let geneEffSlotIdx = 7, geneEffCat = 'all', geneEffTier = 2, geneEffShowMode = 'top15';
 const LS_PRESETS_KEY = 'azur_dps_saved_presets_v1';
-const LS_AUTOSAVE_KEY = 'azur_dps_autosave_v2';
+const LS_AUTOSAVE_KEY = 'azur_dps_autosave_v3';
 let skillTimingOverrides = {};
+let skillComboOverrides = {};
+let expandedComboSkills = {};
 let savedPresets = [];
 let activeSavedPresetId = null;
 let timingEditorMode = 'step';
 let selectedBoardStep = -1;
+function lvScaleFromFinal(lvIdx) {
+return lvIdx === 0 ? (1 / 2.1) : (lvIdx === 1 ? (1.4 / 2.1) : 1.0);
+}
+function getEffectiveComboStages(heroId, skId) {
+const sk = (HERO_DB[heroId]?.skills || []).find(x => x.id === skId);
+const base = sk?.comboStages;
+if (!Array.isArray(base) || !base.length) return null;
+const ovMap = skillComboOverrides[`${heroId}::${skId}`] || {};
+return base.map((st, idx) => {
+const ov = ovMap[idx] || {};
+const time = (ov.time != null && Number.isFinite(ov.time)) ? ov.time : (st.time ?? 0);
+const mult = (ov.mult != null && Number.isFinite(ov.mult)) ? ov.mult : (st.mult ?? 0);
+const isTimeMod = Math.abs(time - (st.time ?? 0)) > 1e-4;
+const isMultMod = Math.abs(mult - (st.mult ?? 0)) > 1e-3;
+return {
+...st, idx,
+defTime: st.time ?? 0, defMult: st.mult ?? 0,
+time, mult,
+isTimeMod, isMultMod, isMod: isTimeMod || isMultMod
+};
+});
+}
+function getComboSlice(heroId, skId, step) {
+const stages = getEffectiveComboStages(heroId, skId);
+if (!stages || !stages.length) return null;
+const n = stages.length;
+const stFrom = clamp(parseInt(step?.stFrom, 10) || 1, 1, n);
+const stTo = clamp(parseInt(step?.stTo, 10) || n, stFrom, n);
+const isPartial = (stFrom !== 1 || stTo !== n);
+const slice = stages.slice(stFrom - 1, stTo);
+let time = 0, defTime = 0, finalMult = 0, defFinalMult = 0, poise = 0, en = 0, petEn = 0;
+let isStageMod = false;
+slice.forEach(s => {
+time += s.time; defTime += s.defTime;
+finalMult += s.mult; defFinalMult += s.defMult;
+poise += (s.poise || 0); en += (s.en || 0); petEn += (s.petEn || 0);
+if (s.isMod) isStageMod = true;
+});
+const hits = [];
+let tAcc = 0;
+slice.forEach(s => {
+const tScale = s.defTime > 1e-4 ? (s.time / s.defTime) : 1.0;
+const sh = (Array.isArray(s.hits) && s.hits.length) ? s.hits : [[Math.max(0.05, s.defTime * 0.55), 1.0]];
+sh.forEach(([hOff, hW]) => {
+const w = finalMult > 0 ? ((s.mult * hW) / finalMult) : (1 / slice.length);
+hits.push([Number((tAcc + hOff * tScale).toFixed(3)), Number(w.toFixed(5))]);
+});
+tAcc += s.time;
+});
+if (hits.length) {
+const ws = hits.reduce((a, x) => a + x[1], 0);
+if (ws > 0 && Math.abs(ws - 1.0) > 1e-6) hits[hits.length - 1][1] = Number((hits[hits.length - 1][1] + (1 - ws)).toFixed(5));
+}
+const lblFrom = stages[stFrom - 1].label || `${stFrom}타`;
+const lblTo = stages[stTo - 1].label || `${stTo}타`;
+const rangeText = stFrom === stTo ? lblFrom : `${lblFrom.replace('타','')}~${lblTo}`;
+return {
+stagesCount: n, stFrom, stTo, isPartial, isStageMod, rangeText,
+time: Number(time.toFixed(3)), defTime: Number(defTime.toFixed(3)),
+finalMult: Number(finalMult.toFixed(2)), defFinalMult: Number(defFinalMult.toFixed(2)),
+poise: Number(poise.toFixed(2)), en: Number(en.toFixed(3)), petEn: Number(petEn.toFixed(3)),
+hits
+};
+}
 function getSkillDefaultTiming(heroId, skId) {
 if (skId === 'kibo_q') return { time: 0 };
 if (skId === 'wait') return { time: 1.0 };
@@ -1662,10 +1748,24 @@ return { time: sk?.motion?.time ?? 0 };
 }
 function getEffectiveTiming(heroId, skId, step) {
 const def = getSkillDefaultTiming(heroId, skId);
+const cs = getComboSlice(heroId, skId, step);
 const skOv = skillTimingOverrides[`${heroId}::${skId}`] || {};
-const baseTime = skOv.time != null ? skOv.time : def.time;
+let baseTime;
+if (cs) {
+if (cs.isStageMod || cs.isPartial) baseTime = cs.time;
+else baseTime = skOv.time != null ? skOv.time : cs.time;
+} else {
+baseTime = skOv.time != null ? skOv.time : def.time;
+}
+const refDefTime = cs ? cs.defTime : def.time;
 const time = step?.tOv != null ? step.tOv : baseTime;
-return { time, baseTime, defTime: def.time, isStepOv: step?.tOv != null, isSkillOv: skOv.time != null, isModified: Math.abs(time - def.time) > 1e-4 };
+return {
+time, baseTime, defTime: refDefTime,
+isStepOv: step?.tOv != null,
+isSkillOv: skOv.time != null || (cs?.isStageMod || false),
+isModified: Math.abs(time - refDefTime) > 1e-4 || (cs?.isStageMod || false) || (cs?.isPartial || false),
+comboSlice: cs
+};
 }
 const initMarks = {};
 ALL_ELEMS.forEach(e => { initMarks[e] = 0; });
@@ -1817,9 +1917,9 @@ isBoss: document.getElementById('chkBossEnemy')?.checked ?? true,
 setElemBonusOn: document.getElementById('chkSetElemBonus')?.checked ?? true,
 jointBreakOnly: document.getElementById('chkJointBreak')?.checked ?? true,
 lvPressExempt: document.getElementById('chkLvPressExempt')?.checked ?? true,
-ultTimeStop: document.getElementById('chkUltTimeStop')?.checked ?? true,
+ultTimeStop: document.getElementById('chkUltTimeStop')?.checked ?? false,
 ultStopSec: clamp(+(document.getElementById('ultStopSec')?.value ?? 1.7), 0, 10),
-slowMoOn: document.getElementById('chkSlowMo')?.checked ?? true,
+slowMoOn: document.getElementById('chkSlowMo')?.checked ?? false,
 jointSlowDur: clamp(+(document.getElementById('jointSlowDur')?.value ?? 1.2), 0, 4),
 jointSlowScale: clamp(+(document.getElementById('jointSlowScale')?.value ?? 0.15), 0.01, 1.0),
 counterSlowDur: clamp(+(document.getElementById('counterSlowDur')?.value ?? 1.05), 0, 3),
@@ -3110,7 +3210,8 @@ if (timeMode === 'stop') st.stoppedTime += savedT;
 else if (timeMode === 'slow') st.slowedTime += savedT;
 const startT = st.clock, endT = startT + dur;
 const realStartT = st.realClock, realEndT = realStartT + realDur;
-const rawHits = (!sk.isKiboQ && env.multiHitOn && Array.isArray(sk.dmg?.hits) && sk.dmg.hits.length > 0) ? sk.dmg.hits : null;
+const _cs = !sk.isKiboQ ? _tm.comboSlice : null;
+const rawHits = (!sk.isKiboQ && env.multiHitOn) ? ((_cs && _cs.hits.length > 0) ? _cs.hits : ((Array.isArray(sk.dmg?.hits) && sk.dmg.hits.length > 0) ? sk.dmg.hits : null)) : null;
 const rawHitOff = rawHits ? (sk.marks?.consT != null ? sk.marks.consT : rawHits[Math.floor(rawHits.length / 2)][0]) : (realDur * 0.5);
 const hitT = startT + mapStepTime(rawHitOff, freezeDur, slowDur, slowScale);
 const rawCastOff = rawHits ? Math.min(rawHitOff, Math.min(rawHits[0][0], realDur * 0.5)) : rawHitOff;
@@ -3388,9 +3489,11 @@ enCdMap[cdK] = castT + 6; sigTrig[si].hits++;
 }
 
 const lvBase = sk.isKiboQ ? kiboLvBase : heroLvBase, dmgEl = sk.dmg?.el || 'none';
-const skPoise = sk.motion?.poise || 0;
+const skPoise = _cs ? _cs.poise : (sk.motion?.poise || 0);
 const catName = tagToCat(sk.tag, !!sk.isKiboQ);
-const srcLabel = sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${sk.name}`;
+const dispSkName = _cs && _cs.isPartial ? `${sk.name} [${_cs.rangeText}]` : sk.name;
+const dispSkShort = _cs && _cs.isPartial ? `${sk.short}(${_cs.rangeText})` : sk.short;
+const srcLabel = sk.isKiboQ ? `${kb.name} - ${kb.q.name}` : `${p.id} - ${dispSkName}`;
 
 if (sk.isKiboQ) {
 const kbBefore = kiboEn[si];
@@ -3526,7 +3629,7 @@ logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, i
 } else {
 // Hero skill: compute total multPct & apply hero gauge/resource rules
 const hgStep = gaugeStates[si];
-let multPct = sk.dmg?.mult?.[env.heroLvIdx] || 0;
+let multPct = _cs ? Number((_cs.finalMult * lvScaleFromFinal(env.heroLvIdx)).toFixed(2)) : (sk.dmg?.mult?.[env.heroLvIdx] || 0);
 let sookDowngradedTo = null;
 if (p.id === '도산소옥') {
 if (isSookBond) {
@@ -3572,8 +3675,10 @@ pushGauge(si, hitT, hgStep.val, (marks.dark || 0) >= 2);
 const used = Math.min(6, hgStep.val);
 hgStep.val -= used;
 const hasClarity = (marks.dark || 0) >= 2;
-const base5 = [591, 827, 1182][env.heroLvIdx], oniPer = [90, 126, 180][env.heroLvIdx];
-multPct = base5 + used * oniPer * (hasClarity ? 1.5 : 1.0);
+const lvSc = lvScaleFromFinal(env.heroLvIdx);
+const fracKisu = _cs ? ((_cs.defFinalMult > 0 ? _cs.finalMult / _cs.defFinalMult : 1.0) * ((_cs.stTo - _cs.stFrom + 1) / _cs.stagesCount)) : 1.0;
+const base5 = 1115.1 * lvSc * fracKisu, oniPer = 210.0 * lvSc;
+multPct = (_cs && _cs.isStageMod) ? (multPct * (used > 0 && hasClarity ? 1.25 : 1.0)) : (base5 + used * oniPer * (hasClarity ? 1.5 : 1.0));
 if (used > 0) { hgStep.triggers++; markNotes.push(`업화-${used}${hasClarity?' 명경+50%':''}`); }
 else { hgStep.shortages++; markNotes.push('⚠업화0'); }
 pushGauge(si, hitT, hgStep.val, hasClarity);
@@ -3637,7 +3742,7 @@ ultEn[si] = Math.max(0, ultEn[si] - 100);
 energyEvents.push({ t:startT, si, kind:'ult', before:ultBefore, after:ultEn[si], shortage:ultShort });
 pushEnergyPoint(startT + 0.001);
 }
-const logEntry = { idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, skillTag:sk.tag, startT, endT, hitEndT:endT, dur, realDur, realStartT, realEndT, timeMode, savedT, slowScale, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:false, breakTicks:0, tickDetails:[], _wSum:0, enGain:0, petEnGain:0, ultAfter:ultEn[si], kiboAfter:kiboEn[si], enBefore:ultBefore, enShort:ultShort, bd:{ atk:0, mast:0, defM:0, elM:0, genM:0, critM:0, oCritM:0, brkM:0, mult:multPct } };
+const logEntry = { idx:stepIdx+1, si, heroId:p.id, skillName:dispSkName, short:dispSkShort, skillTag:sk.tag, startT, endT, hitEndT:endT, dur, realDur, realStartT, realEndT, timeMode, savedT, slowScale, markNotes:'', directDmg:0, olDmg:0, trueDmg:0, total:0, poiseDealt:0, isBreak:false, breakTicks:0, tickDetails:[], _wSum:0, enGain:0, petEnGain:0, ultAfter:ultEn[si], kiboAfter:kiboEn[si], enBefore:ultBefore, enShort:ultShort, bd:{ atk:0, mast:0, defM:0, elM:0, genM:0, critM:0, oCritM:0, brkM:0, mult:multPct } };
 logs.push(logEntry);
 
 const hitList = rawHits || [[realDur * 0.5, 1.0]];
@@ -3856,8 +3961,8 @@ logEntry.markNotes = (logEntry.markNotes ? logEntry.markNotes + ' ' : '') + bNot
 }
 if (dur > 0) advanceEnergyTime(startT, endT, si);
 if (dur > 0 && endT > hitT) processKiboNormalSkillsWindow(si, hitT, endT);
-const skSp = sk.motion?.en || 0;
-const skPetSp = sk.motion?.petEn || 0;
+const skSp = _cs ? _cs.en : (sk.motion?.en || 0);
+const skPetSp = _cs ? _cs.petEn : (sk.motion?.petEn || 0);
 const gRes = grantSkillEnergy(si, skSp, skPetSp, hitT);
 let bonusSelfU = 0;
 (sk.enBonus || []).forEach((eb, ebi) => {
@@ -4630,7 +4735,8 @@ const isW = st.k === 'wait';
 const p = party[st.s] || party[0], sk = isW ? {short:'공백'} : (st.k==='kibo_q' ? {short:'Q'} : (HERO_DB[p.id]?.skills.find(x=>x.id===st.k)||{short:st.k}));
 const tm = getEffectiveTiming(p.id, st.k, st);
 const footTxt = `${tm.time.toFixed(2)}s`;
-const midHtml = isW ? `<div class="tile-mid" style="color:var(--muted);"><span style="font-size:16px;">⏱</span><div class="tile-lbl">공백</div></div>` : `<div class="tile-mid"><div class="tile-av">${avatarHtml(p.id)}</div><div class="tile-lbl">${sk.short}</div></div>`;
+const lblShort = tm.comboSlice && tm.comboSlice.isPartial ? `${sk.short}(${tm.comboSlice.rangeText})` : sk.short;
+const midHtml = isW ? `<div class="tile-mid" style="color:var(--muted);"><span style="font-size:16px;">⏱</span><div class="tile-lbl">공백</div></div>` : `<div class="tile-mid"><div class="tile-av">${avatarHtml(p.id)}</div><div class="tile-lbl">${escHtml(lblShort)}</div></div>`;
 return `<div class="tile ${idx===selectedBoardStep?'sel-tile':''}" draggable="true" style="border-top-color:${isW?'#64748b':sCols[st.s]};${isW?'border-style:dashed;':''}" onclick="selectBoardStep(${idx})" ondragstart="dragFromIdx=${idx};this.classList.add('dragging')" ondragend="this.classList.remove('dragging');document.querySelectorAll('.tile').forEach(el=>el.classList.remove('drag-over'))" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropTile(${idx})">
 <div class="tile-top"><span>#${idx+1}</span><div class="tile-acts"><button class="tile-ico" onclick="event.stopPropagation();openStepModal(${idx})">⚙</button><button class="tile-ico" onclick="event.stopPropagation();removeStep(${idx})">×</button></div></div>
 ${midHtml}
@@ -4675,8 +4781,9 @@ return;
 wrap.innerHTML = `<table class="tbl num">
 <thead><tr>
 <th style="width:42px;">#</th>
-<th style="min-width:170px;">캐릭터 · 스킬</th>
-<th class="tr" style="width:96px;">기본값</th>
+<th style="min-width:190px;">캐릭터 · 스킬</th>
+<th style="width:128px;">평타 타수</th>
+<th class="tr" style="width:92px;">기본값</th>
 <th class="tr" style="width:105px;">딜레이(초)</th>
 <th class="tc" style="width:62px;">복원</th>
 </tr></thead>
@@ -4686,13 +4793,26 @@ if (!p || !HERO_DB[p.id]) return '';
 const isW = st.k === 'wait';
 const sk = isW ? { name:'공백 (이동·회피·기타)', short:'공백' } : (st.k === 'kibo_q' ? { name:`Q ${(KIBOS[p.kibo||'none']||KIBOS.none).q.name}`, short:'Q' } : (HERO_DB[p.id].skills.find(x => x.id === st.k) || { name:st.k, short:st.k }));
 const tm = getEffectiveTiming(p.id, st.k, st);
+const cs = tm.comboSlice;
 const tMod = Math.abs(tm.time - tm.defTime) > 1e-4;
+let rngHtml = `<span style="color:var(--subtle);font-size:10.5px;">-</span>`;
+if (cs) {
+const stages = getEffectiveComboStages(p.id, st.k) || [];
+const optHtml = (sel) => stages.map((s, i) => `<option value="${i+1}" ${i+1===sel?'selected':''}>${escHtml(s.label || `${i+1}타`)}</option>`).join('');
+rngHtml = `<div style="display:inline-flex;align-items:center;gap:3px;" onclick="event.stopPropagation()">
+<select class="st-rng-sel ${cs.isPartial?'ov':''}" title="시작 타수" onchange="onStepComboRangeChange(${idx},this.value,null)">${optHtml(cs.stFrom)}</select>
+<span style="color:var(--muted);font-size:10px;">~</span>
+<select class="st-rng-sel ${cs.isPartial?'ov':''}" title="종료 타수" onchange="onStepComboRangeChange(${idx},null,this.value)">${optHtml(cs.stTo)}</select>
+</div>`;
+}
+const hasAnyOv = tm.isStepOv || (cs && cs.isPartial);
 return `<tr id="tmRow_${idx}" class="${idx===selectedBoardStep?'sel':''}" onclick="selectedBoardStep=${idx};renderCycleBoard()">
 <td style="font-weight:800;color:var(--muted);">${idx+1}</td>
-<td style="font-family:var(--sans);font-weight:700;${isW?'color:var(--muted);':''}">${isW?'⏱ 공백 (이동·회피·기타)':`<span style="color:${sCols[st.s]};font-weight:800;">${st.s+1}P</span> ${escHtml(p.id)} · ${escHtml(sk.name)}`}</td>
+<td style="font-family:var(--sans);font-weight:700;${isW?'color:var(--muted);':''}">${isW?'⏱ 공백 (이동·회피·기타)':`<span style="color:${sCols[st.s]};font-weight:800;">${st.s+1}P</span> ${escHtml(p.id)} · ${escHtml(sk.name)}`}${cs?` <span style="font-size:10px;color:var(--muted);font-family:var(--mono);">${cs.finalMult.toFixed(1)}%</span>`:''}</td>
+<td>${rngHtml}</td>
 <td class="tr" style="color:var(--subtle);font-size:10.5px;">${tm.defTime.toFixed(2)}s</td>
 <td class="tr"><input type="number" class="tm-inp ${tMod?'ov':''}" step="0.05" min="0" value="${Number(tm.time.toFixed(3))}" onclick="event.stopPropagation()" oninput="onStepTimingInput(${idx},this.value,this)" /></td>
-<td class="tc">${tm.isStepOv?`<button class="btn xs" onclick="event.stopPropagation();resetStepTiming(${idx})">복원</button>`:`<span style="color:var(--subtle);">-</span>`}</td>
+<td class="tc">${hasAnyOv?`<button class="btn xs" onclick="event.stopPropagation();resetStepTiming(${idx})">복원</button>`:`<span style="color:var(--subtle);">-</span>`}</td>
 </tr>`;
 }).join('')}</tbody></table>`;
 } else {
@@ -4704,21 +4824,114 @@ const skList = [{ id:'kibo_q', name:`Q ${kb.id==='none'?'키보 특수 스킬':k
 const rowsHtml = skList.map(sk => {
 const cnt = cycle.filter(c => c.s === si && c.k === sk.id).length;
 const tm = getEffectiveTiming(p.id, sk.id, null);
+const cs = tm.comboSlice;
+const stages = cs ? getEffectiveComboStages(p.id, sk.id) : null;
 const tMod = Math.abs(tm.time - tm.defTime) > 1e-4;
 const hidEsc = escTip(p.id), skEsc = escTip(sk.id);
-return `<tr>
-<td style="font-family:var(--sans);font-weight:700;">${escHtml(sk.name)} ${cnt>0?`<span class="tag tag-a num">×${cnt}</span>`:`<span style="font-size:10px;color:var(--subtle);">미사용</span>`}</td>
+const expKey = `${p.id}::${sk.id}`;
+const isExp = !!expandedComboSkills[expKey];
+const domKey = `sk_${si}_${sk.id.replace(/[^a-zA-Z0-9_]/g,'_')}`;
+const finalMultDisp = cs ? cs.finalMult : (sk.dmg?.mult?.[2] ?? 0);
+const comboToggleBtn = stages ? `<button class="btn xs ${cs.isStageMod?'primary':''}" style="margin-left:6px;" onclick="toggleComboEditor('${hidEsc}','${skEsc}')">타수별(${stages.length}타) ${isExp?'▴':'▾'}</button>` : '';
+let mainRow = `<tr>
+<td style="font-family:var(--sans);font-weight:700;">${escHtml(sk.name)} ${cnt>0?`<span class="tag tag-a num">×${cnt}</span>`:`<span style="font-size:10px;color:var(--subtle);">미사용</span>`}${comboToggleBtn}</td>
+<td class="tr" id="totM_${domKey}" style="font-size:11px;color:${cs?.isStageMod?'var(--accent)':'var(--muted)'};font-weight:${cs?.isStageMod?'800':'600'};">${finalMultDisp>0?`${finalMultDisp.toFixed(1)}%`:'-'}</td>
 <td class="tr" style="color:var(--subtle);font-size:10.5px;">${tm.defTime.toFixed(2)}s</td>
-<td class="tr"><input type="number" class="tm-inp ${tMod?'ov':''}" step="0.05" min="0" value="${Number(tm.time.toFixed(3))}" oninput="onSkillTimingInput('${hidEsc}','${skEsc}',this.value,this)" /></td>
+<td class="tr"><input type="number" id="totT_${domKey}" class="tm-inp ${tMod?'ov':''}" step="0.05" min="0" value="${Number(tm.time.toFixed(3))}" oninput="onSkillTimingInput('${hidEsc}','${skEsc}',this.value,this)" /></td>
 <td class="tc">${tm.isSkillOv?`<button class="btn xs" onclick="resetSkillTiming('${hidEsc}','${skEsc}')">복원</button>`:`<span style="color:var(--subtle);">-</span>`}</td>
 </tr>`;
+if (stages && isExp) {
+const subRows = stages.map((stObj, stIdx) => `<tr>
+<td style="font-family:var(--sans);font-weight:700;">${escHtml(stObj.label || `${stIdx+1}타`)}${stObj.measured?'<span class="combo-badge meas">실측</span>':''}</td>
+<td class="tr" style="color:var(--subtle);font-size:10.5px;">${stObj.defTime.toFixed(2)}s</td>
+<td class="tr"><input type="number" class="tm-inp ${stObj.isTimeMod?'ov':''}" style="width:68px;" step="0.02" min="0" value="${Number(stObj.time.toFixed(3))}" oninput="onComboStageInput('${hidEsc}','${skEsc}',${stIdx},'time',this.value,this,'${domKey}')" /></td>
+<td class="tr" style="color:var(--subtle);font-size:10.5px;">${stObj.defMult.toFixed(1)}%</td>
+<td class="tr"><input type="number" class="tm-inp ${stObj.isMultMod?'ov':''}" style="width:78px;" step="1" min="0" value="${Number(stObj.mult.toFixed(1))}" oninput="onComboStageInput('${hidEsc}','${skEsc}',${stIdx},'mult',this.value,this,'${domKey}')" /></td>
+<td class="tc">${stObj.isMod?`<button class="btn xs" onclick="resetComboStage('${hidEsc}','${skEsc}',${stIdx})">복원</button>`:`<span style="color:var(--subtle);">-</span>`}</td>
+</tr>`).join('');
+mainRow += `<tr><td colspan="5" style="padding:0;"><div class="combo-sub">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;font-size:10.5px;color:var(--muted);">
+<span>평타 타수별 시간(초) · 최종 배율(Lv.12 %) 직접 수정</span>
+${cs.isStageMod?`<button class="btn xs" onclick="resetSkillComboAll('${hidEsc}','${skEsc}')">이 평타 전체 복원</button>`:''}
+</div>
+<table class="combo-sub-tbl num">
+<thead><tr><th>타수</th><th class="tr">기본 시간</th><th class="tr">시간(초)</th><th class="tr">기본 최종배율</th><th class="tr">최종배율(%)</th><th class="tc">복원</th></tr></thead>
+<tbody>${subRows}</tbody>
+</table></div></td></tr>`;
+}
+return mainRow;
 }).join('');
 return `<div style="margin-bottom:8px;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
 <div class="tm-hero-hd"><span style="color:${sCols[si]};">${si+1}P</span> · ${escHtml(p.id)}</div>
-<table class="tbl num"><thead><tr><th>스킬 · 사용 횟수</th><th class="tr" style="width:96px;">기본값</th><th class="tr" style="width:105px;">딜레이(초)</th><th class="tc" style="width:62px;">복원</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+<table class="tbl num"><thead><tr><th>스킬 · 사용 횟수</th><th class="tr" style="width:86px;">최종배율</th><th class="tr" style="width:82px;">기본시간</th><th class="tr" style="width:100px;">딜레이(초)</th><th class="tc" style="width:62px;">복원</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
 }).join('');
 wrap.innerHTML = blocks;
 }
+}
+function toggleComboEditor(heroId, skId) {
+const key = `${heroId}::${skId}`;
+expandedComboSkills[key] = !expandedComboSkills[key];
+renderTimingEditor();
+}
+function onComboStageInput(heroId, skId, stageIdx, field, valStr, inpEl, domKey) {
+const v = parseFloat(valStr);
+if (!Number.isFinite(v) || v < 0) return;
+const sk = (HERO_DB[heroId]?.skills || []).find(x => x.id === skId);
+const baseSt = sk?.comboStages?.[stageIdx];
+if (!baseSt) return;
+const key = `${heroId}::${skId}`;
+if (!skillComboOverrides[key]) skillComboOverrides[key] = {};
+if (!skillComboOverrides[key][stageIdx]) skillComboOverrides[key][stageIdx] = {};
+const defVal = field === 'time' ? (baseSt.time ?? 0) : (baseSt.mult ?? 0);
+const tol = field === 'time' ? 1e-4 : 1e-3;
+if (Math.abs(v - defVal) < tol) delete skillComboOverrides[key][stageIdx][field];
+else skillComboOverrides[key][stageIdx][field] = v;
+if (!Object.keys(skillComboOverrides[key][stageIdx]).length) delete skillComboOverrides[key][stageIdx];
+if (!Object.keys(skillComboOverrides[key]).length) delete skillComboOverrides[key];
+if (field === 'time') {
+delete skillTimingOverrides[key];
+}
+if (inpEl) inpEl.classList.toggle('ov', Math.abs(v - defVal) > tol);
+const cs = getComboSlice(heroId, skId, null);
+if (cs && domKey) {
+const mEl = document.getElementById(`totM_${domKey}`);
+const tEl = document.getElementById(`totT_${domKey}`);
+if (mEl) { mEl.textContent = `${cs.finalMult.toFixed(1)}%`; mEl.style.color = cs.isStageMod ? 'var(--accent)' : 'var(--muted)'; }
+if (tEl) { tEl.value = Number(cs.time.toFixed(3)); tEl.classList.toggle('ov', Math.abs(cs.time - cs.defTime) > 1e-4); }
+}
+runAll({ skipTimingEditor: true });
+}
+function resetComboStage(heroId, skId, stageIdx) {
+const key = `${heroId}::${skId}`;
+if (skillComboOverrides[key]) {
+delete skillComboOverrides[key][stageIdx];
+if (!Object.keys(skillComboOverrides[key]).length) delete skillComboOverrides[key];
+}
+runAll(); toast(`${stageIdx+1}타 수치를 기본값으로 복원했습니다.`);
+}
+function resetSkillComboAll(heroId, skId) {
+const key = `${heroId}::${skId}`;
+delete skillComboOverrides[key];
+delete skillTimingOverrides[key];
+runAll(); toast('평타 타수별 시간·배율을 기본값으로 복원했습니다.');
+}
+function onStepComboRangeChange(idx, fromStr, toStr) {
+const st = cycle[idx];
+if (!st) return;
+const p = party[st.s];
+const stages = getEffectiveComboStages(p?.id, st.k);
+if (!stages || !stages.length) return;
+const n = stages.length;
+let f = fromStr != null ? parseInt(fromStr, 10) : (st.stFrom || 1);
+let t = toStr != null ? parseInt(toStr, 10) : (st.stTo || n);
+f = clamp(f || 1, 1, n);
+t = clamp(t || n, 1, n);
+if (fromStr != null && f > t) t = f;
+if (toStr != null && t < f) f = t;
+if (f === 1 && t === n) { delete st.stFrom; delete st.stTo; }
+else { st.stFrom = f; st.stTo = t; }
+st.tOv = undefined;
+runAll();
 }
 function onStepTimingInput(idx, valStr, inpEl) {
 const st = cycle[idx];
@@ -4726,7 +4939,7 @@ if (!st) return;
 const p = party[st.s];
 const v = parseFloat(valStr);
 if (!Number.isFinite(v) || v < 0) return;
-const tmBefore = getEffectiveTiming(p.id, st.k, null);
+const tmBefore = getEffectiveTiming(p.id, st.k, { stFrom: st.stFrom, stTo: st.stTo });
 st.tOv = Math.abs(v - tmBefore.baseTime) < 1e-4 ? undefined : v;
 const tmNow = getEffectiveTiming(p.id, st.k, st);
 if (inpEl) inpEl.classList.toggle('ov', Math.abs(tmNow.time - tmNow.defTime) > 1e-4);
@@ -4748,17 +4961,22 @@ runAll({ skipTimingEditor: true });
 function resetStepTiming(idx) {
 if (!cycle[idx]) return;
 cycle[idx].tOv = undefined;
-runAll(); toast(`#${idx+1} 스텝 시간을 기본값으로 복원했습니다.`);
+delete cycle[idx].stFrom;
+delete cycle[idx].stTo;
+runAll(); toast(`#${idx+1} 스텝 시간·타수를 기본값으로 복원했습니다.`);
 }
 function resetSkillTiming(heroId, skId) {
-delete skillTimingOverrides[`${heroId}::${skId}`];
+const key = `${heroId}::${skId}`;
+delete skillTimingOverrides[key];
+delete skillComboOverrides[key];
 cycle.forEach(c => { if (party[c.s]?.id === heroId && c.k === skId) c.tOv = undefined; });
-runAll(); toast('스킬 시간을 기본값으로 복원했습니다.');
+runAll(); toast('스킬 시간·타수를 기본값으로 복원했습니다.');
 }
 function resetAllTimings() {
 skillTimingOverrides = {};
-cycle.forEach(c => { c.tOv = undefined; });
-runAll(); toast('모든 스킬 딜레이 시간을 기본값으로 복원했습니다.');
+skillComboOverrides = {};
+cycle.forEach(c => { c.tOv = undefined; delete c.stFrom; delete c.stTo; });
+runAll(); toast('모든 스킬 딜레이 및 평타 타수 설정을 기본값으로 복원했습니다.');
 }
 
 /* ---- LocalStorage Saved Presets & Autosave ---- */
@@ -4770,6 +4988,7 @@ party: JSON.parse(JSON.stringify(party)),
 cycle: JSON.parse(JSON.stringify(cycle)),
 initMarks: { ...initMarks },
 skillTimingOverrides: JSON.parse(JSON.stringify(skillTimingOverrides)),
+skillComboOverrides: JSON.parse(JSON.stringify(skillComboOverrides)),
 build: {
 heroLv:+getV('heroLv'), sigilLvNum:+getV('sigilLvNum'), kiboLv:+getV('kiboLv'),
 gearEnh:+getV('gearEnh'), gearGrade:getV('gearGrade'),
@@ -4799,6 +5018,7 @@ ALL_ELEMS.forEach(e => { initMarks[e] = clamp(parseInt(snap.initMarks[e], 10) ||
 renderInitMarksGrid();
 }
 skillTimingOverrides = snap.skillTimingOverrides ? JSON.parse(JSON.stringify(snap.skillTimingOverrides)) : {};
+skillComboOverrides = snap.skillComboOverrides ? JSON.parse(JSON.stringify(snap.skillComboOverrides)) : {};
 if (snap.build) {
 const b = snap.build;
 ['heroLv','sigilLvNum','kiboLv','gearEnh','gearGrade','heroSkillLv','kiboSkillLv','kiboPot','kiboBuildMode','critMode','enemyLv','enemyDef','enemyRes','enemyPoise','enemyElem','initLastMark','initUltEn','initKiboEn','ultStopSec','jointSlowDur','jointSlowScale','counterSlowDur','counterSlowScale','guardSlowDur','guardSlowScale'].forEach(k => {
@@ -5728,28 +5948,68 @@ function openStepModal(idx) {
 editingStepIdx = idx; const st = cycle[idx];
 document.getElementById('stepModalTitle').textContent = `#${idx+1} 스텝 수정`;
 document.getElementById('smSlot').innerHTML = party.map((p,i)=>`<option value="${i}" ${i===st.s?'selected':''}>${i+1}P · ${escHtml(p.id)}</option>`).join('');
-populateStepModalSkills(st.k, st.tOv); document.getElementById('stepModal').classList.add('open');
+populateStepModalSkills(st.k, st.tOv, st.stFrom, st.stTo); document.getElementById('stepModal').classList.add('open');
 }
-function populateStepModalSkills(selK, tOv) {
+function populateStepModalCombo(heroId, skId, stFrom, stTo) {
+const row = document.getElementById('smComboRow');
+const stages = getEffectiveComboStages(heroId, skId);
+if (!row) return;
+if (!stages || !stages.length) { row.style.display = 'none'; return; }
+row.style.display = 'block';
+const n = stages.length;
+const f = clamp(parseInt(stFrom, 10) || 1, 1, n);
+const t = clamp(parseInt(stTo, 10) || n, f, n);
+const opts = (sel) => stages.map((s, i) => `<option value="${i+1}" ${i+1===sel?'selected':''}>${escHtml(s.label || `${i+1}타`)} (${s.time.toFixed(2)}s · ${s.mult.toFixed(1)}%)</option>`).join('');
+document.getElementById('smStFrom').innerHTML = opts(f);
+document.getElementById('smStTo').innerHTML = opts(t);
+const cs = getComboSlice(heroId, skId, { stFrom: f, stTo: t });
+const pv = document.getElementById('smComboPreview');
+if (pv && cs) pv.textContent = `${cs.rangeText} · ${cs.time.toFixed(2)}s · 최종 ${cs.finalMult.toFixed(1)}%`;
+}
+function onStepModalComboChange() {
+const si = +document.getElementById('smSlot').value || 0, k = document.getElementById('smSkill').value;
+const heroId = party[si].id;
+const stages = getEffectiveComboStages(heroId, k);
+if (!stages) return;
+let f = +document.getElementById('smStFrom').value || 1;
+let t = +document.getElementById('smStTo').value || stages.length;
+if (f > t) { t = f; document.getElementById('smStTo').value = t; }
+const cs = getComboSlice(heroId, k, { stFrom: f, stTo: t });
+const pv = document.getElementById('smComboPreview');
+if (pv && cs) pv.textContent = `${cs.rangeText} · ${cs.time.toFixed(2)}s · 최종 ${cs.finalMult.toFixed(1)}%`;
+if (cs) document.getElementById('smTime').value = cs.time;
+}
+function populateStepModalSkills(selK, tOv, stFrom, stTo) {
 const si = +document.getElementById('smSlot').value || 0, sks = HERO_DB[party[si].id]?.skills || [];
 document.getElementById('smSkill').innerHTML = [`<option value="wait" ${selK==='wait'?'selected':''}>⏱ 공백 (이동·회피·기타 대기)</option>`, `<option value="kibo_q" ${selK==='kibo_q'?'selected':''}>Q 동반 키보 특수 스킬</option>`].concat(sks.map(sk=>`<option value="${sk.id}" ${selK===sk.id?'selected':''}>${escHtml(sk.name)}</option>`)).join('');
-const tm = getEffectiveTiming(party[si].id, selK || document.getElementById('smSkill').value, { tOv });
+const kNow = selK || document.getElementById('smSkill').value;
+populateStepModalCombo(party[si].id, kNow, stFrom, stTo);
+const tm = getEffectiveTiming(party[si].id, kNow, { tOv, stFrom, stTo });
 document.getElementById('smTime').value = tm.time;
 }
 function onStepModalSkillChange() {
 const si = +document.getElementById('smSlot').value || 0, k = document.getElementById('smSkill').value;
+populateStepModalCombo(party[si].id, k, null, null);
 const tm = getEffectiveTiming(party[si].id, k, null);
 document.getElementById('smTime').value = tm.baseTime;
 }
 function saveStepModal() {
 if (editingStepIdx < 0 || editingStepIdx >= cycle.length) return;
 const s = +document.getElementById('smSlot').value || 0, k = document.getElementById('smSkill').value;
+const stages = getEffectiveComboStages(party[s].id, k);
+let stFrom, stTo;
+if (stages && stages.length) {
+const f = clamp(+document.getElementById('smStFrom').value || 1, 1, stages.length);
+const t = clamp(+document.getElementById('smStTo').value || stages.length, f, stages.length);
+if (f !== 1 || t !== stages.length) { stFrom = f; stTo = t; }
+}
 const tV = parseFloat(document.getElementById('smTime').value);
-const tm = getEffectiveTiming(party[s].id, k, null);
-cycle[editingStepIdx] = {
-s, k,
-tOv: (Number.isFinite(tV) && Math.abs(tV - tm.baseTime) > 1e-4) ? tV : undefined
-};
+const tm = getEffectiveTiming(party[s].id, k, { stFrom, stTo });
+const nextStep = { s, k };
+if (stFrom != null) nextStep.stFrom = stFrom;
+if (stTo != null) nextStep.stTo = stTo;
+if (Number.isFinite(tV) && Math.abs(tV - tm.baseTime) > 1e-4) nextStep.tOv = tV;
+cycle[editingStepIdx] = nextStep;
 closeStepModal(); runAll();
 }
 function closeStepModal() { document.getElementById('stepModal').classList.remove('open'); editingStepIdx = -1; }
