@@ -4230,6 +4230,7 @@ sigTrig[si].hits++;
 }
 
 // On-cast flags, hero effects, mark gains, sigil & set triggers (at castT so skill's own ticks benefit)
+let mapleE2Blocked = false;
 if (sk.isKiboQ) {
 if (curSigOn && curSigEff.custom === 'star_seed') {
 addBuff({ key:`sig_ss_fire_${si}`, cat:'gear', label:'별의씨앗 불+', scope:'partner', slot:si, el:'fire', stat:'elemDmg', val:curSigEff.v0*curSigMul, start:castT, end:castT+8, color:'#dc2626' });
@@ -4269,7 +4270,6 @@ pushGauge(si, castT, nyDur, true);
 recordGantt('maple_nyang', { cat:'self', label:`메이플 냥냥 콤보 (${cLv>=1?'계승':'고정피해'})`, color:'#d97706', scope:cLv>=1?'party':'self', slot:si }, { start:castT, end:st.nyangEnd, val:cLv>=1?3:2, stacks:1 });
 }
 const isNyang = castT <= st.nyangEnd + 1e-6;
-let mapleE2Blocked = false;
 if (p.id === '메이플') {
 if (sk.id === 'e1') {
 if (isNyang) {
@@ -4684,8 +4684,7 @@ hgStep.shortages++;
 markNotes.push('⚠불길없음');
 }
 pushGauge(si, hitT, hgStep.val, hgStep.val > 0);
-} else if (mapleE2Blocked) { multPct = 0; }
-if (p.id === '난향자' && hgStep && sk.id === 'coffin3') {
+} else if (p.id === '난향자' && hgStep && sk.id === 'coffin3') {
 if (startT > hgStep.stateEnd + 1e-6) { hgStep.val = 0; hgStep.subVal = 0; }
 if (hgStep.val <= 0) { multPct = 0; hgStep.shortages++; markNotes.push('⚠목관미소환'); }
 else if (hgStep.val === 1) { multPct = [19, 27, 38][env.heroLvIdx]; markNotes.push('목관1형'); }
@@ -4713,6 +4712,7 @@ markNotes.push('⚠강화투창미충족→일반강2');
 if (startT <= hgStep.stateEnd + 1e-6) { hgStep.stateEnd = -1; hgStep.val = 0; pushGauge(si, hitT, 0, false); }
 else { hgStep.shortages++; markNotes.push('⚠전기충전없음'); }
 }
+if (mapleE2Blocked) { multPct = 0; }
 if (multPct > 0 && sk.dmg?.constMultPct) {
 let bonusPct = 0;
 Object.entries(sk.dmg.constMultPct).forEach(([reqC, v]) => { if (cLv >= +reqC) bonusPct += v; });
@@ -8023,10 +8023,12 @@ setElemBonusOn: true, ...(entry.data?.build || {})
 const evalCycle = (entry.data?.cycle && entry.data.cycle.length) ? entry.data.cycle : generateRecCycle(pArr.map(x => x.id), 60, true, simEnv, pArr).seq;
 const runWithParty = (nextParty) => {
 const prevCyc = cycle;
+try {
 cycle = evalCycle;
-const res = simulate(nextParty, simEnv);
+return simulate(nextParty, simEnv).dps;
+} finally {
 cycle = prevCyc;
-return res.dps;
+}
 };
 const patchSlot = (patch) => pArr.map((p, idx) => idx === si ? { ...p, ...patch } : { ...p });
 const baseSimDps = Math.max(1, runWithParty(pArr));
@@ -8210,13 +8212,6 @@ item.entry.name,
 if (!hay.includes(q)) return false;
 }
 return true;
-});
-
-filtered.sort((a, b) => {
-if (rkSort === 'realDps') return (b.dps - a.dps) || (b.totalDmg - a.totalDmg);
-if (rkSort === 'breakCnt') return (b.breakCount - a.breakCount) || (b.realScore - a.realScore);
-if (rkSort === 'best5s') return (b.best5sDmg - a.best5sDmg) || (b.realScore - a.realScore);
-return (b.realScore - a.realScore) || (b.totalDmg - a.totalDmg);
 });
 
 const badge = document.getElementById('rkCountBadge');
