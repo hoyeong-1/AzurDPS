@@ -3407,7 +3407,7 @@ if (tag === 'guard') return '완벽 가드';
 if (tag === 'joint') return '스타링크 협동';
 return '기타';
 }
-function recAnalytics(si, isKibo, catName, srcLabel, dmg, poise, elMap, t) {
+function recAnalytics(si, isKibo, catName, srcLabel, dmg, poise, elMap, t, olPart = 0) {
 if (isKibo) { kiboDmg[si] += dmg; kiboPoise[si] += poise; }
 else { heroDmg[si] += dmg; heroPoise[si] += poise; }
 if (dmg > 0) unitCatDmg[si][catName] = (unitCatDmg[si][catName] || 0) + dmg;
@@ -3416,8 +3416,9 @@ if (elMap) Object.entries(elMap).forEach(([ek, dv]) => { if (dv > 0) unitElDmg[s
 if (dmg > 0) {
 const skey = `${si}|${isKibo?1:0}|${srcLabel}`;
 let rec = sourceMap.get(skey);
-if (!rec) { rec = { si, isKibo, label:srcLabel, dmg:0, poise:0, casts:0 }; sourceMap.set(skey, rec); }
-rec.dmg += dmg; rec.poise += poise; rec.casts++;
+if (!rec) { rec = { si, isKibo, label:srcLabel, dmg:0, directDmg:0, olDmg:0, poise:0, casts:0 }; sourceMap.set(skey, rec); }
+const olC = clamp(olPart || 0, 0, dmg);
+rec.dmg += dmg; rec.olDmg += olC; rec.directDmg += (dmg - olC); rec.poise += poise; rec.casts++;
 }
 if (dmg > 0 || poise > 0) anEvents.push({ t, si, dmg, poise });
 }
@@ -4035,7 +4036,7 @@ logRef._wSum += w;
 logRef.bd.atk += s3Atk * w; logRef.bd.mast += s3Mast * w; logRef.bd.defM += defM * w;
 logRef.bd.elM += elM * w; logRef.bd.genM += genM * w; logRef.bd.critM += critM * w;
 logRef.bd.oCritM += oCritM * w; logRef.bd.brkM += brkM * w;
-recAnalytics(si, false, catName, srcLabel, tickTot, tickPoise, tickElMap, t);
+recAnalytics(si, false, catName, srcLabel, tickTot, tickPoise, tickElMap, t, tickOl);
 }
 
 let pendingFireDots = [];
@@ -4090,7 +4091,7 @@ tickD = roundBanker(Math.max(1, olAtk * dotMultPerStack * cnt * defM * oCritM * 
 if (tickD > 0) {
 slotDmg[si] += tickD; sumT2 += tickD;
 if (logRef) { logRef.olDmg += tickD; logRef.total += tickD; }
-recAnalytics(si, isKibo, catName, srcLabel, tickD, 0, { fire: tickD }, t);
+recAnalytics(si, isKibo, catName, srcLabel, tickD, 0, { fire: tickD }, t, tickD);
 }
 }
 function flushPendingHitsUpTo(limitT) {
@@ -4613,7 +4614,7 @@ if (curPoise <= 0 && !env.jointBreakOnly) triggerArmorBreak(si, hitT);
 }
 const total = directDmg + olDmg + trueDmg;
 slotDmg[si] += total; sumT1 += directDmg; sumT2 += olDmg; sumT3 += trueDmg;
-recAnalytics(si, true, catName, srcLabel, total, poiseDealt, stepElDmg, hitT);
+recAnalytics(si, true, catName, srcLabel, total, poiseDealt, stepElDmg, hitT, olDmg);
 pushEnergyPoint(endT);
 logs.push({ idx:stepIdx+1, si, heroId:p.id, skillName:sk.name, short:sk.short, isKiboQ:true, startT, endT, hitEndT:endT, dur, markNotes:markNotes.join(' '), directDmg, olDmg, trueDmg, total, poiseDealt, isBreak, breakTicks:isBreak?1:0, tickDetails:[], enGain:0, petEnGain:-100, ultAfter:ultEn[si], kiboAfter:kiboEn[si], enBefore:kbBefore, enShort:kbShort, bd:{ atk:kAtk, mast:kMast, defM, elM, genM, critM, brkM, mult:qM } });
 } else {
@@ -4933,7 +4934,7 @@ const olTot = stepOl + stepOlTrue;
 slotDmg[si] += olTot; sumT2 += stepOl; sumT3 += stepOlTrue;
 logEntry.olDmg += stepOl; logEntry.trueDmg += stepOlTrue; logEntry.total += olTot;
 if (isOlBrk) logEntry.isBreak = true;
-recAnalytics(si, false, catName, srcLabel, olTot, 0, olElMap, hitT);
+recAnalytics(si, false, catName, srcLabel, olTot, 0, olElMap, hitT, stepOl);
 }
 if (markNotes.length) logEntry.markNotes = (logEntry.markNotes ? logEntry.markNotes + ' ' : '') + markNotes.join(' ');
 flushPendingHitsUpTo(endT);
@@ -7128,20 +7129,31 @@ renderRankingView();
 }
 
 function computeRankingExpectedStats(entry, pClone, ls) {
+const activeSec = Math.max(0.1, ls.activeSec || 120);
+const rawTot = Math.max(1, ls.totalDmg || entry.realDmg || 1);
+const rawDir = ls.directDmg != null ? ls.directDmg : rawTot;
+const rawOl = ls.olDmg || 0;
+const directFrac = clamp(rawDir / rawTot, 0, 1);
+const olFrac = 1 - directFrac;
+
 if (ls.expDps != null && ls.expScore != null && Array.isArray(ls.expSlotDmg)) {
+const eTot = Math.max(1, ls.expTotalDmg || Math.round(ls.expDps * activeSec));
+const eOl = ls.expOlDmg != null ? ls.expOlDmg : (directFrac >= 0.80 ? Math.min(eTot, rawOl) : Math.round(eTot * olFrac));
+const eDir = ls.expDirectDmg != null ? ls.expDirectDmg : Math.max(0, eTot - eOl);
 return {
-totalDmg: ls.expTotalDmg || Math.round(ls.expDps * (ls.activeSec || 120)),
+totalDmg: eTot,
 dps: ls.expDps,
 score: ls.expScore,
+directDmg: eDir,
+olDmg: eOl,
 slotDmg: ls.expSlotDmg,
 heroDmg: ls.expHeroDmg || ls.heroDmg || [0,0,0],
 kiboDmg: ls.expKiboDmg || ls.kiboDmg || [0,0,0],
 topSkills: ls.expTopSkills || ls.topSkills || [],
-critBiasPct: ls.critBiasPct || 0
+critBiasPct: ls.critBiasPct != null ? ls.critBiasPct : Math.round(((rawTot / eTot) - 1) * 1000) / 10
 };
 }
-const activeSec = Math.max(0.1, ls.activeSec || 120);
-const rawTot = Math.max(1, ls.totalDmg || entry.realDmg || 1);
+
 const rawSlot = (ls.slotDmg && ls.slotDmg.length === 3) ? [...ls.slotDmg] : [rawTot, 0, 0];
 const rawHero = (ls.heroDmg && ls.heroDmg.length === 3) ? [...ls.heroDmg] : [...rawSlot];
 const rawKibo = (ls.kiboDmg && ls.kiboDmg.length === 3) ? [...ls.kiboDmg] : [0, 0, 0];
@@ -7156,71 +7168,198 @@ setElemBonusOn: true, ...(entry.data?.build || {})
 const s2Arr = pClone.map(p => calcHeroStage2(p, baseEnv));
 const kbArr = pClone.map((p, i) => calcKiboStage2(KIBOS[p.kibo || 'none'] || KIBOS.none, s2Arr[i], baseEnv, p));
 
+// Collect team-wide kibo gene bonuses (party & allKibo)
+const teamGeneParty = { cr: 0, cd: 0, ocr: 0 };
+const teamGeneAllKibo = { cr: 0, cd: 0 };
+const seenPG = new Set(), seenAK = new Set();
+kbArr.forEach(ks2 => {
+(ks2.geneSum?.party || []).forEach(ef => {
+const dk = `${ef.geneKey}_${ef.stat}`;
+if (seenPG.has(dk)) return; seenPG.add(dk);
+if (ef.stat === 'cr') teamGeneParty.cr += ef.val / 100;
+else if (ef.stat === 'cd') teamGeneParty.cd += ef.val / 100;
+else if (ef.stat === 'ocr') teamGeneParty.ocr += ef.val / 100;
+});
+(ks2.geneSum?.allKibo || []).forEach(ef => {
+const dk = `${ef.geneKey}_${ef.stat}`;
+if (seenAK.has(dk)) return; seenAK.add(dk);
+if (ef.stat === 'cr') teamGeneAllKibo.cr += ef.val / 100;
+else if (ef.stat === 'cd') teamGeneAllKibo.cd += ef.val / 100;
+});
+});
+
 const estSlotCrCd = pClone.map((p, si) => {
-const h = HERO_DB[p.id], s2 = s2Arr[si];
-let cr = s2.cr, cd = s2.cd, ocr = s2.ocr;
+const h = HERO_DB[p.id], hEls = h?.els || [], s2 = s2Arr[si];
+const sig = resolveSigil(p.sigil), sigOn = isSigilActive(sig, h?.role), sMul = sigilScale(p.sigilLv || 1);
+let cr = s2.cr + teamGeneParty.cr, cd = s2.cd + teamGeneParty.cd, ocr = s2.ocr + teamGeneParty.ocr;
+let normCr = 0, normCd = 0, caCr = 0;
+
 if (has4pcSet(p, 'jangbong')) cd += 0.35;
 (s2.gearTriggers || []).forEach(gt => {
-if (gt.type === 'enter') { cr += (gt.cr || 0) / 100 * 0.75; cd += (gt.cd || 0) / 100 * 0.75; ocr += (gt.ocr || 0) / 100 * 0.75; }
-else if (gt.type === 'heavy') { ocr += (gt.maxOcr || 0) / 100 * 0.7; }
-else if (gt.type === 'norm_crit') { cd += ((gt.cd || 0) * (gt.maxS || 1)) / 100 * 0.8; }
+if (gt.type === 'enter') { cr += (gt.cr || 0) / 100 * 0.90; cd += (gt.cd || 0) / 100 * 0.90; ocr += (gt.ocr || 0) / 100 * 0.90; }
+else if (gt.type === 'heavy') { ocr += (gt.maxOcr || 0) / 100 * 0.75; }
+else if (gt.type === 'norm_crit') { cd += ((gt.cd || 0) * (gt.maxS || 1)) / 100 * 0.85; }
 });
-if (p.id === '루비') { cr += 0.04 * (p.constLv >= 4 ? 7.5 : 5.5); }
-if (p.id === '도산소옥' && p.constLv >= 6) { ocr += 0.15; }
+
+// Self sigil crit effects
+if (sigOn && sig.eff) {
+if (sig.eff.custom === 'moon_mystery') {
+normCr += (sig.eff.v0 || 10) * sMul / 100;
+normCd += (sig.eff.v1 || 6) * 5 * sMul / 100;
+}
+if (sig.eff.condMarks?.caCr) caCr += sig.eff.condMarks.caCr * sMul / 100;
+if (sig.eff.custom === 'flower_dance') ocr += (sig.eff.v1 || 5) * 2.5 * sMul / 100;
+if (sig.eff.custom === 'phantom_slaying') { cr += (sig.eff.v0 || 5) * 3.5 * sMul / 100; cd += (sig.eff.v1 || 10) * 3.5 * sMul / 100; }
+}
+
+// Self hero kit crit buffs
+if (p.id === '루비') {
+// Fury stacks: 6 stacks (+24% CR) active on enhanced normals, ~5 stacks (+20% CR) average on R/P
+const maxSt = p.constLv >= 4 ? 9 : 6;
+cr += 0.04 * (maxSt >= 9 ? 7.0 : 5.0);
+normCr += 0.04 * (maxSt >= 9 ? 1.5 : 1.0);
+} else if (p.id === '샬레' && p.constLv >= 1) {
+caCr += 0.10;
+} else if (p.id === '도산소옥' && p.constLv >= 6) {
+ocr += 0.15;
+} else if (p.id === '모르윈' && p.constLv >= 6) {
+ocr += 0.20 * 0.80;
+} else if (p.id === '심포리아' && p.constLv >= 6) {
+ocr += 0.20 * 0.85;
+}
+
+// Partner kibo genes for this slot
+(kbArr[si].geneSum?.partner || []).forEach(ef => {
+if (ef.stat === 'cr') cr += ef.val / 100;
+else if (ef.stat === 'cd') cd += ef.val / 100;
+else if (ef.stat === 'ocr') ocr += ef.val / 100;
+});
+
+// Party-wide & partner buffs from ALL 3 slots
 pClone.forEach((mp, mi) => {
 const mh = HERO_DB[mp.id];
+const msig = resolveSigil(mp.sigil), msOn = isSigilActive(msig, mh?.role), msMul = sigilScale(mp.sigilLv || 1);
+if (msOn && msig.eff) {
+if (msig.eff.custom === 'clean_all') cr += ((msig.eff.v1 || 12) * msMul / 100) * 0.80;
+if (msig.eff.custom === 'owl_whisper') ocr += ((msig.eff.v0 || 4) * 3 * msMul / 100) * 0.80;
+}
+const seenPKeys = new Set();
 (mh?.skills || []).forEach(sk => {
 (sk.effects || []).forEach(ef => {
-if (ef.stat === 'cr' && ef.target === 'party' && (!ef.reqConst || mp.constLv >= ef.reqConst)) {
-const v = Array.isArray(ef.val) ? ef.val[ef.val.length - 1] : (ef.val || 0);
-cr += (v / 100) * 0.45;
-}
+if (ef.reqConst && (mp.constLv || 0) < ef.reqConst) return;
+if (ef.target !== 'party') return;
+const ekey = ef.key || `${mi}_${sk.id}_${ef.stat}`;
+if (seenPKeys.has(ekey)) return;
+seenPKeys.add(ekey);
+const up = sk.tag === 'r' ? 0.55 : ((ef.dur || 16) >= 20 ? 0.85 : 0.65);
+const rawV = ef.mode === 'scale'
+? (Array.isArray(ef.cap) ? ef.cap[ef.cap.length - 1] : (ef.cap || 0))
+: (Array.isArray(ef.val) ? ef.val[ef.val.length - 1] : (ef.val || 0));
+if (ef.stat === 'cr') cr += (rawV / 100) * up;
+else if (ef.stat === 'cd') cd += (rawV * Math.min(ef.maxS || 1, 4) / 100) * up;
+else if (ef.stat === 'ocr') ocr += (rawV / 100) * up;
 });
 });
 const mkb = KIBOS[mp.kibo || 'none'] || KIBOS.none;
 (mkb.q?.effects || []).forEach(ef => {
-if (ef.stat === 'cr') {
-const v = Array.isArray(ef.cap) ? ef.cap[ef.cap.length - 1] : (Array.isArray(ef.val) ? ef.val[ef.val.length - 1] : (ef.val || 0));
-cr += (v / 100) * 0.45;
+const tgt = ef.target || 'party';
+if (tgt === 'partner' && mi !== si) return;
+if (tgt === 'el_partner' && (mi !== si || !hEls.includes(ef.targetEl))) return;
+if (tgt === 'party_el' && !hEls.includes(ef.targetEl)) return;
+if (tgt === 'kibo_self') return;
+const rawV = ef.mode === 'scale'
+? (Array.isArray(ef.cap) ? ef.cap[ef.cap.length - 1] : (ef.cap || 0))
+: (Array.isArray(ef.val) ? ef.val[ef.val.length - 1] : (ef.val || 0));
+const up = (mi === si) ? 0.85 : 0.70;
+if (ef.stat === 'cr') cr += (rawV / 100) * up;
+else if (ef.stat === 'cd') cd += (rawV / 100) * up;
+else if (ef.stat === 'ocr') ocr += (rawV / 100) * up;
+});
+(mkb.passives || []).forEach(kp => {
+(kp.effects || []).forEach(ef => {
+if (ef.target !== 'party') return;
+const rawV = Array.isArray(ef.val) ? ef.val[ef.val.length - 1] : (ef.val || 0);
+if (ef.stat === 'cr') cr += (rawV / 100) * 0.75;
+else if (ef.stat === 'cd') cd += (rawV / 100) * 0.75;
+else if (ef.stat === 'ocr') ocr += (rawV / 100) * 0.75;
+});
+});
+});
+
+// Thunder mark aura (small passive CR/CD when thunder exists in party)
+if (pClone.some(mp => (HERO_DB[mp.id]?.els || []).includes('thunder'))) {
+cr += 0.004; cd += 0.008;
+}
+
+// Kibo own CR/CD (including genesisPulse, kiboGenes, qOnly, allKibo, and kibo self passives)
+const kbSelf = KIBOS[p.kibo || 'none'] || KIBOS.none;
+let kCr = kbArr[si].cr + teamGeneAllKibo.cr + ((kbArr[si].geneSum?.qOnly?.cr || 0) / 100) * 0.7;
+let kCd = kbArr[si].cd + teamGeneAllKibo.cd + ((kbArr[si].geneSum?.qOnly?.cd || 0) / 100) * 0.7;
+(kbSelf.passives || []).forEach(kp => {
+(kp.effects || []).forEach(ef => {
+if (ef.target === 'kibo_self' || kp.trigger === 'always' || kp.trigger === 'condHit') {
+const v = Array.isArray(ef.val) ? ef.val[ef.val.length - 1] : (ef.val || 0);
+if (ef.stat === 'cr') kCr += (v * Math.min(ef.maxS || 1, 3)) / 100;
+else if (ef.stat === 'cd') kCd += v / 100;
 }
 });
 });
+
 return {
 cr: clamp(cr, 0.05, 1.0),
 cd: Math.max(1.5, cd),
 ocr: clamp(ocr, 0, 1.0),
-kCr: clamp(kbArr[si].cr, 0.05, 1.0),
-kCd: Math.max(1.5, kbArr[si].cd)
+normCr, normCd, caCr,
+kCr: clamp(kCr, 0.05, 1.0),
+kCd: Math.max(1.5, kCd)
 };
 });
 
-const directFrac = clamp((ls.directDmg || rawTot) / rawTot, 0, 1);
-const olFrac = 1 - directFrac;
 const expSlot = [...rawSlot], expHero = [...rawHero], expKibo = [...rawKibo];
-
 const tsList = ls.topSkills || [];
 const expTopSkills = tsList.map(s => {
 const si = s.si ?? 0;
 const cc = estSlotCrCd[si] || estSlotCrCd[0];
 if (s.critRate == null) return { ...s };
 const obsP = clamp(s.critRate / 100, 0, 1);
-const expP = s.isKibo ? cc.kCr : cc.cr;
-const cdVal = s.isKibo ? cc.kCd : cc.cd;
-const obsMult = 1 + obsP * (cdVal - 1);
-const expMult = 1 + expP * (cdVal - 1);
-const ratio = obsMult > 0 ? (expMult / obsMult) : 1;
-return { ...s, dmg: Math.round(s.dmg * ratio), expCritRate: Math.round(expP * 1000) / 10 };
+let expP, cdVal, ratio = 1;
+if (s.isKibo) {
+expP = cc.kCr; cdVal = cc.kCd;
+const obsM = 1 + obsP * (cdVal - 1), expM = 1 + expP * (cdVal - 1);
+ratio = obsM > 0 ? (expM / obsM) : 1;
+} else {
+const lbl = String(s.label || '');
+const isNorm = /평타|평3|강화평타/.test(lbl);
+const isCa = /강공/.test(lbl);
+expP = clamp(cc.cr + (isNorm ? cc.normCr : 0) + (isCa ? cc.caCr : 0), 0.05, 1.0);
+cdVal = cc.cd + (isNorm ? cc.normCd : 0);
+if (directFrac >= 0.80) {
+const obsM = 1 + obsP * (cdVal - 1), expM = 1 + expP * (cdVal - 1);
+ratio = obsM > 0 ? (expM / obsM) : 1;
+} else {
+// Mixed direct + Overlimit: obs critRate blends direct CR & OL OCR
+const blendP = directFrac * expP + olFrac * cc.ocr;
+const blendCd = directFrac * cdVal + olFrac * 2.0;
+const obsM = 1 + obsP * (blendCd - 1), expM = 1 + blendP * (blendCd - 1);
+ratio = obsM > 0 ? (expM / obsM) : 1;
+expP = blendP;
+}
+}
+const adjDmg = Math.round(s.dmg * ratio);
+const out = { ...s, dmg: adjDmg, expCritRate: Math.round(expP * 1000) / 10 };
+if (s.directDmg != null && s.olDmg != null) {
+out.directDmg = Math.round(s.directDmg * ratio);
+out.olDmg = Math.max(0, adjDmg - out.directDmg);
+}
+return out;
 });
 
 [0, 1, 2].forEach(si => {
-const cc = estSlotCrCd[si];
 const hSkills = tsList.filter(s => s.si === si && !s.isKibo && s.critRate != null);
 const hCov = hSkills.reduce((a, s) => a + s.dmg, 0);
 if (hCov > 0 && rawHero[si] > 0) {
 const hExpCov = expTopSkills.filter(s => s.si === si && !s.isKibo && s.critRate != null).reduce((a, s) => a + s.dmg, 0);
-const dirRatio = hExpCov / hCov;
-const effRatio = directFrac * dirRatio + olFrac * 1.0;
-expHero[si] = Math.round(rawHero[si] * effRatio);
+expHero[si] = Math.round(rawHero[si] * (hExpCov / hCov));
 }
 const kSkills = tsList.filter(s => s.si === si && s.isKibo && s.critRate != null);
 const kCov = kSkills.reduce((a, s) => a + s.dmg, 0);
@@ -7234,8 +7373,15 @@ expSlot[si] = expHero[si] + expKibo[si];
 const expTot = Math.max(1, expSlot.reduce((a, b) => a + b, 0));
 const expDps = Math.round(expTot / activeSec);
 const expScore = Math.floor(expTot / 5000);
+const expOlDmg = directFrac >= 0.80 ? Math.min(expTot, rawOl) : Math.round(expTot * olFrac);
+const expDirectDmg = Math.max(0, expTot - expOlDmg);
 const critBiasPct = Math.round(((rawTot / expTot) - 1) * 1000) / 10;
-return { totalDmg: expTot, dps: expDps, score: expScore, slotDmg: expSlot, heroDmg: expHero, kiboDmg: expKibo, topSkills: expTopSkills, critBiasPct };
+return {
+totalDmg: expTot, dps: expDps, score: expScore,
+directDmg: expDirectDmg, olDmg: expOlDmg,
+slotDmg: expSlot, heroDmg: expHero, kiboDmg: expKibo,
+topSkills: expTopSkills, critBiasPct
+};
 }
 
 function loadImportedLogsFromLS() {
@@ -7596,6 +7742,102 @@ ${selStrip}
 </div>`;
 }
 
+function buildSourceDpsChartSvg(items, activeSec, totalDmg, uid, slotCols = ['#0ea5e9', '#f97316', '#10b981']) {
+if (!items || !items.length) {
+return '<div style="padding:18px;text-align:center;color:var(--subtle);font-size:11.5px;">피해 기록 없음</div>';
+}
+const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+const gridC = isLight ? '#e4dfd5' : '#232d3d';
+const txtC = isLight ? '#1c1a17' : '#e6edf3';
+const subC = isLight ? '#686359' : '#8b96a6';
+const tSec = Math.max(0.1, activeSec);
+const maxRawDps = Math.max(1, ...items.map(s => (s.dmg || 0) / tSec));
+// Nice rounded axis step (2k, 5k, 10k, 20k, ...)
+const rawStep = maxRawDps / 3.4;
+const mag = Math.pow(10, Math.floor(Math.log10(Math.max(1, rawStep))));
+const norm = rawStep / mag;
+const niceMult = norm <= 1 ? 1 : (norm <= 2 ? 2 : (norm <= 5 ? 5 : 10));
+const tickStep = Math.max(100, niceMult * mag);
+const axisMax = Math.max(maxRawDps * 1.06, Math.ceil(maxRawDps / tickStep) * tickStep);
+
+const W = 1040, padL = 215, padR = 26, rowH = 27, padT = 8, padB = 34;
+const H = padT + items.length * rowH + padB;
+const bx = (v) => padL + (clamp(v, 0, axisMax) / axisMax) * (W - padL - padR);
+
+let defs = '<defs>';
+slotCols.forEach((c, i) => {
+defs += `<pattern id="rk_h_${uid}_${i}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${c}" /><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(11,15,20,0.48)" stroke-width="2.8" /></pattern>`;
+});
+defs += '</defs>';
+
+let grid = '';
+for (let v = 0; v <= axisMax + 1e-3; v += tickStep) {
+const x = bx(v);
+grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H-padB}" stroke="${gridC}" stroke-width="1" />`;
+grid += `<text x="${x.toFixed(1)}" y="${H-14}" text-anchor="middle" fill="${subC}" font-size="10.5" class="num">${fmt(v)}</text>`;
+}
+
+let bars = '';
+items.forEach((s, idx) => {
+const y = padT + idx * rowH;
+const totD = Math.max(0, s.dmg || 0);
+const dirD = s.directDmg != null ? clamp(s.directDmg, 0, totD) : totD;
+const olD = s.olDmg != null ? clamp(s.olDmg, 0, Math.max(0, totD - dirD)) : Math.max(0, totD - dirD);
+const dpsTot = totD / tSec, dpsDir = dirD / tSec, dpsOl = olD / tSec;
+const wDir = dirD > 0 ? Math.max(3, bx(dpsDir) - padL) : 0;
+const wOl = olD > 0 ? Math.max(2.5, bx(dpsDir + dpsOl) - (padL + wDir)) : 0;
+const col = slotCols[s.si ?? 0] || '#0ea5e9';
+const fillDir = s.isKibo ? `url(#rk_h_${uid}_${s.si ?? 0})` : col;
+const dispLbl = String(s.label || '').replace(/\s*·\s*/g, ' - ');
+const shortLbl = dispLbl.length > 26 ? dispLbl.slice(0, 25) + '…' : dispLbl;
+const share = (totD / Math.max(1, totalDmg)) * 100;
+const crStr = s.critRate != null ? `<br/><span style="color:#94a3b8;font-size:10.5px;">타수 ${s.hits||'-'}타 · 실측 치명 ${s.critRate.toFixed(1)}%${s.expCritRate!=null?` → 기댓값 ${s.expCritRate.toFixed(1)}%`:''}</span>` : '';
+const tip = escTip(
+`<b>${escHtml(dispLbl)}</b><br/>`
++ `<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin-right:5px;vertical-align:middle;"></span>직접 피해: <b>${fmt(dpsDir)} DPS</b>`
++ (olD > 0 ? `<br/><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};opacity:0.48;margin-right:5px;vertical-align:middle;"></span>초월 피해: <b>${fmt(dpsOl)} DPS</b>` : '')
++ `<br/><span style="color:#94a3b8;font-size:10.5px;">합계 ${fmt(dpsTot)} DPS (${share.toFixed(1)}%) · 총 ${fmt(totD)}</span>${crStr}`
+);
+
+bars += `<text x="${padL-12}" y="${(y+17.5).toFixed(1)}" text-anchor="end" fill="${txtC}" font-size="11.5" font-weight="700">${escHtml(shortLbl)}</text>`;
+if (wDir > 0) {
+bars += `<rect x="${padL}" y="${y+3.5}" width="${wDir.toFixed(1)}" height="${rowH-7}" rx="${wOl>0?2:4}" fill="${fillDir}" style="cursor:pointer;" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+}
+if (wOl > 0) {
+bars += `<rect x="${(padL+wDir).toFixed(1)}" y="${y+3.5}" width="${wOl.toFixed(1)}" height="${rowH-7}" rx="3" fill="${col}" fill-opacity="0.44" style="cursor:pointer;" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()" />`;
+}
+});
+
+const legend = `<div style="display:flex;justify-content:center;align-items:center;gap:18px;margin-top:6px;font-size:11px;font-weight:700;color:var(--muted);">
+<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#64748b;display:inline-block;"></span>직접 피해</span>
+<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#64748b;opacity:0.42;display:inline-block;"></span>초월 피해</span>
+<span style="display:inline-flex;align-items:center;gap:5px;"><span class="an-leg-sw hatch" style="width:12px;height:12px;background-color:#64748b;"></span>키보 스킬</span>
+</div>`;
+
+return `<div style="overflow-x:auto;"><svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:660px;display:block;">${defs}${grid}${bars}</svg></div>${legend}`;
+}
+
+function estimateRankingSkillOlSplit(skills, activeOlDmg, activeTotalDmg) {
+if (!skills.length) return [];
+if (skills.some(s => s.directDmg != null && s.olDmg != null)) return skills;
+const olShare = activeOlDmg / Math.max(1, activeTotalDmg);
+if (olShare < 0.015) return skills.map(s => ({ ...s, directDmg: s.dmg, olDmg: 0 }));
+// Distribute team OL damage primarily onto mark-consuming skills (R, 특수강공, 연계 강공, 강공, E, 추가타)
+const weights = skills.map(s => {
+if (s.isKibo) return /Q/.test(s.label) ? 0.15 : 0;
+if (/목관|루미|가드/.test(s.label)) return 0;
+if (/특수강공|연계 강공|강공\(개화\)|강공\(폭발\)|추가타|R/.test(s.label)) return 1.0;
+if (/E|평타 4타/.test(s.label)) return 0.6;
+return 0.15;
+});
+const wDmgSum = skills.reduce((acc, s, i) => acc + s.dmg * weights[i], 0);
+return skills.map((s, i) => {
+if (wDmgSum <= 0 || weights[i] <= 0) return { ...s, directDmg: s.dmg, olDmg: 0 };
+const olEst = Math.min(Math.round(s.dmg * 0.85), Math.round(activeOlDmg * ((s.dmg * weights[i]) / wDmgSum)));
+return { ...s, directDmg: Math.max(0, s.dmg - olEst), olDmg: olEst };
+});
+}
+
 function buildRankingDetailHtml(item, uid) {
 const { party: pArr, ls, exp, activeSec } = item;
 const useExpCrit = rkCritMode !== 'raw';
@@ -7603,7 +7845,9 @@ const totalDmg = useExpCrit ? item.totalDmg : item.rawTotalDmg;
 const dps = useExpCrit ? item.dps : item.rawDps;
 const useHeroDmg = useExpCrit ? exp.heroDmg : ls.heroDmg;
 const useKiboDmg = useExpCrit ? exp.kiboDmg : ls.kiboDmg;
-const slotCols = ['#38bdf8', '#f97316', '#10b981'];
+const activeDirDmg = useExpCrit ? exp.directDmg : (ls.directDmg != null ? ls.directDmg : totalDmg);
+const activeOlDmg = useExpCrit ? exp.olDmg : (ls.olDmg || 0);
+const slotCols = ['#0ea5e9', '#f97316', '#10b981'];
 const dpsSlices = [], brkSlices = [];
 let totBrk = 0;
 pArr.forEach((p, i) => {
@@ -7616,35 +7860,26 @@ if (kD > 0 && kb.id !== 'none') dpsSlices.push({ label:kb.name, val:kD, color:sl
 if (hP > 0) brkSlices.push({ label:p.id, val:hP, color:slotCols[i], hatch:false, tipSub:`아머 파괴 ${fmt(hP)}` });
 if (kP > 0 && kb.id !== 'none') brkSlices.push({ label:kb.name, val:kP, color:slotCols[i], hatch:true, tipSub:`아머 파괴 ${fmt(kP)}` });
 });
-const topSrc = ((useExpCrit ? exp.topSkills : ls.topSkills) || []).slice(0, 8);
-const maxSrc = Math.max(1, topSrc[0]?.dmg || 1);
+const rawTopSrc = ((useExpCrit ? exp.topSkills : ls.topSkills) || []).slice(0, 15);
+const topSrc = estimateRankingSkillOlSplit(rawTopSrc, activeOlDmg, totalDmg);
 const tot = Math.max(1, totalDmg);
-const barsHtml = topSrc.map(s => {
-const pct = (s.dmg / maxSrc) * 100;
-const share = (s.dmg / tot) * 100;
-const crTxt = s.critRate != null ? ` · 치명 ${s.critRate.toFixed(0)}%` : '';
-return `<div style="display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:5px;">
-<span style="width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--text);" title="${escHtml(s.label)} (${s.hits}타${crTxt})">${escHtml(s.label)}</span>
-<div style="flex:1;height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;"><div style="width:${pct.toFixed(1)}%;height:100%;background:${slotCols[s.si]};opacity:${s.isKibo?0.72:1};border-radius:999px;"></div></div>
-<span class="num" style="width:136px;text-align:right;color:var(--muted);"><b style="color:var(--text);">${fmt(s.dmg/activeSec)}</b> (${share.toFixed(1)}%)</span>
-</div>`;
-}).join('');
-const dirPct = ((ls.directDmg || 0) / tot * 100).toFixed(1);
-const olPct = ((ls.olDmg || 0) / tot * 100).toFixed(1);
-const brkPct = (ls.breakShare != null ? ls.breakShare : ((ls.breakDmg || 0) / tot * 100)).toFixed(1);
+const dirPct = clamp((activeDirDmg / tot) * 100, 0, 100).toFixed(1);
+const olPct = clamp((activeOlDmg / tot) * 100, 0, 100).toFixed(1);
+const brkPct = (ls.breakShare != null ? ls.breakShare : clamp(((ls.breakDmg || 0) / Math.max(1, item.rawTotalDmg)) * 100, 0, 100)).toFixed(1);
 const tlHtml = buildCombatLogTimelineHtml(item);
+const chartHtml = buildSourceDpsChartSvg(topSrc, activeSec, totalDmg, `rk_${uid}`, slotCols);
 return `<div class="rk-detail-drawer">
 ${tlHtml}
 <div class="an-grid-2" style="margin-bottom:10px;">
-<div class="an-subcard"><div class="an-subcard-title">캐릭터 · 키보 실측 DPS 분포 (${fmt(dps)} DPS)</div>${buildPieSvg(dpsSlices, 148, `rkd_${uid}`)}</div>
+<div class="an-subcard"><div class="an-subcard-title">캐릭터 · 키보 ${useExpCrit?'기댓값':'실측'} DPS 분포 (${fmt(dps)} DPS)</div>${buildPieSvg(dpsSlices, 148, `rkd_${uid}`)}</div>
 <div class="an-subcard"><div class="an-subcard-title">아머 파괴 기여도 분포 (${fmt(totBrk)} · ${ls.breakCount||0}회)</div>${buildPieSvg(brkSlices, 148, `rkb_${uid}`)}</div>
 </div>
 <div class="an-subcard">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-<span style="font-weight:800;font-size:12px;">실측 주요 스킬 DPS TOP 8</span>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+<span style="font-weight:800;font-size:13px;">소스 DPS 순위 (가장 높은 데미지를 주는 스킬)</span>
 <span class="num" style="font-size:11px;color:var(--muted);">총 피해 <b style="color:var(--text);">${fmt(totalDmg)}</b> · 직타 ${dirPct}% · 초월 ${olPct}% · 파괴구간 ${brkPct}% · 각인소모 ${ls.consMarks||0}개 · 5초폭딜 ${fmt(ls.best5sDmg||0)}</span>
 </div>
-${barsHtml}
+${chartHtml}
 </div>
 </div>`;
 }
@@ -7811,11 +8046,13 @@ const si = enToSlot[pc.caster], el = CL_EL_MAP[Number(pc.consume_element_id || 0
 if (si != null && el) cons.push([Math.round(Math.max(0, +pc.time_s || 0) * 100) / 100, si, el, cnt || 1]);
 });
 
+const hfByCalc = {};
+clRows(d, 'hit_factors').forEach(hf => { hfByCalc[hf.calc_id] = hf; });
 const heroPoise = [0,0,0], kiboPoise = [0,0,0], skAgg = {};
 const hTbl = d.tables.hits;
 if (hTbl) {
 const ci = (n) => hTbl.columns.indexOf(n);
-const iCnt = ci('counted'), iAu = ci('attacker_uuid'), iDmg = ci('damage'), iBrk = ci('break'), iSid = ci('skill_id'), iSk = ci('skill'), iCr = ci('crit');
+const iCnt = ci('counted'), iAu = ci('attacker_uuid'), iDmg = ci('damage'), iBrk = ci('break'), iSid = ci('skill_id'), iSk = ci('skill'), iCr = ci('crit'), iCid = ci('calc_id');
 hTbl.rows.forEach(r => {
 if (r[iCnt] !== 1) return;
 const am = actorMap[String(r[iAu] || '')];
@@ -7825,14 +8062,17 @@ if (isKibo) kiboPoise[si] += bv; else heroPoise[si] += bv;
 if (dv > 0) {
 const lbl = clSkillLabel(Number(r[iSid] || 0), r[iSk], partyOut[si].id, partyOut[si].kibo, isKibo);
 const k = `${si}|${isKibo?1:0}|${lbl}`;
-if (!skAgg[k]) skAgg[k] = { label:lbl, si, isKibo, dmg:0, hits:0, crits:0, ck:0 };
-skAgg[k].dmg += dv; skAgg[k].hits++;
+if (!skAgg[k]) skAgg[k] = { label:lbl, si, isKibo, dmg:0, directDmg:0, olDmg:0, hits:0, crits:0, ck:0 };
+const isOl = iCid >= 0 && hfByCalc[r[iCid]]?.formula_id === 107205;
+skAgg[k].dmg += dv;
+if (isOl) skAgg[k].olDmg += dv; else skAgg[k].directDmg += dv;
+skAgg[k].hits++;
 if (r[iCr] === 0 || r[iCr] === 1) { skAgg[k].ck++; if (r[iCr] === 1) skAgg[k].crits++; }
 }
 });
 }
-const topSkills = Object.values(skAgg).sort((a, b) => b.dmg - a.dmg).slice(0, 8).map(x => ({
-label:x.label, si:x.si, isKibo:x.isKibo, dmg:Math.round(x.dmg), hits:x.hits,
+const topSkills = Object.values(skAgg).sort((a, b) => b.dmg - a.dmg).slice(0, 15).map(x => ({
+label:x.label, si:x.si, isKibo:x.isKibo, dmg:Math.round(x.dmg), directDmg:Math.round(x.directDmg), olDmg:Math.round(x.olDmg), hits:x.hits,
 critRate: x.ck > 0 ? Math.round((x.crits / x.ck) * 1000) / 10 : null
 }));
 
