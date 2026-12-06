@@ -7,8 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nanum+Gothic:wght@400;700;800&display=swap" />
 <style>
 :root {
 --bg: #0b0f14;
@@ -35,19 +34,19 @@
 --shadow: 0 2px 10px rgba(0,0,0,0.28);
 --topbar-bg: rgba(11,15,20,0.92);
 --row-sep: #1c2533;
---sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Malgun Gothic', sans-serif;
---mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+--sans: 'Nanum Gothic', 'NanumGothic', '나눔고딕', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+--mono: 'JetBrains Mono', 'Nanum Gothic', 'NanumGothic', '나눔고딕', ui-monospace, monospace;
 }
 [data-theme="light"] {
---bg: #f4f2ec;
+--bg: #F6F0EE;
 --surface: #ffffff;
---surface-2: #f0ede6;
---surface-hover: #f9f7f2;
---border: #e4dfd5;
---border-strong: #cfc9bc;
+--surface-2: #efe7e4;
+--surface-hover: #faf6f4;
+--border: #e6dcd8;
+--border-strong: #d3c5bf;
 --text: #1c1a17;
---muted: #686359;
---subtle: #948e82;
+--muted: #68615d;
+--subtle: #948a85;
 --accent: #e85a34;
 --accent-hover: #d14924;
 --accent-soft: #fff1ec;
@@ -62,7 +61,7 @@
 --neg: #dc2626;
 --shadow: 0 1px 3px rgba(28,25,23,0.05), 0 4px 12px rgba(28,25,23,0.03);
 --topbar-bg: rgba(255,255,255,0.94);
---row-sep: #efece5;
+--row-sep: #f0e8e5;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -71,7 +70,9 @@ font-family: var(--sans); font-size: 13px; line-height: 1.48; letter-spacing: -0
 -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-button, select, input { font-family: inherit; font-size: inherit; color: inherit; }
+button, select, input, textarea { font-family: var(--sans); font-size: inherit; color: inherit; }
+svg text { font-family: var(--sans); }
+svg text.num { font-family: var(--mono); }
 button { cursor: pointer; }
 #loadingOverlay {
 position: fixed; inset: 0; z-index: 999; background: var(--bg); opacity: 0.97;
@@ -206,19 +207,28 @@ transition: border-color .15s, transform .12s, box-shadow .15s;
 .p-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
 .p-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .p-card-top {
-padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-border-bottom: 1px solid var(--border); position: relative;
+padding: 11px 114px 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+border-bottom: 1px solid var(--border); position: relative; overflow: hidden; min-height: 90px;
 }
-.p-card-head-left { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.p-card-head-left { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 2; }
 .p-card-name-row { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; }
 .p-const-tag { font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,0.08); color: var(--accent); }
 [data-theme="light"] .p-const-tag { background: rgba(0,0,0,0.06); }
 .p-card-meta { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
 .p-card-dps { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
-.av-lg { width: 72px; height: 72px; border-radius: 11px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1.5px solid var(--border-strong); }
+.av-lg {
+position: absolute; right: 0; top: 0; bottom: 0; width: 112px; height: auto;
+border-radius: 0; overflow: hidden; flex-shrink: 0; background: transparent; border: none; z-index: 1;
+}
 .av-md { width: 64px; height: 64px; border-radius: 11px; overflow: hidden; position: relative; flex-shrink: 0; background: var(--surface-2); border: 1.5px solid var(--border-strong); }
 .av-md img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.av-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av-lg img {
+width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block;
+-webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.84) 20%, #000 42%);
+mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.84) 20%, #000 42%);
+}
+.av-lg .av-slot-tag { left: auto; right: 5px; top: 5px; }
+.av-lg .av-swap-btn { right: 5px; bottom: 5px; }
 .av-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: #fff; }
 .av-slot-tag { position: absolute; top: 3px; left: 3px; background: rgba(11,15,20,0.85); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
 .av-swap-btn { position: absolute; bottom: 3px; right: 3px; border: none; background: rgba(18,24,33,0.9); color: #e6edf3; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px; }
@@ -618,15 +628,22 @@ background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
 overflow: hidden; display: flex; flex-direction: column;
 }
 .rk-slot-top {
-padding: 10px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-border-bottom: 1px solid var(--border);
+padding: 10px 102px 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+border-bottom: 1px solid var(--border); position: relative; overflow: hidden; min-height: 82px;
 }
-.rk-slot-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.rk-slot-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; position: relative; z-index: 2; }
 .rk-slot-name { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13.5px; }
 .rk-slot-meta { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .rk-slot-dps { font-size: 12px; font-weight: 800; margin-top: 2px; }
-.rk-av { width: 58px; height: 58px; border-radius: 9px; overflow: hidden; flex-shrink: 0; border: 1.5px solid var(--border-strong); background: var(--surface-2); }
-.rk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rk-av {
+position: absolute; right: 0; top: 0; bottom: 0; width: 102px; height: auto;
+border-radius: 0; overflow: hidden; flex-shrink: 0; border: none; background: transparent; z-index: 1;
+}
+.rk-av img {
+width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block;
+-webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.84) 20%, #000 42%);
+mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.84) 20%, #000 42%);
+}
 .rk-slot-mid {
 padding: 7px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
 border-bottom: 1px solid var(--border); background: var(--surface);
@@ -1176,6 +1193,278 @@ display:inline-flex; align-items:center; justify-content:center; vertical-align:
 }
 .gear-thumb-sm img { width:100%; height:100%; object-fit:contain; padding:2px; display:block; }
 
+
+/* AzurVibe Equipment Sets, Weapons & Soul Card Grids */
+.vibe-gear-set-box {
+background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.vibe-gear-set-hd {
+display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+margin-bottom: 10px;
+}
+.vibe-gear-set-title {
+display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+font-size: 17px; font-weight: 800; color: var(--text); cursor: pointer;
+}
+.vibe-gear-set-title:hover { color: var(--accent); }
+.vibe-gear-set-effs {
+display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px;
+}
+.vibe-set-eff-row {
+display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.48;
+}
+.vibe-set-pill {
+display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+min-width: 44px; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800;
+background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.34);
+}
+[data-theme="light"] .vibe-set-pill { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+.vibe-equip-grid {
+display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.vibe-equip-grid.wpn {
+grid-template-columns: repeat(6, 1fr);
+}
+@media (max-width: 1240px) { .vibe-equip-grid.wpn { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 960px) { .vibe-equip-grid { grid-template-columns: repeat(3, 1fr); } .vibe-equip-grid.wpn { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .vibe-equip-grid, .vibe-equip-grid.wpn { grid-template-columns: repeat(2, 1fr); } }
+
+.vibe-equip-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px;
+overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+transition: transform .14s, border-color .14s, box-shadow .14s;
+}
+.vibe-equip-card:hover {
+transform: translateY(-2px); border-color: var(--accent);
+box-shadow: 0 8px 22px rgba(0,0,0,0.18), 0 0 0 2px var(--accent-soft);
+}
+.vibe-equip-media {
+position: relative; width: 100%; aspect-ratio: 1 / 0.96;
+background: radial-gradient(circle at 50% 42%, #3a3742 0%, #232129 62%, #18171d 100%);
+display: flex; align-items: center; justify-content: center; overflow: hidden;
+border-bottom: 3px solid #eab308;
+}
+.vibe-equip-media > img {
+width: 78%; height: 78%; object-fit: contain; display: block; transition: transform .2s;
+filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+}
+.vibe-equip-card:hover .vibe-equip-media > img { transform: scale(1.06); }
+.vibe-equip-part-badge {
+position: absolute; top: 8px; left: 8px;
+background: rgba(15, 18, 24, 0.82); color: #f8fafc;
+border: 1px solid rgba(255,255,255,0.14); border-radius: 7px;
+padding: 2px 8px; font-size: 10.5px; font-weight: 800;
+}
+.vibe-equip-body {
+padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1;
+background: var(--surface);
+}
+.vibe-equip-name {
+font-weight: 800; font-size: 13.5px; color: var(--text);
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vibe-grade-pill {
+display: inline-flex; align-items: center; width: fit-content;
+padding: 1px 7px; border-radius: 5px; font-size: 10px; font-weight: 800;
+background: rgba(251, 191, 36, 0.16); color: #fbbf24;
+}
+[data-theme="light"] .vibe-grade-pill { background: #fef3c7; color: #b45309; }
+.vibe-equip-stats {
+margin-top: 2px; display: flex; flex-direction: column; gap: 2px;
+font-size: 11.5px; color: var(--muted); font-weight: 700; line-height: 1.4;
+}
+.vibe-set-more-btn {
+width: 100%; margin-top: 12px; padding: 9px 12px; border-radius: 10px;
+border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+font-size: 12px; font-weight: 800; transition: all .14s;
+}
+.vibe-set-more-btn:hover { border-color: var(--accent-border); color: var(--accent); background: var(--surface-hover); }
+
+/* AzurVibe Soul / Sigil 4-Col Cards */
+.vibe-soul-grid {
+display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+}
+@media (max-width: 1100px) { .vibe-soul-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 740px) { .vibe-soul-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .vibe-soul-grid { grid-template-columns: 1fr; } }
+
+.vibe-soul-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+box-shadow: var(--shadow); transition: transform .14s, border-color .14s, box-shadow .14s;
+}
+.vibe-soul-card:hover {
+transform: translateY(-2px); border-color: var(--accent);
+box-shadow: 0 10px 24px rgba(0,0,0,0.2), 0 0 0 2px var(--accent-soft);
+}
+.vibe-soul-media {
+position: relative; width: 100%; aspect-ratio: 16 / 10.5;
+background: var(--surface-2); overflow: hidden;
+border-bottom: 3px solid #eab308;
+}
+.vibe-soul-media.s4 { border-bottom-color: #a855f7; }
+.vibe-soul-media.s3 { border-bottom-color: #38bdf8; }
+.vibe-soul-media > img {
+width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
+transition: transform .22s;
+}
+.vibe-soul-card:hover .vibe-soul-media > img { transform: scale(1.04); }
+.vibe-soul-star-pill {
+position: absolute; top: 8px; left: 8px;
+background: rgba(15, 20, 28, 0.78); backdrop-filter: blur(4px);
+border-radius: 999px; padding: 2px 8px; font-size: 10.5px; letter-spacing: 0.5px;
+color: #fbbf24;
+}
+.vibe-soul-star-pill.s4 { color: #c084fc; }
+.vibe-soul-star-pill.s3 { color: #38bdf8; }
+.vibe-soul-hero-av {
+position: absolute; right: 8px; bottom: 8px;
+width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+border: 2px solid #ffffff; background: var(--surface-2);
+box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+.vibe-soul-hero-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vibe-soul-body {
+padding: 12px 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1;
+}
+.vibe-soul-title {
+font-weight: 800; font-size: 14.5px; color: var(--text);
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vibe-soul-meta {
+display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px;
+}
+.vibe-soul-role {
+display: inline-flex; align-items: center; gap: 3px;
+padding: 1px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
+background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.vibe-soul-role.common {
+background: rgba(251, 191, 36, 0.14); color: #d97706; border-color: rgba(251, 191, 36, 0.35);
+}
+[data-theme="light"] .vibe-soul-role.common { background: #fef3c7; color: #b45309; }
+.vibe-soul-hero-nm { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.vibe-soul-desc {
+font-size: 11.5px; color: var(--muted); line-height: 1.5;
+display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+
+/* AzurVibe Gene Encyclopedia Cards & Filter Pills */
+.vibe-gene-sec { margin-bottom: 22px; }
+.vibe-gene-sec-hd {
+display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+font-size: 15.5px; font-weight: 800; color: var(--text);
+}
+.vibe-gene-dot {
+width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block;
+}
+.vibe-gene-dot.shiny { background: linear-gradient(135deg, #f472b6, #818cf8, #fbbf24); }
+.vibe-gene-dot.rare { background: #eab308; }
+.vibe-gene-dot.uncommon { background: #a855f7; }
+.vibe-gene-dot.common { background: #3b82f6; }
+.vibe-gene-dot.drawback { background: #ef4444; }
+.vibe-gene-grid {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+@media (max-width: 1060px) { .vibe-gene-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .vibe-gene-grid { grid-template-columns: 1fr; } }
+
+.vibe-gene-card {
+background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+overflow: hidden; display: flex; flex-direction: column;
+box-shadow: var(--shadow); transition: transform .14s, border-color .14s, box-shadow .14s;
+}
+.vibe-gene-card:hover {
+transform: translateY(-2px); border-color: var(--accent);
+box-shadow: 0 10px 24px rgba(0,0,0,0.16), 0 0 0 2px var(--accent-soft);
+}
+.vibe-gene-hd {
+position: relative; min-height: 60px; padding: 8px 14px;
+display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+color: #ffffff; cursor: pointer;
+}
+.vibe-gene-hd.shiny { background: linear-gradient(115deg, #f472b6 0%, #a78bfa 32%, #60a5fa 66%, #f5c352 100%); }
+.vibe-gene-hd.rare { background: linear-gradient(115deg, #e8b546 0%, #c88f24 62%, #ab7418 100%); }
+.vibe-gene-hd.uncommon { background: linear-gradient(115deg, #a78bfa 0%, #8b5cf6 58%, #6d28d9 100%); }
+.vibe-gene-hd.common { background: linear-gradient(115deg, #60a5fa 0%, #3b82f6 62%, #2563eb 100%); }
+.vibe-gene-hd.drawback { background: linear-gradient(115deg, #fb7185 0%, #e11d48 62%, #9f1239 100%); }
+
+.vibe-gene-cat-tag {
+position: absolute; top: 8px; left: 10px;
+background: rgba(15, 18, 24, 0.84); color: #ffffff;
+font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+line-height: 1.3;
+}
+.vibe-gene-diamonds {
+font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.92);
+text-shadow: 0 1px 3px rgba(0,0,0,0.35); margin-top: 22px;
+}
+.vibe-gene-hd-right {
+display: inline-flex; align-items: center; gap: 7px; min-width: 0; margin-left: auto;
+padding-bottom: 1px;
+}
+.vibe-gene-ico-ring {
+width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.58);
+display: inline-flex; align-items: center; justify-content: center;
+box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.vibe-gene-ico-ring img { width: 15px; height: 15px; object-fit: contain; display: block; }
+.vibe-gene-title {
+font-size: 15px; font-weight: 800; color: #ffffff;
+text-shadow: 0 1px 4px rgba(0,0,0,0.32);
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vibe-gene-body {
+padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; flex: 1;
+background: var(--surface);
+}
+.vibe-gene-desc {
+font-size: 12.5px; color: var(--text); line-height: 1.56; font-weight: 700;
+cursor: pointer;
+}
+.vibe-gene-num {
+color: var(--accent); font-weight: 800;
+}
+[data-theme="light"] .vibe-gene-num { color: #c84b28; }
+.vibe-gene-foot {
+display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: auto;
+}
+.vibe-gene-series-tag {
+display: inline-flex; align-items: center; gap: 4px;
+padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
+background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+}
+.vibe-gene-kibo-btn {
+display: inline-flex; align-items: center; gap: 5px;
+padding: 3px 10px; border-radius: 7px; font-size: 11px; font-weight: 800;
+background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+transition: all .12s;
+}
+.vibe-gene-kibo-btn:hover { border-color: var(--accent); color: var(--accent); }
+.vibe-gene-kibo-list {
+width: 100%; display: flex; flex-wrap: wrap; gap: 5px;
+padding-top: 6px; border-top: 1px dashed var(--border);
+}
+.vibe-gene-kibo-chip {
+display: inline-flex; align-items: center; gap: 4px;
+padding: 2px 7px 2px 3px; border-radius: 999px;
+background: var(--bg); border: 1px solid var(--border);
+font-size: 10.5px; font-weight: 700; color: var(--text); cursor: pointer;
+}
+.vibe-gene-kibo-chip:hover { border-color: var(--accent); color: var(--accent); }
+.vibe-gene-kibo-chip-ico {
+width: 18px; height: 18px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center;
+}
+.vibe-gene-kibo-chip-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vibe-ser-pill-ico {
+width: 18px; height: 18px; border-radius: 50%; display: inline-flex;
+align-items: center; justify-content: center; flex-shrink: 0;
+}
+.vibe-ser-pill-ico img { width: 11px; height: 11px; object-fit: contain; display: block; }
 
 /* Ranking Per-Build Gear & Sigil Efficiency Drawer */
 .rk-eff-drawer {
@@ -2068,7 +2357,7 @@ return `<img src="${heroCardUrl(heroId)}" alt="${escHtml(heroId)}" loading="lazy
 function heroFullHtml(heroId) {
 const col = ELEM_META[HERO_DB[heroId]?.els?.[0] || 'none']?.c || '#64748b';
 const fb1 = heroFullLocalUrl(heroId), fb2 = heroCardUrl(heroId);
-return `<img src="${heroFullUrl(heroId)}" alt="${escHtml(heroId)}" onerror="const s=Number(this.dataset.fb||0);if(s===0){this.dataset.fb='1';this.src='${fb1}';}else if(s===1&&'${fb2}'!=='${fb1}'){this.dataset.fb='2';this.src='${fb2}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" /><div class="av-fallback" style="display:none;background:${col};border-radius:14px;">${escHtml((heroId||'?').slice(0,1))}</div>`;
+return `<img src="${heroFullUrl(heroId)}" alt="${escHtml(heroId)}" referrerpolicy="no-referrer" onerror="const s=Number(this.dataset.fb||0);if(s===0){this.dataset.fb='1';this.src='${fb1}';}else if(s===1&&'${fb2}'!=='${fb1}'){this.dataset.fb='2';this.src='${fb2}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" /><div class="av-fallback" style="display:none;background:${col};border-radius:14px;">${escHtml((heroId||'?').slice(0,1))}</div>`;
 }
 function elemIconHtml(el, size = 16) {
 if (!el || el === 'none' || !ELEM_META[el]) return `<span class="el-dot" style="background:${ELEM_META[el]?.c||'#64748b'}"></span>`;
@@ -2161,7 +2450,7 @@ const em = ELEM_META[kb?.el || 'none'] || ELEM_META.none;
 const fb = `<div class="gear-ico-fb" style="${url?'display:none;':''}background:${em.c}20;color:${em.c};">${kb?.id==='none'?'-':em.s}</div>`;
 if (!url) return fb;
 const onErr = `const s=Number(this.dataset.fb||0);if(s===0&&'${locUrl}'&&'${locUrl}'!=='${url}'){this.dataset.fb='1';this.src='${locUrl}';}else if(s<=1&&'${fbUrl}'&&'${fbUrl}'!=='${locUrl}'&&'${fbUrl}'!=='${url}'){this.dataset.fb='2';this.src='${fbUrl}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}`;
-return `<img src="${url}" alt="${escHtml(kb.name)}" loading="lazy" onerror="${onErr}" />${fb}`;
+return `<img src="${url}" alt="${escHtml(kb.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="${onErr}" />${fb}`;
 }
 const LS_THEME_KEY = 'azur_dps_theme_v1';
 let workbenchOpen = true, effSection = 'all', effViewMode = 'grid';
@@ -2379,9 +2668,51 @@ KIBO_LIST.push(obj);
 SIGILS = {
 none:{ id:'none', name:'미장착', short:'미장착', star:0, role:'공통', designHero:null, stats:{}, eff:{}, desc:'영자 미장착' }
 };
+const SOUL_DESIGN_HERO_BY_GID = {
+'10021':'페페', '10032':'루루카', '10037':'모르윈', '10071':'샬레', '10076':'파란타',
+'10083':'난향자', '10122':'도산소옥', '10146':'멧사', '10147':'아비', '10154':'루비',
+'10255':'캐시벨', '10164':'미나모토 치요',
+'10001':'노노', '10008':'아비', '10011':'펭펭', '10018':'미티', '10044':'테라라',
+'10078':'모르윈', '10084':'심포리아', '10094':'샬레', '10095':'릴리', '10101':'파란타',
+'10107':'루루카', '10120':'난향자', '10121':'도산소옥', '10130':'캐시벨', '10132':'멧사',
+'10149':'한요요', '10155':'루비', '10170':'카타루', '10175':'애니스', '10200':'메이플',
+'10248':'페페', '10253':'성림자 (여)', '10098':'샬레', '10123':'도산소옥',
+'10237':null, '10238':null, '10239':null, '10240':null, '10241':null,
+'10196':null, '10218':null, '10219':null, '10220':null, '10221':null,
+'10197':null, '10198':null, '10216':null, '10217':null, '10222':null,
+'10223':null, '10224':null, '10225':null, '10252':null
+};
+const SOUL_DESIGN_HERO_BY_NAME = {
+'수행 중':'페페', '영령 소환':'루루카', '주방의 비밀':'모르윈', '밤의 그리움':'샬레',
+'하늘 아래':'파란타', '천 시카의 꿈':'난향자', '꽃의 춤사위':'도산소옥', '새로운 삶':'멧사',
+'충전 시간':'아비', '달 아래의 미스터리':'루비', '전부 정리하기!':'캐시벨', '전부 정리하기':'캐시벨',
+'푸른 물결':null, '파괴의 제왕':null, '맹공 대전':null, '숲의 무도회':null, '올빼미의 속삭임':null,
+'치솟는 열기':null, '소소한 축적':null, '다급한 마음':null, '「샤이닝」 포착':null, '샤이닝 포착':null, '예리한 화살과 칼날':null,
+'단단함이 곧 힘':'노노', '먹을 수 있어?':'아비', '무공이란 이런 것!':'펭펭', '비행 시험':'미티',
+'수렵의 자태':'테라라', '별밤의 추억':'모르윈', '바람에 실린 소원':'심포리아', '함께하는 것':'샬레',
+'디저트 타임':'릴리', '귀환':'파란타', '약초 풍년':'루루카', '누구십니까?':'난향자',
+'종이접기에 담긴 마음':'도산소옥', '메이드의 휴일':'캐시벨', '은밀한 시선':'멧사', '우당탕탕 비행':'한요요',
+'장난의 전주':'루비', '높이 오른 어린 키보':'카타루', '하나도 안 아파':'애니스', '미래의 스타':'메이플',
+'알뜰살뜰':'페페', '별의 의지':'성림자 (여)', '이 몸이 곧 창':'샬레', '분홍빛 편지지':'도산소옥',
+'잘자렴, 아가':null, '별의 씨앗':null, '경작의 시기':null, '온기 엮기':null, '톱질! 시작!':null,
+'뚜루의 자기 수양':null, '화력 강화':null, '기다림의 시간':null, '평온한 하루':null
+};
+const HERO_GID_TO_NAME = Object.fromEntries(Object.entries(HERO_GAME_IDS).map(([nm, gid]) => [String(gid), nm]));
 SIGIL_LIST = [];
 Object.entries(soulsJson || {}).forEach(([id, s]) => {
-const obj = { ...s, id, name: id, short: id.length > 6 ? id.slice(0,6) : id };
+const gid = s?.gameId != null ? String(s.gameId) : '';
+let dHero = s.designHero || null;
+if (gid && Object.prototype.hasOwnProperty.call(SOUL_DESIGN_HERO_BY_GID, gid)) {
+dHero = SOUL_DESIGN_HERO_BY_GID[gid];
+} else if (Object.prototype.hasOwnProperty.call(SOUL_DESIGN_HERO_BY_NAME, id)) {
+dHero = SOUL_DESIGN_HERO_BY_NAME[id];
+} else {
+const fn = s.icon || (gid && SOUL_ICON_MAP[gid]) || '';
+const m = String(fn).match(/soulessenceb_(\d{6})_/);
+if (m && HERO_GID_TO_NAME[m[1]]) dHero = HERO_GID_TO_NAME[m[1]];
+else if (s.star <= 3 || s.role === '공통' || s.role === '공용') dHero = null;
+}
+const obj = { ...s, id, name: id, short: id.length > 6 ? id.slice(0,6) : id, designHero: dHero };
 SIGILS[id] = obj;
 SIGIL_LIST.push(obj);
 });
@@ -8692,7 +9023,22 @@ ${isExp ? buildRankingDetailHtml(item, idx) : ''}
 /* =========================================================================
    DOCS / WIKI VIEW (도감 탭 — azur.analytics.moe/wiki 스타일)
    ========================================================================= */
-let docsCat = 'hero', docsElem = 'all', docsSubFilter = 'all', docsStarFilter = 'all', docsQuery = '';
+let docsCat = 'hero', docsElem = 'all', docsSubFilter = 'all', docsStarFilter = 'all', docsGeneSeries = 'all', docsQuery = '';
+const GENE_SERIES_META = {
+dmg:  { name:'피해 증가',  tag:'피해 증가 계열',  color:'#e06d53', icon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEGklEQVR4AeyYsWsUQRTGN4qIgmAhGEQFMamsLNVS0MTGKpBeURCSYO//oCaNEGtFe5M0tmm1Nkr8A9JaCZ7fb29m83ZyM7N7txsRTt67mXnz5r3ve2/29syJ4j//NyXwrxs47cC0AxNWoLcrNBgMZqVvnc5OiDN6vBcCAr2gjLvSR053nU3LbqVzAgK6Iojb0mtSL8y3tffaG7oaOyXgAK4nwK3KZyux33qrMwIC9kbZV6U5WZTvx5xT0/1OCAgQV+Np06TyW9KZTjoxMQEBAXyTygt3TegEZ2vGtouJCAg8D2wK/L4AfZPGhGeCGLH9rH1sAgJ/S9FTD+yB9u9K+UplrulIWVesByN3GhjHJqDYH6QpWZ6ZmdlH5bQsTcmmSMylHGJ7YxFQMu7ulVhQ2VcF/LPGUtw8ddUuyTHVTW2PltYEBJ4rkQKzLcAbYTpnS4HkoW79PLQiIPC0OQUC3FFyIrEmhz1pTHgeyBHbP2JvRUCnqdC8xphwdb7HNp39SHec3Q+5Anm/cmxMwFU/Wl1F21OFc+AK55PqAleJa6qQeWlEQOBPFkWRq0wWvIGT8+UqnTH+0WkjAjr9TLoojcmBq2whsitSvqVqvtikXEHfhdQLjmv6uBYgsmhKoEwciYH5q8DNSQFOp0aRBRSV3ZIfD+oXDiY0l7M8miWgZAQieXkg8nFbdu519Yzo3FnZStH8lCaA1lBADt/c23de58jNmahmCehkNoh8KrCaIxC+zMTpeY3YNFRyrpoNJ4PhUPvM5k4SUAX4NggT878ttJZpxOKCsYUxzFY13dGM66ehkmwXkgQUproSmiPrelhpvb8O2FCuBKPVO2Zx1cz9NDwzp9i86EISyS5ECbjqc199QsCvyQ54W1FIot7Pjxa0JeP3OUN8T4RqLzgS7Hm/0u4X4RglIEeCayiFNyzVYeHtXKN5JdyQ0v4fbBq1oMMffnzt7rhzdJRYHC1jy857wpKwc/wqbUKAyhPQH7qoyaZ0SYnsz4ZPslm5qW6dRmW8IbXyzi9cjIdav5L+kZYiOzk9cLpe2sOPFAGuCb8sfeXLswr8QvpE+qs0HH6Q8HA1nN3TcF0aAqj5KtZv6XNUvpVojR/PBFgqu50kCSgA7bX+0bl86Ya/Ct4P4Pf9wo38ZsLXLdOD4lLA9gR0sHESA4FqmWXBTxDU2qiqXWfnKSypDmQDhw5KxMPsv1XYpgMoc5TqtybAwZh2SsAlSQEMr5g7Mv7QBwFA2i5YdCly1q/xvHMCukY8O6OA8nXMXmNwTRw7J+CSvtcYduGlbJ1LLwTUBf6QZbtA9X92jl4BeyGguAjPAiNqybDuTHsjoC5w33kvUH3mnYG2gfoh4DKIxBrqlr0MvRLoBXEQdEogKMixL6cdOPaSBwn/AgAA//+jTPBMAAAABklEQVQDAFGNHXCDV5ZaAAAAAElFTkSuQmCC' },
+spec: { name:'특수 효과',  tag:'특수 효과 계열',  color:'#8b5cf6', icon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFUklEQVR4AeyXTWgkVRDHO98xkA8Mc1EEicmKoIggu36cxA9MDh5X0LvC6swo7CFowIB4EBV2JyfBo5c9ePCSyU1BXDSCeM7Myah7EBMwH+R7/P1futqe3u7edGd6l10yvOr3ql69qvrXq9f9ptu7y39nAO70Bp7twD29A/v7+1cODg6uFQmysBJaX18f6+7urnZ1dV3UuCgQhQEYHh5+yYIOj03Wqb4wAAQYAIiMYTvXCgEwPz/fTekEADReXV29r3Nh/2+pEACzs7MP4+IhyNpEqVR6wJhO9oUA6O3tVfb7Q4F29fX1vRriOzYsBADRvQxF2ztRQSf4zAD29vbO836f397efjAugJ2dnQlqPg7AJHOPxK3Z2NgoHR4ezmH3lbj5NFlmAAR3P+/3jwYGBr7D4VWCmgw76OnpOQc/CkUbVdQ3ExZqLYGXh4aGfkT+MZQ5nswLiGLp6OiohrMpgFTgFxUEvLVpG0T7VqsVzGmN1qLjbDFXh1+Cz9QyA5B1nC/QNyC1KR41ZCtQGVBBkMjbGrs3KR1ohQkXOL1rXDkqbpDxkQvA4OBgEz8CQRc0BwROPZ3nkdWv2K3PHXP80Fxb4Mdir+Lb9NmTd7kAyDy1vkCAdY2TiPlvyPaXSfO+vCFb/jhzlxuAPN1i2xuqaT+zVm5a1kbsUK7SMSOnAiAjZDl2F5CrzKTiEWSSTp0dCvSccsZHBgCet7a2Nsp34EmcVsn+IhlucDDjDu0BAFTrFo4A7BhjvdbKhmxh8zK2n8p69b4lAHtX4+Tr0dHRn6nX3wjgipzTR1uDbNf4PjxGYMErUWNkT2iOBTeVk2/rM2z/OjIysoyvawAqyzf6qS0RgAxAKziXwxpO3sTSo1BsU3AEcA79ql/3bXqSaU460m2bbGem8HURUQ39hmIA/FX42JYIACf6wuq1F7swKuT9XyFz7qMWlznJCKYsHelG16fwApQYRyIA0FdBroUV6lk1/FeKEzdF5nQeXOYI9DUn5EFtX8Ce7aR0kKa2G77PimLgdtt2BQmvTAQgJW07W74gA7u7u+fJ4AV25lOMf6/5NELnRZsH2Bs2TurRv47tL/DxrHzJp3wrhqQ1kqcCkIIRF64/+/v7l8nkLMZfUGZwOA3pbaPsmqrrKZMg0wDQTjp56OEOPLxl+XlsX8bHT/j6A/mJ2okBRK0pM2SrSaBNQOhjZGSqU6p7MQDQedJQ5PS0xl/bkC1N5KHcAOSMjC3S1whEZ6SsLacUNEbsefD6D6DgbQfs2qBLn/S0Vjvo9PM8cgMg++/h0AJj6LmMk20FJt4D2NOADM4CWbe5tnXY+tAtyPHIBYDSmMDXB1BbU8Y5Gxak5l7n8S5krc5a7Yjx1r+PPPbfmikk9bkAEOhbGCxB4aaPTtOvZzvUj6MgovM8Mm33Hpt3ch7j2LxEn7llBkCmJiiNt0Oe/qY0PiHzM37w+h9ggQZqOhuaFxGs/nbOMfkP5Bo2L2E78y5kBoDzKh7HIAVaJ/DnqPM5BSaZiHPwrfowIbse5rEj0M8A3g7xIK/n6J+k8JLYcWYAvhW9w6dxGGTdl7uOr7D+pLuxPQh02cbWCzTgq8zpmxEtK1NL7TMDkEOyp0tbcNuMetjc3PwdWTigG1tbW78gi23YXJJNJSRWIUWYGUCKrWBqfHz8X2pe124nY9wcGxtbd0yHH4UAUIzU/A/qfQrA+HzHusIAKOuhKMPfhpD49MPCAFDPwRnhUN/0Wj196McWCgMg8+yCMn+qy5rspFExAI49ttiFGb1dYFtQIa1IAIUEHDV6BiCakdvNn+3A7c541N9/AAAA//9RGwYKAAAABklEQVQDAJVVNn8fLWt7AAAAAElFTkSuQmCC' },
+surv: { name:'생존 강화',  tag:'생존 강화 계열',  color:'#10b981', icon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFMUlEQVR4AeyXPWtlVRSGT/wDaqEWgiCTTKNg4VSi2E6CIFZjqYVlEhBlCgsbi0ERSaaw8k+ITFII2iiC4A+YRAXFRkQFK6vM8+zZ67LmfNyc+5UwcC97nb3O+n732vuccx9pHvLfGsBlN3DdgXUHFlyB9RaatoBnZ2c3oPem2SyqW3UHblDgm9DKxlwAWNXNTH3Vob+J/A3oxcrDdge6EqurGScZDaAm2mW+S+iTTMjuQLvIGmdIm1veV7qlDMo2+mhXYqG7Cykzx2b1O3caBYDAJr5DtENoC2qPbQSH2Jn4CH4P+gWKIa/sqNoYR58cS16ZOoFcD+dp87kASGjxBjVBxHLVlFlU0OHGxsZppWMMr0EWLl1DfgwVPXJ9pYkvMmMylWEuwZq7CIYuUwFQvKtgouy/RyFXoX2ErnYkPsXeDiBuGvT/NE3zlVR52MYtpo1+pwj0PUK/D13lXkBMk2FXrWEiaDODAGox7eK3SXTbIOgPmEsBzNpJJ8hz+7WVSuHqsM0+AtHHWILW1m2E2WTYCUFPBJkZBICR7bOVsGW48m4Ni/E8tFerGHGxAJPuArZsGQo3loWrw6Qz9rAxpiDM0Y6tf8dJQS8Agj2OMiezza5OFJ91mPaO0n5iuQXsTq9REm5jGyDMZXdCLcCn4ybPvQAweAHKq/8F9xZvK8cUr7lk4e3VVD5EgjCH+s+9JHol8RN2CMBzE4v7jE8SucFWqmyRTyUP+w5ygTCNGpHDQ54dns83wQ8ByMY/YxwAclcQTx25gLwdpjqhjBzmzTGeRNcZQwD+7FhenCC20KiMQwB+SN5X4K80Ddem8UlSmBGXv5PN/4k/j41uPYVhBvMd950xBOBHLH+DYrxUmQhebyeTe9zDnenL0PI4/QY+6+T1QdwZkeOtpPkV/muoM3oBkPAvLL+HYrwvg9xndLsLJ8h9k/qpkOk/fYKwyTp53+R9sY55nLryb4cv87f4/8HcGb0AqtUndXZ6hqC7MtAsj0XMZxoR2+48Wz1d/Q8r35kGAYD4J6wNxFSGL6ZN5HYhy7cA5+fDp8xBH8A/Wry4yEM3oY8T+dKKJw5WjY9dV98Xn1tMmfQZOX+X6aNBANXYN2Jus0l93dv+DMKE7+IT9BH861CMV2H8f+BWDNIHcRm+6fcBZ/FxBlQotwb5XpoKAOQ+h6OtBojVthNtEOozPZZvpvCu/E4tPi+KZ8uX4BTXppkKQE9AuGUyCFfOLRMgvNe0Tf+2BT33fiC68h5aVz62lF0/t3jjnQtAI0DYxgzCRIK4jk6A3luA5kEvs6pPSAheg/KwwC18b6N323gfevkddHY/ZIPzKAB6E1AQrrYJFJWiKeAAnZ/NrljeAu9g5Btdkue2DLeM30j+AfLJloEbe3TxRhsNQGMKdbUt1ESKJD917UZsqQxCfSaL9+z4ZeufmGwrkJmKN/BMAHQAhKvt37+c3M5kEN5rnmmy3+maT7O8JQU2c/EGnxmAThJAXMlcqFvKv4f5XESnyl9RCne/W3z2K8CMOQ/NDcBkgHBLWUwUqnjyd5IbV9ni4wXlNhEoqjLUebbKzTyXhQCYsILwXFicIsm3tofbbx6L7zusPoVcAO3npoUBmBkQngtB5HPh4T5g2yzlsJqnj5YCIAIDxHPxAAh0biOmMuY+rMW757JUAMavIHLRiqWFDqsB+mjpAEwCCA9mHG4PuMUrU71UWgkAKwSEB9g3rrSS4s2zMgAGvwhaDYCLqLzmWAOoC3Fp07oDl7b0NfFD34F7AAAA//+/wozJAAAABklEQVQDAEZpI38xCIfsAAAAAElFTkSuQmCC' },
+sdeb: { name:'자기 디버프', tag:'자기 디버프 계열', color:'#57534e', icon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADq0lEQVR4AeyXz2sTQRTH27SBtP0Xeik0l976B4ggCK16UDx78G62evAq6E0PQlvwpCAiCOJBEBMV9OSxR+uhESL2IAje07RN/HzDriTN7szs7iSlsGVeZnbez+97b2enpakz/lcAOO0CFhUoKpAzA0UL5UxgbvVMFWi328uHh4f3j46OGsfHx00R6zpzTby4qHZ2dsrIXIG2IentIr/L+g1zkKQXZ2twLxUAOcFhvVwuN0ul0r3p6ek1jC2LWK8zb4knGQCKx9bUFAHWVldXvyPzDroFibcCc4X1deZN6aGzyTrVcAag4HFSx6ECNTqRDAAbCkhgEN6CBJQpeaAThPLJQic4TgAIvqrg0a1CzkMBCYyzAoKSF4hWq1Xh0TqcABD8eyylCh75zEMgFhcXH7oYsAJQ/2JoYsHjqz9UPSpvb7u+tPmnZmYbuT+NXAtzZmbG6ttYAV5CnRaZs9/pdC70er2bljgT2VTBemAYAWAgc/AE/mpubq41Ozv7nAj/QFmG1b8RQLfbtfagIarPEQ8w/9fRnq/ZCCCHk79k/lmkD4Cn0dr3bARAC/3I6PDxoB7H8BdAfBjc87U2AqCFmlkc8fK/PqkHgNTXBGxY/RsBkDllLTSCOYcB6K1KpTJSuYy2GjaXRgCh8nY4O018+EzyJt6IfYutvrwVAB8TOXWqAm3SiMt+3xM/Pm1hrj+sACRFYA8024g7jLXktJhVRn640N3WbCMnAByJLwFhdczLa5UhIBeZgEruIWsdTgBkhYwEzKZWauJ05OVFZ2jQ10YZJSpstSG9pAdnAAqO8gtEki0f+80wUc62nAHIYngUJoGoulx/sZF0QeuQoJoSJV+ulAqAjKq8ONK/iHocIt6V2P1IKASYdEW+A7iPkazrnBqADONog14dccYptM6LHPvFVfDo1dEfuWEqISTmCbzUIxMAednf378aB4L7U8CLugeQR9BFEX39guB1AMQGD29DNrNQZgBLS0ttWmYNEHHHYhUgd6FPIipzIy44ZT5P8LKZGYCURYC4lABCbBMFeYOX8dwAZEQglE2tHSmg53VFcRRPFvMCQObDbCYdsRIRNQG67it4GfQGQMYUGAGeY/0NGhq02VtOovMA1RV9iJfnwSsABUKAXw8ODi4DZPCbENBm1xYWFn5Lxid5B6Dg5ufnfwFER2MAEK8tI/uDNBYAkQO1FEC8tkxkO5rHCiByMs65ABCb3QluFhWYYLJjXRUViE3LBDfPfAX+AQAA///uixq1AAAABklEQVQDAOnddHCDEg5xAAAAAElFTkSuQmCC' },
+tdeb: { name:'대상 디버프', tag:'대상 디버프 계열', color:'#2563eb', icon:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADfklEQVR4AeyXy2oUQRSGe9SV4AMIuovZ+AwuBMEkK9/BpWSydSW+Qi6uhLyCG8lEF+7dCAq6SCJ4AW+gIIg30PH/hqqx0l3TdfqWIdDDOVOnT/11zvmrTvdMn8iO+acnMO8D7E+gP4GGO9C3UMMNbLy80xMYj8dX0cZVlgTojIAKv6G891Fny2xfTARUwLp0yZIenHRH2C3pKadb+KTWGAvCknNB60slSUCBSDpUlJHsPSmBVzUuBco1/j1w0mVpXvBZYkB+X4vJ2ZyAApFYw0Qu6JvAGxpHgXKNn3m5SwUMWNbEYoT5QjsaNHkCWpUMIkxXksxtIcBO/a1Zod/hmsuzzdTCJIHBYMDNSCGpWLF5yKOxuZRvpNzNCbgsu26sOhyoiLprTZuWPAFX8YEbqwz7Kt6vMxWTC86TKOcqXloJfC0uTXoeB4jngW01T1qAVgKWWHnM08DxLLBbNa0ETtfIGhIIbWuoMxaglUCWZZZwU8wvWR+lXrC/+Is2RyuB3xWTvhHe38Ays0/6+iytIj8tYCuBH5ZgAYbH53d/rafRWHZISJdJ+ZZECGAl8E7YsoB3NB8+KmOPwNAHdltrZskfTdB2GsrFSoD+fVsS6oV2eUXz/HehOJkF4QSYW3ZY7ALIOcjXHgElpB9fueCx4SZO4XalEIn9BeCvwYrm/S/zbdbM0CfCcd/MmP7vtp4AK3xi7Lye17vBuncqObvtLydj6HPYi5OJ+NfLuLvobYsAkYcqbBWjTIXxL0hlsAdlk+FcFQLsangjhnG8veEK9NeHRjdX1vvgyfMQw6JmAmoB3glivZ3Ps61Cr+Wd8l2W7640JTvKxT2Xwk3mzQRAKzAEUqdwVth7KnjaTrJpm0fyn5OmhBwpzHS+EgG3ypqAduJFHyKptnGhs6E2iRby18mxMgElgID1Lcu/vCcLEYDHLLFl2qUyARf6lsZUKwliFmJdN6MDYC0COgVecPjBsrZGkLJgUjw/cO8LMwZHLQLEFQn+sEHC2k4syytts0is/IT1ujYBn0DJ12TT6681WuWDgNywbIDM+tKYAKlFgpvvimyI0BIyo8IcJ3bJrYmCqjhbIUBCFURLbWpc1DVEwvsDGx+9viZMpUel4s2U1giEGVQgRChW5kSw8bVWuM/XCQEf/CjGbggcReUuR0/AbcTchv4E5rb1LvGxP4F/AAAA//9H7V3nAAAABklEQVQDACcPF3DVXU5+AAAAAElFTkSuQmCC' }
+};
+const GENE_TIER_SECTIONS = [
+{ key:'shiny',    label:'반짝',   secTitle:'반짝 인자',   diamonds:'✦✦✦' },
+{ key:'rare',     label:'희귀',   secTitle:'희귀 인자',   diamonds:'✦✦✦' },
+{ key:'uncommon', label:'우수',   secTitle:'우수 인자',   diamonds:'✦✦'  },
+{ key:'common',   label:'일반',   secTitle:'일반 인자',   diamonds:'✦'   },
+{ key:'drawback', label:'디버프', secTitle:'디버프 인자', diamonds:'✦'   }
+];
+const docsExpandedGeneKibos = new Set();
 let docsDetailView = null; // null (list view) | { cat, id }
 let docsHeroSubTab = 'combat', docsHeroSkillTab = 0;
 let docsKiboSkillTab = 'q';
@@ -8876,7 +9222,7 @@ return groups;
 }
 
 function setDocsCat(c) {
-docsCat = c; docsElem = 'all'; docsSubFilter = 'all'; docsStarFilter = 'all'; docsQuery = '';
+docsCat = c; docsElem = 'all'; docsSubFilter = 'all'; docsStarFilter = 'all'; docsGeneSeries = 'all'; docsQuery = '';
 docsDetailView = null;
 document.querySelectorAll('#docsCatTabs .docs-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.c === c));
 renderDocsView();
@@ -8884,6 +9230,12 @@ renderDocsView();
 function setDocsElem(el) { docsElem = el; renderDocsView(); }
 function setDocsSub(v) { docsSubFilter = v; renderDocsView(); }
 function setDocsStar(v) { docsStarFilter = v; renderDocsView(); }
+function setDocsGeneSeries(v) { docsGeneSeries = v; renderDocsView(); }
+function toggleDocsGeneKibos(cardKey) {
+if (docsExpandedGeneKibos.has(cardKey)) docsExpandedGeneKibos.delete(cardKey);
+else docsExpandedGeneKibos.add(cardKey);
+renderDocsGridOnly();
+}
 function closeDocsModal() { document.getElementById('docsDetailModal')?.classList.remove('open'); }
 function backToDocsList() { docsDetailView = null; renderDocsView(); }
 function openDocsDetail(cat, id) {
@@ -8903,6 +9255,78 @@ renderDocsView();
 if (isNew) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function classifyGeneTierKey(g, t) {
+if (g.cat === 'shiny' || (t?.rarity || 0) >= 6) return 'shiny';
+if (g.cat === 'drawback') return 'drawback';
+if ((t?.rarity || 0) >= 5 || /희귀/.test(t?.tier || '')) return 'rare';
+if ((t?.rarity || 0) === 4 || /우수/.test(t?.tier || '')) return 'uncommon';
+return 'common';
+}
+function classifyGeneSeries(g, t) {
+if (g.cat === 'drawback') return 'sdeb';
+const eff = t?.eff || {};
+const desc = String(t?.desc || '');
+if ((eff.enemyDebuff && eff.enemyDebuff.length) || /적이 받는|적의 방어력|아머 파괴 취약|받는 피해\s*\+/.test(desc)) return 'tdeb';
+const hasOffense = /공격력\s*\+|치명타|초월\s*강도|초월\s*피해|초월\s*치명|입히는.*피해|특수\s*스킬\s*피해|방어\s*관통|아머\s*파괴/.test(desc);
+const hasDefense = /최대\s*HP|방어력\s*\+|실드|보호막|회복|치유|받는\s*(?:모든\s*)?(?:속성\s*)?피해\s*-|받는\s*피해\s*감소|생존|면역/.test(desc);
+if (hasDefense && !hasOffense) return 'surv';
+const hasSpecial = /쿨타임|에너지|이동\s*속도|초기화|각인|채집|작업|생산|제작|확률/.test(desc);
+if (hasSpecial && !hasOffense) return 'spec';
+return 'dmg';
+}
+function extractGeneElems(g, t) {
+const set = new Set();
+const eff = t?.eff || {};
+Object.values(eff).forEach(arr => {
+if (!Array.isArray(arr)) return;
+arr.forEach(ef => {
+if (ef?.el && ELEM_META[ef.el] && ef.el !== 'none') set.add(ef.el);
+if (ef?.cond) {
+const cm = String(ef.cond).match(/^(fire|water|ice|wind|wood|earth|thunder|light|dark)Mark$/);
+if (cm) set.add(cm[1]);
+}
+});
+});
+const desc = String(t?.desc || '');
+ALL_ELEMS.forEach(e => {
+const nm = ELEM_META[e]?.n;
+if (nm && new RegExp(`${nm}\\s*(?:속성|각인|초월)`).test(desc)) set.add(e);
+});
+return Array.from(set);
+}
+function highlightGeneDescHtml(desc) {
+const esc = escHtml(desc || '-');
+return esc.replace(/([+-]?\d+(?:\.\d+)?(?:%|pt)?)/g, (m) => `<span class="vibe-gene-num num">${m}</span>`);
+}
+function buildFlattenedGeneCards() {
+const talentMap = new Map();
+KIBO_LIST.forEach(k => {
+(k.talentPool || []).forEach(gk => {
+const rk = resolveGeneKey(gk);
+if (!rk) return;
+if (!talentMap.has(rk)) talentMap.set(rk, []);
+talentMap.get(rk).push(k);
+});
+});
+const items = [];
+KIBO_GENE_LIST.forEach(g => {
+const tiers = Array.isArray(g.tiers) && g.tiers.length ? g.tiers : [{ tier:g.cat==='shiny'?'반짝':'일반', rarity:g.cat==='shiny'?6:3, desc:'-', eff:{} }];
+const talentKibos = talentMap.get(g.key) || [];
+tiers.forEach((t, ti) => {
+const tierKey = classifyGeneTierKey(g, t);
+const series = classifyGeneSeries(g, t);
+const els = extractGeneElems(g, t);
+const cardName = tiers.length > 1 ? `${g.name}·${t.tier}` : g.name;
+const catLabel = g.cat === 'shiny' ? '반짝' : (g.cat === 'talent' ? '선천' : (g.cat === 'drawback' ? '디버프' : '일반'));
+items.push({
+cardKey: `${g.key}_${ti}`,
+gene: g, tierObj: t, tierIdx: ti, tierKey, series, els, cardName, catLabel, talentKibos
+});
+});
+});
+return items;
+}
+
 function renderDocsView() {
 const fBar = document.getElementById('docsFilterBar'), wrap = document.getElementById('docsGridWrap'), cBadge = document.getElementById('docsCountBadge');
 if (!fBar || !wrap) return;
@@ -8914,7 +9338,7 @@ return;
 }
 fBar.style.display = '';
 fBar.className = 'vibe-filter-card';
-const phMap = { hero:'캐릭터 이름으로 찾기...', sigil:'영자명 · 효과 · 설계 캐릭터 검색...', weapon:'무기명 · 주옵/부옵 검색...', set:'세트명 · 파츠 · 효과 검색...', kibo:'키보명 · Q 스킬 · 패시브 검색...', gene:'인자명 · 효과 검색...' };
+const phMap = { hero:'캐릭터 이름으로 찾기...', sigil:'영자명 · 효과 · 전용 캐릭터 검색...', weapon:'무기명 · 주옵/부옵 검색...', set:'세트명 · 파츠 · 효과 검색...', kibo:'키보명 · Q 스킬 · 패시브 검색...', gene:'이름 · 효과로 찾기...' };
 
 const rowsHtml = [];
 if (docsCat === 'hero') {
@@ -8949,7 +9373,7 @@ ${[5,4,3].map(st=>`<button class="vibe-pill ${docsStarFilter===String(st)?'activ
 </div></div>`);
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">역할</span><div class="vibe-f-pills">
 <button class="vibe-pill ${docsSubFilter==='all'?'active':''}" onclick="setDocsSub('all')">전체</button>
-${['맹공','폭발','파괴','증폭','부여','공통'].map(r=>`<button class="vibe-pill ${docsSubFilter===r?'active':''}" onclick="setDocsSub('${r}')">${roleIconHtml(r,15)}${r} <span class="cnt num">${SIGIL_LIST.filter(s=>s.role===r).length}</span></button>`).join('')}
+${['맹공','폭발','파괴','증폭','부여','공통'].map(r=>`<button class="vibe-pill ${docsSubFilter===r?'active':''}" onclick="setDocsSub('${r}')">${roleIconHtml(r,15)}${r==='공통'?'공용':r} <span class="cnt num">${SIGIL_LIST.filter(s=>s.role===r).length}</span></button>`).join('')}
 </div></div>`);
 } else if (docsCat === 'weapon') {
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><div class="vibe-f-pills">
@@ -8965,19 +9389,67 @@ rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><di
 <button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
 ${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n} <span class="cnt num">${setEntries.filter(([,s])=>(s.els||[]).includes(e)).length}</span></button>`).join('')}
 </div></div>`);
+rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">부위</span><div class="vibe-f-pills">
+${[['all','전체'],['chest','상의'],['greaves','하의'],['helm','귀걸이'],['bracers','반지']].map(([pk,pl])=>`<button class="vibe-pill ${docsSubFilter===pk?'active':''}" onclick="setDocsSub('${pk}')">${pl}</button>`).join('')}
+</div></div>`);
 } else if (docsCat === 'kibo') {
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><div class="vibe-f-pills">
 <button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
 ${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n} <span class="cnt num">${KIBO_LIST.filter(k=>getKiboElems(k).includes(e)).length}</span></button>`).join('')}
 </div></div>`);
 } else if (docsCat === 'gene') {
-rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">분류</span><div class="vibe-f-pills">
-${[['all','전체 분류'],['talent','선천(고유)'],['normal','일반'],['shiny','반짝 ★6'],['drawback','디버프']].map(([k,l])=>`<button class="vibe-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l} <span class="cnt num">${k==='all'?KIBO_GENE_LIST.length:KIBO_GENE_LIST.filter(g=>g.cat===k).length}</span></button>`).join('')}
+const allFlat = buildFlattenedGeneCards();
+rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">등급</span><div class="vibe-f-pills">
+<button class="vibe-pill ${docsStarFilter==='all'?'active':''}" onclick="setDocsStar('all')">전체</button>
+${GENE_TIER_SECTIONS.map(ts => {
+const cnt = allFlat.filter(x => x.tierKey === ts.key).length;
+return `<button class="vibe-pill ${docsStarFilter===ts.key?'active':''}" onclick="setDocsStar('${ts.key}')"><span class="vibe-gene-dot ${ts.key}" style="width:8px;height:8px;"></span>${ts.label} <span class="cnt num">${cnt}</span></button>`;
+}).join('')}
+</div></div>`);
+rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">종류</span><div class="vibe-f-pills">
+${[['all','전체'],['talent','선천'],['normal','일반'],['shiny','반짝'],['drawback','디버프']].map(([k,l])=>`<button class="vibe-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l}</button>`).join('')}
+</div></div>`);
+rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">계열</span><div class="vibe-f-pills">
+<button class="vibe-pill ${docsGeneSeries==='all'?'active':''}" onclick="setDocsGeneSeries('all')">전체</button>
+${Object.entries(GENE_SERIES_META).map(([sk, sm]) => `<button class="vibe-pill ${docsGeneSeries===sk?'active':''}" onclick="setDocsGeneSeries('${sk}')"><span class="vibe-ser-pill-ico" style="background:${sm.color};"><img src="${sm.icon}" alt="" /></span>${sm.name}</button>`).join('')}
+</div></div>`);
+rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">속성</span><div class="vibe-f-pills">
+<button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
+${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n}</button>`).join('')}
 </div></div>`);
 }
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">검색</span><input type="text" class="vibe-search-full" id="docsSearchInp" value="${escHtml(docsQuery)}" placeholder="🔍 ${phMap[docsCat]||'검색...'}" oninput="docsQuery=this.value;renderDocsGridOnly()" /></div>`);
 fBar.innerHTML = rowsHtml.join('');
 renderDocsGridOnly();
+}
+
+const docsExpandedSets = new Set();
+function toggleDocsSetExpand(setKey) {
+if (docsExpandedSets.has(setKey)) docsExpandedSets.delete(setKey);
+else docsExpandedSets.add(setKey);
+renderDocsGridOnly();
+}
+function splitSetEffectDesc(s) {
+const raw = String(s?.desc || '').trim();
+const m4 = raw.match(/^(.*?)(?:\s*[·/|]\s*|\s+)(?:4\s*세?트?[:\s]*)(.+)$/);
+if (m4) {
+return {
+p2: m4[1].replace(/^2\s*세?트?[:\s]*/, '').trim(),
+p4: m4[2].trim()
+};
+}
+const parts = raw.split(/\s*·\s*/);
+if (parts.length >= 2) {
+return {
+p2: parts[0].replace(/^2\s*세?트?[:\s]*/, '').trim(),
+p4: parts.slice(1).join(' · ').replace(/^4\s*세?트?[:\s]*/, '').trim()
+};
+}
+return { p2: raw || '-', p4: '' };
+}
+function fmtEquipCardMainLines(item) {
+const parts = getGearMainParts(item, 1.0);
+return parts.map(p => p.replace(' 속성 피증 +', ' 속성 피해 ').replace(' 피증 +', ' 피해 ').replace(' +', ' '));
 }
 
 function renderDocsGridOnly() {
@@ -9058,97 +9530,189 @@ const list = SIGIL_LIST.filter(s =>
 (docsStarFilter === 'all' || String(s.star) === docsStarFilter) &&
 (docsSubFilter === 'all' || s.role === docsSubFilter) &&
 (!q || `${s.name} ${s.role} ${s.designHero||''} ${s.desc||''}`.toLowerCase().includes(q))
-).sort((a,b) => (b.star - a.star) || a.name.localeCompare(b.name, 'ko'));
-if (cBadge) cBadge.textContent = `영자 ${list.length}종`;
-wrap.innerHTML = `<div class="docs-card-grid">${list.map(s => `<div class="docs-item-card" onclick="openDocsDetail('sigil','${escTip(s.id)}')">
-<div class="docs-item-ico">${sigilIconHtml(s)}</div>
-<div class="docs-item-body">
-<div class="docs-item-title"><span>${escHtml(s.name)}</span><span class="tag ${s.star===5?'tag-a':(s.star===4?'tag-v':'tag-b')} num">${s.star}★</span><span class="cbadge dim">${escHtml(s.role)}</span>${s.designHero?`<span class="cbadge ok">${escHtml(s.designHero)}</span>`:''}</div>
-<div class="docs-item-desc">${escHtml(s.desc || '-')}</div>
+).sort((a,b) => (b.star - a.star) || ((b.designHero?1:0) - (a.designHero?1:0)) || a.name.localeCompare(b.name, 'ko'));
+if (cBadge) cBadge.textContent = `영자 ${list.length}개`;
+wrap.innerHTML = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:10px;">영자 <b style="color:var(--text);" class="num">${list.length}</b>개</div>
+<div class="vibe-soul-grid">${list.map(s => {
+const stCls = s.star >= 5 ? 's5' : (s.star === 4 ? 's4' : 's3');
+const isCommon = s.role === '공통' || s.role === '공용';
+const roleDisp = isCommon ? '공용' : s.role;
+const heroAv = s.designHero
+? `<div class="vibe-soul-hero-av" title="${escHtml(s.designHero)} 전용">${avatarHtml(s.designHero)}</div>`
+: '';
+return `<div class="vibe-soul-card" onclick="openDocsDetail('sigil','${escTip(s.id)}')">
+<div class="vibe-soul-media ${stCls}">
+${sigilIconHtml(s)}
+<span class="vibe-soul-star-pill ${stCls}">${'★'.repeat(s.star || 3)}</span>
+${heroAv}
 </div>
-</div>`).join('')}</div>`;
+<div class="vibe-soul-body">
+<div class="vibe-soul-title">${escHtml(s.name)}</div>
+<div class="vibe-soul-meta">
+<span class="vibe-soul-role ${isCommon?'common':''}">${!isCommon ? roleIconHtml(s.role, 13) : ''}${escHtml(roleDisp)}</span>
+${s.designHero ? `<span class="vibe-soul-hero-nm">${escHtml(s.designHero)}</span>` : ''}
+</div>
+<div class="vibe-soul-desc">${escHtml(s.desc || '-')}</div>
+</div>
+</div>`;
+}).join('')}</div>`;
 } else if (docsCat === 'weapon') {
 const list = WEAPONS.filter(w =>
 (docsElem === 'all' || w.el === docsElem) &&
 (docsSubFilter === 'all' || !!(w.mains && w.mains[docsSubFilter])) &&
 (!q || `${w.nameKo||''} ${w.name||''} ${fmtGearStatBrief(w)}`.toLowerCase().includes(q))
 );
-if (cBadge) cBadge.textContent = `무기 ${list.length}종`;
-wrap.innerHTML = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:10px;">무기 <b style="color:var(--text);" class="num">${list.length}</b>종</div>
-<div class="vibe-hero-grid">${list.map(w => {
+if (cBadge) cBadge.textContent = `무기 ${list.length}개`;
+wrap.innerHTML = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:10px;">무기 <b style="color:var(--text);" class="num">${list.length}</b>개</div>
+<div class="vibe-gear-set-box">
+<div class="vibe-gear-set-hd">
+<div class="vibe-gear-set-title" style="cursor:default;"><span>세트 없는 무기</span><span class="vibe-stars" style="font-size:13px;">★★★★★</span></div>
+<span style="font-size:12px;font-weight:700;color:var(--muted);" class="num">장비 ${list.length}개</span>
+</div>
+<div class="vibe-equip-grid wpn">${list.map(w => {
 const em = ELEM_META[w.el || 'none'] || ELEM_META.none;
-const m = w.mains || {};
-const mainTag = m.atkPct ? `공 +${Math.round(m.atkPct*100)}%` : (m.mastFlat ? `초월 +${m.mastFlat}` : (m.er ? `에회 +${Math.round(m.er*100)}%` : '5★ 무기'));
 const orbHtml = (!w.el || w.el === 'none')
-? `<span class="vibe-el-orb" style="background:${em.c};" title="무속성">무</span>`
-: `<span class="vibe-el-orb-img" title="${em.n}">${elemIconHtml(w.el,32)}</span>`;
-const { statics, trigs } = getGearSubParts(w);
-const subHint = trigs.length ? trigs[0].short.replace(/^⚡\s*/, '⚡') : (statics[0] || (w.el==='none'?'무속성':em.n));
-return `<div class="vibe-card" onclick="openDocsDetail('weapon','${w.id}')">
-<div class="vibe-card-media sq gear-contain" style="background:radial-gradient(circle at 50% 30%, ${em.c}3c, var(--surface-2) 84%);">
+? ''
+: `<div class="vibe-badge-tr"><span class="vibe-el-orb-img" title="${em.n}">${elemIconHtml(w.el,28)}</span></div>`;
+const mainLines = fmtEquipCardMainLines(w);
+return `<div class="vibe-equip-card" onclick="openDocsDetail('weapon','${w.id}')">
+<div class="vibe-equip-media">
 ${gearIconHtml(w, null, 'weapon', w.el==='none'?'무속':em.n, true)}
-<span class="vibe-badge-tl num">${escHtml(mainTag)}</span>
-<div class="vibe-badge-tr">${orbHtml}</div>
-<div class="vibe-media-grad">
-<span class="vibe-stars">★★★★★</span>
-<span style="font-size:10px;color:rgba(248,250,252,0.88);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(subHint)}</span>
+<span class="vibe-equip-part-badge">무기</span>
+${orbHtml}
 </div>
-</div>
-<div class="vibe-card-foot">
-<span class="vibe-card-name">${escHtml(w.nameKo || w.name)}</span>
-<span class="vibe-card-sub">${w.el==='none'?'무속':em.n}</span>
+<div class="vibe-equip-body">
+<div class="vibe-equip-name">${escHtml(w.nameKo || w.name)}</div>
+<span class="vibe-grade-pill">전설</span>
+<div class="vibe-equip-stats num">${mainLines.map(ln => `<div>${escHtml(ln)}</div>`).join('')}</div>
 </div>
 </div>`;
-}).join('')}</div>`;
+}).join('')}</div>
+</div>`;
 } else if (docsCat === 'set') {
-const list = Object.entries(SETS).filter(([k, s]) =>
-k !== 'none' &&
-(docsElem === 'all' || (s.els || []).includes(docsElem)) &&
-(!q || `${s.full} ${s.desc||''} ${fmtSetElsText(s.els)}`.toLowerCase().includes(q))
-);
-if (cBadge) cBadge.textContent = `장비 세트 ${list.length}종`;
-wrap.innerHTML = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:10px;">장비 세트 <b style="color:var(--text);" class="num">${list.length}</b>종</div>
-<div class="vibe-hero-grid">${list.map(([k, s]) => {
-const sEls = (s.els || []).filter(e => e && e !== 'none' && ELEM_META[e]);
-const el0 = ELEM_META[sEls[0] || 'none']?.c || '#64748b';
-const hCnt = s.pieces?.helm?.length || 0, bCnt = s.pieces?.bracers?.length || 0;
-const orbs = sEls.slice(0, 3).map(e => `<span class="vibe-el-orb-img" title="${ELEM_META[e]?.n||e}">${elemIconHtml(e,30)}</span>`).join('');
-const mosaicHtml = [['chest','상'],['greaves','신'],['helm','머'],['bracers','손']].map(([pk, pl]) => {
-const it = s.pieces?.[pk]?.[0];
-return `<div class="vibe-set-mosaic-cell" title="${escHtml(it?.nameKo||pl)}">${gearIconHtml(it, k, pk, pl, true)}</div>`;
+const partMeta = [['chest','상의'],['greaves','하의'],['helm','귀걸이'],['bracers','반지']];
+let totalEquipCnt = 0;
+const sections = Object.entries(SETS).filter(([k]) => k !== 'none').map(([k, s]) => {
+const eff = splitSetEffectDesc(s);
+const allPieces = [];
+partMeta.forEach(([pk, pl]) => {
+(s.pieces?.[pk] || []).forEach(it => allPieces.push({ pk, pl, it }));
+});
+const filteredPieces = allPieces.filter(({ pk, pl, it }) => {
+const partOk = docsSubFilter === 'all' || pk === docsSubFilter;
+const elOk = docsElem === 'all' || (it.el ? it.el === docsElem : (s.els || []).includes(docsElem));
+const qOk = !q || `${s.full} ${s.desc||''} ${it.nameKo||''} ${it.name||''} ${pl} ${fmtGearStatBrief(it)}`.toLowerCase().includes(q);
+return partOk && elOk && qOk;
+});
+if (!filteredPieces.length) return null;
+totalEquipCnt += filteredPieces.length;
+return { k, s, eff, pieces: filteredPieces };
+}).filter(Boolean);
+
+if (cBadge) cBadge.textContent = `세트 ${sections.length}개 · 장비 ${totalEquipCnt}개`;
+wrap.innerHTML = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:12px;">세트 <b style="color:var(--text);" class="num">${sections.length}</b>개 · 장비 <b style="color:var(--text);" class="num">${totalEquipCnt}</b>개</div>`
++ sections.map(({ k, s, eff, pieces }) => {
+const isExp = docsExpandedSets.has(k) || docsSubFilter !== 'all' || docsElem !== 'all' || !!q;
+let visiblePieces = pieces;
+if (!isExp && pieces.length > 4) {
+const picked = [], pickedSet = new Set();
+partMeta.forEach(([pk]) => {
+const first = pieces.find(x => x.pk === pk);
+if (first && !pickedSet.has(first)) { picked.push(first); pickedSet.add(first); }
+});
+pieces.forEach(x => { if (picked.length < 4 && !pickedSet.has(x)) { picked.push(x); pickedSet.add(x); } });
+visiblePieces = picked;
+}
+const kEsc = escTip(k);
+return `<section class="vibe-gear-set-box">
+<div class="vibe-gear-set-hd">
+<div class="vibe-gear-set-title" onclick="openDocsDetail('set','${kEsc}')" title="클릭하여 부위별 상세 및 강화 수치 보기">
+<span>${escHtml(s.full)}</span>
+<span class="vibe-stars" style="font-size:13px;">★★★★★</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<span style="font-size:12px;font-weight:700;color:var(--muted);" class="num">장비 ${pieces.length}개</span>
+<button class="btn xs" onclick="openDocsDetail('set','${kEsc}')">상세 · 부옵</button>
+</div>
+</div>
+<div class="vibe-gear-set-effs">
+${eff.p2 ? `<div class="vibe-set-eff-row"><span class="vibe-set-pill">2세트</span><span>${escHtml(eff.p2)}</span></div>` : ''}
+${eff.p4 ? `<div class="vibe-set-eff-row"><span class="vibe-set-pill">4세트</span><span>${escHtml(eff.p4)}</span></div>` : ''}
+</div>
+<div class="vibe-equip-grid">${visiblePieces.map(({ pk, pl, it }) => {
+const em = it.el ? (ELEM_META[it.el] || ELEM_META.none) : null;
+const orbHtml = (em && it.el !== 'none')
+? `<div class="vibe-badge-tr"><span class="vibe-el-orb-img" title="${em.n}">${elemIconHtml(it.el,26)}</span></div>`
+: '';
+const mainLines = fmtEquipCardMainLines(it);
+return `<div class="vibe-equip-card" onclick="openDocsDetail('set','${kEsc}')">
+<div class="vibe-equip-media">
+${gearIconHtml(it, k, pk, pl.slice(0,1), true)}
+<span class="vibe-equip-part-badge">${pl}</span>
+${orbHtml}
+</div>
+<div class="vibe-equip-body">
+<div class="vibe-equip-name">${escHtml(it.nameKo || it.name)}</div>
+<span class="vibe-grade-pill">전설</span>
+<div class="vibe-equip-stats num">${mainLines.length ? mainLines.map(ln => `<div>${escHtml(ln)}</div>`).join('') : '<div>-</div>'}</div>
+</div>
+</div>`;
+}).join('')}</div>
+${pieces.length > 4 && docsSubFilter === 'all' && docsElem === 'all' && !q ? `<button class="vibe-set-more-btn" onclick="toggleDocsSetExpand('${kEsc}')">${isExp ? '접기 ▴' : `장비 ${pieces.length}개 모두 보기 ▾`}</button>` : ''}
+</section>`;
 }).join('');
-const p2Brief = (s.desc || '').split('·')[0].trim();
-return `<div class="vibe-card" onclick="openDocsDetail('set','${escTip(k)}')">
-<div class="vibe-card-media sq" style="background:radial-gradient(circle at 50% 30%, ${el0}34, var(--surface-2) 85%);">
-<div class="vibe-set-mosaic">${mosaicHtml}</div>
-<span class="vibe-badge-tl num">머리${hCnt}·손${bCnt}</span>
-<div class="vibe-badge-tr">${orbs}</div>
-<div class="vibe-media-grad"><span style="font-size:10px;color:#f8fafc;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p2Brief || '4세트 효과')}</span></div>
-</div>
-<div class="vibe-card-foot">
-<span class="vibe-card-name">${escHtml(s.full)}</span>
-<span class="vibe-card-sub">${escHtml(fmtSetElsText(s.els || []))}</span>
-</div>
-</div>`;
-}).join('')}</div>`;
 } else if (docsCat === 'gene') {
-const list = KIBO_GENE_LIST.filter(g =>
-(docsSubFilter === 'all' || g.cat === docsSubFilter) &&
-(!q || `${g.name} ${g.nameEn||''} ${g.key} ${(g.tiers||[]).map(t=>t.desc).join(' ')}`.toLowerCase().includes(q))
-);
-if (cBadge) cBadge.textContent = `인자 ${list.length}종`;
-wrap.innerHTML = `<div class="docs-card-grid">${list.map(g => {
-const topT = g.tiers[g.tiers.length - 1] || {};
-const badgeCls = g.cat === 'talent' ? 't' : (g.cat === 'shiny' ? 's' : (g.cat === 'drawback' ? 'd' : 'n'));
-const catLbl = g.cat === 'talent' ? '선천' : (g.cat === 'shiny' ? '반짝 ★6' : (g.cat === 'drawback' ? '디버프' : '일반'));
-return `<div class="docs-item-card" onclick="openDocsDetail('gene','${escTip(g.key)}')">
-<div class="docs-item-ico num">★${topT.rarity||3}</div>
-<div class="docs-item-body">
-<div class="docs-item-title"><span>${escHtml(g.name)}</span><span class="gene-pill ${badgeCls}">${catLbl}</span><span class="cbadge dim">${g.tiers.length}단계</span></div>
-<div class="docs-item-desc">${escHtml(topT.desc || '-')}</div>
+const filtered = buildFlattenedGeneCards().filter(it => {
+if (docsStarFilter !== 'all' && it.tierKey !== docsStarFilter) return false;
+if (docsSubFilter !== 'all' && it.gene.cat !== docsSubFilter) return false;
+if (docsGeneSeries !== 'all' && it.series !== docsGeneSeries) return false;
+if (docsElem !== 'all' && !it.els.includes(docsElem)) return false;
+if (q) {
+const hay = `${it.cardName} ${it.gene.name} ${it.gene.nameEn||''} ${it.gene.key} ${it.tierObj.desc||''} ${GENE_SERIES_META[it.series]?.tag||''}`.toLowerCase();
+if (!hay.includes(q)) return false;
+}
+return true;
+});
+const uniqGenes = new Set(filtered.map(x => x.gene.key)).size;
+if (cBadge) cBadge.textContent = `인자 ${uniqGenes}종 · 등급별 ${filtered.length}개`;
+const secHtml = GENE_TIER_SECTIONS.map(sec => {
+const items = filtered.filter(x => x.tierKey === sec.key);
+if (!items.length) return '';
+return `<section class="vibe-gene-sec">
+<div class="vibe-gene-sec-hd">
+<span class="vibe-gene-dot ${sec.key}"></span>
+<span>${sec.secTitle}</span>
+<span style="font-size:12px;font-weight:700;color:var(--muted);" class="num">${items.length}개</span>
+</div>
+<div class="vibe-gene-grid">${items.map(it => {
+const sm = GENE_SERIES_META[it.series] || GENE_SERIES_META.dmg;
+const gKeyEsc = escTip(it.gene.key);
+const cKeyEsc = escTip(it.cardKey);
+const isOpenKibo = docsExpandedGeneKibos.has(it.cardKey);
+const kCnt = it.talentKibos.length;
+return `<div class="vibe-gene-card">
+<div class="vibe-gene-hd ${it.tierKey}" onclick="openDocsDetail('gene','${gKeyEsc}')">
+<span class="vibe-gene-cat-tag">${escHtml(it.catLabel)}</span>
+<span class="vibe-gene-diamonds">${sec.diamonds}</span>
+<div class="vibe-gene-hd-right">
+<span class="vibe-gene-ico-ring" title="${escHtml(sm.tag)}"><img src="${sm.icon}" alt="" /></span>
+<span class="vibe-gene-title">${escHtml(it.cardName)}</span>
+</div>
+</div>
+<div class="vibe-gene-body">
+<div class="vibe-gene-desc" onclick="openDocsDetail('gene','${gKeyEsc}')">${highlightGeneDescHtml(it.tierObj.desc)}</div>
+<div class="vibe-gene-foot">
+<span class="vibe-gene-series-tag">${escHtml(sm.tag)}</span>
+${kCnt > 0 ? `<button class="vibe-gene-kibo-btn" onclick="event.stopPropagation();toggleDocsGeneKibos('${cKeyEsc}')">선천 ${kCnt} 마리 ${isOpenKibo?'▴':'▾'}</button>` : ''}
+${kCnt > 0 && isOpenKibo ? `<div class="vibe-gene-kibo-list">${it.talentKibos.map(k => `<span class="vibe-gene-kibo-chip" onclick="event.stopPropagation();openDocsDetail('kibo','${escTip(k.id)}')"><span class="vibe-gene-kibo-chip-ico">${kiboIconHtml(k)}</span>${escHtml(k.name)}</span>`).join('')}</div>` : ''}
+</div>
 </div>
 </div>`;
-}).join('')}</div>`;
+}).join('')}</div>
+</section>`;
+}).join('');
+wrap.innerHTML = `<div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:12px;">인자 <b style="color:var(--text);" class="num">${uniqGenes}</b>종 · 등급별 <b style="color:var(--text);" class="num">${filtered.length}</b>개</div>`
++ (secHtml || '<div class="box" style="text-align:center;color:var(--muted);padding:26px;">조건에 맞는 인자가 없습니다.</div>');
 }
 }
 
