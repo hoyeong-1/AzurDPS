@@ -960,8 +960,8 @@ border: 1.5px solid rgba(255,255,255,0.22); backdrop-filter: blur(5px);
 border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 800;
 }
 .vibe-badge-tr {
-position: absolute; top: 8px; right: 8px;
-display: flex; flex-direction: column; gap: 4px;
+position: absolute; top: 6px; right: 6px;
+display: flex; flex-direction: column; gap: 3px;
 }
 .vibe-el-orb {
 width: 24px; height: 24px; border-radius: 7px;
@@ -993,11 +993,11 @@ margin-bottom: 12px;
 position: relative; border-radius: 16px; overflow: hidden;
 background: linear-gradient(115deg, #1b1815 0%, #26211c 55%, #171b24 100%);
 border: 1px solid var(--border-strong); color: #f8fafc;
-padding: 20px 24px; margin-bottom: 14px;
+padding: 22px 26px; margin-bottom: 14px; min-height: 236px;
 display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
 box-shadow: var(--shadow);
 }
-.vibe-banner-left { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
+.vibe-banner-left { flex: 1; min-width: 260px; max-width: 60%; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
 .vibe-banner-name { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: #ffffff; }
 .vibe-banner-meta { display: grid; grid-template-columns: repeat(4, minmax(84px, auto)); gap: 10px 18px; max-width: 520px; }
 @media (max-width: 640px) { .vibe-banner-meta { grid-template-columns: repeat(2, 1fr); } }
@@ -1109,23 +1109,52 @@ box-shadow:0 2px 6px rgba(0,0,0,0.38);
 }
 .vibe-badge-role-ico img { width:19px; height:19px; object-fit:contain; display:block; }
 .vibe-el-orb-img {
-width:24px; height:24px; border-radius:7px; padding:2px;
+width:30px; height:30px; padding:0; background:transparent !important;
+border:none !important; box-shadow:none !important;
 display:flex; align-items:center; justify-content:center;
-box-shadow:0 2px 6px rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.28);
 }
-.vibe-el-orb-img img { width:18px; height:18px; object-fit:contain; display:block; }
+.vibe-el-orb-img img {
+width:28px; height:28px; object-fit:contain; display:block;
+filter:drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
 .vibe-banner-fullart {
-width:280px; height:230px; flex-shrink:0; position:relative; z-index:2;
-display:flex; align-items:center; justify-content:center;
+position:absolute; right:0; top:0; bottom:0; width:54%; max-width:620px;
+pointer-events:none; z-index:1; overflow:hidden;
+display:flex; align-items:center; justify-content:flex-end;
 }
 .vibe-banner-fullart img {
-max-width:100%; max-height:100%; object-fit:contain; display:block;
-filter:drop-shadow(0 10px 22px rgba(0,0,0,0.55));
+width:100%; height:100%; object-fit:cover; object-position:center 16%; display:block;
+-webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.58) 18%, #000 42%);
+mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.58) 18%, #000 42%);
 }
-@media (max-width: 720px) { .vibe-banner-fullart { width:180px; height:180px; margin:0 auto; } }
-.vibe-card-media.kibo-contain img { object-fit:contain; padding:10px; }
+.vibe-banner-media-full {
+position:absolute; right:0; top:0; bottom:0; width:40%; max-width:390px; min-width:220px;
+pointer-events:none; z-index:1; overflow:hidden;
+display:flex; align-items:center; justify-content:center;
+}
+.vibe-banner-media-full img {
+width:100%; height:100%; object-fit:contain; object-position:center; display:block;
+transform:scale(1.14);
+filter:drop-shadow(0 12px 24px rgba(0,0,0,0.55));
+}
+.vibe-banner-media-full.cover img {
+object-fit:cover; transform:none;
+-webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, #000 42%);
+mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, #000 42%);
+}
+@media (max-width: 720px) {
+.vibe-banner-left { max-width:100%; }
+.vibe-banner-fullart, .vibe-banner-media-full {
+position:relative; width:100%; max-width:100%; min-width:0; height:220px; margin-top:8px; border-radius:12px;
+}
+.vibe-banner-fullart img, .vibe-banner-media-full.cover img {
+-webkit-mask-image:none; mask-image:none;
+}
+}
+.vibe-card-media.kibo-contain img { object-fit:contain; padding:6px; }
+.vibe-side-art.kibo-fill img { width:100%; height:100%; object-fit:contain; transform:scale(1.08); display:block; }
 .gear-thumb-sm {
-width:34px; height:34px; border-radius:7px; overflow:hidden; flex-shrink:0;
+width:42px; height:42px; border-radius:8px; overflow:hidden; flex-shrink:0;
 background:var(--surface-2); border:1px solid var(--border-strong);
 display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
 }
@@ -2031,18 +2060,34 @@ const code = ROLE_ICON_MAP[role];
 if (!code) return '';
 return `<img src="${AZUR_IMG_BASE}/icons/role/${code}.webp" alt="${escHtml(role)}" class="ico-inline" style="width:${size}px;height:${size}px;" onerror="this.style.display='none'" />`;
 }
-function gearIconUrl(item, setKey = null, partKey = null) {
+function gearIconFallbackUrl(item, setKey = null, partKey = null) {
 const idStr = item && item.id != null ? String(item.id) : '';
-if (idStr && GEAR_IMG_SET.has(idStr)) return `${AZUR_IMG_BASE}/gear/${idStr}.webp`;
-if (setKey && partKey && SET_GEAR_ICON_FB[setKey]?.[partKey]) return `${AZUR_IMG_BASE}/gear/${SET_GEAR_ICON_FB[setKey][partKey]}.webp`;
+if (item?.icon) {
+const ic = String(item.icon);
+return ic.startsWith('http') ? ic : (ic.startsWith('/') ? `https://azur.analytics.moe${ic}` : `${AZUR_ICON_BASE}/${ic}`);
+}
+if (setKey && partKey && partKey !== 'weapon') {
+const fbId = SET_GEAR_ICON_FB[setKey]?.[partKey];
+if (fbId && fbId !== idStr) return `${AZUR_IMG_BASE}/gear/${fbId}.webp`;
+}
 return '';
 }
-function gearIconHtml(item, setKey = null, partKey = null, fbText = '-') {
+function gearIconUrl(item, setKey = null, partKey = null) {
+const idStr = item && item.id != null ? String(item.id) : '';
+if (idStr) return `${AZUR_IMG_BASE}/gear/${idStr}.webp`;
+return gearIconFallbackUrl(item, setKey, partKey);
+}
+function gearIconHtml(item, setKey = null, partKey = null, fbText = '-', isFull = false) {
 const url = gearIconUrl(item, setKey, partKey);
+const fbUrl = gearIconFallbackUrl(item, setKey, partKey);
 const em = ELEM_META[item?.el || 'none'] || ELEM_META.none;
 const fb = `<div class="gear-ico-fb" style="${url?'display:none;':''}background:${em.c}20;color:${em.c};">${escHtml(fbText)}</div>`;
 if (!url) return fb;
-return `<img src="${url}" alt="${escHtml(item?.nameKo||item?.name||fbText)}" loading="lazy" style="object-fit:contain;padding:2px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />${fb}`;
+const imgStyle = isFull ? 'width:100%;height:100%;object-fit:contain;padding:0;' : 'object-fit:contain;padding:2px;';
+const onErr = (fbUrl && fbUrl !== url)
+? `if(!this.dataset.fb){this.dataset.fb='1';this.src='${fbUrl}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}`
+: `this.style.display='none';this.nextElementSibling.style.display='flex';`;
+return `<img src="${url}" alt="${escHtml(item?.nameKo||item?.name||fbText)}" loading="lazy" style="${imgStyle}" onerror="${onErr}" />${fb}`;
 }
 const AZUR_ICON_BASE = 'https://azur.analytics.moe/icons';
 const SOUL_ICON_MAP = {"10021":"tex_icon_soulessenceb_101008_021.png","10032":"tex_icon_soulessenceb_108002_032.png","10037":"tex_icon_soulessenceb_109001_037.png","10071":"tex_icon_soulessenceb_109002_071.png","10076":"tex_icon_soulessenceb_111001_076.png","10083":"tex_icon_soulessenceb_101014_083.png","10122":"tex_icon_soulessenceb_101010_122.png","10146":"tex_icon_soulessenceb_107002_146.png","10147":"tex_icon_soulessenceb_107003_147.png","10154":"tex_icon_soulessenceb_103002_154.png","10237":"tex_icon_soulessenceb_1_237.png","10238":"tex_icon_soulessenceb_1_238.png","10239":"tex_icon_soulessenceb_1_239.png","10240":"tex_icon_soulessenceb_1_240.png","10241":"tex_icon_soulessenceb_1_241.png","10255":"tex_icon_soulessenceb_112001_255.png","10196":"tex_icon_soulessenceb_1_196.png","10218":"tex_icon_soulessenceb_1_218.png","10219":"tex_icon_soulessenceb_1_219.png","10220":"tex_icon_soulessenceb_1_220.png","10221":"tex_icon_soulessenceb_1_221.png","10001":"tex_icon_soulessenceb_199003_001.png","10008":"tex_icon_soulessenceb_107003_008.png","10011":"tex_icon_soulessenceb_101007_011.png","10018":"tex_icon_soulessenceb_108003_018.png","10044":"tex_icon_soulessenceb_108001_044.png","10078":"tex_icon_soulessenceb_109001_078.png","10084":"tex_icon_soulessenceb_107001_084.png","10094":"tex_icon_soulessenceb_109002_094.png","10095":"tex_icon_soulessenceb_102001_095.png","10101":"tex_icon_soulessenceb_111001_101.png","10107":"tex_icon_soulessenceb_108002_107.png","10120":"tex_icon_soulessenceb_101014_120.png","10121":"tex_icon_soulessenceb_101010_121.png","10130":"tex_icon_soulessenceb_112001_130.png","10132":"tex_icon_soulessenceb_107002_132.png","10149":"tex_icon_soulessenceb_101003_149.png","10155":"tex_icon_soulessenceb_103002_155.png","10170":"tex_icon_soulessenceb_108005_170.png","10175":"tex_icon_soulessenceb_112002_175.png","10200":"tex_icon_soulessenceb_199008_200.png","10248":"tex_icon_soulessenceb_101008_248.png","10253":"tex_icon_soulessenceb_199001_253.png","10197":"tex_icon_soulessenceb_1_197.png","10198":"tex_icon_soulessenceb_0_198.png","10216":"tex_icon_soulessenceb_1_216.png","10217":"tex_icon_soulessenceb_1_217.png","10222":"tex_icon_soulessenceb_1_222.png","10223":"tex_icon_soulessenceb_1_223.png","10224":"tex_icon_soulessenceb_1_224.png","10225":"tex_icon_soulessenceb_1_225.png","10252":"tex_icon_soulessenceb_1_252.png","10098":"tex_icon_soulessenceb_109002_098.png","10123":"tex_icon_soulessenceb_101010_123.png","10014":"tex_icon_soulessenceb_0_014.png","10015":"tex_icon_soulessenceb_0_015.png","10034":"tex_icon_soulessenceb_0_034.png","10047":"tex_icon_soulessenceb_0_047.png","10048":"tex_icon_soulessenceb_0_048.png","10050":"tex_icon_soulessenceb_0_050.png","10052":"tex_icon_soulessenceb_0_052.png","10055":"tex_icon_soulessenceb_0_055.png","10056":"tex_icon_soulessenceb_0_056.png","10057":"tex_icon_soulessenceb_0_057.png","10058":"tex_icon_soulessenceb_0_058.png","10059":"tex_icon_soulessenceb_0_059.png","10060":"tex_icon_soulessenceb_0_060.png","10061":"tex_icon_soulessenceb_0_061.png","10062":"tex_icon_soulessenceb_0_062.png","10063":"tex_icon_soulessenceb_0_063.png","10066":"tex_icon_soulessenceb_0_066.png","10067":"tex_icon_soulessenceb_0_067.png","10068":"tex_icon_soulessenceb_0_068.png","10069":"tex_icon_soulessenceb_0_069.png","10070":"tex_icon_soulessenceb_0_070.png","10073":"tex_icon_soulessenceb_0_073.png","10074":"tex_icon_soulessenceb_0_074.png","10164":"tex_icon_soulessenceb_104001_164.png"};
@@ -8864,7 +8909,7 @@ rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><di
 <button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
 ${ALL_ELEMS.map(e => {
 const cnt = HERO_LIST.filter(h => (h.els||[]).includes(e)).length;
-return `<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,15)}${ELEM_META[e].n} <span class="cnt num">${cnt}</span></button>`;
+return `<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n} <span class="cnt num">${cnt}</span></button>`;
 }).join('')}
 </div></div>`);
 } else if (docsCat === 'sigil') {
@@ -8879,7 +8924,7 @@ ${['맹공','폭발','파괴','증폭','부여','공통'].map(r=>`<button class=
 } else if (docsCat === 'weapon') {
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><div class="vibe-f-pills">
 <button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
-${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,15)}${ELEM_META[e].n} <span class="cnt num">${WEAPONS.filter(w=>w.el===e).length}</span></button>`).join('')}
+${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n} <span class="cnt num">${WEAPONS.filter(w=>w.el===e).length}</span></button>`).join('')}
 </div></div>`);
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">주옵</span><div class="vibe-f-pills">
 ${[['all','전체 주옵'],['atkPct','공격력%'],['mastFlat','초월 강도'],['er','에너지 회복']].map(([k,l])=>`<button class="vibe-pill ${docsSubFilter===k?'active':''}" onclick="setDocsSub('${k}')">${l}</button>`).join('')}
@@ -8888,12 +8933,12 @@ ${[['all','전체 주옵'],['atkPct','공격력%'],['mastFlat','초월 강도'],
 const setEntries = Object.entries(SETS).filter(([k]) => k !== 'none');
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><div class="vibe-f-pills">
 <button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
-${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,15)}${ELEM_META[e].n} <span class="cnt num">${setEntries.filter(([,s])=>(s.els||[]).includes(e)).length}</span></button>`).join('')}
+${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n} <span class="cnt num">${setEntries.filter(([,s])=>(s.els||[]).includes(e)).length}</span></button>`).join('')}
 </div></div>`);
 } else if (docsCat === 'kibo') {
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">원소</span><div class="vibe-f-pills">
 <button class="vibe-pill ${docsElem==='all'?'active':''}" onclick="setDocsElem('all')">전체</button>
-${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,15)}${ELEM_META[e].n} <span class="cnt num">${KIBO_LIST.filter(k=>k.el===e).length}</span></button>`).join('')}
+${ALL_ELEMS.map(e=>`<button class="vibe-pill ${docsElem===e?'active':''}" onclick="setDocsElem('${e}')">${elemIconHtml(e,18)}${ELEM_META[e].n} <span class="cnt num">${KIBO_LIST.filter(k=>k.el===e).length}</span></button>`).join('')}
 </div></div>`);
 } else if (docsCat === 'gene') {
 rowsHtml.push(`<div class="vibe-f-row"><span class="vibe-f-lbl">분류</span><div class="vibe-f-pills">
@@ -8932,7 +8977,7 @@ const orbs = (h.els || []).map(e => {
 const em = ELEM_META[e] || ELEM_META.none;
 return e === 'none'
 ? `<span class="vibe-el-orb" style="background:${em.c};" title="${em.n}">${em.s}</span>`
-: `<span class="vibe-el-orb-img" style="background:${em.c};" title="${em.n}">${elemIconHtml(e,17)}</span>`;
+: `<span class="vibe-el-orb-img" title="${em.n}">${elemIconHtml(e,28)}</span>`;
 }).join('');
 return `<div class="vibe-card" onclick="openDocsDetail('hero','${escTip(h.id)}')">
 <div class="vibe-card-media" style="background:radial-gradient(circle at 50% 20%, ${el0}40, var(--surface-2) 82%);">
@@ -8963,7 +9008,7 @@ return `<div class="vibe-card" onclick="openDocsDetail('kibo','${escTip(k.id)}')
 <div class="vibe-card-media sq kibo-contain" style="background:radial-gradient(circle at 50% 25%, ${em.c}38, var(--surface-2) 82%);">
 ${kiboIconHtml(k)}
 <span class="vibe-badge-tl num">${escHtml(k.dexNo || '')}</span>
-<div class="vibe-badge-tr"><span class="vibe-el-orb-img" style="background:${em.c};" title="${em.n}">${elemIconHtml(k.el,17)}</span></div>
+<div class="vibe-badge-tr"><span class="vibe-el-orb-img" title="${em.n}">${elemIconHtml(k.el,28)}</span></div>
 <div class="vibe-media-grad"><span style="font-size:10.5px;color:#f8fafc;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Q · ${escHtml(k.q?.name||'-')}</span></div>
 </div>
 <div class="vibe-card-foot">
@@ -9000,7 +9045,7 @@ const { statics, trigs } = getGearSubParts(w);
 return `<div class="docs-item-card" onclick="openDocsDetail('weapon','${w.id}')">
 <div class="docs-item-ico" style="background:${em.c}1c;border-color:${em.c}55;">${gearIconHtml(w, null, 'weapon', w.el==='none'?'무속':em.n)}</div>
 <div class="docs-item-body">
-<div class="docs-item-title"><span>${escHtml(w.nameKo || w.name)}</span><span class="tag tag-a num">5★</span><span class="cbadge dim">${escHtml(w.name)}</span></div>
+<div class="docs-item-title"><span>${escHtml(w.nameKo || w.name)}</span><span class="tag tag-a num">5★</span></div>
 <div class="gear-opt-row num"><span style="font-size:9.5px;font-weight:800;color:var(--subtle);">주옵</span>${mains.map(x=>`<span class="gear-pill-main">${escHtml(x)}</span>`).join('')}</div>
 <div class="gear-opt-row num"><span style="font-size:9.5px;font-weight:800;color:var(--subtle);">부옵</span>${statics.map(x=>`<span class="gear-pill-sub">${escHtml(x)}</span>`).join('')}${trigs.map(t=>`<span class="gear-pill-trig" title="${escHtml(t.detail)}">${escHtml(t.short)}</span>`).join('')}</div>
 </div>
@@ -9233,7 +9278,7 @@ ${hm.pre?'<span class="cbadge part" style="margin-left:6px;">출시 전</span>':
 ${hm.en?`<div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:rgba(248,250,252,0.55);margin-top:2px;">${hm.en}</div>`:''}
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-${(h.els||[]).map(e=>{const em=ELEM_META[e]||ELEM_META.none;return `<span class="vibe-pill" style="background:${em.c}30;border-color:${em.c}88;color:#fff;">${elemIconHtml(e,16)}${em.n}</span>`;}).join('')}
+${(h.els||[]).map(e=>{const em=ELEM_META[e]||ELEM_META.none;return `<span class="vibe-pill" style="background:${em.c}30;border-color:${em.c}88;color:#fff;">${elemIconHtml(e,20)}${em.n}</span>`;}).join('')}
 </div>
 <div class="vibe-banner-meta">
 <div><div class="vibe-meta-k">역할</div><div class="vibe-meta-v" style="display:flex;align-items:center;gap:5px;">${roleIconHtml(h.role,16)}${escHtml(h.role)}</div></div>
@@ -9379,7 +9424,7 @@ wrap.innerHTML = `${backBar}
 <div class="vibe-banner-left">
 <div class="num" style="font-size:12px;color:#fbbf24;font-weight:800;">${escHtml(k.dexNo || '')}</div>
 <div class="vibe-banner-name">${escHtml(k.name)}</div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="vibe-pill" style="background:${em.c}30;border-color:${em.c}88;color:#fff;">${elemIconHtml(k.el,16)}${em.n}</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="vibe-pill" style="background:${em.c}30;border-color:${em.c}88;color:#fff;">${elemIconHtml(k.el,20)}${em.n}</span></div>
 <div class="vibe-banner-meta">
 <div><div class="vibe-meta-k">Q 특수 스킬</div><div class="vibe-meta-v">${escHtml(k.q?.name||'-')}</div></div>
 <div><div class="vibe-meta-k">Q 쿨타임</div><div class="vibe-meta-v num">${k.q?.cd?`${k.q.cd}초`:'-'}</div></div>
@@ -9387,7 +9432,7 @@ wrap.innerHTML = `${backBar}
 <div><div class="vibe-meta-k">고유 패시브</div><div class="vibe-meta-v num">${(k.passives||[]).length}종</div></div>
 </div>
 </div>
-<div class="vibe-banner-fullart" style="width:200px;height:190px;">${kiboIconHtml(k)}</div>
+<div class="vibe-banner-media-full">${kiboIconHtml(k)}</div>
 </div>
 
 <div class="vibe-detail-layout">
@@ -9416,7 +9461,7 @@ ${rGenes.map(g=>`<span class="gene-pill n" style="cursor:pointer;padding:4px 9px
 </div>
 
 <aside class="vibe-sidebar">
-<div class="vibe-side-art sq" style="padding:14px;display:flex;align-items:center;justify-content:center;">${kiboIconHtml(k)}</div>
+<div class="vibe-side-art sq kibo-fill" style="padding:0;display:flex;align-items:center;justify-content:center;">${kiboIconHtml(k)}</div>
 <div class="vibe-stat-card">
 <div style="font-weight:900;font-size:14px;">기본 능력치 (+원맥6)</div>
 <div class="vibe-lv-row" style="padding:7px 9px;">
@@ -9455,7 +9500,7 @@ wrap.innerHTML = `${backBar}
 <div><div class="vibe-meta-k">ID</div><div class="vibe-meta-v num">${s.gameId||'-'}</div></div>
 </div>
 </div>
-<div class="vibe-banner-art" style="width:144px;height:144px;">${sigilIconHtml(s)}</div>
+<div class="vibe-banner-media-full cover">${sigilIconHtml(s)}</div>
 </div>
 <div class="vibe-detail-layout">
 <div>
@@ -9504,9 +9549,9 @@ wrap.innerHTML = `${backBar}
 <div class="vibe-banner-left">
 <div><span class="vibe-stars" style="font-size:14px;">★★★★★</span> <span class="cbadge dim" style="margin-left:6px;">${escHtml(gMeta.name)} +${docsDetailGearEnh}</span></div>
 <div class="vibe-banner-name">${escHtml(w.nameKo || w.name)}</div>
-<div style="font-size:12px;color:rgba(248,250,252,0.65);display:flex;align-items:center;gap:5px;">${elemIconHtml(w.el,15)}${escHtml(w.name)} · ${w.el==='none'?'무속성':`${em.n} 속성`}</div>
+<div style="font-size:13px;color:rgba(248,250,252,0.85);font-weight:700;display:flex;align-items:center;gap:6px;">${elemIconHtml(w.el,22)}<span>${w.el==='none'?'무속성':`${em.n} 속성`}</span></div>
 </div>
-<div class="vibe-banner-art" style="width:128px;height:128px;padding:8px;">${gearIconHtml(w, null, 'weapon', w.el==='none'?'무속':em.n)}</div>
+<div class="vibe-banner-media-full">${gearIconHtml(w, null, 'weapon', w.el==='none'?'무속':em.n, true)}</div>
 </div>
 <div class="docs-ctrl-bar">
 <div class="docs-ctrl-grp"><span class="docs-ctrl-lbl">장비 등급</span>${Object.entries(GEAR_GRADE_META).map(([gk, gm])=>`<button class="btn xs ${docsDetailGearGrade===gk?'primary':''}" onclick="docsDetailGearGrade='${gk}';openDocsDetail('weapon','${w.id}')">${escHtml(gm.name)} (${gm.pct}%)</button>`).join('')}</div>
@@ -9530,7 +9575,7 @@ const mains = getGearMainParts(it, gSc);
 const { statics, trigs } = getGearSubParts(it);
 const mainHtml = mains.length ? `<div class="gear-opt-row num">${mains.map(x=>`<span class="gear-pill-main">${escHtml(x)}</span>`).join('')}</div>` : '<span style="color:var(--subtle);">-</span>';
 const subHtml = (statics.length || trigs.length) ? `<div class="gear-opt-row num">${statics.map(x=>`<span class="gear-pill-sub">${escHtml(x)}</span>`).join('')}${trigs.map(t=>`<span class="gear-pill-trig">${escHtml(t.detail)}</span>`).join('')}</div>` : '<span style="color:var(--subtle);">-</span>';
-rows.push(`<tr><td style="font-weight:700;white-space:nowrap;">${pl}</td><td style="font-weight:800;"><div style="display:flex;align-items:center;gap:8px;"><span class="gear-thumb-sm">${gearIconHtml(it, id, pk, pl.slice(0,1))}</span><div>${escHtml(it.nameKo||it.name)}<div style="font-size:10px;color:var(--subtle);font-weight:500;">${escHtml(it.name)}</div></div></div></td><td class="tc" style="white-space:nowrap;">${em?`${elemIconHtml(it.el,14)} ${it.el==='none'?'무속':em.n}`:'공용'}</td><td>${mainHtml}</td><td>${subHtml}</td></tr>`);
+rows.push(`<tr><td style="font-weight:700;white-space:nowrap;">${pl}</td><td style="font-weight:800;"><div style="display:flex;align-items:center;gap:8px;"><span class="gear-thumb-sm">${gearIconHtml(it, id, pk, pl.slice(0,1))}</span><div>${escHtml(it.nameKo||it.name)}</div></div></td><td class="tc" style="white-space:nowrap;">${em?`${elemIconHtml(it.el,14)} ${it.el==='none'?'무속':em.n}`:'공용'}</td><td>${mainHtml}</td><td>${subHtml}</td></tr>`);
 });
 });
 wrap.innerHTML = `${backBar}
@@ -9540,8 +9585,8 @@ wrap.innerHTML = `${backBar}
 <div style="display:flex;gap:5px;flex-wrap:wrap;">${fmtSetElsDotsHtml(s.els||[])}</div>
 <div class="vibe-banner-quote"><b style="color:#fbbf24;">세트 효과 · </b>${escHtml(s.desc || '-')}</div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-shrink:0;">
-${[['chest','상의'],['greaves','신발'],['helm','머리'],['bracers','손']].map(([pk,pl])=>`<div style="width:62px;height:62px;border-radius:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);padding:4px;display:flex;align-items:center;justify-content:center;" title="${pl}">${gearIconHtml(s.pieces?.[pk]?.[0], id, pk, pl)}</div>`).join('')}
+<div style="display:grid;grid-template-columns:repeat(4, 68px);gap:8px;flex-shrink:0;position:relative;z-index:2;">
+${(()=>{const thumbs=[];pTypes.forEach(([pk,pl])=>{(s.pieces?.[pk]||[]).forEach(it=>thumbs.push({pk,pl,it}));});return thumbs.slice(0,8).map(({pk,pl,it})=>`<div style="width:68px;height:68px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);padding:4px;display:flex;align-items:center;justify-content:center;" title="${escHtml(it.nameKo||pl)}">${gearIconHtml(it, id, pk, pl.slice(0,1))}</div>`).join('');})()}
 </div>
 </div>
 <div class="docs-ctrl-bar">
