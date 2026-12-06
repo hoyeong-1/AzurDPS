@@ -1,0 +1,49 @@
+name: Update Rankings from Combat Logs
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'logs/**'
+      - 'scripts/build_rankings.py'
+      - 'heroes_db.json'
+      - 'kibos_db.json'
+      - 'souls_db.json'
+      - 'kibo_genes_db.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rankings
+  cancel-in-progress: false
+
+jobs:
+  build-rankings:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Parse combat logs and build rankings DB
+        run: python scripts/build_rankings.py
+
+      - name: Commit and push updated rankings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rankings_db.json rankings_detail
+          if git diff --cached --quiet; then
+            echo "No ranking changes detected."
+          else
+            git commit -m "chore: update rankings from logs [skip ci]"
+            git push
+          fi
