@@ -54,7 +54,7 @@ jobs:
         run: python scripts/sync_gear_images.py
 
       - name: Sync combat logs from azur.analytics.moe
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_logs != 'false') }}
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.sync_logs != 'false' }}
         continue-on-error: true
         run: python scripts/sync_azur_logs.py --no-build
 
