@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nanum+Gothic:wght@400;700;800&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" />
 <style>
 :root {
 --bg: #0b0f14;
@@ -34,8 +34,9 @@
 --shadow: 0 2px 10px rgba(0,0,0,0.28);
 --topbar-bg: rgba(11,15,20,0.92);
 --row-sep: #1c2533;
---sans: 'Nanum Gothic', 'NanumGothic', '나눔고딕', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
---mono: 'JetBrains Mono', 'Nanum Gothic', 'NanumGothic', '나눔고딕', ui-monospace, monospace;
+--sans: 'Nanum Gothic', 'NanumGothic', '나눔고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+--mono: 'Nanum Gothic', 'NanumGothic', '나눔고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+--code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-theme="light"] {
 --bg: #F6F0EE;
@@ -66,13 +67,13 @@
 * { box-sizing: border-box; }
 html, body {
 margin: 0; padding: 0; background: var(--bg); color: var(--text);
-font-family: var(--sans); font-size: 13px; line-height: 1.48; letter-spacing: -0.012em;
+font-family: var(--sans); font-size: 13px; line-height: 1.5; letter-spacing: -0.01em;
 -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-button, select, input, textarea { font-family: var(--sans); font-size: inherit; color: inherit; }
-svg text { font-family: var(--sans); }
-svg text.num { font-family: var(--mono); }
+.num { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+button, select, input, textarea, table, th, td { font-family: var(--sans); }
+button, select, input, textarea { font-size: inherit; color: inherit; }
+svg text, svg text.num { font-family: var(--sans); }
 button { cursor: pointer; }
 #loadingOverlay {
 position: fixed; inset: 0; z-index: 999; background: var(--bg); opacity: 0.97;
@@ -793,10 +794,35 @@ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 
 @media (max-width: 900px) { .rec-pick-grid { grid-template-columns: 1fr; } }
 .rec-pick-slot {
 background: var(--bg); border: 1.5px solid var(--border); border-radius: 11px;
-padding: 10px 12px; display: flex; align-items: center; gap: 11px;
+padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
 transition: border-color .15s, background .15s;
 }
 .rec-pick-slot:hover { border-color: var(--accent-border); background: var(--surface-hover); }
+.rec-pick-head { display: flex; align-items: center; gap: 11px; }
+.rec-lock-btn {
+border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--muted);
+border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 800;
+display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; transition: all .12s;
+}
+.rec-lock-btn:hover { border-color: var(--accent-border); color: var(--text); }
+.rec-lock-btn.locked {
+background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.52); color: var(--maple);
+}
+[data-theme="light"] .rec-lock-btn.locked { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+.rec-sigil-lock-bar {
+display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap;
+padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+}
+.rec-sigil-lock-bar.locked {
+border-color: rgba(251, 191, 36, 0.48); background: rgba(251, 191, 36, 0.06);
+}
+[data-theme="light"] .rec-sigil-lock-bar.locked { border-color: #f59e0b88; background: #fffbeb; }
+.rec-sigil-mini-ico {
+width: 26px; height: 26px; border-radius: 6px; overflow: hidden; flex-shrink: 0;
+background: var(--surface-2); border: 1px solid var(--border-strong);
+display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800;
+}
+.rec-sigil-mini-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rec-opt-row {
 display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
 gap: 10px; padding-top: 10px; border-top: 1px solid var(--border);
@@ -1502,6 +1528,9 @@ background: var(--surface-2); border: 1px solid var(--border-strong);
 display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800;
 }
 .rk-eff-row-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rk-eff-row-ico.dual { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; padding: 1px; }
+.rk-eff-row-ico.dual > span { width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.rk-eff-row-ico.dual img { width: 100%; height: 100%; object-fit: contain; padding: 0; }
 .rk-eff-row-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rk-eff-row-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -2020,10 +2049,18 @@ display: flex; align-items: center; justify-content: center; font-size: 10px; fo
 </div>
 <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start;">
 <div class="box">
-<div class="box-hd"><span id="setRankTitle">1P 장비 4세트 추천 · 효율 비교</span><span id="setRankSub" style="font-size:11px;color:var(--muted);font-weight:600;"></span></div>
-<div style="overflow-x:auto;">
+<div class="box-hd">
+<div><span id="setRankTitle">1P 장비 세트 (4셋 · 2+2 · 2+1+1) 효율 비교</span><span id="setRankSub" style="font-size:11px;color:var(--muted);font-weight:600;margin-left:8px;"></span></div>
+<div class="seg" id="simSetFilterSeg">
+<button class="active" data-f="all" onclick="setSimSetFilter('all')">전체</button>
+<button data-f="4pc" onclick="setSimSetFilter('4pc')">4세트</button>
+<button data-f="22" onclick="setSimSetFilter('22')">2+2</button>
+<button data-f="mixed" onclick="setSimSetFilter('mixed')">2+1+1 · 단일</button>
+</div>
+</div>
+<div style="overflow-x:auto;max-height:460px;overflow-y:auto;">
 <table class="tbl num">
-<thead><tr><th>세트 · 효과</th><th class="tr">사이클 DPS</th><th class="tr">최고 대비</th></tr></thead>
+<thead><tr><th>세트 · 구성 파츠</th><th class="tr">현재 대비</th><th class="tr">사이클 DPS</th><th class="tr">최고 대비</th></tr></thead>
 <tbody id="set1pBody"></tbody>
 </table>
 </div>
@@ -2035,6 +2072,28 @@ display: flex; align-items: center; justify-content: center; font-size: 10px; fo
 <tbody id="sensBody"></tbody>
 </table>
 </div>
+</div>
+<div class="box" style="margin-top:14px;">
+<div class="box-hd">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<span id="simPartRankTitle">1P 부위별 개별 파츠 효율 비교</span>
+<div class="seg" id="simPartTabSeg">
+<button data-p="weapon" onclick="setSimPartTab('weapon')">무기</button>
+<button data-p="chest" onclick="setSimPartTab('chest')">상의</button>
+<button data-p="greaves" onclick="setSimPartTab('greaves')">하의</button>
+<button class="active" data-p="helm" onclick="setSimPartTab('helm')">귀걸이(머리)</button>
+<button data-p="bracers" onclick="setSimPartTab('bracers')">반지(손)</button>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<div class="seg" id="simPartModeSeg">
+<button class="active" data-m="real" onclick="setSimPartMode('real')" title="해당 부위만 교체했을 때 세트 효과 변화(예: 4셋→3+1)까지 반영한 실전 효율">실전 (세트 변화 포함)</button>
+<button data-m="solo" onclick="setSimPartMode('solo')" title="2/4세트 효과를 제외하고 파츠 자체 주옵·부옵 효율만 순수 비교">단품 (세트 무시)</button>
+</div>
+<span id="simPartSub" style="font-size:11px;color:var(--muted);font-weight:600;">클릭 시 해당 파츠 즉시 장착</span>
+</div>
+</div>
+<div id="simPartRankGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:7px;"></div>
 </div>
 <div class="box" style="margin-top:14px;">
 <div class="box-hd"><span>2P × 3P 서폿 장비 4세트 조합 매트릭스 (사이클 DPS)</span><span style="font-size:11px;color:var(--muted);font-weight:600;">동일 파티 4세트는 중복 미적용 · 클릭 시 즉시 장착</span></div>
@@ -2095,8 +2154,14 @@ display: flex; align-items: center; justify-content: center; font-size: 10px; fo
 <span style="font-weight:800;font-size:14.5px;">3인 파티 자동 빌드 · 사이클 추천</span>
 <span style="font-size:11.5px;color:var(--muted);margin-left:8px;">캐릭터 3명을 고르면 24초·1분(60초)·2분(120초) 사이클과 최적 무기·장비 세트·영자·키보·인자를 실측 시뮬레이션으로 자동 탐색합니다.</span>
 </div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;">
-<button class="btn sm" onclick="recLoadFromSim()">현재 시뮬 파티 불러오기</button>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+<button class="btn sm" onclick="recLoadFromSim()" title="시뮬레이터 파티를 불러옵니다 (돌파·영자가 고정된 항목은 유지)">현재 시뮬 파티 불러오기</button>
+<button class="btn sm" onclick="recLockSimSigils()" title="시뮬레이터에 장착된 영자와 재련 단계를 그대로 고정합니다">🔒 시뮬 영자 고정</button>
+<div class="seg" title="고정되지 않은 캐릭터의 돌파 단계를 일괄 설정합니다">
+<button onclick="recSetAllConst(0)">일괄 C0</button>
+<button onclick="recSetAllConst(6)">일괄 C6</button>
+</div>
+<button class="btn sm" id="recUnlockAllBtn" onclick="recUnlockAll()" title="모든 영자·돌파 고정을 해제합니다">🔓 고정 해제</button>
 <button class="btn primary sm" id="recRunBtn" onclick="runBuildRecommendation()">최적 빌드 계산 ✨</button>
 </div>
 </div>
@@ -2257,7 +2322,7 @@ display: flex; align-items: center; justify-content: center; font-size: 10px; fo
 <div class="modal-card" style="max-width:580px;">
 <div class="modal-hd"><span>파티 · 사이클 JSON 백업 / 불러오기</span><button class="btn sm" onclick="closeJsonModal()">닫기</button></div>
 <div class="modal-bd" style="background:var(--surface);">
-<textarea id="jsonArea" style="width:100%;height:240px;font-family:var(--mono);font-size:11.5px;border:1px solid var(--border-strong);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);"></textarea>
+<textarea id="jsonArea" style="width:100%;height:240px;font-family:var(--code);font-size:11.5px;border:1px solid var(--border-strong);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);"></textarea>
 <div style="display:flex;justify-content:space-between;margin-top:10px;">
 <button class="btn sm" onclick="bootApp(true)">GitHub 데이터 새로고침</button>
 <div style="display:flex;gap:6px;">
@@ -2292,6 +2357,8 @@ const RESTR_WIN = { fire:['ice','wood'], water:['fire','earth'], ice:['wood','th
 const RESTR_LOSE = { fire:['water','earth'], water:['wood','thunder'], ice:['fire','wind'], wind:['wood','thunder'], wood:['fire','ice'], earth:['water','wind'], thunder:['ice','earth'], light:[], dark:[], none:[] };
 const restraintMult = (a, d) => (!a || a==='none' || !d || d==='none') ? 1 : (RESTR_WIN[a]?.includes(d) ? 1.25 : (RESTR_LOSE[a]?.includes(d) ? 0.75 : 1));
 let CONFIG_DB = {}, SETS = { none:{ full:'없음', desc:'세트 효과 없음', els:[], p2:{} } }, WEAPONS = [], WEAPON_MAP = {};
+let GEAR_PIECE_MAP = {}, ALL_GEAR_BY_PART = { chest:[], greaves:[], helm:[], bracers:[] };
+const GEAR_PART_META = [{ k:'chest', l:'상의', short:'상의' }, { k:'greaves', l:'하의', short:'하의' }, { k:'helm', l:'귀걸이(머리)', short:'귀걸이' }, { k:'bracers', l:'반지(손)', short:'반지' }];
 let GEAR_CFG = {}, GEAR_GRADE_META = {}, KIBO_POT_CFG = {}, BUILD_PRESETS = {}, MARKS_CFG = {}, OL_CFG = {}, SCALING_CFG = {};
 
 const STAT_LABEL = {
@@ -2983,6 +3050,19 @@ CONFIG_DB = cfg || {};
 SETS = CONFIG_DB.sets || { none:{ full:'없음', desc:'세트 효과 없음', els:[], p2:{} } };
 WEAPONS = Array.isArray(CONFIG_DB.weapons) ? CONFIG_DB.weapons : [];
 WEAPON_MAP = Object.fromEntries(WEAPONS.map(w => [String(w.id), w]));
+GEAR_PIECE_MAP = {};
+ALL_GEAR_BY_PART = { chest:[], greaves:[], helm:[], bracers:[] };
+Object.entries(SETS).forEach(([sk, sObj]) => {
+if (sk === 'none' || !sObj?.pieces) return;
+['chest', 'greaves', 'helm', 'bracers'].forEach(pk => {
+(sObj.pieces[pk] || []).forEach(it => {
+if (!it || it.id == null) return;
+const rec = { ...it, setKey: sk, partKey: pk };
+GEAR_PIECE_MAP[String(it.id)] = rec;
+ALL_GEAR_BY_PART[pk].push(rec);
+});
+});
+});
 GEAR_CFG = CONFIG_DB.gear?.enhance || { min:0, max:15, baseRatio:0.25, maxRatio:1.0, accElemDmgMax:36, topHp:[780,3150], botDef:[36,148] };
 GEAR_GRADE_META = CONFIG_DB.gear?.grades || { legend:{ name:'전설', pct:200, mult:1.0 } };
 SCALING_CFG = CONFIG_DB.scaling || {};
@@ -3230,51 +3310,120 @@ if (mains.length) return `[주옵] ${mains.join(' · ')}`;
 if (subs.length) return `[부옵] ${subs.join(' · ')}`;
 return '-';
 }
+function findGearPiece(id, expectedPart = null) {
+if (id == null || id === '' || id === 'none') return null;
+const rec = GEAR_PIECE_MAP[String(id)];
+if (!rec) return null;
+if (expectedPart && rec.partKey !== expectedPart) return null;
+return rec;
+}
 function getEffectiveSet2(p) {
 if (!p) return 'none';
 return (!p.set2 || p.set2 === 'same') ? (p.set || 'none') : p.set2;
 }
-function has4pcSet(p, setKey) {
-if (!p || !setKey || setKey === 'none') return false;
-return p.set === setKey && getEffectiveSet2(p) === setKey;
+function getPartySetInfo(p) {
+const setCounts = {};
+if (!p) return { setCounts, sortedEntries:[], active2Sets:[], active4Set:null, pattern:'0', is4pc:false, is22:false, isMixed:false };
+const s1 = (p.set && SETS[p.set]) ? p.set : 'none';
+const s2 = getEffectiveSet2(p);
+const addSk = (sk) => { if (sk && sk !== 'none' && SETS[sk]) setCounts[sk] = (setCounts[sk] || 0) + 1; };
+const resolveSlotSk = (val, partKey, fbSet) => {
+if (val === 'none') return null;
+if (val != null) {
+const rec = findGearPiece(val, partKey);
+if (rec) return rec.setKey;
 }
-function fmtPartySetLabel(p) {
-const s1 = p?.set || 'none', s2 = getEffectiveSet2(p);
-if (s1 === 'none' && s2 === 'none') return '없음';
-if (s1 === s2) return SETS[s1]?.full || '없음';
-const n1 = s1 === 'none' ? '없음' : `${SETS[s1]?.full||s1}(2)`;
-const n2 = s2 === 'none' ? '없음' : `${SETS[s2]?.full||s2}(2)`;
-return `${n1}+${n2}`;
+return (fbSet && fbSet !== 'none' && SETS[fbSet]?.pieces?.[partKey]?.length) ? fbSet : null;
+};
+addSk(resolveSlotSk(p.chest, 'chest', s1));
+addSk(resolveSlotSk(p.greaves, 'greaves', s1));
+addSk(resolveSlotSk(p.helm, 'helm', s2));
+addSk(resolveSlotSk(p.bracers, 'bracers', s2));
+const sortedEntries = Object.entries(setCounts).sort((a, b) => b[1] - a[1]);
+const pattern = sortedEntries.length ? sortedEntries.map(([, c]) => c).join('+') : '0';
+const active2Sets = p._ignoreSetBonus ? [] : sortedEntries.filter(([, c]) => c >= 2).map(([k]) => k);
+const active4Set = p._ignoreSetBonus ? null : (sortedEntries.find(([, c]) => c >= 4)?.[0] || null);
+const is4pc = !!active4Set;
+const is22 = sortedEntries.length === 2 && sortedEntries[0][1] === 2 && sortedEntries[1][1] === 2;
+const isMixed = !is4pc && !is22 && sortedEntries.length > 0;
+return { setCounts, sortedEntries, active2Sets, active4Set, pattern, is4pc, is22, isMixed };
+}
+function has4pcSet(p, setKey) {
+if (!p || !setKey || setKey === 'none' || p._ignoreSetBonus) return false;
+return getPartySetInfo(p).active4Set === setKey;
+}
+function fmtPartySetLabel(p, detailed = false) {
+const info = getPartySetInfo(p);
+const se = info.sortedEntries;
+if (!se.length) return '없음';
+if (info.is4pc) return SETS[se[0][0]]?.full || '없음';
+if (info.is22) return `${SETS[se[0][0]]?.full||se[0][0]}(2)+${SETS[se[1][0]]?.full||se[1][0]}(2)`;
+if (se.length === 2 && se[0][1] === 3 && se[1][1] === 1) {
+return `${SETS[se[0][0]]?.full||se[0][0]}(3)+${SETS[se[1][0]]?.full||se[1][0]}(1)`;
+}
+if (se[0][1] >= 2) {
+if (detailed) return se.map(([k, c]) => `${SETS[k]?.full||k}(${c})`).join('+');
+const remCnt = se.slice(1).reduce((a, [, c]) => a + c, 0);
+return `${SETS[se[0][0]]?.full||se[0][0]}(${se[0][1]})+단일${remCnt}`;
+}
+if (detailed) return se.map(([k, c]) => `${SETS[k]?.full||k}(${c})`).join('+');
+return `단일 혼합 (${info.pattern})`;
+}
+function fmtGearSetDesc(p) {
+const info = getPartySetInfo(p);
+if (info.is4pc) return SETS[info.active4Set]?.desc || '';
+if (info.active2Sets.length) {
+return info.active2Sets.map(k => `${SETS[k]?.full||k}(2): ${splitSetEffectDesc(SETS[k]).p2}`).join(' · ');
+}
+return '세트 효과 없음 (단일 파츠 주옵·부옵만 적용)';
 }
 function resolveGearLoadout(p, env) {
-const h = HERO_DB[p.id], sObj1 = SETS[p.set], effSet2 = getEffectiveSet2(p), sObj2 = SETS[effSet2];
+const h = HERO_DB[p.id], s1 = (p.set && SETS[p.set]) ? p.set : 'none', effSet2 = getEffectiveSet2(p);
 const setElInfo = getSetElemInfo(p.id, effSet2, env);
 const wKey = (p.weapon === 'none') ? 'none' : String(p.weapon || getDefaultWeaponId(p.id));
 const weapon = wKey === 'none' ? null : (WEAPON_MAP[wKey] || null);
-const pieces1 = sObj1?.pieces || null;
-const pieces2 = sObj2?.pieces || null;
-const chest = pieces1?.chest?.[0] || null;
-const greaves = pieces1?.greaves?.[0] || null;
-const pickAcc = (list, savedId) => {
+const wrapPiece = (it, sk, pk) => it ? (it.setKey ? it : { ...it, setKey: sk, partKey: pk }) : null;
+const pickFromList = (list, sk, pk) => {
 if (!Array.isArray(list) || !list.length) return null;
-if (savedId != null) {
-const hit = list.find(x => String(x.id) === String(savedId));
-if (hit) return hit;
-}
-if (setElInfo.bestEl) {
-const hit = list.find(x => x.el === setElInfo.bestEl);
-if (hit) return hit;
+if (pk === 'helm' || pk === 'bracers') {
+const ei = getSetElemInfo(p.id, sk, env);
+if (ei.bestEl) {
+const hit = list.find(x => x.el === ei.bestEl);
+if (hit) return wrapPiece(hit, sk, pk);
 }
 const hEls = h?.els || [];
 for (const e of hEls) {
 const hit = list.find(x => x.el === e);
-if (hit) return hit;
+if (hit) return wrapPiece(hit, sk, pk);
 }
-return list[0];
+}
+return wrapPiece(list[0], sk, pk);
 };
-const helm = pickAcc(pieces2?.helm, p.helm);
-const bracers = pickAcc(pieces2?.bracers, p.bracers);
-return { weapon, chest, greaves, helm, bracers, setElInfo, effSet2, is4pc: p.set !== 'none' && p.set === effSet2 };
+const pickSlot = (savedId, fbSet, pk) => {
+if (savedId === 'none') return null;
+if (savedId != null) {
+const direct = findGearPiece(savedId, pk);
+if (direct) return direct;
+}
+return pickFromList(SETS[fbSet]?.pieces?.[pk], fbSet, pk);
+};
+const chest = pickSlot(p.chest, s1, 'chest');
+const greaves = pickSlot(p.greaves, s1, 'greaves');
+const helm = pickSlot(p.helm, effSet2, 'helm');
+const bracers = pickSlot(p.bracers, effSet2, 'bracers');
+const setCounts = {};
+[chest, greaves, helm, bracers].forEach(it => {
+const sk = it?.setKey;
+if (sk && sk !== 'none' && SETS[sk]) setCounts[sk] = (setCounts[sk] || 0) + 1;
+});
+const sortedEntries = Object.entries(setCounts).sort((a, b) => b[1] - a[1]);
+const pattern = sortedEntries.length ? sortedEntries.map(([, c]) => c).join('+') : '0';
+const active2Sets = p._ignoreSetBonus ? [] : sortedEntries.filter(([, c]) => c >= 2).map(([k]) => k);
+const active4Set = p._ignoreSetBonus ? null : (sortedEntries.find(([, c]) => c >= 4)?.[0] || null);
+const is4pc = !!active4Set;
+const is22 = sortedEntries.length === 2 && sortedEntries[0][1] === 2 && sortedEntries[1][1] === 2;
+const isMixed = !is4pc && !is22 && sortedEntries.length > 0;
+return { weapon, chest, greaves, helm, bracers, setElInfo, effSet2, setCounts, sortedEntries, active2Sets, active4Set, pattern, is4pc, is22, isMixed };
 }
 function normalizePartyGear(p) {
 if (!p) return;
@@ -3285,28 +3434,41 @@ if (!SETS[p.set]) p.set = 'none';
 if (!p.set2 || (p.set2 !== 'same' && !SETS[p.set2])) p.set2 = 'same';
 if (p.set2 === p.set) p.set2 = 'same';
 if (p.weapon !== 'none' && (!p.weapon || !WEAPON_MAP[String(p.weapon)])) p.weapon = getDefaultWeaponId(p.id);
+['chest', 'greaves', 'helm', 'bracers'].forEach(pk => {
+if (p[pk] != null && p[pk] !== 'none' && Object.keys(GEAR_PIECE_MAP).length && !findGearPiece(p[pk], pk)) p[pk] = null;
+});
 if (p.subMode !== 'extra') {
 p.subMode = 'extra';
 ['pAtk','fAtk','pMast','fMast','cr','cd','ocr','elemDmg','genDmg','olDmg','pctPen'].forEach(k => { p[k] = 0; });
 }
 }
+function setPartySinglePiece(slotIdx, partKey, rawVal) {
+const p = party[slotIdx];
+if (!p) return;
+const curG = resolveGearLoadout(p, readEnv());
+['chest', 'greaves', 'helm', 'bracers'].forEach(pk => {
+if (p[pk] == null) p[pk] = curG[pk]?.id ?? 'none';
+});
+p[partKey] = rawVal === 'none' ? 'none' : Number(rawVal);
+const info = getPartySetInfo(p);
+p.set = info.sortedEntries[0]?.[0] || 'none';
+p.set2 = (info.is22 && info.sortedEntries[1]) ? info.sortedEntries[1][0] : 'same';
+runAll();
+const rec = findGearPiece(p[partKey], partKey);
+const pLbl = GEAR_PART_META.find(x => x.k === partKey)?.short || partKey;
+toast(`${slotIdx+1}P ${pLbl} → ${rec ? `${rec.nameKo||rec.name} (${SETS[rec.setKey]?.full||''})` : '미장착'} [${info.pattern}]`);
+}
 function calcHeroStage2(p, env) {
 const h = HERO_DB[p.id], hs = h.stats, sig = resolveSigil(p.sigil), ss = sig.stats || {};
 const hasKb = (KIBOS[p.kibo || 'none'] || KIBOS.none).id !== 'none';
-const effSet2 = getEffectiveSet2(p);
-const p2A = SETS[p.set]?.p2 || {};
-const p2B = (effSet2 && effSet2 !== 'none' && effSet2 !== p.set) ? (SETS[effSet2]?.p2 || {}) : {};
-const setP2 = {
-atkPct: (p2A.atkPct || 0) + (p2B.atkPct || 0),
-mastFlat: (p2A.mastFlat || 0) + (p2B.mastFlat || 0),
-cr: (p2A.cr || 0) + (p2B.cr || 0),
-ocr: (p2A.ocr || 0) + (p2B.ocr || 0),
-breakEff: (p2A.breakEff || 0) + (p2B.breakEff || 0),
-er: (p2A.er || 0) + (p2B.er || 0)
-};
 const hSc = env?.heroScale ?? 1.0, sSc = env?.sigilScaleNum ?? 1.0, gSc = env?.gearScale ?? 1.0;
 const cs = sumConstStatic(h, p.constLv || 0);
 const gear = resolveGearLoadout(p, env);
+const setP2 = { atkPct:0, mastFlat:0, cr:0, ocr:0, breakEff:0, er:0 };
+(gear.active2Sets || []).forEach(sk => {
+const p2 = SETS[sk]?.p2 || {};
+Object.keys(setP2).forEach(k => { if (p2[k]) setP2[k] += p2[k]; });
+});
 const setElInfo = gear.setElInfo;
 const gMain = { atkPct:0, defPct:0, hpPct:0, hpFlat:0, defFlat:0, mastFlat:0, cd:0, er:0, cdr:0, poise:0, healBonus:0 };
 const gStatic = { atkPct:0, atkFlat:0, defPct:0, defFlat:0, hpPct:0, hpFlat:0, mastFlat:0, cr:0, cd:0, ocr:0, pctPen:0, er:0, eCdr:0 };
@@ -3335,7 +3497,8 @@ Object.entries(item.skillDmg || {}).forEach(([k, v]) => { if (gearSkillDmg[k] !=
 (item.triggered || []).forEach(tr => gearTriggers.push({ ...tr, srcName: item.nameKo || item.name }));
 });
 const mainEl = h.els?.[0];
-const accBonusPct = (accElemOn && setElInfo.bestEl) ? (((gear.helm?.el===setElInfo.bestEl?gear.helm.mains?.elemDmg||0:0) + (gear.bracers?.el===setElInfo.bestEl?gear.bracers.mains?.elemDmg||0:0)) * gSc * 100) : 0;
+const hEls = h.els || [];
+const accBonusPct = accElemOn ? (((hEls.includes(gear.helm?.el)?gear.helm.mains?.elemDmg||0:0) + (hEls.includes(gear.bracers?.el)?gear.bracers.mains?.elemDmg||0:0)) * gSc * 100) : 0;
 const setElInfoEx = { ...setElInfo, bonusPct: accBonusPct, totalMainElPct: (mainEl ? (setElemDmgByEl[mainEl] || 0) * 100 : 0) };
 
 const ascAtk = hs.ascAtk ?? 120, runeAtk = hs.runeAtk ?? 232;
@@ -3383,6 +3546,265 @@ gearSkillDmg,
 gearTriggers,
 gear
 };
+}
+
+
+function fmtGearPieceShort(item, gScale = 1.0) {
+if (!item) return '-';
+const mParts = getGearMainParts(item, gScale).map(s => s.replace(/ 속성 피증 /,'').replace(/공격력 /,'공').replace(/치명타 피해 /,'치피').replace(/초월 강도 /,'초월').replace(/에너지 회복 /,'에회').replace(/쿨타임 감소 /,'쿨감').replace(/강인성 파괴치 /,'파괴').replace(/최대 HP /,'HP').replace(/방어력 /,'방').replace(/치유 효과 /,'치유'));
+return `${item.nameKo || item.name}${mParts.length ? `(${mParts[0]})` : ''}`;
+}
+
+function preRankGearPiecesStandalone(curP, env, evalPatchFn) {
+const curG = resolveGearLoadout(curP, env);
+const base4 = {
+chest: curG.chest?.id ?? 'none',
+greaves: curG.greaves?.id ?? 'none',
+helm: curG.helm?.id ?? 'none',
+bracers: curG.bracers?.id ?? 'none'
+};
+const byPartAll = { chest:[], greaves:[], helm:[], bracers:[] };
+const bySetPart = {};
+const pieceScore = {};
+Object.keys(SETS).forEach(sk => { if (sk !== 'none') bySetPart[sk] = { chest:[], greaves:[], helm:[], bracers:[] }; });
+['chest', 'greaves', 'helm', 'bracers'].forEach(pk => {
+(ALL_GEAR_BY_PART[pk] || []).forEach(it => {
+const dps = evalPatchFn({ ...base4, [pk]: it.id, _ignoreSetBonus: true });
+const entry = { it, dps };
+byPartAll[pk].push(entry);
+if (bySetPart[it.setKey]) bySetPart[it.setKey][pk].push(entry);
+pieceScore[String(it.id)] = dps;
+});
+byPartAll[pk].sort((a, b) => b.dps - a.dps);
+Object.values(bySetPart).forEach(sp => sp[pk].sort((a, b) => b.dps - a.dps));
+});
+return { curG, base4, byPartAll, bySetPart, pieceScore };
+}
+
+function evaluateSinglePartForSlot(curP, partKey, env, evalPatchFn, baseDps, ignoreSetBonus = false) {
+const curG = resolveGearLoadout(curP, env);
+const h = HERO_DB[curP.id];
+if (partKey === 'weapon') {
+const curWId = String(curP.weapon || getDefaultWeaponId(curP.id));
+const rows = WEAPONS.map(w => {
+const isCur = String(w.id) === curWId;
+const dps = isCur ? baseDps : evalPatchFn({ weapon: w.id });
+return { it: w, setKey: null, isCur, dps, match: (h?.els || []).includes(w.el), setChange: '', setChangeCls: 'dim', nextPattern: '' };
+}).sort((a, b) => b.dps - a.dps);
+return { rows, baseEvalDps: baseDps, topD: Math.max(1, rows[0]?.dps || baseDps), curG };
+}
+const base4 = {
+chest: curG.chest?.id ?? 'none',
+greaves: curG.greaves?.id ?? 'none',
+helm: curG.helm?.id ?? 'none',
+bracers: curG.bracers?.id ?? 'none'
+};
+const baseEvalDps = Math.max(1, ignoreSetBonus ? evalPatchFn({ ...base4, _ignoreSetBonus: true }) : baseDps);
+const curInfo = getPartySetInfo({ ...curP, ...base4 });
+const curSig = `${curInfo.pattern}|${curInfo.active4Set||''}|${curInfo.active2Sets.join(',')}`;
+const rows = (ALL_GEAR_BY_PART[partKey] || []).map(it => {
+const isCur = !!(curG[partKey] && String(curG[partKey].id) === String(it.id));
+const patch = { ...base4, [partKey]: it.id, _ignoreSetBonus: !!ignoreSetBonus };
+const dps = isCur ? baseEvalDps : evalPatchFn(patch);
+const nextInfo = getPartySetInfo({ ...curP, ...base4, [partKey]: it.id });
+const nextSig = `${nextInfo.pattern}|${nextInfo.active4Set||''}|${nextInfo.active2Sets.join(',')}`;
+let setChange = '', setChangeCls = 'dim';
+if (!ignoreSetBonus) {
+if (curSig === nextSig) { setChange = `${nextInfo.pattern} 유지`; setChangeCls = 'dim'; }
+else {
+setChange = `${curInfo.pattern}→${nextInfo.pattern}`;
+const gained4 = !curInfo.is4pc && nextInfo.is4pc;
+const lost4 = curInfo.is4pc && !nextInfo.is4pc;
+const more2 = nextInfo.active2Sets.length > curInfo.active2Sets.length;
+const less2 = nextInfo.active2Sets.length < curInfo.active2Sets.length;
+if (gained4 || more2) setChangeCls = 'ok';
+else if (lost4 || less2) setChangeCls = 'part';
+else setChangeCls = 'dim';
+}
+}
+const match = !!(it.el && (h?.els || []).includes(it.el));
+return { it, setKey: it.setKey, isCur, dps, match, setChange, setChangeCls, nextPattern: nextInfo.pattern, nextInfo };
+}).sort((a, b) => b.dps - a.dps);
+const topD = Math.max(1, rows[0]?.dps || baseEvalDps);
+return { rows, baseEvalDps, topD, curG, curInfo };
+}
+
+function evaluateGearCombosForSlot(curP, env, evalPatchFn, baseDps, opts = {}) {
+const fast = !!opts.fast;
+const { curG, base4, byPartAll, bySetPart } = preRankGearPiecesStandalone(curP, env, evalPatchFn);
+const setKeys = Object.keys(SETS).filter(k => k !== 'none' && bySetPart[k]);
+const PARTS = ['chest', 'greaves', 'helm', 'bracers'];
+const PAIRS6 = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const curSig = PARTS.map(pk => String(base4[pk])).join('|');
+const seenSig = new Map();
+const gSc = env?.gearScale ?? 1.0;
+
+const evalCombo = (p4) => {
+const sig = PARTS.map(pk => String(p4[pk] ?? 'none')).join('|');
+if (seenSig.has(sig)) return seenSig.get(sig);
+const info = getPartySetInfo({ ...curP, ...p4 });
+const isCur = sig === curSig;
+const patch = {
+...p4,
+set: info.sortedEntries[0]?.[0] || 'none',
+set2: (info.is22 && info.sortedEntries[1]) ? info.sortedEntries[1][0] : 'same',
+_ignoreSetBonus: false
+};
+const dps = isCur ? baseDps : evalPatchFn(patch);
+const pObjs = {
+chest: findGearPiece(p4.chest, 'chest'),
+greaves: findGearPiece(p4.greaves, 'greaves'),
+helm: findGearPiece(p4.helm, 'helm'),
+bracers: findGearPiece(p4.bracers, 'bracers')
+};
+const cat = info.is4pc ? '4pc' : (info.is22 ? '22' : 'mixed');
+const title = fmtPartySetLabel({ ...curP, ...p4 });
+const setDesc = fmtGearSetDesc({ ...curP, ...p4 });
+const hEls = HERO_DB[curP.id]?.els || [];
+const accMatchEls = [...new Set([pObjs.helm?.el, pObjs.bracers?.el].filter(e => e && hEls.includes(e)))];
+let piecesSummary = '';
+if (cat === 'mixed') {
+const main2Set = info.active2Sets[0] || null;
+const offParts = PARTS.filter(pk => pObjs[pk] && pObjs[pk].setKey !== main2Set);
+const showParts = offParts.length ? offParts : PARTS;
+piecesSummary = showParts.map(pk => {
+const pl = GEAR_PART_META.find(x => x.k === pk)?.short || pk;
+return `${pl}: ${fmtGearPieceShort(pObjs[pk], gSc)}`;
+}).join(' · ');
+} else {
+piecesSummary = `귀걸이: ${fmtGearPieceShort(pObjs.helm, gSc)} · 반지: ${fmtGearPieceShort(pObjs.bracers, gSc)}`;
+}
+const row = { sig, p4, pObjs, info, cat, dps, isCur, title, setDesc, piecesSummary, accMatchEls, patch };
+seenSig.set(sig, row);
+return row;
+};
+
+// Always register current loadout
+evalCombo(base4);
+
+// 1. All 4pc sets (each using its best piece per slot)
+const s4Rows = [];
+setKeys.forEach(k => {
+const p4 = {};
+let ok = true;
+PARTS.forEach(pk => {
+const top = bySetPart[k][pk]?.[0];
+if (!top) ok = false;
+else p4[pk] = top.it.id;
+});
+if (ok) s4Rows.push(evalCombo(p4));
+});
+
+// 2. 2+2 hybrid combos (all unordered pairs; pick best of 6 slot splits by standalone score)
+const s22Cands = [];
+for (let i = 0; i < setKeys.length; i++) {
+for (let j = i + 1; j < setKeys.length; j++) {
+const a = setKeys[i], b = setKeys[j];
+let bestSplit = null, bestScore = -1;
+for (const [i1, i2] of PAIRS6) {
+let sc = 0, ok = true;
+const p4 = {};
+PARTS.forEach((pk, idx) => {
+const sk = (idx === i1 || idx === i2) ? a : b;
+const top = bySetPart[sk][pk]?.[0];
+if (!top) ok = false;
+else { p4[pk] = top.it.id; sc += top.dps; }
+});
+if (ok && sc > bestScore) { bestScore = sc; bestSplit = p4; }
+}
+if (bestSplit) s22Cands.push({ a, b, p4: bestSplit, heur: bestScore });
+}
+}
+s22Cands.sort((x, y) => y.heur - x.heur);
+const s22EvalList = fast ? s22Cands.slice(0, 16) : s22Cands;
+const s22Rows = s22EvalList.map(c => evalCombo(c.p4));
+
+// 3. 2+1+1 combos (for each 2pc base set, find best 2 slots + 2 best single off-set pieces from different sets)
+const sMixList = [];
+setKeys.forEach(a => {
+const splitCands = [];
+for (const [i1, i2] of PAIRS6) {
+const p4 = {};
+let sc = 0, ok = true;
+const remIdxs = [];
+PARTS.forEach((pk, idx) => {
+if (idx === i1 || idx === i2) {
+const top = bySetPart[a][pk]?.[0];
+if (!top) ok = false;
+else { p4[pk] = top.it.id; sc += top.dps; }
+} else {
+remIdxs.push(idx);
+}
+});
+if (!ok) continue;
+const pk1 = PARTS[remIdxs[0]], pk2 = PARTS[remIdxs[1]];
+const off1 = byPartAll[pk1].filter(x => x.it.setKey !== a).slice(0, 4);
+const off2 = byPartAll[pk2].filter(x => x.it.setKey !== a).slice(0, 4);
+let bestPair = null, bestOffSc = -1;
+for (const c1 of off1) {
+for (const c2 of off2) {
+if (c1.it.setKey === c2.it.setKey) continue; // enforce true 2+1+1 (2+2 already covered above)
+if (c1.dps + c2.dps > bestOffSc) { bestOffSc = c1.dps + c2.dps; bestPair = [c1.it.id, c2.it.id]; }
+}
+}
+if (bestPair) {
+p4[pk1] = bestPair[0]; p4[pk2] = bestPair[1];
+splitCands.push({ p4, heur: sc + bestOffSc });
+}
+}
+splitCands.sort((x, y) => y.heur - x.heur);
+const topN = fast ? 1 : 2;
+let bestForA = null;
+splitCands.slice(0, topN).forEach(sc => {
+const res = evalCombo(sc.p4);
+if (!bestForA || res.dps > bestForA.dps) bestForA = res;
+});
+if (bestForA) sMixList.push(bestForA);
+});
+
+// 4. Top 3+1 candidates (take top 4pc sets and swap 1 slot with #1 global piece from another set)
+const top4Sorted = [...s4Rows].sort((a, b) => b.dps - a.dps).slice(0, fast ? 3 : 5);
+top4Sorted.forEach(r4 => {
+const baseSk = r4.info.active4Set;
+if (!baseSk) return;
+let best31 = null;
+PARTS.forEach(pk => {
+const alt = byPartAll[pk].find(x => x.it.setKey !== baseSk);
+if (!alt || String(alt.it.id) === String(r4.p4[pk])) return;
+const res = evalCombo({ ...r4.p4, [pk]: alt.it.id });
+if (!best31 || res.dps > best31.dps) best31 = res;
+});
+if (best31 && best31.cat === 'mixed') sMixList.push(best31);
+});
+
+// 5. Pure 1+1+1+1 (all 4 slots from distinct sets, greedy best standalone) + unconstrained best-per-slot
+const bestPerSlotP4 = {};
+PARTS.forEach(pk => { bestPerSlotP4[pk] = byPartAll[pk][0]?.it.id ?? 'none'; });
+const bestPerSlotRes = evalCombo(bestPerSlotP4);
+if (bestPerSlotRes.cat === 'mixed') sMixList.push(bestPerSlotRes);
+
+const distinctP4 = {};
+const usedS = new Set();
+// Assign slots with largest DPS spread first (helm/bracers usually matter most)
+const partOrder = [...PARTS].sort((a, b) => {
+const spA = (byPartAll[a][0]?.dps || 0) - (byPartAll[a][byPartAll[a].length - 1]?.dps || 0);
+const spB = (byPartAll[b][0]?.dps || 0) - (byPartAll[b][byPartAll[b].length - 1]?.dps || 0);
+return spB - spA;
+});
+partOrder.forEach(pk => {
+const pick = byPartAll[pk].find(x => !usedS.has(x.it.setKey)) || byPartAll[pk][0];
+if (pick) { distinctP4[pk] = pick.it.id; usedS.add(pick.it.setKey); }
+});
+const distinctRes = evalCombo(distinctP4);
+if (distinctRes.cat === 'mixed') sMixList.push(distinctRes);
+
+// Deduplicate & partition all evaluated combos
+const allRows = Array.from(seenSig.values()).sort((a, b) => b.dps - a.dps);
+const out4 = allRows.filter(r => r.cat === '4pc');
+const out22 = allRows.filter(r => r.cat === '22');
+const outMix = allRows.filter(r => r.cat === 'mixed');
+const topD = Math.max(1, allRows[0]?.dps || baseDps);
+return { allRows, s4Rows: out4, s22Rows: out22, sMixRows: outMix, topD, curG };
 }
 
 function calcKiboStage2(kb, heroS2, env, partySlot = null) {
@@ -5711,19 +6133,22 @@ ${WEAPONS.map(w=>{const match=(h.els||[]).includes(w.el);const curW=s2?.gear?.we
 </select>
 </div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-<span style="font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:68px;">상의·신발 (2)</span>
-<select style="flex:1;min-width:190px;border:1px solid var(--border-strong);border-radius:7px;padding:5px 8px;background:var(--surface);color:var(--text);font-size:11.5px;" onchange="party[${activeSlot}].set=this.value;if(!party[${activeSlot}].set2||party[${activeSlot}].set2==='same'||party[${activeSlot}].set2===this.value){party[${activeSlot}].set2='same';party[${activeSlot}].helm=null;party[${activeSlot}].bracers=null;}runAll()">${setOpts}</select>
+<span style="font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:68px;">빠른 4셋</span>
+<select style="flex:1;min-width:190px;border:1px solid var(--border-strong);border-radius:7px;padding:5px 8px;background:var(--surface);color:var(--text);font-size:11.5px;" onchange="party[${activeSlot}].set=this.value;party[${activeSlot}].set2='same';party[${activeSlot}].chest=null;party[${activeSlot}].greaves=null;party[${activeSlot}].helm=null;party[${activeSlot}].bracers=null;runAll()">${setOpts}</select>
 </div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-<span style="font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:68px;">머리·손 (2+2)</span>
-<select style="flex:1;min-width:190px;border:1px solid var(--border-strong);border-radius:7px;padding:5px 8px;background:var(--surface);color:var(--text);font-size:11.5px;" onchange="party[${activeSlot}].set2=(this.value==='same'||this.value===party[${activeSlot}].set)?'same':this.value;party[${activeSlot}].helm=null;party[${activeSlot}].bracers=null;runAll()">
+<span style="font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:68px;">빠른 2+2</span>
+<select style="flex:1;min-width:190px;border:1px solid var(--border-strong);border-radius:7px;padding:5px 8px;background:var(--surface);color:var(--text);font-size:11.5px;" onchange="party[${activeSlot}].set2=(this.value==='same'||this.value===party[${activeSlot}].set)?'same':this.value;party[${activeSlot}].chest=null;party[${activeSlot}].greaves=null;party[${activeSlot}].helm=null;party[${activeSlot}].bracers=null;runAll()">
 <option value="same" ${(!p.set2||p.set2==='same'||p.set2===p.set)?'selected':''}>동일 세트 — 4세트 효과 적용 (${escHtml(SETS[p.set]?.full||'없음')})</option>
 ${Object.entries(SETS).filter(([k])=>k!=='none'&&k!==p.set).map(([k,v])=>{const elTxt=fmtSetElsText(v.els);const mInfo=getSetElemInfo(p.id,k,envNow);const mMark=mInfo?.bestEl?' ✓':' ✕';return `<option value="${k}" ${p.set2===k?'selected':''}>[2+2] ${escHtml(v.full)}${elTxt?` [${elTxt}]${mMark}`:''} — 2셋: ${escHtml((v.desc||'').split('·')[0].trim())}</option>`;}).join('')}
 </select>
 </div>
-${(()=>{const effS2=getEffectiveSet2(p);const pcs=SETS[effS2]?.pieces;if(!pcs||effS2==='none')return '';const curH=s2?.gear?.helm,curB=s2?.gear?.bracers;const mkOpts=(arr,cur)=>(arr||[]).map(it=>{const m=(h.els||[]).includes(it.el);return `<option value="${it.id}" ${cur&&String(cur.id)===String(it.id)?'selected':''}>${escHtml(it.nameKo||it.name)}${m?' ✓':''} (${escHtml(fmtGearStatBrief(it))})</option>`;}).join('');return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-<div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:10px;font-weight:700;color:var(--muted);">머리 장식 (${escHtml(SETS[effS2]?.full||'')})</span><select style="width:100%;border:1px solid var(--border-strong);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--text);font-size:10.5px;" onchange="party[${activeSlot}].helm=+this.value;runAll()">${mkOpts(pcs.helm,curH)}</select></div>
-<div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:10px;font-weight:700;color:var(--muted);">손 장식 (${escHtml(SETS[effS2]?.full||'')})</span><select style="width:100%;border:1px solid var(--border-strong);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--text);font-size:10.5px;" onchange="party[${activeSlot}].bracers=+this.value;runAll()">${mkOpts(pcs.bracers,curB)}</select></div>
+${(()=>{const gInfo=s2?.gear;if(!gInfo)return '';const mkAllOpts=(pk,cur)=>{const byS={};(ALL_GEAR_BY_PART[pk]||[]).forEach(it=>{if(!byS[it.setKey])byS[it.setKey]=[];byS[it.setKey].push(it);});const skOrder=Object.keys(byS).sort((a,b)=>(a===cur?.setKey?-1:(b===cur?.setKey?1:0)));return `<option value="none" ${!cur?'selected':''}>미장착</option>`+skOrder.map(sk=>`<optgroup label="${escHtml(SETS[sk]?.full||sk)}">${byS[sk].map(it=>{const m=it.el&&(h.els||[]).includes(it.el);return `<option value="${it.id}" ${cur&&String(cur.id)===String(it.id)?'selected':''}>[${escHtml(SETS[sk]?.full||sk)}] ${escHtml(it.nameKo||it.name)}${m?' ✓':''} — ${escHtml(fmtGearStatBrief(it,envNow.gearScale))}</option>`;}).join('')}</optgroup>`).join('');};const patCls=gInfo.is4pc?'ok':(gInfo.is22?'part':'dim');return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);">
+<span>부위별 개별 파츠 선택 <span style="color:var(--subtle);">(2+1+1 · 3+1 · 단일 자유 조합)</span></span>
+<span class="cbadge ${patCls} num">${escHtml(gInfo.pattern)} · ${escHtml(fmtPartySetLabel(p))}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+${GEAR_PART_META.map(pm=>{const curIt=gInfo[pm.k];return `<div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:10px;font-weight:700;color:var(--muted);">${pm.l}${curIt?` <span style="color:var(--accent);">[${escHtml(SETS[curIt.setKey]?.full||'')}]</span>`:''}</span><select style="width:100%;border:1px solid var(--border-strong);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--text);font-size:10.5px;" onchange="setPartySinglePiece(${activeSlot},'${pm.k}',this.value)">${mkAllOpts(pm.k,curIt)}</select></div>`;}).join('')}
 </div>`;})()}
 ${(()=>{if(!s2)return '';const elParts=Object.entries(s2.setElemDmgByEl||{}).filter(([,v])=>v>0).map(([ek,v])=>`${ek==='none'?'무속':(ELEM_META[ek]?.n||ek)}+${Math.round(v*100)}%`).join('·');const gsd=s2.gearSkillDmg||{};const skParts=[];if(gsd.normDmg)skParts.push(`평강+${+(gsd.normDmg*100).toFixed(1)}%`);if(gsd.eDmg)skParts.push(`ER+${+(gsd.eDmg*100).toFixed(1)}%`);const trNames=[...new Set((s2.gearTriggers||[]).map(t=>t.name))];return `<div class="num" style="display:flex;flex-wrap:wrap;gap:4px;font-size:10.5px;align-items:center;"><span class="cbadge ok">공 ${fmt(s2.atk)}</span><span class="cbadge dim">치확 ${(s2.cr*100).toFixed(1)}%</span><span class="cbadge dim">치피 ${(s2.cd*100).toFixed(1)}%</span><span class="cbadge dim">초월 ${fmt(s2.mast)}</span>${elParts?`<span class="cbadge ok">${escHtml(elParts)}</span>`:''}${s2.er>0?`<span class="cbadge dim">에회 +${Math.round(s2.er*100)}%</span>`:''}${s2.pctPen>0?`<span class="cbadge dim">방관 +${(s2.pctPen*100).toFixed(1)}%</span>`:''}${skParts.length?`<span class="cbadge dim">${skParts.join(' ')}</span>`:''}${trNames.length?`<span class="cbadge ok" title="장비 돌파 발동 효과">⚡ ${escHtml(trNames.join('·'))}</span>`:''}</div>`;})()}
 <div style="font-size:10.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;line-height:1.4;">
@@ -6877,74 +7302,127 @@ return `<tr class="eff-row ${r.dps>=top-0.5?'is-top':''} ${r.isCur?'is-cur':''}"
 }).join('');
 }
 
+let simSetFilter = 'all', simPartTab = 'helm', simPartMode = 'real';
+let cachedSimSetCombos = [];
 function setSetSlot(i) { selectActiveSlot(i); }
+function setSimSetFilter(f) {
+simSetFilter = f;
+document.querySelectorAll('#simSetFilterSeg button').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+renderSetsTab();
+}
+function setSimPartTab(pk) {
+simPartTab = pk;
+document.querySelectorAll('#simPartTabSeg button').forEach(b => b.classList.toggle('active', b.dataset.p === pk));
+renderSimPartRank();
+}
+function setSimPartMode(m) {
+simPartMode = m;
+document.querySelectorAll('#simPartModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+renderSimPartRank();
+}
+function applySimSetCombo(idx) {
+const row = cachedSimSetCombos[idx];
+if (!row) return;
+const p = party[setSlot];
+p.set = row.patch.set;
+p.set2 = row.patch.set2;
+p.chest = row.p4.chest;
+p.greaves = row.p4.greaves;
+p.helm = row.p4.helm;
+p.bracers = row.p4.bracers;
+runAll();
+toast(`${setSlot+1}P 세트 → ${row.title} [${row.info.pattern}]`);
+}
+function renderSimPartRank() {
+const grid = document.getElementById('simPartRankGrid');
+if (!grid || !HERO_LIST.length) return;
+const env = readEnv(), baseDps = lastSim?.dps || 1;
+const curP = party[setSlot], curH = HERO_DB[curP.id];
+const pLbl = simPartTab === 'weapon' ? '5★ 무기' : (GEAR_PART_META.find(x => x.k === simPartTab)?.l || simPartTab);
+const tEl = document.getElementById('simPartRankTitle');
+if (tEl) tEl.textContent = `${setSlot+1}P ${curP.id} 부위별 파츠 효율 — ${pLbl}`;
+const mSeg = document.getElementById('simPartModeSeg');
+if (mSeg) mSeg.style.display = simPartTab === 'weapon' ? 'none' : '';
+const res = evaluateSinglePartForSlot(curP, simPartTab, env, (patch) => simulate(clonePartyPatch(setSlot, patch), env).dps, baseDps, simPartMode === 'solo' && simPartTab !== 'weapon');
+grid.innerHTML = res.rows.map((r, idx) => {
+const del = ((r.dps / res.baseEvalDps) - 1) * 100;
+const pct = (r.dps / res.topD) * 100;
+const delTxt = r.isCur ? '<span style="color:var(--accent);font-weight:800;">장착중</span>' : `<span style="color:${del>0.01?'var(--pos)':(del<-0.01?'var(--neg)':'var(--muted)')};font-weight:800;">${del>0?'+':''}${del.toFixed(2)}%</span>`;
+const em = ELEM_META[r.it.el || 'none'] || ELEM_META.none;
+const icoHtml = gearIconHtml(r.it, r.setKey, simPartTab, r.it.el==='none'?'무속':em.n);
+const setBadge = r.setKey ? `<span class="tag tag-b">${escHtml(SETS[r.setKey]?.full||r.setKey)}</span>` : '';
+const chgBadge = r.setChange ? `<span class="cbadge ${r.setChangeCls} num">${escHtml(r.setChange)}</span>` : '';
+const clickFn = simPartTab === 'weapon'
+? `party[${setSlot}].weapon=${r.it.id};runAll();toast('${setSlot+1}P 무기 → ${escTip(r.it.nameKo||r.it.name)}')`
+: `setPartySinglePiece(${setSlot},'${simPartTab}',${r.it.id})`;
+return `<div class="rk-eff-row ${r.isCur?'is-cur':''} ${idx===0?'is-top':''}" style="cursor:pointer;" onclick="${clickFn}">
+<div class="rk-eff-row-left">
+<div class="rk-eff-row-ico">${icoHtml}</div>
+<div style="min-width:0;flex:1;">
+<div class="rk-eff-row-name">${escHtml(r.it.nameKo || r.it.name)} ${setBadge} ${r.match?'<span class="cbadge ok">속성일치</span>':''} ${chgBadge}</div>
+<div class="rk-eff-row-sub num" title="${escHtml(fmtGearStatBrief(r.it, env.gearScale))}">${escHtml(fmtGearStatBrief(r.it, env.gearScale))}</div>
+</div>
+</div>
+<div class="num" style="text-align:right;flex-shrink:0;">
+<div>${delTxt}</div>
+<div style="font-size:10px;color:var(--muted);">${fmt(r.dps)} (${pct.toFixed(1)}%)</div>
+</div>
+</div>`;
+}).join('');
+}
 function renderSetsTab() {
 const env = readEnv(), baseDps = lastSim?.dps || 1;
 const curP = party[setSlot], curH = HERO_DB[curP.id];
 const accNow = ((GEAR_CFG.accElemDmgMax ?? 36) * env.gearScale);
 const pillEl = document.getElementById('setElemBonusPill');
 if (pillEl) pillEl.textContent = env.setElemBonusOn
-? `장비 속성 일치 시 머리·팔 장식 속성 피증 +${accNow.toFixed(1)}% 자동 반영 (상단 토글로 ON/OFF)`
-: `장비 속성 보너스 OFF · 세트 2/4세트 효과만 비교 (상단 [장비 속성] 토글로 활성화)`;
-document.getElementById('setRankTitle').textContent = `${setSlot+1}P ${curP.id} 장비 4세트 추천 · 효율 비교`;
-document.getElementById('setRankSub').textContent = `캐릭터 속성: ${curH.els.map(e=>e==='none'?'무속':(ELEM_META[e]?.n||e)).join('·')} · 현재 ${fmtPartySetLabel(curP)}`;
+? `장비 속성 일치 시 귀걸이·반지 속성 피증 +${accNow.toFixed(1)}% 자동 반영 (상단 토글로 ON/OFF)`
+: `장비 속성 보너스 OFF · 세트 및 주옵 효과만 비교 (상단 [장비 속성] 토글로 활성화)`;
+document.getElementById('setRankTitle').textContent = `${setSlot+1}P ${curP.id} 장비 세트 (4셋 · 2+2 · 2+1+1) 효율 비교`;
+document.getElementById('setRankSub').textContent = `속성: ${curH.els.map(e=>e==='none'?'무속':(ELEM_META[e]?.n||e)).join('·')} · 현재 ${fmtPartySetLabel(curP)} [${getPartySetInfo(curP).pattern}]`;
 document.getElementById('sensTitle').textContent = `${setSlot+1}P ${curP.id} 부옵션 민감도 (1단위 추가 시)`;
 
-const curEff2 = getEffectiveSet2(curP);
-const sRows = Object.keys(SETS).map(k => {
-const dps = simulate(clonePartyPatch(setSlot, { set:k, set2:'same', helm:null, bracers:null }), env).dps;
-return { k, s2:'same', dps, elInfo: getSetElemInfo(curP.id, k, env) };
-});
-// Also evaluate key 2+2 hybrid combos (matching element accessory sets)
-const setKeysNonNone = Object.keys(SETS).filter(k => k !== 'none');
-const top22Cands = [];
-setKeysNonNone.forEach(a => {
-setKeysNonNone.forEach(b => {
-if (a === b) return;
-const eiB = getSetElemInfo(curP.id, b, env);
-if (!eiB.bestEl && !(curP.set === a && curEff2 === b)) return;
-const dps = simulate(clonePartyPatch(setSlot, { set:a, set2:b, helm:null, bracers:null }), env).dps;
-top22Cands.push({ k:a, s2:b, dps, elInfo: eiB });
-});
-});
-top22Cands.sort((a,b) => b.dps - a.dps);
-const mergedRows = [...sRows, ...top22Cands.slice(0, 3)];
-if (curEff2 !== curP.set && !mergedRows.some(r => r.k === curP.set && r.s2 === curEff2)) {
-mergedRows.push({ k:curP.set, s2:curEff2, dps:simulate(clonePartyPatch(setSlot, { set:curP.set, set2:curEff2 }), env).dps, elInfo:getSetElemInfo(curP.id, curEff2, env) });
+const comboRes = evaluateGearCombosForSlot(curP, env, (patch) => simulate(clonePartyPatch(setSlot, patch), env).dps, baseDps);
+let rows;
+if (simSetFilter === '4pc') rows = comboRes.s4Rows;
+else if (simSetFilter === '22') rows = comboRes.s22Rows.slice(0, 20);
+else if (simSetFilter === 'mixed') rows = comboRes.sMixRows.slice(0, 20);
+else {
+const top22 = comboRes.s22Rows.slice(0, 8);
+const topMix = comboRes.sMixRows.slice(0, 8);
+const map = new Map();
+[...comboRes.s4Rows, ...top22, ...topMix].forEach(r => map.set(r.sig, r));
+const curRow = comboRes.allRows.find(r => r.isCur);
+if (curRow) map.set(curRow.sig, curRow);
+rows = Array.from(map.values()).sort((a, b) => b.dps - a.dps);
 }
-mergedRows.sort((a,b) => b.dps - a.dps);
-const top1 = Math.max(1, mergedRows[0].dps);
-document.getElementById('set1pBody').innerHTML = mergedRows.map((r, idx) => {
-const is22 = r.s2 && r.s2 !== 'same' && r.s2 !== r.k;
-const sObj = is22 ? { full:`${SETS[r.k].full}(2)+${SETS[r.s2].full}(2)`, desc:`2+2 혼합 · ${(SETS[r.k].desc||'').split('·')[0].trim()} + ${(SETS[r.s2].desc||'').split('·')[0].trim()}` } : SETS[r.k];
-const isCur = is22 ? (curP.set === r.k && curEff2 === r.s2) : (curP.set === r.k && curEff2 === r.k);
-const isRec = idx === 0 && r.k !== 'none', ei = r.elInfo;
-const elDots = fmtSetElsDotsHtml(ei.setEls, ei.matched);
-let matchBadge = '';
-if (r.k !== 'none') {
-if (ei.bestEl) {
-const en = ei.bestEl === 'none' ? '무속' : (ELEM_META[ei.bestEl]?.n || ei.bestEl);
-matchBadge = ei.active ? `<span class="cbadge ok num">✓ ${en} +${ei.bonusPct.toFixed(1)}%</span>` : `<span class="cbadge dim">✓ ${en} 일치</span>`;
-} else {
-matchBadge = `<span class="cbadge off">✕ 속성 불일치</span>`;
-}
-}
-return `<tr class="eff-row ${isCur?'is-cur':''}" onclick="party[${setSlot}].set='${r.k}';party[${setSlot}].set2='${r.s2||'same'}';party[${setSlot}].helm=null;party[${setSlot}].bracers=null;runAll();toast('${setSlot+1}P 세트 → ${escTip(sObj.full)}')">
+cachedSimSetCombos = rows;
+const top1 = comboRes.topD;
+document.getElementById('set1pBody').innerHTML = rows.map((r, idx) => {
+const isRec = idx === 0 && r.info.pattern !== '0';
+const del = ((r.dps / baseDps) - 1) * 100;
+const delTxt = r.isCur ? '<span style="color:var(--accent);font-weight:800;">장착중</span>' : `<span style="color:${del>0.01?'var(--pos)':(del<-0.01?'var(--neg)':'var(--muted)')};font-weight:800;">${del>0?'+':''}${del.toFixed(2)}%</span>`;
+const patBadge = r.cat === '4pc' ? '<span class="tag tag-g">4셋</span>' : (r.cat === '22' ? '<span class="tag tag-v">2+2</span>' : `<span class="tag tag-a">${escHtml(r.info.pattern)}</span>`);
+const elBadge = r.accMatchEls.length ? `<span class="cbadge ok">${r.accMatchEls.map(e=>ELEM_META[e]?.n||e).join('·')} 일치</span>` : '';
+return `<tr class="eff-row ${r.isCur?'is-cur':''}" onclick="applySimSetCombo(${idx})">
 <td style="font-family:var(--sans);">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
-<span style="font-weight:800;font-size:12px;">${escHtml(sObj.full)}</span>
+<span style="font-weight:800;font-size:12px;">${escHtml(r.title)}</span>
+${patBadge}
 ${isRec?'<span class="cbadge ok">★ 추천</span>':''}
-${matchBadge}
-${isCur?'<span class="cur-pill">장착중</span>':''}
+${elBadge}
+${r.isCur?'<span class="cur-pill">장착중</span>':''}
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);margin-top:3px;">
-${elDots?`${elDots}<span style="color:var(--subtle);">|</span>`:''}<span>${escHtml(sObj.desc)}</span>
-</div>
+<div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${escHtml(r.setDesc)}</div>
+<div style="font-size:10px;color:var(--subtle);margin-top:1px;">${escHtml(r.piecesSummary)}</div>
 </td>
+<td class="tr">${delTxt}</td>
 <td class="tr" style="font-weight:800;">${fmt(r.dps)}</td>
 <td class="tr" style="color:${isRec?'var(--wind)':'var(--accent)'};font-weight:700;">${(r.dps/top1*100).toFixed(1)}%</td>
 </tr>`;
 }).join('');
+
+renderSimPartRank();
 
 const sens = [['공격력 +10%',{pAtk:(curP.pAtk||0)+10}],['초월 강도 +100pt',{fMast:(curP.fMast||0)+100}],['초월 치명타율 +10%',{ocr:(curP.ocr||0)+10}],['치명타율 +10%',{cr:(curP.cr||0)+10}],['치명타 피해 +20%',{cd:(curP.cd||0)+20}],['속성 피증 +15%',{elemDmg:(curP.elemDmg||0)+15}],['방어 관통 +10%',{pctPen:(curP.pctPen||0)+10}]].map(([lbl, patch]) => {
 const d = simulate(clonePartyPatch(setSlot, patch), env).dps; return { lbl, dps:d, gain:((d/baseDps)-1)*100 };
@@ -6953,9 +7431,9 @@ document.getElementById('sensBody').innerHTML = sens.map(s => `<tr><td style="fo
 
 const supSets = ['none','haengryeo','hamjin','choebong','geukgan','yusang','bokju'];
 let bestD = 0;
-const mat = supSets.map(s2 => supSets.map(s3 => { const d = simulate(party.map((p,i)=>i===1?{...p,set:s2,set2:'same',helm:null,bracers:null}:(i===2?{...p,set:s3,set2:'same',helm:null,bracers:null}:{...p})), env).dps; if (d > bestD) bestD = d; return d; }));
+const mat = supSets.map(s2 => supSets.map(s3 => { const d = simulate(party.map((p,i)=>i===1?{...p,set:s2,set2:'same',chest:null,greaves:null,helm:null,bracers:null}:(i===2?{...p,set:s3,set2:'same',chest:null,greaves:null,helm:null,bracers:null}:{...p})), env).dps; if (d > bestD) bestD = d; return d; }));
 const mBadge = (hid, sk) => { if (sk === 'none') return ''; const ei = getSetElemInfo(hid, sk, env); return ei.bestEl ? `<span style="color:var(--wind);font-weight:800;margin-left:3px;" title="속성 일치 (+${ei.bonusPct.toFixed(0)}%)">✓</span>` : `<span style="color:var(--debuff);font-weight:700;margin-left:3px;" title="속성 불일치">✕</span>`; };
-document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th class="nw">2P (${escHtml(party[1].id)}) \ 3P (${escHtml(party[2].id)})</th>${supSets.map(k=>`<th class="tr nw" title="${escHtml(fmtSetElsText(SETS[k].els))}">${escHtml(SETS[k].full)}${mBadge(party[2].id,k)}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td class="nw" style="font-family:var(--sans);font-weight:700;" title="${escHtml(fmtSetElsText(SETS[s2].els))}">${escHtml(SETS[s2].full)}${mBadge(party[1].id,s2)}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5,isCur=party[1].set===s2&&party[2].set===s3;return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};${isCur?'outline:1.5px solid var(--accent);outline-offset:-2px;':''}" onclick="party[1].set='${s2}';party[1].set2='same';party[1].helm=null;party[1].bracers=null;party[2].set='${s3}';party[2].set2='same';party[2].helm=null;party[2].bracers=null;runAll();toast('2P ${escTip(SETS[s2].full)} · 3P ${escTip(SETS[s3].full)}')">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+document.getElementById('supMatrixWrap').innerHTML = `<table class="tbl num"><thead><tr><th class="nw">2P (${escHtml(party[1].id)}) \ 3P (${escHtml(party[2].id)})</th>${supSets.map(k=>`<th class="tr nw" title="${escHtml(fmtSetElsText(SETS[k].els))}">${escHtml(SETS[k].full)}${mBadge(party[2].id,k)}</th>`).join('')}</tr></thead><tbody>${supSets.map((s2,r)=>`<tr><td class="nw" style="font-family:var(--sans);font-weight:700;" title="${escHtml(fmtSetElsText(SETS[s2].els))}">${escHtml(SETS[s2].full)}${mBadge(party[1].id,s2)}</td>${supSets.map((s3,c)=>{const d=mat[r][c],isB=d>=bestD-0.5,isCur=has4pcSet(party[1],s2)&&has4pcSet(party[2],s3);return `<td class="tr eff-row ${isB?'is-cur':''}" style="font-weight:${isB?800:500};${isCur?'outline:1.5px solid var(--accent);outline-offset:-2px;':''}" onclick="party[1].set='${s2}';party[1].set2='same';party[1].chest=null;party[1].greaves=null;party[1].helm=null;party[1].bracers=null;party[2].set='${s3}';party[2].set2='same';party[2].chest=null;party[2].greaves=null;party[2].helm=null;party[2].bracers=null;runAll();toast('2P ${escTip(SETS[s2].full)} · 3P ${escTip(SETS[s3].full)}')">${fmt(d)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 
@@ -7158,37 +7636,85 @@ document.getElementById('heroRosterGrid').innerHTML = HERO_LIST.filter(h => (her
 }
 function pickHero(id) {
 if (heroModalTarget === 'rec') {
-const prevId = recSlots[heroModalSlot]?.id;
 const dupIdx = recSlots.findIndex((x, i) => i !== heroModalSlot && x.id === id);
-if (dupIdx >= 0 && prevId) recSlots[dupIdx].id = prevId;
-recSlots[heroModalSlot].id = id;
+if (dupIdx >= 0) {
+const tmp = recSlots[dupIdx];
+recSlots[dupIdx] = recSlots[heroModalSlot];
+recSlots[heroModalSlot] = tmp;
+} else {
+const sl = recSlots[heroModalSlot];
+sl.id = id;
+if (sl.lockSigil && sl.sigil && sl.sigil !== 'none') {
+const sig = resolveSigil(sl.sigil);
+const nh = HERO_DB[id];
+if (nh && !isSigilActive(sig, nh.role)) {
+sl.lockSigil = false; sl.sigil = null;
+toast(`${id}[${nh.role}] 역할과 맞지 않아 기존 영자 고정을 해제했습니다.`);
+}
+}
+}
 closeHeroModal();
 renderRecPicker();
 runBuildRecommendation();
 return;
 }
-const p = party[heroModalSlot]; p.id = id; p.weapon = getDefaultWeaponId(id); p.helm = null; p.bracers = null; cycle = buildDefaultCycle(party); closeHeroModal(); runAll(); toast(`${heroModalSlot+1}P → ${id} 변경`);
+const p = party[heroModalSlot]; p.id = id; p.weapon = getDefaultWeaponId(id); p.chest = null; p.greaves = null; p.helm = null; p.bracers = null; cycle = buildDefaultCycle(party); closeHeroModal(); runAll(); toast(`${heroModalSlot+1}P → ${id} 변경`);
 }
 function closeHeroModal() { document.getElementById('heroModal').classList.remove('open'); }
 
-function openSigilModal(si) {
-sigilModalSlot = si; sigilModalStar = 'all';
-const p = party[si], h = HERO_DB[p.id];
-document.getElementById('sigilModalTitle').textContent = `${si+1}P ${p.id}[${h.role}] 영자 선택 (${SIGIL_LIST.length}종)`;
+let sigilModalTarget = 'sim';
+function openSigilModal(si, target = 'sim') {
+sigilModalSlot = si; sigilModalTarget = target; sigilModalStar = 'all';
+const src = target === 'rec' ? recSlots[si] : party[si];
+const h = HERO_DB[src.id];
+document.getElementById('sigilModalTitle').textContent = `${target==='rec'?'빌드 추천 ':''}${si+1}P ${src.id}[${h.role}] 영자 ${target==='rec'?'고정 ':'선택 '}(${SIGIL_LIST.length}종)`;
 document.getElementById('sigilModalSearch').value = ''; document.getElementById('chkSigilOnlyRole').checked = true;
 renderSigilModalList(); document.getElementById('sigilModal').classList.add('open');
 }
+function pickSigilFromModal(sigId) {
+if (sigilModalTarget === 'rec') {
+const sl = recSlots[sigilModalSlot];
+if (sigId === '__auto__') {
+sl.lockSigil = false; sl.sigil = null;
+closeSigilModal(); renderRecPicker(); runBuildRecommendation();
+toast(`${sl.id} 영자 고정 해제 (자동 추천)`);
+return;
+}
+const sig = resolveSigil(sigId);
+const prevSame = sl.lockSigil && sl.sigil === sig.id;
+sl.lockSigil = true;
+sl.sigil = sig.id;
+if (!prevSame) sl.sigilLv = sig.id === 'none' ? 1 : getRecSigilRefine(sig, recSigilMode);
+closeSigilModal(); renderRecPicker(); runBuildRecommendation();
+toast(`${sl.id} 영자 고정 → ${sig.name}${sig.id==='none'?'':` R${sl.sigilLv}`}`);
+return;
+}
+const sig = resolveSigil(sigId);
+party[sigilModalSlot].sigil = sig.id;
+closeSigilModal(); runAll();
+toast(`${sigilModalSlot+1}P 영자 → ${sig.name}`);
+}
 function renderSigilModalList() {
 document.getElementById('sigilModalFilters').innerHTML = [['all','전체'],['5','SSR(5★)'],['4','SR(4★)'],['3','R(3★)']].map(([k,l])=>`<button class="f-pill ${sigilModalStar===k?'active':''}" onclick="sigilModalStar='${k}';renderSigilModalList()">${l}</button>`).join('');
-const p = party[sigilModalSlot], h = HERO_DB[p.id], curSig = resolveSigil(p.sigil), onlyRole = document.getElementById('chkSigilOnlyRole').checked;
+const isRec = sigilModalTarget === 'rec';
+const src = isRec ? recSlots[sigilModalSlot] : party[sigilModalSlot];
+const h = HERO_DB[src.id];
+const curSigId = isRec ? (src.lockSigil ? findSigilId(src.sigil) : '__auto__') : resolveSigil(src.sigil).id;
+const curLv = src.sigilLv || 1;
+const onlyRole = document.getElementById('chkSigilOnlyRole').checked;
 const q = (document.getElementById('sigilModalSearch').value || '').trim().toLowerCase();
-const list = [SIGILS.none, ...SIGIL_LIST].filter(s => s.id==='none' ? !q : ((!onlyRole || isSigilActive(s, h.role)) && (sigilModalStar==='all' || String(s.star)===sigilModalStar) && (!q || `${s.name} ${s.role} ${s.designHero||''} ${fmtSigilDesc(s.desc,p.sigilLv||1)}`.toLowerCase().includes(q))));
-document.getElementById('sigilModalList').innerHTML = list.map(s => {
-const ok = isSigilActive(s, h.role), cls = s.star===5?'s5':(s.star===4?'s4':'');
-return `<div class="pick-row ${s.id===curSig.id?'cur':''}" style="${ok?'':'opacity:0.65;'}" onclick="party[${sigilModalSlot}].sigil='${escTip(s.id)}';closeSigilModal();runAll();toast('${sigilModalSlot+1}P 영자 → ${escTip(s.name)}')">
+const list = [SIGILS.none, ...SIGIL_LIST].filter(s => s.id==='none' ? !q : ((!onlyRole || isSigilActive(s, h.role)) && (sigilModalStar==='all' || String(s.star)===sigilModalStar) && (!q || `${s.name} ${s.role} ${s.designHero||''} ${fmtSigilDesc(s.desc, isRec ? getRecSigilRefine(s, recSigilMode) : curLv)}`.toLowerCase().includes(q))));
+const autoRow = (isRec && !q) ? `<div class="pick-row ${curSigId==='__auto__'?'cur':''}" onclick="pickSigilFromModal('__auto__')">
+<div class="eff-card-ico" style="font-size:18px;background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);">✨</div><div style="flex:1;min-width:0;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">자동 추천 (고정 해제)</span><span class="cbadge ok">최적 탐색</span></div>
+<div class="item-desc">이 슬롯의 영자 고정을 해제하고 전체 영자 중 최고 DPS 조합을 자동으로 찾습니다.</div></div></div>` : '';
+document.getElementById('sigilModalList').innerHTML = autoRow + list.map(s => {
+const ok = isSigilActive(s, h.role);
+const dispLv = isRec ? (curSigId === s.id ? curLv : getRecSigilRefine(s, recSigilMode)) : curLv;
+return `<div class="pick-row ${s.id===curSigId?'cur':''}" style="${ok?'':'opacity:0.65;'}" onclick="pickSigilFromModal('${escTip(s.id)}')">
 <div class="eff-card-ico">${sigilIconHtml(s)}</div><div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">${escHtml(s.name)} <span class="item-meta">[${s.role}]${s.designHero?` · ${escHtml(s.designHero)}`:''}</span></span><span class="num" style="font-size:10.5px;color:var(--muted);">공 ${s.stats?.atk||0}${s.stats?.mastFlat?` · 초월 ${s.stats.mastFlat}`:''}</span></div>
-<div class="item-desc">${ok?escHtml(fmtSigilDesc(s.desc,p.sigilLv||1)):`⚠ ${s.role} 전용 패시브 (스탯만 적용)`}</div></div></div>`;
+<div class="item-desc">${ok?escHtml(fmtSigilDesc(s.desc, dispLv)):`⚠ ${s.role} 전용 패시브 (스탯만 적용)`}</div></div></div>`;
 }).join('');
 }
 function closeSigilModal() { document.getElementById('sigilModal').classList.remove('open'); }
@@ -7533,8 +8059,23 @@ rkEffState[id].slot = si;
 renderRankingView();
 }
 function setRkEffTab(id, tab) {
-if (!rkEffState[id]) rkEffState[id] = { slot: 0, tab: 'sigil' };
+if (!rkEffState[id]) rkEffState[id] = { slot: 0, tab: 'sigil', setFilter: 'all' };
 rkEffState[id].tab = tab;
+renderRankingView();
+}
+function setRkEffSetFilter(id, f) {
+if (!rkEffState[id]) rkEffState[id] = { slot: 0, tab: 'set', setFilter: 'all', partKey: 'helm', partMode: 'real' };
+rkEffState[id].setFilter = f;
+renderRankingView();
+}
+function setRkEffPart(id, pk) {
+if (!rkEffState[id]) rkEffState[id] = { slot: 0, tab: 'part', setFilter: 'all', partKey: 'helm', partMode: 'real' };
+rkEffState[id].partKey = pk;
+renderRankingView();
+}
+function setRkEffPartMode(id, m) {
+if (!rkEffState[id]) rkEffState[id] = { slot: 0, tab: 'part', setFilter: 'all', partKey: 'helm', partMode: 'real' };
+rkEffState[id].partMode = m;
 renderRankingView();
 }
 
@@ -8424,8 +8965,14 @@ const partyOut = pb.map(pr => {
 const ko = CL_EN_TO_KO[pr.hero] || pr.hero;
 const hs = HERO_DB[ko]?.stats || {};
 const hg = Object.fromEntries(gb.filter(g => g.hero_id === pr.hero_id).map(g => [g.slot, g]));
-const s1 = (hg[2]?.set_id && setById[hg[2].set_id]) ? setById[hg[2].set_id] : 'none';
-const s2r = (hg[4]?.set_id && setById[hg[4].set_id]) ? setById[hg[4].set_id] : s1;
+const scMap = {};
+[2, 3, 4, 5].forEach(slIdx => {
+const sk = (hg[slIdx]?.set_id && setById[hg[slIdx].set_id]) ? setById[hg[slIdx].set_id] : null;
+if (sk) scMap[sk] = (scMap[sk] || 0) + 1;
+});
+const scSorted = Object.entries(scMap).sort((a, b) => b[1] - a[1]);
+const s1 = scSorted[0]?.[0] || 'none';
+const s2r = (scSorted.length >= 2 && scSorted[1][1] >= 2) ? scSorted[1][0] : s1;
 const petr = pets.find(x => x.hero_id === pr.hero_id);
 const genes = [];
 if (petr) {
@@ -8443,6 +8990,8 @@ set: s1, set2: s2r === s1 ? 'same' : s2r,
 s1Mast: Math.round((hs.mast || 200) + (hs.runeMast || 0)),
 pAtk:0, fAtk:0, pMast:0, fMast:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, pctPen:0,
 weapon: hg[1]?.gear_id ? Number(hg[1].gear_id) : 'none',
+chest: hg[2]?.gear_id ? Number(hg[2].gear_id) : null,
+greaves: hg[3]?.gear_id ? Number(hg[3].gear_id) : null,
 helm: hg[4]?.gear_id ? Number(hg[4].gear_id) : null,
 bracers: hg[5]?.gear_id ? Number(hg[5].gear_id) : null,
 subMode: 'extra', kiboGenes: genes
@@ -8793,31 +9342,89 @@ return `<div class="rk-eff-row ${c.isCur?'is-cur':''} ${idx===0?'is-top':''}">
 </div>`;
 }).join('') + `</div>`;
 } else if (tab === 'set') {
-const curEff2 = getEffectiveSet2(curP);
-subNote = `${si+1}P ${curP.id} · 현재 ${fmtPartySetLabel(curP)}`;
-const sRows = Object.keys(SETS).filter(k => k !== 'none').map(k => {
-const isCur = curP.set === k && curEff2 === k;
-const dps = isCur ? baseSimDps : runWithParty(patchSlot({ set: k, set2: 'same', helm: null, bracers: null }));
-return { k, s2: 'same', dps, isCur, elInfo: getSetElemInfo(curP.id, k, simEnv) };
-});
-if (curEff2 !== curP.set) {
-sRows.push({ k: curP.set, s2: curEff2, dps: baseSimDps, isCur: true, elInfo: getSetElemInfo(curP.id, curEff2, simEnv) });
+const setFilter = st.setFilter || 'all';
+subNote = `${si+1}P ${curP.id} · 현재 ${fmtPartySetLabel(curP)} [${getPartySetInfo(curP).pattern}]`;
+const comboRes = evaluateGearCombosForSlot(curP, simEnv, (patch) => runWithParty(patchSlot(patch)), baseSimDps);
+let displayRows;
+if (setFilter === '4pc') {
+displayRows = comboRes.s4Rows;
+} else if (setFilter === '22') {
+displayRows = comboRes.s22Rows.slice(0, 24);
+} else if (setFilter === 'mixed') {
+displayRows = comboRes.sMixRows.slice(0, 24);
+} else {
+const map = new Map();
+[...comboRes.s4Rows, ...comboRes.s22Rows.slice(0, 10), ...comboRes.sMixRows.slice(0, 10)].forEach(r => map.set(r.sig, r));
+const curRow = comboRes.allRows.find(r => r.isCur);
+if (curRow) map.set(curRow.sig, curRow);
+displayRows = Array.from(map.values()).sort((a, b) => b.dps - a.dps);
 }
-sRows.sort((a, b) => b.dps - a.dps);
-const topD = Math.max(1, sRows[0]?.dps || baseSimDps);
-rowsHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:7px;">` + sRows.map((r, idx) => {
-const is22 = r.s2 && r.s2 !== 'same' && r.s2 !== r.k;
-const title = is22 ? `${SETS[r.k].full}(2)+${SETS[r.s2].full}(2)` : SETS[r.k].full;
-const desc = is22 ? `2+2 혼합 · ${(SETS[r.k].desc||'').split('·')[0].trim()} + ${(SETS[r.s2].desc||'').split('·')[0].trim()}` : SETS[r.k].desc;
+const topD = comboRes.topD;
+const filterBarHtml = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+<div class="seg">
+<button class="${setFilter==='all'?'active':''}" onclick="setRkEffSetFilter('${idEsc}','all')">전체 (4셋·2+2·2+1+1)</button>
+<button class="${setFilter==='4pc'?'active':''}" onclick="setRkEffSetFilter('${idEsc}','4pc')">4세트 (${comboRes.s4Rows.length})</button>
+<button class="${setFilter==='22'?'active':''}" onclick="setRkEffSetFilter('${idEsc}','22')">2+2 (${comboRes.s22Rows.length})</button>
+<button class="${setFilter==='mixed'?'active':''}" onclick="setRkEffSetFilter('${idEsc}','mixed')">2+1+1 · 단일 (${comboRes.sMixRows.length})</button>
+</div>
+<span style="font-size:10.5px;color:var(--muted);">부위별 주옵션 차이를 반영해 4셋·2+2·2+1+1·3+1·1+1+1+1 최적 파츠 조합을 탐색합니다.</span>
+</div>`;
+rowsHtml = filterBarHtml + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:7px;">` + displayRows.map((r, idx) => {
 const del = ((r.dps / baseSimDps) - 1) * 100;
 const pct = (r.dps / topD) * 100;
 const delTxt = r.isCur ? '<span style="color:var(--accent);font-weight:800;">장착중</span>' : `<span style="color:${del>0.01?'var(--pos)':(del<-0.01?'var(--neg)':'var(--muted)')};font-weight:800;">${del>0?'+':''}${del.toFixed(2)}%</span>`;
+const patBadge = r.cat === '4pc' ? '<span class="tag tag-g">4셋</span>' : (r.cat === '22' ? '<span class="tag tag-v">2+2</span>' : `<span class="tag tag-a">${escHtml(r.info.pattern)}</span>`);
+const elBadge = r.accMatchEls.length ? `<span class="cbadge ok">${r.accMatchEls.map(e=>ELEM_META[e]?.n||e).join('·')}일치</span>` : '';
+const sList = r.info.sortedEntries.map(([sk]) => sk);
+const icoHtml = r.cat === '4pc'
+? `<div class="rk-eff-row-ico">${gearIconHtml(r.pObjs.chest || SETS[sList[0]]?.pieces?.chest?.[0], sList[0], 'chest', r.title.slice(0,2))}</div>`
+: `<div class="rk-eff-row-ico dual"><span>${gearIconHtml(r.pObjs.chest, r.pObjs.chest?.setKey, 'chest', (SETS[sList[0]]?.full||'?').slice(0,1))}</span><span>${gearIconHtml(r.pObjs.helm, r.pObjs.helm?.setKey, 'helm', (SETS[sList[1]||sList[0]]?.full||'?').slice(0,1))}</span></div>`;
 return `<div class="rk-eff-row ${r.isCur?'is-cur':''} ${idx===0?'is-top':''}">
 <div class="rk-eff-row-left">
-<div class="rk-eff-row-ico">${gearIconHtml(SETS[r.k]?.pieces?.chest?.[0], r.k, 'chest', title.slice(0,2))}</div>
+${icoHtml}
 <div style="min-width:0;flex:1;">
-<div class="rk-eff-row-name">${escHtml(title)} ${r.elInfo?.bestEl?`<span class="cbadge ok">${ELEM_META[r.elInfo.bestEl]?.n||''}일치</span>`:''}</div>
-<div class="rk-eff-row-sub" title="${escHtml(desc)}">${escHtml(desc)}</div>
+<div class="rk-eff-row-name">${escHtml(r.title)} ${patBadge} ${elBadge}</div>
+<div class="rk-eff-row-sub" title="${escHtml(r.setDesc)}">${escHtml(r.setDesc)}</div>
+<div class="rk-eff-row-sub" style="color:var(--subtle);" title="${escHtml(r.piecesSummary)}">${escHtml(r.piecesSummary)}</div>
+</div>
+</div>
+<div class="num" style="text-align:right;flex-shrink:0;">
+<div>${delTxt}</div>
+<div style="font-size:10px;color:var(--muted);">최고 대비 ${pct.toFixed(1)}%</div>
+</div>
+</div>`;
+}).join('') + `</div>`;
+} else if (tab === 'part') {
+const partKey = st.partKey || 'helm';
+const partMode = st.partMode || 'real';
+const pMeta = GEAR_PART_META.find(x => x.k === partKey) || GEAR_PART_META[2];
+const res = evaluateSinglePartForSlot(curP, partKey, simEnv, (patch) => runWithParty(patchSlot(patch)), baseSimDps, partMode === 'solo');
+const curPiece = res.curG[partKey];
+subNote = `${si+1}P ${curP.id} · ${pMeta.l} 현재 ${curPiece ? `${curPiece.nameKo||curPiece.name} (${SETS[curPiece.setKey]?.full||''})` : '미장착'}`;
+const barHtml = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<div class="seg">
+${GEAR_PART_META.map(pm => `<button class="${partKey===pm.k?'active':''}" onclick="setRkEffPart('${idEsc}','${pm.k}')">${pm.l}</button>`).join('')}
+</div>
+<div class="seg">
+<button class="${partMode==='real'?'active':''}" onclick="setRkEffPartMode('${idEsc}','real')" title="현재 빌드에서 이 부위만 교체했을 때 세트 효과 변화까지 반영">실전 (세트 변화 포함)</button>
+<button class="${partMode==='solo'?'active':''}" onclick="setRkEffPartMode('${idEsc}','solo')" title="2/4세트 효과를 제외하고 파츠 자체 주옵·부옵 효율만 비교">단품 (세트 무시)</button>
+</div>
+</div>
+<span style="font-size:10.5px;color:var(--muted);">${partMode==='real'?'1개 부위만 교체 시 세트 파괴/완성 포함 실전 효율':'세트 효과 제외, 순수 부위 주옵·부옵 효율'}</span>
+</div>`;
+rowsHtml = barHtml + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:7px;">` + res.rows.map((r, idx) => {
+const del = ((r.dps / res.baseEvalDps) - 1) * 100;
+const pct = (r.dps / res.topD) * 100;
+const delTxt = r.isCur ? '<span style="color:var(--accent);font-weight:800;">장착중</span>' : `<span style="color:${del>0.01?'var(--pos)':(del<-0.01?'var(--neg)':'var(--muted)')};font-weight:800;">${del>0?'+':''}${del.toFixed(2)}%</span>`;
+const em = ELEM_META[r.it.el || 'none'] || ELEM_META.none;
+const chgBadge = r.setChange ? `<span class="cbadge ${r.setChangeCls} num">${escHtml(r.setChange)}</span>` : '';
+return `<div class="rk-eff-row ${r.isCur?'is-cur':''} ${idx===0?'is-top':''}">
+<div class="rk-eff-row-left">
+<div class="rk-eff-row-ico">${gearIconHtml(r.it, r.setKey, partKey, r.it.el==='none'?'무속':em.n)}</div>
+<div style="min-width:0;flex:1;">
+<div class="rk-eff-row-name">${escHtml(r.it.nameKo || r.it.name)} <span class="tag tag-b">${escHtml(SETS[r.setKey]?.full||r.setKey)}</span> ${r.match?'<span class="cbadge ok">속성일치</span>':''} ${chgBadge}</div>
+<div class="rk-eff-row-sub num" title="${escHtml(fmtGearStatBrief(r.it, simEnv.gearScale))}">${escHtml(fmtGearStatBrief(r.it, simEnv.gearScale))}</div>
 </div>
 </div>
 <div class="num" style="text-align:right;flex-shrink:0;">
@@ -8867,6 +9474,7 @@ ${pArr.map((p, idx) => `<button class="${si===idx?'active':''}" style="color:${s
 <button class="${tab==='sigil'?'active':''}" onclick="setRkEffTab('${idEsc}','sigil')">영자 효율</button>
 <button class="${tab==='weapon'?'active':''}" onclick="setRkEffTab('${idEsc}','weapon')">무기 효율</button>
 <button class="${tab==='set'?'active':''}" onclick="setRkEffTab('${idEsc}','set')">장비 세트</button>
+<button class="${tab==='part'?'active':''}" onclick="setRkEffTab('${idEsc}','part')">부위별 파츠</button>
 <button class="${tab==='kibo'?'active':''}" onclick="setRkEffTab('${idEsc}','kibo')">키보 효율</button>
 </div>
 </div>
@@ -8959,9 +9567,11 @@ const gSlots = getEffectiveKiboGenes(p, kb);
 const topGene = resolveGeneTier(gSlots[0])?.gene?.name || '';
 const wName = gear?.weapon?.nameKo || '무기 미장착';
 const setLbl = fmtPartySetLabel(p);
-const hName = gear?.helm?.nameKo || '';
-const bName = gear?.bracers?.nameKo || '';
-const accStr = (hName || bName) ? ` · 머리: ${hName||'-'} · 손: ${bName||'-'}` : '';
+const cName = gear?.chest?.nameKo || '', gName = gear?.greaves?.nameKo || '';
+const hName = gear?.helm?.nameKo || '', bName = gear?.bracers?.nameKo || '';
+const accStr = gear?.isMixed
+? ` [${gear.pattern}] · 상:${cName||'-'} 하:${gName||'-'} 귀:${hName||'-'} 반:${bName||'-'}`
+: ((hName || bName) ? ` · 머리: ${hName||'-'} · 손: ${bName||'-'}` : '');
 return `<div class="rk-slot">
 <div class="rk-slot-top" style="background:linear-gradient(115deg, ${elCol}28 0%, ${elCol}0c 55%, transparent 100%);">
 <div class="rk-slot-info">
@@ -10344,9 +10954,9 @@ ${(g.tiers||[]).map(t=>`<tr><td style="font-weight:800;">${escHtml(t.tier)}</td>
    AUTO BUILD & ROTATION RECOMMENDER (24s / 1m(60s) / 2m(120s) Cycle + Build)
    ========================================================================= */
 let recSlots = [
-{ id: '루비', constLv: 0 },
-{ id: '노노', constLv: 6 },
-{ id: '난향자', constLv: 0 }
+{ id: '루비', constLv: 0, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1 },
+{ id: '노노', constLv: 6, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1 },
+{ id: '난향자', constLv: 0, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1 }
 ];
 let recCycleMode = 'auto'; // 'auto' (60s vs 120s) | '24' | '60' | '120'
 let recSigilMode = 'std';  // 'std' | 'r1' | 'r5'
@@ -10371,10 +10981,109 @@ switchPage('view-rec');
 }
 function recLoadFromSim(autoRun = true) {
 if (Array.isArray(party) && party.length === 3) {
-recSlots = party.map(p => ({ id: p.id, constLv: p.constLv || 0 }));
+const prevSlots = recSlots.map(x => ({ ...x }));
+recSlots = party.map((p, idx) => {
+const byId = prevSlots.find(x => x.id === p.id);
+const prevIdx = prevSlots[idx];
+const keepConst = !!(byId?.lockConst || prevIdx?.lockConst);
+const constLv = byId?.lockConst ? byId.constLv : (prevIdx?.lockConst ? prevIdx.constLv : (p.constLv || 0));
+const keepSigil = !!(byId?.lockSigil && byId.sigil);
+return {
+id: p.id,
+constLv,
+lockConst: keepConst,
+lockSigil: keepSigil,
+sigil: keepSigil ? byId.sigil : null,
+sigilLv: keepSigil ? (byId.sigilLv || 1) : 1
+};
+});
 }
 renderRecPicker();
 if (autoRun) runBuildRecommendation();
+}
+function recLockSimSigils() {
+if (!Array.isArray(party) || party.length !== 3) return;
+let cnt = 0;
+recSlots.forEach((sl, idx) => {
+const mp = party.find(p => p.id === sl.id) || (party[idx]?.id === sl.id ? party[idx] : null);
+if (mp && mp.sigil) {
+const sid = findSigilId(mp.sigil);
+sl.lockSigil = true;
+sl.sigil = sid;
+sl.sigilLv = clamp(mp.sigilLv || 1, 1, 5);
+cnt++;
+}
+});
+renderRecPicker();
+runBuildRecommendation();
+toast(cnt > 0 ? `시뮬레이터 영자 ${cnt}개를 고정했습니다.` : '현재 시뮬 파티와 일치하는 캐릭터가 없습니다.');
+}
+function recSetAllConst(lv) {
+let changed = 0, kept = 0;
+recSlots.forEach(sl => {
+if (sl.lockConst) { kept++; return; }
+sl.constLv = lv; changed++;
+});
+renderRecPicker();
+runBuildRecommendation();
+toast(kept > 0 ? `미고정 ${changed}명 → C${lv} 변경 (고정 ${kept}명 유지)` : `전체 캐릭터 돌파 → C${lv} 변경`);
+}
+function recUnlockAll() {
+recSlots.forEach(sl => { sl.lockConst = false; sl.lockSigil = false; sl.sigil = null; });
+renderRecPicker();
+runBuildRecommendation();
+toast('모든 영자 · 돌파 고정을 해제했습니다.');
+}
+function toggleRecConstLock(i) {
+if (!recSlots[i]) return;
+recSlots[i].lockConst = !recSlots[i].lockConst;
+renderRecPicker();
+if (recResults) renderRecResult();
+toast(`${recSlots[i].id} C${recSlots[i].constLv} 돌파 ${recSlots[i].lockConst ? '고정 🔒' : '고정 해제 🔓'}`);
+}
+function setRecSlotConst(i, lv) {
+if (!recSlots[i]) return;
+recSlots[i].constLv = lv;
+renderRecPicker();
+runBuildRecommendation();
+}
+function setRecLockedSigilLv(i, lv) {
+if (!recSlots[i]) return;
+recSlots[i].sigilLv = clamp(lv, 1, 5);
+renderRecPicker();
+runBuildRecommendation();
+}
+function clearRecSigilLock(i) {
+if (!recSlots[i]) return;
+const nm = recSlots[i].id;
+recSlots[i].lockSigil = false;
+recSlots[i].sigil = null;
+renderRecPicker();
+runBuildRecommendation();
+toast(`${nm} 영자 고정 해제 (자동 추천)`);
+}
+function toggleRecResultSigilLock(heroId, sigId, sigLv) {
+const sl = recSlots.find(x => x.id === heroId);
+if (!sl) return;
+const normId = findSigilId(sigId);
+if (sl.lockSigil && sl.sigil === normId) {
+sl.lockSigil = false;
+sl.sigil = null;
+renderRecPicker();
+runBuildRecommendation();
+toast(`${heroId} 영자 고정 해제`);
+} else {
+sl.lockSigil = true;
+sl.sigil = normId;
+sl.sigilLv = clamp(sigLv || 1, 1, 5);
+renderRecPicker();
+if (recResults) renderRecResult();
+toast(`${heroId} 영자 고정 🔒 (${resolveSigil(normId).name}${normId==='none'?'':` R${sl.sigilLv}`})`);
+}
+}
+function openRecSigilModalByHero(heroId) {
+const idx = recSlots.findIndex(x => x.id === heroId);
+if (idx >= 0) openSigilModal(idx, 'rec');
 }
 function setRecCycleMode(m) {
 recCycleMode = m;
@@ -10813,9 +11522,12 @@ const env = readEnv();
 const ids = orderedSlots.map(x => x.id);
 const pArr = orderedSlots.map(sl => {
 const h = HERO_DB[sl.id], hs = h?.stats || {};
+const hasLockedSig = !!(sl.lockSigil && sl.sigil);
+const initSigId = hasLockedSig ? findSigilId(sl.sigil) : 'none';
+const initSigLv = hasLockedSig ? clamp(sl.sigilLv || 1, 1, 5) : 1;
 return {
 id: sl.id, constLv: sl.constLv || 0,
-sigil: 'none', sigilLv: 1,
+sigil: initSigId, sigilLv: initSigLv,
 kibo: 'none', set: 'none', set2: 'same',
 s1Mast: Math.round((hs.mast || 200) + (hs.runeMast || 0)),
 pAtk:0, fAtk:0, pMast:0, fMast:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, pctPen:0,
@@ -10844,45 +11556,28 @@ if (d + tieBonus > bestD + 0.01) { bestD = d + tieBonus; bestW = w.id; }
 pArr[si].weapon = bestW;
 }
 
-// Helper: optimize Armor Set (4pc + element-matched 2+2) + Helm/Bracers for slot si
+// Helper: optimize Armor Set & Individual Pieces (4pc + 2+2 + 2+1+1 + 3+1 + 1+1+1+1) for slot si
 const optSetForSlot = (si) => {
-const cands = setKeys.map(k => ({ set: k, set2: 'same' }));
-const dps2Bases = ['changgong', 'seongwol', 'jangbong', 'angyang', 'choebong'];
-const elMatchedSets = setKeys.filter(k => getSetElemInfo(pArr[si].id, k, env).bestEl);
-dps2Bases.forEach(a => {
-elMatchedSets.forEach(b => {
-if (a !== b) cands.push({ set: a, set2: b });
-});
-});
-let best = { set: pArr[si].set, set2: pArr[si].set2 }, bestD = -1;
-for (const c of cands) {
-pArr[si].set = c.set; pArr[si].set2 = c.set2; pArr[si].helm = null; pArr[si].bracers = null;
-const d = evalP(pArr);
-if (d > bestD + 0.01) { bestD = d; best = c; }
-}
-pArr[si].set = best.set; pArr[si].set2 = best.set2; pArr[si].helm = null; pArr[si].bracers = null;
-const effS2 = getEffectiveSet2(pArr[si]), pcs = SETS[effS2]?.pieces;
-if (pcs?.helm?.length > 1) {
-let bestH = null, bHd = -1;
-for (const it of pcs.helm) {
-pArr[si].helm = it.id;
-const d = evalP(pArr);
-if (d > bHd + 0.01) { bHd = d; bestH = it.id; }
-}
-pArr[si].helm = bestH;
-}
-if (pcs?.bracers?.length > 1) {
-let bestB = null, bBd = -1;
-for (const it of pcs.bracers) {
-pArr[si].bracers = it.id;
-const d = evalP(pArr);
-if (d > bBd + 0.01) { bBd = d; bestB = it.id; }
-}
-pArr[si].bracers = bestB;
+const evalSlotPatch = (patch) => {
+const prev = pArr[si];
+pArr[si] = { ...prev, ...patch };
+try { return evalP(pArr); } finally { pArr[si] = prev; }
+};
+const curD = evalP(pArr);
+const comboRes = evaluateGearCombosForSlot(pArr[si], env, evalSlotPatch, curD, { fast: true });
+const best = comboRes.allRows[0];
+if (best) {
+pArr[si].set = best.patch.set;
+pArr[si].set2 = best.patch.set2;
+pArr[si].chest = best.p4.chest;
+pArr[si].greaves = best.p4.greaves;
+pArr[si].helm = best.p4.helm;
+pArr[si].bracers = best.p4.bracers;
 }
 };
 
 const optSigilForSlot = (si) => {
+if (orderedSlots[si]?.lockSigil && orderedSlots[si]?.sigil) return;
 const h = HERO_DB[pArr[si].id];
 const used = new Set(opts.noDupSigil ? pArr.filter((_, i) => i !== si).map(x => x.sigil).filter(x => x && x !== 'none') : []);
 let bestId = pArr[si].sigil, bestLv = pArr[si].sigilLv, bestD = -1;
@@ -10962,11 +11657,42 @@ function renderRecPicker() {
 const grid = document.getElementById('recPickGrid');
 if (!grid || !HERO_LIST.length) return;
 const sCols = ['var(--wind)', 'var(--water)', 'var(--maple)'];
+const anyLocked = recSlots.some(sl => sl.lockConst || (sl.lockSigil && sl.sigil));
+const unlBtn = document.getElementById('recUnlockAllBtn');
+if (unlBtn) { unlBtn.style.opacity = anyLocked ? '1' : '0.55'; }
 grid.innerHTML = recSlots.map((sl, i) => {
 const h = HERO_DB[sl.id] || HERO_LIST[0];
 const eCd = (h.skills || []).find(x => x.tag === 'e')?.motion?.cd || '-';
 const pCd = (h.skills || []).find(x => x.tag === 'passive')?.motion?.cd || '-';
+const hasSigLock = !!(sl.lockSigil && sl.sigil);
+const lSig = hasSigLock ? resolveSigil(sl.sigil) : null;
+const sigRoleOk = !lSig || isSigilActive(lSig, h.role);
+const sigRowHtml = hasSigLock
+? `<div class="rec-sigil-lock-bar locked">
+<div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;cursor:pointer;" onclick="openSigilModal(${i},'rec')" title="클릭하여 고정 영자 변경">
+<div class="rec-sigil-mini-ico">${sigilIconHtml(lSig)}</div>
+<div style="min-width:0;flex:1;">
+<div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${sigRoleOk?'var(--text)':'var(--debuff)'};">🔒 ${escHtml(lSig.name)}${lSig.id==='none'?'':` <span class="num" style="color:var(--accent);">R${sl.sigilLv||1}</span>`}</div>
+<div style="font-size:9.5px;color:var(--muted);">${lSig.id==='none'?'미장착 고정':(sigRoleOk?`${lSig.star}★ ${lSig.role} · 고정됨`:'⚠ 역할 불일치')}</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:3px;flex-wrap:wrap;">
+${lSig.id!=='none'?[1,2,3,4,5].map(r=>`<button class="r-pill num ${(sl.sigilLv||1)===r?'active':''}" style="padding:1px 5px;font-size:9.5px;" onclick="setRecLockedSigilLv(${i},${r})">R${r}</button>`).join(''):''}
+<button class="btn xs" onclick="clearRecSigilLock(${i})" title="영자 고정 해제 (자동 추천으로 전환)">해제</button>
+</div>
+</div>`
+: `<div class="rec-sigil-lock-bar">
+<div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;cursor:pointer;" onclick="openSigilModal(${i},'rec')" title="클릭하여 영자 고정">
+<div class="rec-sigil-mini-ico" style="color:var(--accent);background:var(--accent-soft);border-color:var(--accent-border);">✨</div>
+<div style="min-width:0;flex:1;">
+<div style="font-size:11px;font-weight:800;color:var(--muted);">영자 자동 추천</div>
+<div style="font-size:9.5px;color:var(--subtle);">클릭하면 특정 영자 · 재련 고정</div>
+</div>
+</div>
+<button class="rec-lock-btn" onclick="openSigilModal(${i},'rec')">🔒 영자 고정</button>
+</div>`;
 return `<div class="rec-pick-slot" style="border-top:3px solid ${sCols[i]};">
+<div class="rec-pick-head">
 <div class="av-md" style="cursor:pointer;" onclick="openHeroModal(${i},'rec')">${avatarHtml(h.id, `<span class="av-slot-tag">${i+1}P</span>`)}</div>
 <div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -10979,9 +11705,12 @@ return `<div class="rec-pick-slot" style="border-top:3px solid ${sCols[i]};">
 <span class="num">E ${eCd}s · P ${pCd}s</span>
 </div>
 <div class="pill-row" style="margin-top:6px;">
-${[0,1,2,3,4,5,6].map(lv => `<button class="r-pill num ${sl.constLv===lv?'active':''}" style="padding:2px 6px;font-size:10px;" onclick="recSlots[${i}].constLv=${lv};renderRecPicker();runBuildRecommendation()">C${lv}</button>`).join('')}
+${[0,1,2,3,4,5,6].map(lv => `<button class="r-pill num ${sl.constLv===lv?'active':''}" style="padding:2px 6px;font-size:10px;" onclick="setRecSlotConst(${i},${lv})">C${lv}</button>`).join('')}
+<button class="rec-lock-btn ${sl.lockConst?'locked':''}" onclick="toggleRecConstLock(${i})" title="돌파 고정 시 파티 불러오기 · 일괄 돌파 변경에서 현재 돌파 단계가 유지됩니다">${sl.lockConst?'🔒 고정':'🔓 돌파'}</button>
 </div>
 </div>
+</div>
+${sigRowHtml}
 </div>`;
 }).join('');
 }
@@ -11098,33 +11827,36 @@ return `<span class="gene-pill ${cls}" style="font-size:9.5px;padding:1px 5px;">
 }).join('');
 const wName = s2?.gear?.weapon?.nameKo || '무기 미장착';
 const setLbl = fmtPartySetLabel(p);
+const cName = s2?.gear?.chest?.nameKo || '-';
+const gName = s2?.gear?.greaves?.nameKo || '-';
 const hName = s2?.gear?.helm?.nameKo || '-';
 const bName = s2?.gear?.bracers?.nameKo || '-';
 const el0 = h?.els?.[0];
 const totElPct = el0 ? Math.round((s2?.setElemDmgByEl?.[el0] || 0) * 100) : 0;
-const setDesc = p.set2 && p.set2 !== 'same' && p.set2 !== p.set
-? `2+2 혼합 (${(SETS[p.set]?.desc||'').split('·')[0].trim()} + ${(SETS[p.set2]?.desc||'').split('·')[0].trim()})`
-: (SETS[p.set]?.desc || '');
+const setDesc = fmtGearSetDesc(p);
 const castR = cyc.filter(st => st.s === si && st.k === 'r').length;
 const castQ = cyc.filter(st => st.s === si && st.k === 'kibo_q').length;
 return `<div class="p-card" style="cursor:default;">
 <div class="p-card-top" style="background:linear-gradient(115deg, ${elCol}28 0%, ${elCol}0c 55%, transparent 100%);">
 <div class="p-card-head-left">
 <div style="font-size:10px;font-weight:800;color:${sCols[si]};">${slotRoles[si]}</div>
-<div class="p-card-name-row"><span class="p-const-tag num">C${p.constLv}</span><span>${escHtml(p.id)}</span></div>
+<div class="p-card-name-row"><span class="p-const-tag num">C${p.constLv}${recSlots.find(x=>x.id===p.id)?.lockConst?' 🔒':''}</span><span>${escHtml(p.id)}</span></div>
 <div class="p-card-meta"><span>${escHtml(h?.role||'')}</span><span>·</span>${(h?.els||[]).map(e=>`<span class="el-dot" style="background:${ELEM_META[e]?.c||'#64748b'}"></span>${ELEM_META[e]?.n||'무'}`).join(' ')}<span class="num">· R${castR} Q${castQ}</span></div>
 <div class="p-card-dps num" style="color:${sCols[si]};">${share.toFixed(1)}% <span style="color:var(--text);font-weight:700;">(${fmt(dps)} DPS)</span></div>
 </div>
 <div class="av-lg">${avatarHtml(p.id, `<span class="av-slot-tag">${si+1}P</span>`)}</div>
 </div>
 <div class="p-card-mid">
-<div class="p-gear-slot">
+${(()=>{const rSl=recSlots.find(x=>x.id===p.id);const isSL=!!(rSl?.lockSigil&&rSl.sigil===sig.id);const hidEsc=escTip(p.id),sidEsc=escTip(sig.id);return `<div class="p-gear-slot" style="${isSL?'border-color:rgba(251,191,36,0.55);background:rgba(251,191,36,0.06);':''}cursor:pointer;" onclick="openRecSigilModalByHero('${hidEsc}')" title="클릭하여 고정 영자 선택">
 <div class="gear-ico">${sigilIconHtml(sig)}</div>
 <div class="gear-txt">
-<div class="gear-title">${escHtml(sig.name)} <span class="num" style="color:var(--accent);">R${p.sigilLv}</span></div>
+<div class="gear-title" style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+<span style="overflow:hidden;text-overflow:ellipsis;">${escHtml(sig.name)} <span class="num" style="color:var(--accent);">R${p.sigilLv}</span></span>
+<button class="rec-lock-btn ${isSL?'locked':''}" style="padding:1px 5px;font-size:9px;" onclick="event.stopPropagation();toggleRecResultSigilLock('${hidEsc}','${sidEsc}',${p.sigilLv||1})" title="${isSL?'클릭하여 영자 고정 해제':'클릭하여 이 영자를 현재 재련 단계로 고정'}">${isSL?'🔒 고정':'🔓 고정'}</button>
+</div>
 <div class="gear-sub">${sig.star}★ ${sig.role} · ${fmtSigilCondBadge(sim.sigStatus?.[si])}</div>
 </div>
-</div>
+</div>`;})()}
 <div class="p-gear-slot right">
 <div class="gear-ico">${kiboIconHtml(kb)}</div>
 <div class="gear-txt">
@@ -11136,8 +11868,8 @@ return `<div class="p-card" style="cursor:default;">
 <div class="p-card-bot" style="gap:6px;">
 <div style="font-size:11px;line-height:1.45;">
 <div><b>5★ 무기:</b> ${escHtml(wName)}</div>
-<div><b>장비 세트:</b> <span style="color:var(--accent);font-weight:800;">${escHtml(setLbl)}</span> ${totElPct>0?`<span class="cbadge ok num">${ELEM_META[el0]?.n||''} +${totElPct}%</span>`:''}</div>
-<div style="font-size:10px;color:var(--muted);">머리: ${escHtml(hName)} · 손: ${escHtml(bName)}</div>
+<div><b>장비 세트:</b> <span style="color:var(--accent);font-weight:800;">${escHtml(setLbl)}</span> ${s2?.gear?.isMixed?`<span class="tag tag-a">${escHtml(s2.gear.pattern)}</span>`:(s2?.gear?.is22?'<span class="tag tag-v">2+2</span>':'')} ${totElPct>0?`<span class="cbadge ok num">${ELEM_META[el0]?.n||''} +${totElPct}%</span>`:''}</div>
+<div style="font-size:10px;color:var(--muted);">${s2?.gear?.isMixed?`상의: ${escHtml(cName)} · 하의: ${escHtml(gName)} · 귀걸이: ${escHtml(hName)} · 반지: ${escHtml(bName)}`:`귀걸이: ${escHtml(hName)} · 반지: ${escHtml(bName)}`}</div>
 <div style="font-size:10px;color:var(--subtle);">${escHtml(setDesc)}</div>
 </div>
 ${kb.id!=='none'?`<div style="border-top:1px dashed var(--border);padding-top:5px;">
