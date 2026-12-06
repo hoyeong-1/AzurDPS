@@ -7105,6 +7105,10 @@ const rkEffState = {}; // id -> { slot:0, tab:'sigil' }
 let rkCache = null;
 const LS_IMPORTED_LOGS_KEY = 'azur_dps_imported_logs_v1';
 let rkImportedLogs = [];
+let RK_EXTERNAL_RANKINGS = [];
+const rkDetailCache = {};
+const rkDetailLoading = new Set();
+let rkCacheBustTs = 0;
 const rkTlState = {}; // id -> { range:'all', showEnergy:false, selCastIdx:-1 }
 
 function setRkCritMode(m) {
@@ -7403,9 +7407,16 @@ toast('브라우저에 임시 저장된 전투 로그를 초기화했습니다.'
 }
 function getMergedRankingEntries() {
 const base = Array.isArray(CONFIG_DB.rankings) ? CONFIG_DB.rankings.filter(e => e && (e.logStats || e.realScore)) : [];
-if (!rkImportedLogs.length) return base;
 const map = new Map(base.map(e => [e.id, e]));
-rkImportedLogs.forEach(e => { if (e && e.id) map.set(e.id, e); });
+const applyList = (list) => {
+(list || []).forEach(e => {
+if (!e || !e.id) return;
+if (e.replacesId) map.delete(e.replacesId);
+map.set(e.id, e);
+});
+};
+applyList(RK_EXTERNAL_RANKINGS);
+applyList(rkImportedLogs);
 return Array.from(map.values());
 }
 function getRankingEntries() {
@@ -7438,7 +7449,7 @@ const d = entry.data || {};
 const pClone = JSON.parse(JSON.stringify(d.party || []));
 pClone.forEach(normalizePartyGear);
 const ls = entry.logStats || {};
-const lt = entry.logTimeline || null;
+const lt = entry.logTimeline || rkDetailCache[entry.id] || null;
 const totalDmg = ls.totalDmg || entry.realDmg || 0;
 const activeSec = Math.max(0.1, ls.activeSec || lt?.dur || 120);
 const dps = ls.dps || entry.realDps || Math.round(totalDmg / activeSec);
@@ -7488,10 +7499,42 @@ document.querySelectorAll('#rkSortSeg button').forEach(b => b.classList.toggle('
 document.querySelectorAll('#rkIncModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.m === rkIncMode));
 renderRankingView();
 }
-function toggleRkDetail(id) {
-if (rkExpandedIds.has(id)) rkExpandedIds.delete(id);
-else rkExpandedIds.add(id);
+async function loadRankingDetail(entry) {
+if (!entry || !entry.detailFile || rkDetailCache[entry.id] || rkDetailLoading.has(entry.id)) return;
+rkDetailLoading.add(entry.id);
 renderRankingView();
+try {
+const qs = rkCacheBustTs ? `?t=${rkCacheBustTs}` : '';
+const res = await fetch(`${GH_RAW}/${encodeURI(entry.detailFile)}${qs}`);
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const data = await res.json();
+rkDetailCache[entry.id] = data.logTimeline || data;
+invalidateRankingCache();
+} catch (err) {
+console.error('[loadRankingDetail]', err);
+toast(`타임라인 로드 실패: ${err.message}`);
+} finally {
+rkDetailLoading.delete(entry.id);
+renderRankingView();
+}
+}
+function loadRankingDetailById(id) {
+const entry = getMergedRankingEntries().find(e => e.id === id);
+if (entry) loadRankingDetail(entry);
+}
+function toggleRkDetail(id) {
+if (rkExpandedIds.has(id)) {
+rkExpandedIds.delete(id);
+renderRankingView();
+return;
+}
+rkExpandedIds.add(id);
+const entry = getMergedRankingEntries().find(e => e.id === id);
+if (entry && !entry.logTimeline && entry.detailFile && !rkDetailCache[id]) {
+loadRankingDetail(entry);
+} else {
+renderRankingView();
+}
 }
 function openRankingInSim(id) {
 const entry = getRankingEntries().find(e => e.id === id);
@@ -7505,7 +7548,15 @@ toast(`랭킹 "${entry.name}" 파티 빌드를 시뮬레이터로 불러왔습�
 /* ---- Interactive Combat-Log Timeline SVG Renderer ---- */
 function buildCombatLogTimelineHtml(item) {
 const { entry, party: pArr, lt, totalDmg } = item;
-if (!lt || !Array.isArray(lt.casts)) return '';
+if (!lt || !Array.isArray(lt.casts)) {
+if (rkDetailLoading.has(entry.id)) {
+return `<div class="rk-tl-card" style="text-align:center;padding:24px;color:var(--muted);">전투 타임라인 불러오는 중...</div>`;
+}
+if (entry.detailFile) {
+return `<div class="rk-tl-card" style="text-align:center;padding:18px;"><button class="btn sm" onclick="loadRankingDetailById('${escTip(entry.id)}')">타임라인 다시 불러오기</button></div>`;
+}
+return '';
+}
 const idEsc = escTip(entry.id);
 const st = getRkTlState(entry.id);
 const dur = Math.max(10, lt.dur || 120);
@@ -8546,7 +8597,7 @@ return `<article class="rk-card">
 <div class="rk-foot-left">
 <span class="rk-rank-badge num ${rCls}">#${rankNum}</span>
 <span style="font-weight:800;font-size:13px;">${escHtml(entry.name)}</span>
-<span class="cbadge ${lt?.mode==='full'?'ok':'part'}">${lt?.mode==='full'?'실측 타임라인':'시전 타임라인'}</span>
+<span class="cbadge ${(lt?.mode==='full'||entry.detailFile)?'ok':'part'}">${(lt?.mode==='full'||entry.detailFile)?'실측 타임라인':'시전 타임라인'}</span>
 <span class="status-pill num" style="padding:2px 8px;font-size:10px;">적 Lv.${ls.enemyLv||110} · ${activeSec.toFixed(1)}s · 파괴 ${ls.breakCount||0}회 · 5초폭딜 ${fmt(ls.best5sDmg||0)}</span>
 <button class="btn primary sm" onclick="toggleRkEff('${idEsc}')">${isEffOpen?'영자 · 장비 효율 접기 ▴':'영자 · 장비 효율 ▾'}</button>
 <button class="btn sm" onclick="toggleRkDetail('${idEsc}')">${isExp?'타임라인 · 분석 접기 ▴':'타임라인 · 분석 ▾'}</button>
@@ -10433,10 +10484,18 @@ overlay.classList.remove('hidden'); errBox.style.display = 'none';
 try {
 const qs = forceRefresh ? `?t=${Date.now()}` : '';
 const fetchJson = async (f) => { const res = await fetch(`${GH_RAW}/${f}${qs}`); if (!res.ok) throw new Error(`${f} 로드 실패 (HTTP ${res.status})`); return res.json(); };
-const [heroesJson, kibosJson, soulsJson, configJson, genesJson] = await Promise.all([
+const [heroesJson, kibosJson, soulsJson, configJson, genesJson, rankingsJson] = await Promise.all([
 fetchJson('heroes_db.json'), fetchJson('kibos_db.json'), fetchJson('souls_db.json'), fetchJson('config_db.json'),
-fetchJson('kibo_genes_db.json').catch(() => ({}))
+fetchJson('kibo_genes_db.json').catch(() => ({})),
+fetchJson('rankings_db.json').catch(() => null)
 ]);
+RK_EXTERNAL_RANKINGS = Array.isArray(rankingsJson)
+? rankingsJson
+: (Array.isArray(rankingsJson?.rankings) ? rankingsJson.rankings : []);
+if (forceRefresh) {
+rkCacheBustTs = Date.now();
+Object.keys(rkDetailCache).forEach(k => { delete rkDetailCache[k]; });
+}
 loadConfigDB(configJson);
 loadStructuredDBs(heroesJson, kibosJson, soulsJson, genesJson);
 loadSavedPresetsFromLS();
