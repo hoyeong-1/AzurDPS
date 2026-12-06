@@ -1,16 +1,28 @@
-name: Update Rankings from Combat Logs
+name: Update Rankings & Sync Assets
 
 on:
   push:
     branches: [main, master]
     paths:
       - 'logs/**'
-      - 'scripts/build_rankings.py'
+      - 'scripts/**'
+      - 'config_db.json'
       - 'heroes_db.json'
       - 'kibos_db.json'
       - 'souls_db.json'
       - 'kibo_genes_db.json'
+  schedule:
+    - cron: '0 */12 * * *'
   workflow_dispatch:
+    inputs:
+      sync_logs:
+        description: 'azur.analytics.moe에서 신규 전투 로그 자동 수집'
+        required: false
+        default: 'true'
+      sync_gear_images:
+        description: '누락된 무기 · 장신구 아이콘 자동 수집'
+        required: false
+        default: 'true'
 
 permissions:
   contents: write
@@ -20,7 +32,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-rankings:
+  sync-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -33,17 +45,30 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow for WebP conversion
+        run: python -m pip install --quiet pillow
+
+      - name: Sync missing weapon & accessory images
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.sync_gear_images != 'false' }}
+        continue-on-error: true
+        run: python scripts/sync_gear_images.py
+
+      - name: Sync combat logs from azur.analytics.moe
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_logs != 'false') }}
+        continue-on-error: true
+        run: python scripts/sync_azur_logs.py --no-build
+
       - name: Parse combat logs and build rankings DB
         run: python scripts/build_rankings.py
 
-      - name: Commit and push updated rankings
+      - name: Commit and push updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rankings_db.json rankings_detail
+          git add rankings_db.json rankings_detail azur_images/gear logs
           if git diff --cached --quiet; then
-            echo "No ranking changes detected."
+            echo "No changes detected."
           else
-            git commit -m "chore: update rankings from logs [skip ci]"
+            git commit -m "chore: sync gear images & update rankings [skip ci]"
             git push
           fi
