@@ -2366,7 +2366,7 @@ atkPct:'공%', atkFlat:'공격력', defPct:'방%', mastPct:'초월%', mastFlat:'
 cr:'치확', cd:'치피', normCr:'평치확', normCd:'평치피', caCr:'강공치확', caCd:'강공치피',
 ocr:'초치확', elemDmg:'속피', genDmg:'피증', olDmg:'초월피', olEl:'초월속피',
 caDmg:'강공피', normDmg:'평타피', pctPen:'방관', breakEff:'아머파괴',
-caPoiseEff:'강공파괴', normPoiseEff:'평타파괴', defShred:'방감', vuln:'받피증', enemyPoiseTaken:'아머파괴취약', fpBreak:'파괴피', er:'에회', kiboEr:'키보에회'
+caPoiseEff:'강공파괴', normPoiseEff:'평타파괴', defShred:'방감', resShred:'내성감소', vuln:'받피증', enemyPoiseTaken:'아머파괴취약', fpBreak:'파괴피', er:'에회', kiboEr:'키보에회'
 };
 const TL_CAT_META = {
 debuff:{name:'적 디버프',order:0,color:'#dc2626'}, self:{name:'개인·기믹',order:1,color:'#059669'},
@@ -2379,7 +2379,7 @@ if (!stat || val == null) return '';
 const pre = el && ELEM_META[el] ? ELEM_META[el].n + ' ' : '';
 const nm = STAT_LABEL[stat] || stat;
 if (stat === 'atkFlat' || stat === 'mastFlat') return `${pre}${nm} +${Math.round(val)}`;
-return `${pre}${nm} ${stat==='defShred'?'-':'+'}${Number(val).toFixed(1).replace(/\.0$/,'')}%`;
+return `${pre}${nm} ${(stat==='defShred'||stat==='resShred')?'-':'+'}${Number(val).toFixed(1).replace(/\.0$/,'')}%`;
 }
 const AZUR_IMG_BASE = `${GH_RAW}/azur_images`;
 const HERO_GAME_IDS = {"난향자":"101014","노노":"199003","도산소옥":"101010","루루카":"108002","루비":"103002","릴리":"102001","메이플":"199008","멧사":"107002","모르윈":"109001","미나모토 치요":"104001","미티":"108003","샬레":"109002","성림자 (남)":"199002","성림자 (여)":"199001","심포리아":"107001","아비":"107003","애니스":"112002","카타루":"108005","캐시벨":"112001","테라라":"108001","파란타":"111001","페페":"101008","펭펭":"101007","한요요":"101003"};
@@ -2596,7 +2596,7 @@ const KB_STAT_N = {
 atkPct:'공격력', atkFlat:'공격력', defPct:'방어력', mastPct:'초월 강도', mastFlat:'초월 강도',
 cr:'치명타율', cd:'치명타 피해', ocr:'초월 치명타율', elemDmg:'속성 피해', genDmg:'피해',
 olDmg:'초월 피해', olEl:'초월 피해', caDmg:'강공 피해', normDmg:'평타 피해', pctPen:'방어 관통',
-breakEff:'아머 파괴', defShred:'방어력', vuln:'받는 피해', enemyPoiseTaken:'아머 파괴 취약'
+breakEff:'아머 파괴', defShred:'방어력', resShred:'속성 내성', vuln:'받는 피해', enemyPoiseTaken:'아머 파괴 취약'
 };
 const KB_BY_N = { atk:'공격력', def:'방어력', hp:'최대 HP', mast:'초월 강도', cr:'치명타율' };
 const KB_STATUS_N = { lacerate:'열상', poison:'중독', curse:'저주', freeze:'빙결', paralyze:'마비' };
@@ -2619,9 +2619,10 @@ else if (tgt === 'enemy' || tgt === 'enemy_el') pfx = '적 ';
 let sLbl = KB_STAT_N[stat] || stat || '';
 if (stat === 'elemDmg' && el) sLbl = `${ELEM_META[el]?.n || ''} 속성 피해`;
 else if (stat === 'olEl' && el) sLbl = `${ELEM_META[el]?.n || ''} 초월 피해`;
+else if (stat === 'resShred' && el) sLbl = `${ELEM_META[el]?.n || ''} 속성 내성`;
 else if (stat === 'vuln' && el) sLbl = `받는 ${ELEM_META[el]?.n || ''} 속성 피해`;
 const unit = (stat === 'atkFlat' || stat === 'mastFlat') ? '' : '%';
-const fmtSigned = (val) => stat === 'defShred' ? `-${fmtCleanNum(Math.abs(val))}${unit}` : `${val >= 0 ? '+' : '-'}${fmtCleanNum(Math.abs(val))}${unit}`;
+const fmtSigned = (val) => (stat === 'defShred' || stat === 'resShred') ? `-${fmtCleanNum(Math.abs(val))}${unit}` : `${val >= 0 ? '+' : '-'}${fmtCleanNum(Math.abs(val))}${unit}`;
 let valStr = '';
 if (ef.mode === 'scale') {
 const cap = Array.isArray(ef.cap) ? (ef.cap[lvIdx] ?? ef.cap[ef.cap.length - 1]) : (ef.cap || 0);
@@ -3535,7 +3536,7 @@ elemDmg: exElem + cs.elemDmg,
 genDmg: exGen + cs.genDmg,
 olDmg: exOl,
 pctPen: gStatic.pctPen + exPen + cs.pctPen,
-breakVal: (hs.breakV || 375) + (Math.round(gMain.poise) + (ss.poise || 0) * sSc + cs.breakVal + (h.role === '파괴' ? 180 : 0)) / 10000,
+breakVal: (hs.breakV || 375) + (Math.round(gMain.poise) + (ss.poise || 0) * sSc + cs.breakVal) / 10000,
 breakEff: (setP2.breakEff || 0) + cs.breakEff,
 er: gMain.er + gStatic.er + (setP2.er || 0) + cs.er,
 cdr: gMain.cdr + gStatic.eCdr,
@@ -4150,6 +4151,7 @@ const kiboLvPress = getLvPress(env.kiboLv || 100, false);
 let curPoise = env.enemyPoise, breakCount = 0, breakEnd = -1, jointReadyNoted = false;
 let fiercePursuitStacks = 0, fiercePursuitStartT = -1, maxFiercePursuit = 0;
 let casUltBreakEnd = -1, casUltLvIdx = 2;
+let parEBreakMarked = false;
 const poiseHistory = [{ t:0, poise:env.enemyPoise, isBrk:false, fp:0 }];
 const poiseBreaks = [];
 function pushPoisePoint(t, poiseVal = curPoise, isBrk = (t < breakEnd), fp = fiercePursuitStacks) {
@@ -4200,9 +4202,13 @@ poiseBreaks.push({ start:t, end:breakEnd, actorSi, fpAtStart:fiercePursuitStacks
 pushPoisePoint(t, 0, true, fiercePursuitStacks);
 recordGantt('enemy_break', { cat:'debuff', label:'적 아머 파괴 (1.50×)', color:'#d97706', scope:'enemy' }, { start:t, end:breakEnd, val:50, stacks:1 });
 if (t <= casUltBreakEnd + 1e-6) {
-const cAtk = [15, 21, 30][casUltLvIdx] ?? 30;
+const cAtk = [15, 21, 31.5][casUltLvIdx] ?? 31.5;
 addBuff({ key:'cas_r_brk_atk', cat:'party', label:`캐시벨R 파괴공+${cAtk}%`, scope:'party', stat:'atkPct', val:cAtk, start:t, end:t+15, color:'#7c3aed' });
 casUltBreakEnd = -1;
+}
+if (parEBreakMarked) {
+addBuff({ key:'par_e_brk', cat:'debuff', label:'파란타E 파괴받피+15%', scope:'enemy', stat:'vuln', val:15, start:t, end:t+15, color:'#dc2626' });
+parEBreakMarked = false;
 }
 const ap = partyIn[actorSi];
 if (ap && HERO_DB[ap.id]) {
@@ -4431,7 +4437,7 @@ const p = partyIn[si], h = HERO_DB[p.id], heroEls = h.els, cLv = p.constLv || 0;
 const kbObj = KIBOS[p.kibo || 'none'] || KIBOS.none;
 const kbEls = kbObj.els?.length ? kbObj.els : (kbObj.el && kbObj.el !== 'none' ? [kbObj.el] : []);
 const actorEls = isKiboSelf ? kbEls : heroEls;
-const m = { atkPct:0, atkFlat:0, defPct:0, mastPct:0, mastFlat:0, cr:0, cd:0, normCr:0, normCd:0, caCr:0, caCd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, olEl:{}, caDmg:0, normDmg:0, pctPen:0, breakEff:0, breakEffMult:0, caPoiseEff:0, normPoiseEff:0, er:0, kiboEr:0, enemyDefShred:0, enemyVuln:0, enemyPoiseTaken:0 };
+const m = { atkPct:0, atkFlat:0, defPct:0, mastPct:0, mastFlat:0, cr:0, cd:0, normCr:0, normCd:0, caCr:0, caCd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, olEl:{}, caDmg:0, normDmg:0, pctPen:0, breakEff:0, breakEffMult:0, caPoiseEff:0, normPoiseEff:0, er:0, kiboEr:0, enemyDefShred:0, enemyResShred:0, enemyVuln:0, enemyPoiseTaken:0 };
 if (!isKiboSelf) {
 Object.entries(MARKS_CFG.auraPerStack || {}).forEach(([el, stMap]) => {
 const cnt = marks[el] || 0;
@@ -4471,11 +4477,14 @@ kbTrig[mi].passives[ri].hits = Math.max(kbTrig[mi].passives[ri].hits, stks);
 });
 perPool.forEach(item => { m[item.stat] += item.val * item.stks; });
 }
+const starC6Active = buffs.some(x => x.key === 'star_c6' && t >= x.start - 1e-6 && t <= x.end + 1e-6);
 for (const b of buffs) {
 if (t < b.start - 1e-6 || t > b.end + 1e-6) continue;
+if (starC6Active && b.key && b.key.startsWith('star_c2')) continue;
 if (b.scope === 'enemy' || b.scope === 'enemy_el') {
 if (b.scope === 'enemy_el' && b.el && b.el !== dmgEl) continue;
 if (b.stat === 'defShred') m.enemyDefShred += b.val;
+else if (b.stat === 'resShred' || (b.stat === 'vuln' && b.scope === 'enemy_el')) m.enemyResShred += b.val;
 else if (b.stat === 'vuln') m.enemyVuln += b.val;
 else if (b.stat === 'enemyPoiseTaken') m.enemyPoiseTaken += b.val;
 continue;
@@ -4504,7 +4513,7 @@ else if (el === 'wood') addBuff({ key:'ol_bloom', cat:'party', label:`${r.name} 
 else if (el === 'earth') addBuff({ key:'ol_excess', cat:'debuff', label:`${r.name} 파괴취약+${(r.valPerStack*cnt).toFixed(1)}%`, scope:'enemy', stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#b45309' });
 else if (el === 'thunder') addBuff({ key:`ol_shock_${si}`, cat:'self', label:`${r.name} 방관+${(r.valPerStack*cnt).toFixed(1)}%`, scope:'self', slot:si, stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#7c3aed' });
 else if (el === 'wind' && r.energyPerStack) { const onField = st.lastSlot >= 0 ? st.lastSlot : si; addHeroEn(onField, r.energyPerStack * cnt, false, hitT); recordGantt('ol_wind_en', { cat:'self', label:`${r.name} 에너지+${(r.energyPerStack*cnt).toFixed(1)}`, color:'#059669', scope:'self', slot:onField }, { start:hitT, end:hitT+0.5, val:r.energyPerStack*cnt, stacks:cnt }); }
-      else if (el === 'dark') addBuff({ key:'ol_shatter', cat:'debuff', label:`${r.name} 내성-${(r.valPerStack*cnt).toFixed(1)}%`, scope:'enemy', stat:r.stat, val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#4f46e5' });
+      else if (el === 'dark') addBuff({ key:'ol_shatter', cat:'debuff', label:`${r.name} 내성-${(r.valPerStack*cnt).toFixed(1)}%`, scope:'enemy', stat:'resShred', val:r.valPerStack*cnt, start:hitT, end:hitT+r.dur, color:'#4f46e5' });
 });
 }
 
@@ -4541,8 +4550,8 @@ const s3Cr = clamp(s2.cr + mods.cr/100, 0, 1);
 const s3Cd = Math.max(1, s2.cd + mods.cd/100);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
 const defM = heroLvBase / (heroLvBase + effDef);
-const elM = Math.max(0, 1 + (dmgEl === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const genM = Math.max(0, 1 + s2.genDmg + (s2.gearSkillDmg?.eDmg || 0) + mods.genDmg/100);
+const elM = Math.max(0, 1 + (dmgEl === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyResShred/100);
+const genM = Math.max(0, 1 + s2.genDmg + (s2.gearSkillDmg?.eDmg || 0) + (mods.genDmg + mods.enemyVuln)/100);
 const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
 const brkM = directBreakMult(isBrk), rM = restraintMult(dmgEl, env.enemyElem);
 const hLvP = getLvPress(env.heroLv || 100, false);
@@ -4712,8 +4721,8 @@ const kCr = clamp(kbS2List[bestSi].cr + mods.cr/100, 0, 1);
 const kCd = Math.max(1, kbS2List[bestSi].cd + mods.cd/100);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
 const defM = kiboLvBase / (kiboLvBase + effDef);
-const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const genM = Math.max(0, 1 + mods.genDmg/100);
+const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyResShred/100);
+const genM = Math.max(0, 1 + (mods.genDmg + mods.enemyVuln)/100);
 const critM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
 const brkM = directBreakMult(isBrk), rM = restraintMult(nsEl, env.enemyElem);
 let dmg = 0;
@@ -4773,10 +4782,10 @@ const s3Cd = Math.max(1, s2.cd + (mods.cd + extraCd)/100);
 const s3Ocr = clamp(s2.ocr + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
 const defM = heroLvBase / (heroLvBase + effDef);
-const elM = Math.max(0, 1 + (dmgEl === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
+const elM = Math.max(0, 1 + (dmgEl === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[dmgEl] || 0) + (s2.constElemDmgByEl?.[dmgEl] || 0) + mods.elemDmg/100 - env.enemyRes + mods.enemyResShred/100);
 const gsd = s2.gearSkillDmg || {};
 const tagAdd = (sk.tag === 'ca' ? (mods.caDmg/100 + (gsd.caDmg||0)) : 0) + (sk.tag === 'normal' ? (mods.normDmg/100 + (gsd.normDmg||0)) : 0) + (sk.tag === 'e' ? (gsd.eDmg||0) : 0) + (sk.tag === 'r' ? (gsd.rDmg||0) : 0);
-const genM = Math.max(0, 1 + s2.genDmg + mods.genDmg/100 + tagAdd);
+const genM = Math.max(0, 1 + s2.genDmg + (mods.genDmg + mods.enemyVuln)/100 + tagAdd);
 const critM = env.critMode === 'expected' ? (1 + s3Cr * (s3Cd - 1)) : (env.critMode === 'crit' ? s3Cd : 1);
 const oCritM = env.critMode === 'expected' ? (1 + s3Ocr) : (env.critMode === 'crit' ? 2.0 : 1);
 const brkM = directBreakMult(isBrk), olBrkM = isBrk ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
@@ -4823,8 +4832,8 @@ if (has4pcSet(p, 'angyang') && isBrk) addBuff({ key:`set_ayb_${si}`, cat:'gear',
 const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (tickDirect > 0 && marks.light > 0 && t >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
 const lMods = (dmgEl === 'light') ? mods : collectMods(si, 'light', t, false, isBrk, isSookBondNow);
-const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.light || 0) + (s2.constElemDmgByEl?.light || 0) + (lMods.elemDmg/100) - env.enemyRes + lMods.enemyVuln/100);
-const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (lMods.genDmg + lMods.olDmg + (lMods.olEl.light||0))/100);
+const lElM = Math.max(0, 1 + (h.els[0] === 'light' ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.light || 0) + (s2.constElemDmgByEl?.light || 0) + (lMods.elemDmg/100) - env.enemyRes + lMods.enemyResShred/100);
+const lGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (lMods.genDmg + lMods.olDmg + (lMods.olEl.light||0) + lMods.enemyVuln)/100);
 const lLvP = getLvPress(env.heroLv || 100, false);
 const lhD = roundBanker(Math.max(1, s3Atk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * lGenM * Math.max(1, 1 + s3Mast/100) * lLvP * restraintMult('light', env.enemyElem)) * olBrkM);
 tickOl += lhD; addTickEl('light', lhD);
@@ -4891,8 +4900,8 @@ const kMast = f32(kbS2List[si].mast * f32(1 + mods.mastPct/100));
 const kOcr = clamp((kbS2List[si].ocr || 0) + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
 const defM = kiboLvBase / (kiboLvBase + effDef);
-const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const dotGenM = Math.max(0, 1 + mods.genDmg/100);
+const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyResShred/100);
+const dotGenM = Math.max(0, 1 + (mods.genDmg + mods.enemyVuln)/100);
 const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'crit' ? 2.0 : 1);
 const kLvP = getLvPress(env.kiboLv || 100, false);
 tickD = roundBanker(Math.max(1, kAtk * dotMultPerStack * cnt * defM * oCritM * elM * dotGenM * Math.max(1, 1 + kMast/100) * kLvP * rEl) * olBrkM);
@@ -4909,9 +4918,9 @@ const olMast = f32(f32(s2.mast * f32(1 + mods.mastPct/100)) + mods.mastFlat);
 const olOcr = clamp(s2.ocr + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - (s2.pctPen + mods.pctPen/100)));
 const defM = heroLvBase / (heroLvBase + effDef);
-const elM = Math.max(0, 1 + ('fire' === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.fire || 0) + (s2.constElemDmgByEl?.fire || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyVuln/100);
+const elM = Math.max(0, 1 + ('fire' === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.fire || 0) + (s2.constElemDmgByEl?.fire || 0) + (mods.elemDmg/100) - env.enemyRes + mods.enemyResShred/100);
 // Empirical log verification (fe1738cd / bf60718d): ecfg=197 fire burn DoT excludes olDmg (general_out only)
-const dotGenM = Math.max(0, 1 + s2.genDmg + (mods.genDmg/100));
+const dotGenM = Math.max(0, 1 + s2.genDmg + (mods.genDmg + mods.enemyVuln)/100);
 const oCritM = env.critMode === 'expected' ? (1 + olOcr) : (env.critMode === 'crit' ? 2.0 : 1);
 const hLvP = getLvPress(env.heroLv || 100, false);
 tickD = roundBanker(Math.max(1, olAtk * dotMultPerStack * cnt * defM * oCritM * elM * dotGenM * Math.max(1, 1 + olMast/100) * hLvP * rEl) * olBrkM);
@@ -5391,8 +5400,8 @@ const kCd = Math.max(1, kbS2List[si].cd + mods.cd/100);
 const kOcr = clamp((kbS2List[si].ocr || 0) + mods.ocr/100, 0, 1);
 const effDef = Math.max(0, env.enemyDef * (1 - mods.enemyDefShred/100) * (1 - mods.pctPen/100));
 const defM = lvBase / (lvBase + effDef);
-const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyVuln/100);
-const genM = Math.max(0, 1 + mods.genDmg/100);
+const elM = Math.max(0, 1 + mods.elemDmg/100 - env.enemyRes + mods.enemyResShred/100);
+const genM = Math.max(0, 1 + (mods.genDmg + mods.enemyVuln)/100);
 const critM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
 const oCritM = env.critMode === 'expected' ? (1 + kOcr) : (env.critMode === 'crit' ? 2.0 : 1);
 const brkM = directBreakMult(isBreak), olBrkM = isBreak ? 1.5 : 1.0, rM = restraintMult(dmgEl, env.enemyElem);
@@ -5407,7 +5416,7 @@ if (extraHitMult > 0) { const exD = roundBanker(Math.max(1, kAtk * (extraHitMult
 const lpCfg = MARKS_CFG.lightPeriodic || { interval:5.0, atkMultPerStack:0.01 };
 if (directDmg > 0 && marks.light > 0 && hitT >= st.lightAuraIcd + lpCfg.interval - 1e-6) {
 const lMods = (dmgEl === 'light') ? mods : collectMods(si, 'light', hitT, true, isBreak, false);
-const lElM = Math.max(0, 1 + lMods.elemDmg/100 - env.enemyRes + lMods.enemyVuln/100);
+const lElM = Math.max(0, 1 + lMods.elemDmg/100 - env.enemyRes + lMods.enemyResShred/100);
 const lqD = roundBanker(Math.max(1, kAtk * lpCfg.atkMultPerStack * marks.light * defM * oCritM * lElM * genM * Math.max(1, 1 + kMast/100) * kiboLvPress * restraintMult('light', env.enemyElem)) * olBrkM); olDmg += lqD; addStepEl('light', lqD);
 st.lightAuraIcd = hitT;
 }
@@ -5415,7 +5424,7 @@ if (totalCons > 0) {
 const mainM = OL_CFG.mainBurstMultPerStack ?? 0.40, olRx = OL_CFG.reactions || {};
 Object.entries(consMap).forEach(([el, cnt]) => {
 const keMods = (el === dmgEl) ? mods : collectMods(si, el, hitT, true, isBreak, false);
-const kOlElM = Math.max(0, 1 + keMods.elemDmg/100 - env.enemyRes + keMods.enemyVuln/100);
+const kOlElM = Math.max(0, 1 + keMods.elemDmg/100 - env.enemyRes + keMods.enemyResShred/100);
 const rEl = restraintMult(el, env.enemyElem);
 const kOl = roundBanker(Math.max(1, kAtk * mainM * cnt * defM * oCritM * kOlElM * genM * Math.max(1, 1 + kMast/100) * kiboLvPress * rEl) * olBrkM); olDmg += kOl; addStepEl(el, kOl);
 if (el === 'fire' && olRx.fire) {
@@ -5532,7 +5541,7 @@ if (sk.id === 'ca2_enh') {
 const inEr = startT <= (hgStep.erWinEnd || -1) + 1e-6;
 const has2M = (marks.water || 0) >= 2 || (marks.light || 0) >= 2;
 if (!inEr || !has2M) {
-multPct = [350, 490, 700][env.heroLvIdx];
+multPct = [450, 630, 945][env.heroLvIdx];
 hgStep.shortages++;
 markNotes.push('⚠강화투창미충족→일반강2');
 }
@@ -5593,6 +5602,9 @@ Object.entries(cc).forEach(([k, v]) => { if (k === 'refundOnFull') refundOnFull 
 if (p.id === '캐시벨' && sk.tag === 'r') {
 casUltBreakEnd = hitT + 12;
 casUltLvIdx = env.heroLvIdx;
+}
+if (p.id === '파란타' && sk.id === 'e') {
+parEBreakMarked = true;
 }
 let sympBloomAutoCons = false;
 if (p.id === '도산소옥' && hgStep && !isSookBond) {
@@ -5745,8 +5757,8 @@ let stepOl = 0, stepOlTrue = 0;
 const olElMap = {};
 Object.entries(consMap).forEach(([el, cnt]) => {
 const eMods = (el === dmgEl) ? olMods : collectMods(si, el, hitT, false, isOlBrk, p.id === '도산소옥' && hitT <= st.bondEnd + 1e-6);
-const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[el] || 0) + (s2.constElemDmgByEl?.[el] || 0) + (eMods.elemDmg/100) - env.enemyRes + eMods.enemyVuln/100);
-const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (eMods.genDmg + eMods.olDmg + (eMods.olEl[el]||0))/100);
+const olElM = Math.max(0, 1 + (el === h.els[0] ? s2.elemDmg : 0) + (s2.setElemDmgByEl?.[el] || 0) + (s2.constElemDmgByEl?.[el] || 0) + (eMods.elemDmg/100) - env.enemyRes + eMods.enemyResShred/100);
+const olGenM = Math.max(0, 1 + s2.genDmg + s2.olDmg + (eMods.genDmg + eMods.olDmg + (eMods.olEl[el]||0) + eMods.enemyVuln)/100);
 const rEl = restraintMult(el, env.enemyElem);
 const hOl = roundBanker(Math.max(1, olAtk * mainM * cnt * olDefM * olOCritM * olElM * olGenM * Math.max(1, 1 + olMast/100) * olLvP * rEl) * olBrkM);
 stepOl += hOl; olElMap[el] = (olElMap[el] || 0) + hOl;
@@ -5858,8 +5870,8 @@ const kCr = clamp(kbS2List[si].cr + cbMods.cr/100, 0, 1);
 const kCd = Math.max(1, kbS2List[si].cd + cbMods.cd/100);
 const cbEffDef = Math.max(0, env.enemyDef * (1 - cbMods.enemyDefShred/100) * (1 - cbMods.pctPen/100));
 const cbDefM = kiboLvBase / (kiboLvBase + cbEffDef);
-const cbElM = Math.max(0, 1 + cbMods.elemDmg/100 - env.enemyRes + cbMods.enemyVuln/100);
-const cbGenM = Math.max(0, 1 + cbMods.genDmg/100);
+const cbElM = Math.max(0, 1 + cbMods.elemDmg/100 - env.enemyRes + cbMods.enemyResShred/100);
+const cbGenM = Math.max(0, 1 + (cbMods.genDmg + cbMods.enemyVuln)/100);
 const cbCritM = env.critMode === 'expected' ? (1 + kCr * (kCd - 1)) : (env.critMode === 'crit' ? kCd : 1);
 const cbBrkM = directBreakMult(isCbBrk), cbRM = restraintMult(cbEl, env.enemyElem);
 let cbDmg = 0;
@@ -10428,7 +10440,7 @@ const totHp = Math.round(((hs.hp||0)+(hs.ascHp??600)+(hs.runeHp??1780)) * hSc + 
 const totAtk = Math.round(((hs.atk||0)+(hs.ascAtk??120)+(hs.runeAtk??232)) * hSc + cs.atkFlat);
 const totDef = Math.round(((hs.def||0)+(hs.ascDef??30)+(hs.runeDef??82)) * hSc + cs.defFlat);
 const totMast = Math.round(((hs.mast||0)+(hs.runeMast||0)) * hSc + cs.mastFlat);
-const totBreakV = Math.round((hs.breakV || 375) + ((cs.breakVal || 0) + (h.role === '파괴' ? 180 : 0)) / 10000);
+const totBreakV = Math.round((hs.breakV || 375) + (cs.breakVal || 0) / 10000);
 return `<div class="vibe-stat-tile"><div class="k">HP</div><div class="v">${fmt(totHp)}</div></div>
 <div class="vibe-stat-tile"><div class="k">공격력</div><div class="v" style="color:var(--accent);">${fmt(totAtk)}</div></div>
 <div class="vibe-stat-tile"><div class="k">방어력</div><div class="v">${fmt(totDef)}</div></div>
@@ -10640,7 +10652,7 @@ const h = HERO_DB[id]; if (!h) { backToDocsList(); return; }
 const hm = getHeroMeta(h.id), hs = h.stats || {}, hidEsc = escTip(h.id);
 const cLv = docsDetailHeroConst, skLv = docsDetailHeroSkLv;
 const cs = sumConstStatic(h, cLv);
-const totBreakV = Math.round((hs.breakV || 375) + ((cs.breakVal || 0) + (h.role === '파괴' ? 180 : 0)) / 10000);
+const totBreakV = Math.round((hs.breakV || 375) + (cs.breakVal || 0) / 10000);
 const el0 = ELEM_META[h.els?.[0] || 'none']?.c || '#38bdf8';
 
 const groups = groupHeroSkillsForTabs(h);
