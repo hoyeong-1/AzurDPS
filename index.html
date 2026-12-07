@@ -12068,9 +12068,9 @@ let genObj = selectBestRecCycle(ids, targetSec, opts.includeJoint, env, pArr);
 let recCycle = genObj.seq;
 
 const evalP = (cand) => simWithTempCycle(cand, env, recCycle).dps;
-const setKeys = Object.keys(SETS).filter(k => k !== 'none');
 
-// 1. Optimize 5★ Weapons (1P -> 2P -> 3P)
+// 1. Optimize 5★ Weapons per slot
+const optWeaponsAll = () => {
 for (let si = 0; si < 3; si++) {
 let bestW = pArr[si].weapon, bestD = evalP(pArr);
 const hEls = HERO_DB[pArr[si].id]?.els || [];
@@ -12082,9 +12082,27 @@ if (d + tieBonus > bestD + 0.01) { bestD = d + tieBonus; bestW = w.id; }
 }
 pArr[si].weapon = bestW;
 }
+};
 
-// Helper: optimize Armor Set & Individual Pieces (4pc + 2+2 + 2+1+1 + 3+1 + 1+1+1+1) for slot si
-const optSetForSlot = (si) => {
+// 2. Joint 3-Slot Armor Set & Piece Combinatorial Optimizer (resolves party 4pc non-stacking & role split globally)
+const applySetPatch = (slotObj, patch) => {
+slotObj.set = patch.set;
+slotObj.set2 = patch.set2;
+slotObj.chest = patch.chest;
+slotObj.greaves = patch.greaves;
+slotObj.helm = patch.helm;
+slotObj.bracers = patch.bracers;
+};
+const optSetsJoint = (clearOthersOnScreen = false) => {
+const pools = [[], [], []];
+const saved = pArr.map(p => ({ set:p.set, set2:p.set2, chest:p.chest, greaves:p.greaves, helm:p.helm, bracers:p.bracers }));
+for (let si = 0; si < 3; si++) {
+if (clearOthersOnScreen) {
+for (let j = 0; j < 3; j++) {
+if (j === si) applySetPatch(pArr[j], saved[j]);
+else applySetPatch(pArr[j], { set:'none', set2:'same', chest:'none', greaves:'none', helm:'none', bracers:'none' });
+}
+}
 const evalSlotPatch = (patch) => {
 const prev = pArr[si];
 pArr[si] = { ...prev, ...patch };
@@ -12092,56 +12110,103 @@ try { return evalP(pArr); } finally { pArr[si] = prev; }
 };
 const curD = evalP(pArr);
 const comboRes = evaluateGearCombosForSlot(pArr[si], env, evalSlotPatch, curD, { fast: true });
-const best = comboRes.allRows[0];
-if (best) {
-pArr[si].set = best.patch.set;
-pArr[si].set2 = best.patch.set2;
-pArr[si].chest = best.p4.chest;
-pArr[si].greaves = best.p4.greaves;
-pArr[si].helm = best.p4.helm;
-pArr[si].bracers = best.p4.bracers;
+const pick = [];
+const seen = new Set();
+const addRow = (r) => {
+if (!r || seen.has(r.sig)) return;
+seen.add(r.sig);
+pick.push({ sig: r.sig, patch: { ...r.patch, ...r.p4 } });
+};
+// Ensure diversity: top 3 4pc sets (different party buffs!) + top overall + top 2+2/mixed
+comboRes.s4Rows.slice(0, 3).forEach(addRow);
+comboRes.allRows.slice(0, 2).forEach(addRow);
+if (comboRes.s22Rows[0]) addRow(comboRes.s22Rows[0]);
+if (comboRes.sMixRows[0]) addRow(comboRes.sMixRows[0]);
+pools[si] = pick.slice(0, 5);
+if (!pools[si].length) pools[si].push({ sig:'cur', patch: saved[si] });
+}
+for (let j = 0; j < 3; j++) applySetPatch(pArr[j], saved[j]);
+
+let bestD = -1, bestCombo = null;
+for (const c0 of pools[0]) {
+applySetPatch(pArr[0], c0.patch);
+for (const c1 of pools[1]) {
+applySetPatch(pArr[1], c1.patch);
+for (const c2 of pools[2]) {
+applySetPatch(pArr[2], c2.patch);
+const d = evalP(pArr);
+if (d > bestD + 0.01) { bestD = d; bestCombo = [c0.patch, c1.patch, c2.patch]; }
+}
+}
+}
+if (bestCombo) {
+for (let j = 0; j < 3; j++) applySetPatch(pArr[j], bestCombo[j]);
 }
 };
 
-const optSigilForSlot = (si) => {
-if (orderedSlots[si]?.lockSigil && orderedSlots[si]?.sigil) return;
+// 3. Joint 3-Slot Sigil Combinatorial Optimizer (independent screening without blocking -> full 3P Cartesian search)
+const optSigilsJoint = (clearOthersOnScreen = false) => {
+const saved = pArr.map(p => ({ sigil: p.sigil, sigilLv: p.sigilLv }));
+const pools = [[], [], []];
+for (let si = 0; si < 3; si++) {
+if (orderedSlots[si]?.lockSigil && orderedSlots[si]?.sigil) {
+pools[si] = [{ id: pArr[si].sigil, lv: pArr[si].sigilLv || 1, design: false }];
+continue;
+}
+if (clearOthersOnScreen) {
+for (let j = 0; j < 3; j++) {
+if (j !== si && !(orderedSlots[j]?.lockSigil && orderedSlots[j]?.sigil)) {
+pArr[j].sigil = 'none'; pArr[j].sigilLv = 1;
+} else {
+pArr[j].sigil = saved[j].sigil; pArr[j].sigilLv = saved[j].sigilLv;
+}
+}
+}
 const h = HERO_DB[pArr[si].id];
-const used = new Set(opts.noDupSigil ? pArr.filter((_, i) => i !== si).map(x => x.sigil).filter(x => x && x !== 'none') : []);
-let bestId = pArr[si].sigil, bestLv = pArr[si].sigilLv, bestD = -1;
+const scored = [];
 for (const s of SIGIL_LIST) {
-if (!isSigilActive(s, h.role) || used.has(s.id)) continue;
+if (!isSigilActive(s, h.role)) continue;
 const lv = getRecSigilRefine(s, opts.sigilMode);
 pArr[si].sigil = s.id; pArr[si].sigilLv = lv;
 const d = evalP(pArr) + (s.designHero === pArr[si].id ? 0.3 : 0);
-if (d > bestD + 0.01) { bestD = d; bestId = s.id; bestLv = lv; }
+scored.push({ id: s.id, lv, d, design: s.designHero === pArr[si].id });
 }
-pArr[si].sigil = bestId; pArr[si].sigilLv = bestLv;
-};
-
-const kiboShortlists = [[], [], []];
-const optKiboForSlot = (si, useShortlist = false) => {
-const used = new Set(opts.noDupKibo ? pArr.filter((_, i) => i !== si).map(x => x.kibo).filter(x => x && x !== 'none') : []);
-const pool = useShortlist && kiboShortlists[si].length ? kiboShortlists[si] : KIBO_LIST;
-const scored = [];
-let bestId = pArr[si].kibo, bestD = -1;
-for (const kb of pool) {
-if (used.has(kb.id)) continue;
-pArr[si].kibo = kb.id; pArr[si].kiboGenes = null;
-const d = evalP(pArr);
-scored.push({ kb, d });
-if (d > bestD + 0.01) { bestD = d; bestId = kb.id; }
-}
-if (!useShortlist) {
 scored.sort((a, b) => b.d - a.d);
-kiboShortlists[si] = scored.slice(0, 12).map(x => x.kb);
+const top = scored.slice(0, 6);
+if (saved[si].sigil && saved[si].sigil !== 'none' && !top.some(x => x.id === saved[si].sigil)) {
+top.push({ id: saved[si].sigil, lv: saved[si].sigilLv || 1, d: 0, design: resolveSigil(saved[si].sigil).designHero === pArr[si].id });
 }
-pArr[si].kibo = bestId; pArr[si].kiboGenes = null;
+pools[si] = top.length ? top : [{ id: 'none', lv: 1, design: false }];
+}
+for (let j = 0; j < 3; j++) { pArr[j].sigil = saved[j].sigil; pArr[j].sigilLv = saved[j].sigilLv; }
+
+let bestScore = -1, bestTriple = null;
+for (const s0 of pools[0]) {
+pArr[0].sigil = s0.id; pArr[0].sigilLv = s0.lv;
+for (const s1 of pools[1]) {
+if (opts.noDupSigil && s1.id !== 'none' && s1.id === s0.id) continue;
+pArr[1].sigil = s1.id; pArr[1].sigilLv = s1.lv;
+for (const s2 of pools[2]) {
+if (opts.noDupSigil && s2.id !== 'none' && (s2.id === s0.id || s2.id === s1.id)) continue;
+pArr[2].sigil = s2.id; pArr[2].sigilLv = s2.lv;
+const tie = (s0.design ? 0.3 : 0) + (s1.design ? 0.3 : 0) + (s2.design ? 0.3 : 0);
+const sc = evalP(pArr) + tie;
+if (sc > bestScore + 0.01) { bestScore = sc; bestTriple = [s0, s1, s2]; }
+}
+}
+}
+if (bestTriple) {
+for (let j = 0; j < 3; j++) { pArr[j].sigil = bestTriple[j].id; pArr[j].sigilLv = bestTriple[j].lv; }
+}
 };
 
+// 4. Joint 3-Slot Kibo + Gene Preset Combinatorial Optimizer
 const genePresetLabel = { default:'키보 추천', crit:'실전 치명딜', ol:'실전 초월딜', party:'파티 버프' };
 const chosenGenePreset = ['default', 'default', 'default'];
-const optGenePresetForSlot = (si) => {
-if (!KIBO_GENE_LIST.length || pArr[si].kibo === 'none') return;
+const optGenePresetsAll = () => {
+if (!KIBO_GENE_LIST.length) return;
+for (let si = 0; si < 3; si++) {
+if (pArr[si].kibo === 'none') { chosenGenePreset[si] = 'default'; continue; }
 const kb = KIBOS[pArr[si].kibo];
 let bestMode = 'default', bestGenes = buildGenePreset(kb, 'default'), bestD = -1;
 for (const m of ['default', 'crit', 'ol', 'party']) {
@@ -12152,22 +12217,110 @@ if (d > bestD + 0.01) { bestD = d; bestMode = m; bestGenes = gs; }
 }
 pArr[si].kiboGenes = bestGenes;
 chosenGenePreset[si] = bestMode;
+}
 };
 
-// Pass 1: Sets -> Sigils -> Kibos -> Gene Presets
-for (let si = 0; si < 3; si++) optSetForSlot(si);
-for (let si = 0; si < 3; si++) optSigilForSlot(si);
-for (let si = 0; si < 3; si++) optKiboForSlot(si, false);
-for (let si = 0; si < 3; si++) optGenePresetForSlot(si);
+const kiboShortlists = [[], [], []];
+const optKibosJoint = (useShortlist = false, refineTopGenes = true) => {
+const saved = pArr.map(p => ({ kibo: p.kibo, kiboGenes: p.kiboGenes }));
+const pools = [[], [], []];
+
+// Independent screening per slot with other slots cleared so NO shared-buff collision or 1P lock hides a candidate!
+for (let si = 0; si < 3; si++) {
+for (let j = 0; j < 3; j++) {
+if (j !== si) { pArr[j].kibo = 'none'; pArr[j].kiboGenes = null; }
+}
+const basePool = (useShortlist && kiboShortlists[si].length) ? kiboShortlists[si] : KIBO_LIST;
+const scored = [];
+for (const kb of basePool) {
+pArr[si].kibo = kb.id; pArr[si].kiboGenes = null;
+const d = evalP(pArr);
+scored.push({ kb, d });
+}
+scored.sort((a, b) => b.d - a.d);
+if (!useShortlist) {
+kiboShortlists[si] = scored.slice(0, 14).map(x => x.kb);
+}
+const top = scored.slice(0, 6).map(x => x.kb);
+if (saved[si].kibo && saved[si].kibo !== 'none' && KIBOS[saved[si].kibo] && !top.some(x => x.id === saved[si].kibo)) {
+top.push(KIBOS[saved[si].kibo]);
+}
+pools[si] = top.length ? top : [KIBOS.none];
+}
+// Cross-pollinate top-2 kibos across slots so swap assignments are always reachable
+const crossTop = [];
+for (let si = 0; si < 3; si++) {
+pools[si].slice(0, 2).forEach(kb => { if (kb && kb.id !== 'none' && !crossTop.some(x => x.id === kb.id)) crossTop.push(kb); });
+}
+for (let si = 0; si < 3; si++) {
+crossTop.forEach(kb => {
+if (pools[si].length < 7 && !pools[si].some(x => x.id === kb.id)) pools[si].push(kb);
+});
+}
+
+// Evaluate ALL valid 3-slot (k0, k1, k2) triples simultaneously!
+const topTriples = [];
+for (const k0 of pools[0]) {
+pArr[0].kibo = k0.id; pArr[0].kiboGenes = null;
+for (const k1 of pools[1]) {
+if (opts.noDupKibo && k1.id !== 'none' && k1.id === k0.id) continue;
+pArr[1].kibo = k1.id; pArr[1].kiboGenes = null;
+for (const k2 of pools[2]) {
+if (opts.noDupKibo && k2.id !== 'none' && (k2.id === k0.id || k2.id === k1.id)) continue;
+pArr[2].kibo = k2.id; pArr[2].kiboGenes = null;
+const d = evalP(pArr);
+if (topTriples.length < 5 || d > topTriples[topTriples.length - 1].d) {
+topTriples.push({ ids: [k0.id, k1.id, k2.id], d });
+topTriples.sort((a, b) => b.d - a.d);
+if (topTriples.length > 5) topTriples.pop();
+}
+}
+}
+}
+
+if (topTriples.length) {
+if (refineTopGenes && KIBO_GENE_LIST.length) {
+// Refine gene presets on each of the top-5 Kibo triples so gene-dependent kibos win fairly!
+let bestFinalD = -1, bestFinalIds = topTriples[0].ids, bestFinalGenes = null, bestFinalModes = null;
+for (const cand of topTriples) {
+for (let j = 0; j < 3; j++) { pArr[j].kibo = cand.ids[j]; pArr[j].kiboGenes = null; }
+optGenePresetsAll();
+const fd = evalP(pArr);
+if (fd > bestFinalD + 0.01) {
+bestFinalD = fd;
+bestFinalIds = cand.ids;
+bestFinalGenes = pArr.map(p => p.kiboGenes);
+bestFinalModes = [...chosenGenePreset];
+}
+}
+for (let j = 0; j < 3; j++) {
+pArr[j].kibo = bestFinalIds[j];
+pArr[j].kiboGenes = bestFinalGenes ? bestFinalGenes[j] : null;
+if (bestFinalModes) chosenGenePreset[j] = bestFinalModes[j];
+}
+} else {
+for (let j = 0; j < 3; j++) { pArr[j].kibo = topTriples[0].ids[j]; pArr[j].kiboGenes = null; }
+}
+} else {
+for (let j = 0; j < 3; j++) { pArr[j].kibo = saved[j].kibo; pArr[j].kiboGenes = saved[j].kiboGenes; }
+}
+};
+
+// Pass 1: Weapons -> Joint 3P Sets -> Joint 3P Sigils -> Joint 3P Kibos (+ Top-5 Gene Presets)
+optWeaponsAll();
+optSetsJoint(true);
+optSigilsJoint(true);
+optKibosJoint(false, true);
 
 // Regenerate & re-select optimal cycle with equipped ER, Kibo Q CDs, Sigil order & break values before Pass 2
 genObj = selectBestRecCycle(ids, targetSec, opts.includeJoint, env, pArr);
 recCycle = genObj.seq;
 
-// Pass 2: Joint refinement with full party synergies & updated multi-rotation timing
-for (let si = 0; si < 3; si++) optSetForSlot(si);
-for (let si = 0; si < 3; si++) optSigilForSlot(si);
-for (let si = 0; si < 3; si++) { optKiboForSlot(si, true); optGenePresetForSlot(si); }
+// Pass 2: Full-synergy Joint 3P Refinement with updated cycle
+optWeaponsAll();
+optSetsJoint(false);
+optSigilsJoint(false);
+optKibosJoint(true, true);
 
 // Final tournament check on final loadout
 genObj = selectBestRecCycle(ids, targetSec, opts.includeJoint, env, pArr);
@@ -12179,7 +12332,7 @@ targetSec,
 party: pArr,
 cycle: recCycle,
 rotMeta: genObj.rotMeta,
-cycleMeta: { chosenLabel: genObj.chosenLabel, candCount: genObj.candCount, gainVsBasePct: genObj.gainVsBasePct, minedHits: genObj.minedHits },
+cycleMeta: { chosenLabel: genObj.chosenLabel, candCount: genObj.candCount, gainVsBasePct: genObj.gainVsBasePct, minedHits: genObj.minedHits, jointOpt: true },
 sim,
 genePresets: chosenGenePreset.map(m => genePresetLabel[m] || m)
 };
@@ -12330,6 +12483,7 @@ const bannerHtml = `<div class="rec-res-banner">
 <span style="font-weight:800;font-size:16px;">${pArr.map(p=>shortHeroTitle(p.id)).join(' · ')}</span>
 <span class="tag tag-b num">${targetSec<=26?'1사이클 (24s 쿨정렬)':fmtRecTargetLabel(targetSec)} · ${rotCnt}로테이션 (타임라인 ${sim.totalTime.toFixed(1)}s · 실제 ${sim.realTime.toFixed(1)}s)</span>
 ${sim.breakCount>0?`<span class="tag tag-a num">아머 파괴 ${sim.breakCount}회</span>`:''}
+<span class="cbadge ok" title="1P·2P·3P 영자·키보·세트를 순차 선점이 아닌 3인 동시 조합 탐색으로 최적화했습니다">3인 동시 조합 최적화</span>
 </div>
 <div class="num" style="font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;flex-wrap:wrap;gap:12px;">
 <span>예상 DPS <b style="color:var(--accent);font-size:14px;">${fmt(sim.dps)}</b></span>
