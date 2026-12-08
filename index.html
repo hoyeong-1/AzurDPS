@@ -3825,7 +3825,7 @@ details.clean-fold > summary {
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);">
 <div>
 <span style="font-weight:800;font-size:18px;">3인 파티 자동 빌드 · 사이클 추천</span>
-<span style="font-size:13px;color:var(--muted);margin-left:10px;">캐릭터 3명을 고르면 최적 사이클·장비·영자·키보·인자를 자동 탐색합니다.</span>
+<span style="font-size:13px;color:var(--muted);margin-left:10px;">캐릭터와 고정 조건(돌파·영자·키보·장비)을 설정한 뒤 <b>최적 빌드 계산 ✨</b> 버튼을 누르세요.</span>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
 <button class="btn sm" onclick="recLoadFromSim()" title="시뮬레이터 파티를 불러옵니다 (고정된 항목은 유지)">시뮬 파티 불러오기</button>
@@ -3856,22 +3856,24 @@ details.clean-fold > summary {
 <span id="recLockStatusSummary" style="font-size:12.5px;color:var(--muted);font-weight:700;"></span>
 </div>
 <details class="clean-fold" id="recAdvFold">
-<summary><span>고급 조건 · 영자/돌파 고정 설정</span><span id="recAdvBadge" class="cbadge dim">기본값</span></summary>
+<summary><span>고급 조건 · 영자/키보/장비/돌파 고정 설정</span><span id="recAdvBadge" class="cbadge dim">자동 추천</span></summary>
 <div class="clean-fold-body">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;color:var(--muted);">
-<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecAutoOrder" checked onchange="runBuildRecommendation()" />역할 자동 배치 (메인딜→1P)</label>
-<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;" title="체크 시 파괴 캐릭터가 아머 파괴(협동)를 발동한 직후 1P 메인딜러가 12초 폭딜을 수행합니다"><input type="checkbox" id="chkRecJoint" onchange="runBuildRecommendation()" />아머 파괴 포함</label>
-<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecNoDupKibo" checked onchange="runBuildRecommendation()" />키보 중복 금지</label>
-<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecNoDupSigil" checked onchange="runBuildRecommendation()" />영자 중복 금지</label>
+<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecAutoOrder" checked onchange="markRecDirty()" />역할 자동 배치 (메인딜→1P)</label>
+<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;" title="체크 시 파괴 캐릭터가 아머 파괴(협동)를 발동한 직후 1P 메인딜러가 12초 폭딜을 수행합니다"><input type="checkbox" id="chkRecJoint" onchange="markRecDirty()" />아머 파괴 포함</label>
+<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecNoDupKibo" checked onchange="markRecDirty()" />키보 중복 금지</label>
+<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;"><input type="checkbox" id="chkRecNoDupSigil" checked onchange="markRecDirty()" />영자 중복 금지</label>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
 <button class="btn xs" onclick="recLockSimSigils()">🔒 시뮬 영자 고정</button>
+<button class="btn xs" onclick="recLockSimKibos()">🔒 시뮬 키보 고정</button>
+<button class="btn xs" onclick="recLockSimGear()">🔒 시뮬 장비 고정</button>
 <div class="seg">
 <button onclick="recSetAllConst(0)">일괄 C0</button>
 <button onclick="recSetAllConst(6)">일괄 C6</button>
 </div>
-<button class="btn xs" id="recUnlockAllBtn" onclick="recUnlockAll()">🔓 고정 해제</button>
+<button class="btn xs" id="recUnlockAllBtn" onclick="recUnlockAll()">🔓 전체 해제</button>
 </div>
 </div>
 <div class="rec-adv-grid" id="recLockGrid"></div>
@@ -3941,6 +3943,13 @@ details.clean-fold > summary {
 <input type="text" class="search-inp" id="kiboModalSearch" placeholder="키보 / 스킬 검색..." oninput="renderKiboModalList()" />
 </div>
 <div class="modal-bd"><div class="pick-grid" id="kiboModalList"></div></div>
+</div>
+</div>
+
+<div class="modal-bg" id="recGearModal" onclick="if(event.target===this)closeRecGearModal()">
+<div class="modal-card" style="max-width:760px;">
+<div class="modal-hd"><span id="recGearModalTitle">장비 고정 설정</span><button class="btn sm" onclick="closeRecGearModal()">닫기</button></div>
+<div class="modal-bd" id="recGearModalBody" style="background:var(--surface);"></div>
 </div>
 </div>
 
@@ -4157,10 +4166,10 @@ details.clean-fold > summary {
 </ul>
 </div>
 <div class="guide-card">
-<div class="guide-card-hd">🔒 돌파 · 영자 개별 고정 & 고급 조건</div>
+<div class="guide-card-hd">🔒 돌파 · 영자 · 키보 · 장비 고정 & 수동 계산</div>
 <ul>
-<li><b>개별 고정:</b> 보유한 캐릭터 돌파(<b>C0~C6</b>)나 카드의 영자 <b>🔓/🔒 고정</b> 버튼을 눌러 원하는 조건을 고정한 채 나머지만 최적화할 수 있습니다.</li>
-<li><b>고급 조건 펼치기:</b> <b>역할 자동 배치(메인딜→1P)</b>, <b>아머 파괴 포함</b>, <b>키보/영자 중복 금지</b>, <b>시뮬 영자 고정</b>, <b>일괄 C0/C6</b>를 빠르게 설정합니다.</li>
+<li><b>개별 고정:</b> 카드의 <b>돌파(C0~C6)</b>, <b>키보</b>, <b>영자</b>, <b>장비(무기·4셋·2+2·개별 파츠)</b> 행을 클릭하거나 <b>🔓/🔒 고정</b> 버튼으로 원하는 항목만 고정할 수 있습니다.</li>
+<li><b>버튼 클릭 시 계산:</b> 캐릭터·옵션·고정을 자유롭게 바꾼 뒤 우측 상단 <b>최적 빌드 계산 ✨</b> 버튼을 누를 때만 계산이 갱신됩니다. 고급 설정에서 <b>시뮬 영자/키보/장비 일괄 고정</b>도 지원합니다.</li>
 </ul>
 </div>
 <div class="guide-card">
@@ -10125,8 +10134,7 @@ toast(`${id}[${nh.role}] 역할과 맞지 않아 기존 영자 고정을 해제�
 }
 }
 closeHeroModal();
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 return;
 }
 const p = party[heroModalSlot]; p.id = id; p.weapon = getDefaultWeaponId(id); p.chest = null; p.greaves = null; p.helm = null; p.bracers = null; cycle = buildDefaultCycle(party); closeHeroModal(); runAll(); toast(`${heroModalSlot+1}P → ${id} 변경`);
@@ -10147,7 +10155,7 @@ if (sigilModalTarget === 'rec') {
 const sl = recSlots[sigilModalSlot];
 if (sigId === '__auto__') {
 sl.lockSigil = false; sl.sigil = null;
-closeSigilModal(); renderRecPicker(); runBuildRecommendation();
+closeSigilModal(); markRecDirty();
 toast(`${sl.id} 영자 고정 해제 (자동 추천)`);
 return;
 }
@@ -10156,7 +10164,7 @@ const prevSame = sl.lockSigil && sl.sigil === sig.id;
 sl.lockSigil = true;
 sl.sigil = sig.id;
 if (!prevSame) sl.sigilLv = sig.id === 'none' ? 1 : getRecSigilRefine(sig, recSigilMode);
-closeSigilModal(); renderRecPicker(); runBuildRecommendation();
+closeSigilModal(); markRecDirty();
 toast(`${sl.id} 영자 고정 → ${sig.name}${sig.id==='none'?'':` R${sl.sigilLv}`}`);
 return;
 }
@@ -10190,18 +10198,50 @@ return `<div class="pick-row ${s.id===curSigId?'cur':''}" style="${ok?'':'opacit
 }
 function closeSigilModal() { document.getElementById('sigilModal').classList.remove('open'); }
 
-function openKiboModal(si) {
-kiboModalSlot = si; kiboModalElem = 'all';
-document.getElementById('kiboModalTitle').textContent = `${si+1}P 동반 키보 선택 (${KIBO_LIST.length}종)`;
+let kiboModalTarget = 'sim';
+function openKiboModal(si, target = 'sim') {
+kiboModalSlot = si; kiboModalTarget = target; kiboModalElem = 'all';
+const src = target === 'rec' ? recSlots[si] : party[si];
+document.getElementById('kiboModalTitle').textContent = `${target==='rec'?`빌드 추천 ${src?.id || ''} `:''}${target==='rec'?'':'P '}동반 키보 ${target==='rec'?'고정 ':'선택 '}(${KIBO_LIST.length}종)`.replace(/^P /, `${si+1}P `);
+if (target !== 'rec') document.getElementById('kiboModalTitle').textContent = `${si+1}P 동반 키보 선택 (${KIBO_LIST.length}종)`;
+else document.getElementById('kiboModalTitle').textContent = `빌드 추천 ${si+1}P ${src?.id || ''} 키보 고정 (${KIBO_LIST.length}종)`;
 document.getElementById('kiboModalSearch').value = ''; renderKiboModalList(); document.getElementById('kiboModal').classList.add('open');
+}
+function pickKiboFromModal(kbId) {
+if (kiboModalTarget === 'rec') {
+const sl = recSlots[kiboModalSlot];
+if (kbId === '__auto__') {
+sl.lockKibo = false; sl.kibo = null;
+closeKiboModal(); markRecDirty();
+toast(`${sl.id} 키보 고정 해제 (자동 추천)`);
+return;
+}
+const kb = KIBOS[kbId] || KIBOS.none;
+sl.lockKibo = true;
+sl.kibo = kb.id;
+closeKiboModal(); markRecDirty();
+toast(`${sl.id} 키보 고정 → ${kb.name}`);
+return;
+}
+const kb = KIBOS[kbId] || KIBOS.none;
+party[kiboModalSlot].kibo = kb.id;
+party[kiboModalSlot].kiboGenes = null;
+closeKiboModal(); runAll();
+toast(`${kiboModalSlot+1}P 키보 → ${kb.name}`);
 }
 function renderKiboModalList() {
 document.getElementById('kiboModalFilters').innerHTML = [['all','전체',null], ...ALL_ELEMS.map(e=>[e,ELEM_META[e].n,ELEM_META[e].c])].map(([k,l,c])=>`<button class="f-pill ${kiboModalElem===k?'active':''}" onclick="kiboModalElem='${k}';renderKiboModalList()">${c?`<span class="el-dot" style="background:${c}"></span>`:''}${l}</button>`).join('');
-const curId = party[kiboModalSlot].kibo || 'none', q = (document.getElementById('kiboModalSearch').value || '').trim().toLowerCase();
+const isRec = kiboModalTarget === 'rec';
+const src = isRec ? recSlots[kiboModalSlot] : party[kiboModalSlot];
+const curId = isRec ? (src?.lockKibo ? (src.kibo || 'none') : '__auto__') : (src?.kibo || 'none');
+const q = (document.getElementById('kiboModalSearch').value || '').trim().toLowerCase();
 const list = [KIBOS.none, ...KIBO_LIST].filter(k => k.id==='none' ? !q : ((kiboModalElem==='all'||getKiboElems(k).includes(kiboModalElem)) && (!q || `${k.name} ${k.dexNo} ${k.q.name} ${k.qSummary} ${k.pSummary}`.toLowerCase().includes(q))));
-document.getElementById('kiboModalList').innerHTML = list.map(k => {
-const em = ELEM_META[k.el] || ELEM_META.none;
-return `<div class="pick-row ${k.id===curId?'cur':''}" onclick="party[${kiboModalSlot}].kibo='${escTip(k.id)}';party[${kiboModalSlot}].kiboGenes=null;closeKiboModal();runAll();toast('${kiboModalSlot+1}P 키보 → ${escTip(k.name)}')">
+const autoRow = (isRec && !q) ? `<div class="pick-row ${curId==='__auto__'?'cur':''}" onclick="pickKiboFromModal('__auto__')">
+<div class="eff-card-ico" style="font-size:18px;background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);">✨</div><div style="flex:1;min-width:0;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">자동 추천 (고정 해제)</span><span class="cbadge ok">최적 탐색</span></div>
+<div class="item-desc">이 슬롯의 키보 고정을 해제하고 전체 키보 중 최고 DPS 조합을 자동으로 찾습니다.</div></div></div>` : '';
+document.getElementById('kiboModalList').innerHTML = autoRow + list.map(k => {
+return `<div class="pick-row ${k.id===curId?'cur':''}" onclick="pickKiboFromModal('${escTip(k.id)}')">
 <div class="eff-card-ico">${kiboIconHtml(k)}</div><div style="flex:1;min-width:0;">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="item-name">${escHtml(k.name)} <span class="item-meta">${k.dexNo} · Q ${escHtml(k.q.name)}</span></span><span class="num" style="font-size:10.5px;color:var(--muted);">공 ${k.stats.atk||0} · 초월 ${k.stats.mast||0} · HP ${fmt(k.stats.hp)}</span></div>
 <div class="item-desc" title="${escHtml(k.q.desc || '')}"><b>Q:</b> ${escHtml(fmtKiboQShort(k, getCurKiboLvIdx()))}${k.id!=='none'&&(k.passives||[]).length?` <span style="color:var(--subtle);">|</span> <b>P:</b> ${escHtml((k.passives||[]).map(p=>`${p.name}(${fmtKiboPassiveShort(p, getCurKiboLvIdx())})`).join(' · '))}`:''}</div></div></div>`;
@@ -14674,14 +14714,61 @@ ${(g.tiers||[]).map(t=>`<tr><td style="font-weight:800;">${escHtml(t.tier)}</td>
    AUTO BUILD & ROTATION RECOMMENDER (24s / 1m(60s) / 2m(120s) Cycle + Build)
    ========================================================================= */
 let recSlots = [
-{ id: '루비', constLv: 0, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1 },
-{ id: '노노', constLv: 6, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1 },
-{ id: '난향자', constLv: 0, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1 }
+{ id: '루비', constLv: 0, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1, lockKibo: false, kibo: null, lockWeapon: false, weapon: null, lockGear: false, gear: null },
+{ id: '노노', constLv: 6, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1, lockKibo: false, kibo: null, lockWeapon: false, weapon: null, lockGear: false, gear: null },
+{ id: '난향자', constLv: 0, lockConst: false, lockSigil: false, sigil: null, sigilLv: 1, lockKibo: false, kibo: null, lockWeapon: false, weapon: null, lockGear: false, gear: null }
 ];
 let recCycleMode = 'auto'; // 'auto' (60s vs 120s) | '24' | '60' | '120'
 let recSigilMode = 'std';  // 'std' | 'r1' | 'r5'
 let recResults = null;     // { '24'?, '60'?, '120'?, activeKey }
 let recComputing = false;
+let recDirty = false;
+let recGearModalSlot = 0;
+
+function ensureRecSlotShape(sl) {
+if (!sl) return;
+if (sl.lockConst == null) sl.lockConst = false;
+if (sl.lockSigil == null) sl.lockSigil = false;
+if (sl.lockKibo == null) sl.lockKibo = false;
+if (sl.kibo === undefined) sl.kibo = null;
+if (sl.lockWeapon == null) sl.lockWeapon = false;
+if (sl.weapon === undefined) sl.weapon = null;
+if (sl.lockGear == null) sl.lockGear = false;
+if (sl.gear === undefined) sl.gear = null;
+}
+function cloneRecGearObj(src, heroId, env) {
+if (!src) return null;
+const tmp = { id: heroId, set: src.set || 'none', set2: src.set2 || 'same', chest: src.chest ?? null, greaves: src.greaves ?? null, helm: src.helm ?? null, bracers: src.bracers ?? null, weapon: src.weapon ?? 'none' };
+const g = resolveGearLoadout(tmp, env || readEnv());
+const p4 = {
+chest: g.chest ? g.chest.id : 'none',
+greaves: g.greaves ? g.greaves.id : 'none',
+helm: g.helm ? g.helm.id : 'none',
+bracers: g.bracers ? g.bracers.id : 'none'
+};
+const info = getPartySetInfo({ id: heroId, ...p4 });
+return {
+set: info.sortedEntries[0]?.[0] || 'none',
+set2: (info.is22 && info.sortedEntries[1]) ? info.sortedEntries[1][0] : 'same',
+...p4
+};
+}
+function fmtRecGearLockSummary(sl, env) {
+if (!sl) return '장비 자동 추천';
+const parts = [];
+if (sl.lockWeapon) {
+const w = sl.weapon && sl.weapon !== 'none' ? WEAPON_MAP[String(sl.weapon)] : null;
+parts.push(`무기: ${w ? (w.nameKo || w.name) : '미장착'}`);
+}
+if (sl.lockGear && sl.gear) {
+parts.push(fmtPartySetDisplay({ id: sl.id, ...sl.gear }));
+}
+return parts.length ? parts.join(' · ') : '장비 자동 추천';
+}
+function markRecDirty() {
+if (recResults) recDirty = true;
+renderRecPicker();
+}
 
 function fmtRecTargetLabel(sec) {
 const n = Number(sec) || 24;
@@ -14699,32 +14786,42 @@ function openRecWithSimParty() {
 recLoadFromSim(false);
 switchPage('view-rec');
 }
-function recLoadFromSim(autoRun = true) {
+function recLoadFromSim(autoRun = false) {
 if (Array.isArray(party) && party.length === 3) {
-const prevSlots = recSlots.map(x => ({ ...x }));
+const prevSlots = recSlots.map(x => ({ ...x, gear: x.gear ? { ...x.gear } : null }));
 recSlots = party.map((p, idx) => {
 const byId = prevSlots.find(x => x.id === p.id);
 const prevIdx = prevSlots[idx];
 const keepConst = !!(byId?.lockConst || prevIdx?.lockConst);
 const constLv = byId?.lockConst ? byId.constLv : (prevIdx?.lockConst ? prevIdx.constLv : (p.constLv || 0));
 const keepSigil = !!(byId?.lockSigil && byId.sigil);
+const keepKibo = !!(byId?.lockKibo && byId.kibo != null);
+const keepWeapon = !!(byId?.lockWeapon);
+const keepGear = !!(byId?.lockGear && byId.gear);
 return {
 id: p.id,
 constLv,
 lockConst: keepConst,
 lockSigil: keepSigil,
 sigil: keepSigil ? byId.sigil : null,
-sigilLv: keepSigil ? (byId.sigilLv || 1) : 1
+sigilLv: keepSigil ? (byId.sigilLv || 1) : 1,
+lockKibo: keepKibo,
+kibo: keepKibo ? byId.kibo : null,
+lockWeapon: keepWeapon,
+weapon: keepWeapon ? byId.weapon : null,
+lockGear: keepGear,
+gear: keepGear ? { ...byId.gear } : null
 };
 });
 }
-renderRecPicker();
-if (autoRun) runBuildRecommendation();
+markRecDirty();
+toast('시뮬레이터 파티를 불러왔습니다. [최적 빌드 계산 ✨] 버튼을 눌러 계산하세요.');
 }
 function recLockSimSigils() {
 if (!Array.isArray(party) || party.length !== 3) return;
 let cnt = 0;
 recSlots.forEach((sl, idx) => {
+ensureRecSlotShape(sl);
 const mp = party.find(p => p.id === sl.id) || (party[idx]?.id === sl.id ? party[idx] : null);
 if (mp && mp.sigil) {
 const sid = findSigilId(mp.sigil);
@@ -14734,9 +14831,42 @@ sl.sigilLv = clamp(mp.sigilLv || 1, 1, 5);
 cnt++;
 }
 });
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 toast(cnt > 0 ? `시뮬레이터 영자 ${cnt}개를 고정했습니다.` : '현재 시뮬 파티와 일치하는 캐릭터가 없습니다.');
+}
+function recLockSimKibos() {
+if (!Array.isArray(party) || party.length !== 3) return;
+let cnt = 0;
+recSlots.forEach((sl, idx) => {
+ensureRecSlotShape(sl);
+const mp = party.find(p => p.id === sl.id) || (party[idx]?.id === sl.id ? party[idx] : null);
+if (mp) {
+sl.lockKibo = true;
+sl.kibo = (mp.kibo && KIBOS[mp.kibo]) ? mp.kibo : 'none';
+cnt++;
+}
+});
+markRecDirty();
+toast(cnt > 0 ? `시뮬레이터 키보 ${cnt}개를 고정했습니다.` : '현재 시뮬 파티와 일치하는 캐릭터가 없습니다.');
+}
+function recLockSimGear() {
+if (!Array.isArray(party) || party.length !== 3) return;
+const env = readEnv();
+let cnt = 0;
+recSlots.forEach((sl, idx) => {
+ensureRecSlotShape(sl);
+const mp = party.find(p => p.id === sl.id) || (party[idx]?.id === sl.id ? party[idx] : null);
+if (mp) {
+const gInfo = resolveGearLoadout(mp, env);
+sl.lockWeapon = true;
+sl.weapon = gInfo.weapon ? gInfo.weapon.id : 'none';
+sl.lockGear = true;
+sl.gear = cloneRecGearObj(mp, sl.id, env);
+cnt++;
+}
+});
+markRecDirty();
+toast(cnt > 0 ? `시뮬레이터 장비(무기·방어구) ${cnt}명분을 고정했습니다.` : '현재 시뮬 파티와 일치하는 캐릭터가 없습니다.');
 }
 function recSetAllConst(lv) {
 let changed = 0, kept = 0;
@@ -14744,60 +14874,59 @@ recSlots.forEach(sl => {
 if (sl.lockConst) { kept++; return; }
 sl.constLv = lv; changed++;
 });
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 toast(kept > 0 ? `미고정 ${changed}명 → C${lv} 변경 (고정 ${kept}명 유지)` : `전체 캐릭터 돌파 → C${lv} 변경`);
 }
 function recUnlockAll() {
-recSlots.forEach(sl => { sl.lockConst = false; sl.lockSigil = false; sl.sigil = null; });
-renderRecPicker();
-runBuildRecommendation();
-toast('모든 영자 · 돌파 고정을 해제했습니다.');
+recSlots.forEach(sl => {
+ensureRecSlotShape(sl);
+sl.lockConst = false;
+sl.lockSigil = false; sl.sigil = null;
+sl.lockKibo = false; sl.kibo = null;
+sl.lockWeapon = false; sl.weapon = null;
+sl.lockGear = false; sl.gear = null;
+});
+markRecDirty();
+toast('모든 돌파 · 영자 · 키보 · 장비 고정을 해제했습니다.');
 }
 function toggleRecConstLock(i) {
 if (!recSlots[i]) return;
 recSlots[i].lockConst = !recSlots[i].lockConst;
 renderRecPicker();
-if (recResults) renderRecResult();
 toast(`${recSlots[i].id} C${recSlots[i].constLv} 돌파 ${recSlots[i].lockConst ? '고정 🔒' : '고정 해제 🔓'}`);
 }
 function setRecSlotConst(i, lv) {
 if (!recSlots[i]) return;
 recSlots[i].constLv = lv;
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 }
 function setRecLockedSigilLv(i, lv) {
 if (!recSlots[i]) return;
 recSlots[i].sigilLv = clamp(lv, 1, 5);
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 }
 function clearRecSigilLock(i) {
 if (!recSlots[i]) return;
 const nm = recSlots[i].id;
 recSlots[i].lockSigil = false;
 recSlots[i].sigil = null;
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 toast(`${nm} 영자 고정 해제 (자동 추천)`);
 }
 function toggleRecResultSigilLock(heroId, sigId, sigLv) {
 const sl = recSlots.find(x => x.id === heroId);
 if (!sl) return;
 const normId = findSigilId(sigId);
-if (sl.lockSigil && sl.sigil === normId) {
+if (sl.lockSigil) {
 sl.lockSigil = false;
 sl.sigil = null;
-renderRecPicker();
-runBuildRecommendation();
+markRecDirty();
 toast(`${heroId} 영자 고정 해제`);
 } else {
 sl.lockSigil = true;
 sl.sigil = normId;
 sl.sigilLv = clamp(sigLv || 1, 1, 5);
-renderRecPicker();
-if (recResults) renderRecResult();
+markRecDirty();
 toast(`${heroId} 영자 고정 🔒 (${resolveSigil(normId).name}${normId==='none'?'':` R${sl.sigilLv}`})`);
 }
 }
@@ -14805,15 +14934,289 @@ function openRecSigilModalByHero(heroId) {
 const idx = recSlots.findIndex(x => x.id === heroId);
 if (idx >= 0) openSigilModal(idx, 'rec');
 }
+function clearRecKiboLock(i) {
+if (!recSlots[i]) return;
+const nm = recSlots[i].id;
+recSlots[i].lockKibo = false;
+recSlots[i].kibo = null;
+markRecDirty();
+toast(`${nm} 키보 고정 해제 (자동 추천)`);
+}
+function toggleRecResultKiboLock(heroId, kbId) {
+const sl = recSlots.find(x => x.id === heroId);
+if (!sl) return;
+ensureRecSlotShape(sl);
+const kb = KIBOS[kbId] || KIBOS.none;
+if (sl.lockKibo) {
+sl.lockKibo = false;
+sl.kibo = null;
+markRecDirty();
+toast(`${heroId} 키보 고정 해제`);
+} else {
+sl.lockKibo = true;
+sl.kibo = kb.id;
+markRecDirty();
+toast(`${heroId} 키보 고정 🔒 (${kb.name})`);
+}
+}
+function openRecKiboModalByHero(heroId) {
+const idx = recSlots.findIndex(x => x.id === heroId);
+if (idx >= 0) openKiboModal(idx, 'rec');
+}
+function clearRecGearLock(i) {
+if (!recSlots[i]) return;
+const nm = recSlots[i].id;
+recSlots[i].lockWeapon = false; recSlots[i].weapon = null;
+recSlots[i].lockGear = false; recSlots[i].gear = null;
+markRecDirty();
+toast(`${nm} 장비(무기·방어구) 고정 해제 (자동 추천)`);
+}
+function toggleRecResultGearLock(heroId) {
+const sl = recSlots.find(x => x.id === heroId);
+if (!sl) return;
+ensureRecSlotShape(sl);
+if (sl.lockWeapon || sl.lockGear) {
+sl.lockWeapon = false; sl.weapon = null;
+sl.lockGear = false; sl.gear = null;
+markRecDirty();
+toast(`${heroId} 장비 고정 해제`);
+return;
+}
+const curRes = recResults && recResults[recResults.activeKey];
+const resP = curRes?.party?.find(x => x.id === heroId);
+const env = readEnv();
+if (resP) {
+const gInfo = resolveGearLoadout(resP, env);
+sl.lockWeapon = true;
+sl.weapon = gInfo.weapon ? gInfo.weapon.id : 'none';
+sl.lockGear = true;
+sl.gear = cloneRecGearObj(resP, heroId, env);
+markRecDirty();
+toast(`${heroId} 장비 고정 🔒 (${fmtRecGearLockSummary(sl, env)})`);
+} else {
+openRecGearModalByHero(heroId);
+}
+}
+function openRecGearModalByHero(heroId) {
+const idx = recSlots.findIndex(x => x.id === heroId);
+if (idx >= 0) openRecGearModal(idx);
+}
+function openRecGearModal(si) {
+if (!recSlots[si]) return;
+ensureRecSlotShape(recSlots[si]);
+recGearModalSlot = si;
+renderRecGearModal();
+document.getElementById('recGearModal')?.classList.add('open');
+}
+function closeRecGearModal() {
+document.getElementById('recGearModal')?.classList.remove('open');
+}
+function setRecModalWeapon(val) {
+const sl = recSlots[recGearModalSlot];
+if (!sl) return;
+ensureRecSlotShape(sl);
+if (val === '__auto__') {
+sl.lockWeapon = false; sl.weapon = null;
+} else {
+sl.lockWeapon = true; sl.weapon = val === 'none' ? 'none' : Number(val);
+}
+markRecDirty();
+renderRecGearModal();
+}
+function setRecModalGearSet4(sk) {
+const sl = recSlots[recGearModalSlot];
+if (!sl) return;
+ensureRecSlotShape(sl);
+if (sk === '__auto__') {
+sl.lockGear = false; sl.gear = null;
+} else {
+sl.lockGear = true;
+sl.gear = cloneRecGearObj({ set: sk, set2: 'same', chest: null, greaves: null, helm: null, bracers: null }, sl.id, readEnv());
+}
+markRecDirty();
+renderRecGearModal();
+}
+function setRecModalGearSet2(sk2) {
+const sl = recSlots[recGearModalSlot];
+if (!sl) return;
+ensureRecSlotShape(sl);
+const env = readEnv();
+const baseSet = (sl.lockGear && sl.gear?.set && sl.gear.set !== 'none') ? sl.gear.set : (Object.keys(SETS).find(k => k !== 'none') || 'none');
+const s2 = (sk2 === 'same' || sk2 === baseSet) ? 'same' : sk2;
+sl.lockGear = true;
+sl.gear = cloneRecGearObj({ set: baseSet, set2: s2, chest: null, greaves: null, helm: null, bracers: null }, sl.id, env);
+markRecDirty();
+renderRecGearModal();
+}
+function setRecModalGearPiece(pk, rawVal) {
+const sl = recSlots[recGearModalSlot];
+if (!sl) return;
+ensureRecSlotShape(sl);
+const env = readEnv();
+if (!sl.lockGear || !sl.gear) {
+const curRes = recResults && recResults[recResults.activeKey];
+const resP = curRes?.party?.find(x => x.id === sl.id);
+sl.gear = cloneRecGearObj(resP || { set: Object.keys(SETS).find(k => k !== 'none') || 'none', set2: 'same' }, sl.id, env);
+sl.lockGear = true;
+}
+sl.gear[pk] = rawVal === 'none' ? 'none' : Number(rawVal);
+const info = getPartySetInfo({ id: sl.id, ...sl.gear });
+sl.gear.set = info.sortedEntries[0]?.[0] || 'none';
+sl.gear.set2 = (info.is22 && info.sortedEntries[1]) ? info.sortedEntries[1][0] : 'same';
+markRecDirty();
+renderRecGearModal();
+}
+function recModalImportSimGear() {
+const sl = recSlots[recGearModalSlot];
+if (!sl) return;
+ensureRecSlotShape(sl);
+const mp = party.find(p => p.id === sl.id) || party[recGearModalSlot];
+if (!mp) return;
+const env = readEnv();
+const gInfo = resolveGearLoadout(mp, env);
+sl.lockWeapon = true;
+sl.weapon = gInfo.weapon ? gInfo.weapon.id : 'none';
+sl.lockGear = true;
+sl.gear = cloneRecGearObj(mp, sl.id, env);
+markRecDirty();
+renderRecGearModal();
+toast(`${sl.id} 시뮬레이터 장비를 고정했습니다.`);
+}
+function recModalClearAllGear() {
+const sl = recSlots[recGearModalSlot];
+if (!sl) return;
+ensureRecSlotShape(sl);
+sl.lockWeapon = false; sl.weapon = null;
+sl.lockGear = false; sl.gear = null;
+markRecDirty();
+renderRecGearModal();
+toast(`${sl.id} 무기·장비 고정을 해제했습니다.`);
+}
+function renderRecGearModal() {
+const sl = recSlots[recGearModalSlot];
+const body = document.getElementById('recGearModalBody');
+const title = document.getElementById('recGearModalTitle');
+if (!sl || !body) return;
+ensureRecSlotShape(sl);
+const h = HERO_DB[sl.id] || HERO_LIST[0];
+const envNow = readEnv();
+if (title) title.textContent = `빌드 추천 ${recGearModalSlot+1}P ${sl.id} — 무기 · 장비 고정 설정`;
+
+const curWVal = !sl.lockWeapon ? '__auto__' : (sl.weapon === 'none' ? 'none' : String(sl.weapon));
+const gObj = (sl.lockGear && sl.gear) ? resolveGearLoadout({ id: sl.id, ...sl.gear, weapon: sl.lockWeapon ? sl.weapon : 'none' }, envNow) : null;
+const curSet4 = !sl.lockGear ? '__auto__' : (gObj?.is4pc ? gObj.active4Set : (sl.gear?.set || 'none'));
+const curSet2 = (!sl.lockGear || !sl.gear?.set2 || sl.gear.set2 === 'same' || sl.gear.set2 === curSet4) ? 'same' : sl.gear.set2;
+
+const mkRecPartOpts = (pk, cur) => {
+const byS = {};
+(ALL_GEAR_BY_PART[pk] || []).forEach(it => { if (!byS[it.setKey]) byS[it.setKey] = []; byS[it.setKey].push(it); });
+const skOrder = Object.keys(byS).sort((a, b) => (a === cur?.setKey ? -1 : (b === cur?.setKey ? 1 : 0)));
+const pScale = (pk === 'chest' || pk === 'greaves') ? envNow.gearScale : (envNow.gearOffScale ?? envNow.gearScale);
+return `<option value="none" ${!cur ? 'selected' : ''}>미장착</option>` + skOrder.map(sk =>
+`<optgroup label="${escHtml(SETS[sk]?.full || sk)}">${byS[sk].map(it => {
+const m = it.el && (h?.els || []).includes(it.el);
+const sel = cur && String(cur.id) === String(it.id);
+return `<option value="${it.id}" ${sel ? 'selected' : ''}>${escHtml(fmtGearOptionShort(it, pScale))}${m ? ' ✓' : ''}</option>`;
+}).join('')}</optgroup>`
+).join('');
+};
+
+const previewWeapon = sl.lockWeapon ? (sl.weapon && sl.weapon !== 'none' ? WEAPON_MAP[String(sl.weapon)] : null) : null;
+const previewParts = [
+{ item: previewWeapon, setKey: null, partKey: 'weapon', tag: '무기', locked: sl.lockWeapon },
+{ item: gObj?.chest, setKey: gObj?.chest?.setKey, partKey: 'chest', tag: '상의', locked: sl.lockGear },
+{ item: gObj?.greaves, setKey: gObj?.greaves?.setKey, partKey: 'greaves', tag: '하의', locked: sl.lockGear },
+{ item: gObj?.helm, setKey: gObj?.helm?.setKey, partKey: 'helm', tag: '머리', locked: sl.lockGear },
+{ item: gObj?.bracers, setKey: gObj?.bracers?.setKey, partKey: 'bracers', tag: '손', locked: sl.lockGear }
+];
+
+body.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px;">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span class="cbadge ${sl.lockWeapon ? 'part' : 'ok'}">${sl.lockWeapon ? '🔒 무기 고정' : '✨ 무기 자동'}</span>
+    <span class="cbadge ${sl.lockGear ? 'part' : 'ok'}">${sl.lockGear ? `🔒 방어구 고정 (${escHtml(fmtPartySetDisplay({ id: sl.id, ...sl.gear }))})` : '✨ 방어구 자동'}</span>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <button class="btn xs" onclick="recModalImportSimGear()">시뮬 장비 가져오기</button>
+    <button class="btn xs" onclick="recModalClearAllGear()">전체 자동(해제)</button>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:8px;">
+  ${previewParts.map(gp => `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:10px;background:var(--bg);border:1.5px solid ${gp.locked ? 'var(--accent-border)' : 'var(--border)'};">
+    <div class="p-gear-tile" style="width:48px;height:48px;max-height:48px;">
+      ${gp.locked ? gearIconHtml(gp.item, gp.setKey, gp.partKey, gp.tag, true) : '<div class="gear-ico-fb" style="background:var(--accent-soft);color:var(--accent);font-size:15px;">✨</div>'}
+    </div>
+    <span style="font-size:11px;font-weight:800;color:var(--muted);">${gp.tag}</span>
+    <span style="font-size:11px;font-weight:700;text-align:center;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${gp.locked ? escHtml(gp.item?.nameKo || gp.item?.name || '미장착') : '자동 추천'}</span>
+  </div>`).join('')}
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--border);">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="wb-row-lbl">5★ 무기</span>
+    <select class="wb-select" onchange="setRecModalWeapon(this.value)">
+      <option value="__auto__" ${curWVal==='__auto__'?'selected':''}>✨ 자동 추천 (고정 해제)</option>
+      <option value="none" ${curWVal==='none'?'selected':''}>무기 미장착 (고정)</option>
+      ${WEAPONS.map(w => {
+        const match = (h?.els || []).includes(w.el);
+        return `<option value="${w.id}" ${curWVal===String(w.id)?'selected':''}>${escHtml(fmtGearOptionShort(w, envNow.gearOffScale ?? envNow.gearScale))}${match?' ✓':''}</option>`;
+      }).join('')}
+    </select>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="wb-row-lbl">방어구 4셋</span>
+    <select class="wb-select" onchange="setRecModalGearSet4(this.value)">
+      <option value="__auto__" ${curSet4==='__auto__'?'selected':''}>✨ 자동 추천 (고정 해제)</option>
+      ${Object.entries(SETS).filter(([k]) => k !== 'none').map(([k, v]) => {
+        const elTxt = fmtSetElsText(v.els);
+        const mInfo = getSetElemInfo(sl.id, k, envNow);
+        return `<option value="${k}" ${curSet4===k?'selected':''}>4세트 · ${escHtml(v.full)}${elTxt?` [${elTxt}]${mInfo?.bestEl?' ✓':''}`:''}</option>`;
+      }).join('')}
+    </select>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="wb-row-lbl">빠른 2+2</span>
+    <select class="wb-select" onchange="setRecModalGearSet2(this.value)" ${!sl.lockGear ? 'disabled style="opacity:0.55;"' : ''}>
+      <option value="same" ${curSet2==='same'?'selected':''}>${sl.lockGear ? `4세트 유지 (${escHtml(SETS[curSet4]?.full || '커스텀')})` : '먼저 위에서 기준 세트를 선택하세요'}</option>
+      ${Object.entries(SETS).filter(([k]) => k !== 'none' && k !== curSet4).map(([k, v]) => {
+        const elTxt = fmtSetElsText(v.els);
+        const mInfo = getSetElemInfo(sl.id, k, envNow);
+        return `<option value="${k}" ${curSet2===k?'selected':''}>2+2 · ${escHtml(v.full)}${elTxt?` [${elTxt}]${mInfo?.bestEl?' ✓':''}`:''}</option>`;
+      }).join('')}
+    </select>
+  </div>
+</div>
+
+<details class="clean-fold" ${gObj?.isMixed ? 'open' : ''}>
+  <summary><span>개별 파츠 커스텀 고정 (2+1+1 · 3+1 · 단일)</span><span class="cbadge dim num">${sl.lockGear && gObj ? escHtml(gObj.pattern) : '자동'}</span></summary>
+  <div class="clean-fold-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      ${GEAR_PART_META.map(pm => {
+        const curIt = gObj ? gObj[pm.k] : null;
+        return `<div style="display:flex;flex-direction:column;gap:3px;">
+          <span style="font-size:12px;font-weight:700;color:var(--muted);">${pm.l}${curIt ? ` <span style="color:var(--accent);">[${escHtml(SETS[curIt.setKey]?.full || '')}]</span>` : ''}</span>
+          <select class="wb-select" style="min-width:0;padding:6px 28px 6px 8px;font-size:12.5px;" onchange="setRecModalGearPiece('${pm.k}',this.value)">${mkRecPartOpts(pm.k, curIt)}</select>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+</details>
+
+<div style="display:flex;justify-content:flex-end;gap:8px;">
+  <button class="btn primary sm" onclick="closeRecGearModal()">확인 (계산 버튼으로 반영)</button>
+</div>
+</div>`;
+}
 function setRecCycleMode(m) {
 recCycleMode = m;
 document.querySelectorAll('#recCycleSeg button').forEach(b => b.classList.toggle('active', b.dataset.c === m));
-runBuildRecommendation();
+markRecDirty();
 }
 function setRecSigilMode(m) {
 recSigilMode = m;
 document.querySelectorAll('#recSigilSeg button').forEach(b => b.classList.toggle('active', b.dataset.r === m));
-runBuildRecommendation();
+markRecDirty();
 }
 function selectRecResultKey(k) {
 if (!recResults || !recResults[k]) return;
@@ -15690,17 +16093,30 @@ function optimizePartyForTarget(orderedSlots, targetSec, opts) {
 const env = readEnv();
 const ids = orderedSlots.map(x => x.id);
 const pArr = orderedSlots.map(sl => {
+ensureRecSlotShape(sl);
 const h = HERO_DB[sl.id], hs = h?.stats || {};
 const hasLockedSig = !!(sl.lockSigil && sl.sigil);
 const initSigId = hasLockedSig ? findSigilId(sl.sigil) : 'none';
 const initSigLv = hasLockedSig ? clamp(sl.sigilLv || 1, 1, 5) : 1;
+const hasLockedKb = !!(sl.lockKibo && sl.kibo != null);
+const initKb = hasLockedKb ? (KIBOS[sl.kibo] ? sl.kibo : 'none') : 'none';
+const hasLockedW = !!sl.lockWeapon;
+const initW = hasLockedW ? (sl.weapon === 'none' ? 'none' : (WEAPON_MAP[String(sl.weapon)] ? Number(sl.weapon) : getDefaultWeaponId(sl.id))) : getDefaultWeaponId(sl.id);
+const hasLockedG = !!(sl.lockGear && sl.gear);
+const initG = hasLockedG ? cloneRecGearObj(sl.gear, sl.id, env) : null;
 return {
 id: sl.id, constLv: sl.constLv || 0,
 sigil: initSigId, sigilLv: initSigLv,
-kibo: 'none', set: 'none', set2: 'same',
+kibo: initKb,
+set: initG ? initG.set : 'none',
+set2: initG ? initG.set2 : 'same',
+chest: initG ? initG.chest : null,
+greaves: initG ? initG.greaves : null,
+helm: initG ? initG.helm : null,
+bracers: initG ? initG.bracers : null,
 s1Mast: Math.round((hs.mast || 200) + (hs.runeMast || 0)),
 pAtk:0, fAtk:0, pMast:0, fMast:0, cr:0, cd:0, ocr:0, elemDmg:0, genDmg:0, olDmg:0, pctPen:0,
-weapon: getDefaultWeaponId(sl.id), helm: null, bracers: null,
+weapon: initW,
 subMode: 'extra', kiboGenes: null
 };
 });
@@ -15719,9 +16135,10 @@ if (kDef > 0) sc *= Math.pow(0.90, Math.min(6, kDef));
 return sc;
 };
 
-// 1. Optimize 5★ Weapons per slot
+// 1. Optimize 5★ Weapons per slot (skip locked weapon slots)
 const optWeaponsAll = () => {
 for (let si = 0; si < 3; si++) {
+if (orderedSlots[si]?.lockWeapon) continue;
 let bestW = pArr[si].weapon, bestD = evalP(pArr);
 const hEls = HERO_DB[pArr[si].id]?.els || [];
 for (const w of WEAPONS) {
@@ -15734,7 +16151,7 @@ pArr[si].weapon = bestW;
 }
 };
 
-// 2. Joint 3-Slot Armor Set & Piece Combinatorial Optimizer (resolves party 4pc non-stacking & role split globally)
+// 2. Joint 3-Slot Armor Set & Piece Combinatorial Optimizer (respects lockGear)
 const applySetPatch = (slotObj, patch) => {
 slotObj.set = patch.set;
 slotObj.set2 = patch.set2;
@@ -15747,9 +16164,13 @@ const optSetsJoint = (clearOthersOnScreen = false) => {
 const pools = [[], [], []];
 const saved = pArr.map(p => ({ set:p.set, set2:p.set2, chest:p.chest, greaves:p.greaves, helm:p.helm, bracers:p.bracers }));
 for (let si = 0; si < 3; si++) {
+if (orderedSlots[si]?.lockGear && orderedSlots[si]?.gear) {
+pools[si] = [{ sig:'locked', patch: saved[si] }];
+continue;
+}
 if (clearOthersOnScreen) {
 for (let j = 0; j < 3; j++) {
-if (j === si) applySetPatch(pArr[j], saved[j]);
+if (j === si || (orderedSlots[j]?.lockGear && orderedSlots[j]?.gear)) applySetPatch(pArr[j], saved[j]);
 else applySetPatch(pArr[j], { set:'none', set2:'same', chest:'none', greaves:'none', helm:'none', bracers:'none' });
 }
 }
@@ -15767,7 +16188,6 @@ if (!r || seen.has(r.sig)) return;
 seen.add(r.sig);
 pick.push({ sig: r.sig, patch: { ...r.patch, ...r.p4 } });
 };
-// Ensure diversity: top 3 4pc sets (different party buffs!) + top overall + top 2+2/mixed
 comboRes.s4Rows.slice(0, 3).forEach(addRow);
 comboRes.allRows.slice(0, 2).forEach(addRow);
 if (comboRes.s22Rows[0]) addRow(comboRes.s22Rows[0]);
@@ -15794,18 +16214,19 @@ for (let j = 0; j < 3; j++) applySetPatch(pArr[j], bestCombo[j]);
 }
 };
 
-// 3. Joint 3-Slot Sigil Combinatorial Optimizer (independent screening without blocking -> full 3P Cartesian search)
+// 3. Joint 3-Slot Sigil Combinatorial Optimizer (respects lockSigil)
 const optSigilsJoint = (clearOthersOnScreen = false) => {
 const saved = pArr.map(p => ({ sigil: p.sigil, sigilLv: p.sigilLv }));
+const isSigL = (j) => !!(orderedSlots[j]?.lockSigil && orderedSlots[j]?.sigil);
 const pools = [[], [], []];
 for (let si = 0; si < 3; si++) {
-if (orderedSlots[si]?.lockSigil && orderedSlots[si]?.sigil) {
+if (isSigL(si)) {
 pools[si] = [{ id: pArr[si].sigil, lv: pArr[si].sigilLv || 1, design: false }];
 continue;
 }
 if (clearOthersOnScreen) {
 for (let j = 0; j < 3; j++) {
-if (j !== si && !(orderedSlots[j]?.lockSigil && orderedSlots[j]?.sigil)) {
+if (j !== si && !isSigL(j)) {
 pArr[j].sigil = 'none'; pArr[j].sigilLv = 1;
 } else {
 pArr[j].sigil = saved[j].sigil; pArr[j].sigilLv = saved[j].sigilLv;
@@ -15834,10 +16255,10 @@ let bestScore = -1, bestTriple = null;
 for (const s0 of pools[0]) {
 pArr[0].sigil = s0.id; pArr[0].sigilLv = s0.lv;
 for (const s1 of pools[1]) {
-if (opts.noDupSigil && s1.id !== 'none' && s1.id === s0.id) continue;
+if (opts.noDupSigil && s1.id !== 'none' && s1.id === s0.id && !(isSigL(0) && isSigL(1))) continue;
 pArr[1].sigil = s1.id; pArr[1].sigilLv = s1.lv;
 for (const s2 of pools[2]) {
-if (opts.noDupSigil && s2.id !== 'none' && (s2.id === s0.id || s2.id === s1.id)) continue;
+if (opts.noDupSigil && s2.id !== 'none' && ((s2.id === s0.id && !(isSigL(0) && isSigL(2))) || (s2.id === s1.id && !(isSigL(1) && isSigL(2))))) continue;
 pArr[2].sigil = s2.id; pArr[2].sigilLv = s2.lv;
 const tie = (s0.design ? 0.3 : 0) + (s1.design ? 0.3 : 0) + (s2.design ? 0.3 : 0);
 const sc = evalP(pArr) + tie;
@@ -15850,7 +16271,7 @@ for (let j = 0; j < 3; j++) { pArr[j].sigil = bestTriple[j].id; pArr[j].sigilLv 
 }
 };
 
-// 4. Joint 3-Slot Kibo + Gene Preset Combinatorial Optimizer
+// 4. Joint 3-Slot Kibo + Gene Preset Combinatorial Optimizer (respects lockKibo)
 const genePresetLabel = { default:'키보 추천', crit:'실전 치명딜', ol:'실전 초월딜', party:'파티 버프' };
 const chosenGenePreset = ['default', 'default', 'default'];
 const optGenePresetsAll = () => {
@@ -15873,12 +16294,18 @@ chosenGenePreset[si] = bestMode;
 const kiboShortlists = [[], [], []];
 const optKibosJoint = (useShortlist = false, refineTopGenes = true) => {
 const saved = pArr.map(p => ({ kibo: p.kibo, kiboGenes: p.kiboGenes }));
+const isKbL = (j) => !!(orderedSlots[j]?.lockKibo && orderedSlots[j]?.kibo != null);
 const pools = [[], [], []];
 
-// Independent screening per slot with other slots cleared so NO shared-buff collision or 1P lock hides a candidate!
 for (let si = 0; si < 3; si++) {
+if (isKbL(si)) {
+pools[si] = [KIBOS[pArr[si].kibo] || KIBOS.none];
+continue;
+}
 for (let j = 0; j < 3; j++) {
-if (j !== si) { pArr[j].kibo = 'none'; pArr[j].kiboGenes = null; }
+if (j === si) continue;
+if (isKbL(j)) { pArr[j].kibo = saved[j].kibo; pArr[j].kiboGenes = saved[j].kiboGenes; }
+else { pArr[j].kibo = 'none'; pArr[j].kiboGenes = null; }
 }
 const basePool = (useShortlist && kiboShortlists[si].length) ? kiboShortlists[si] : KIBO_LIST;
 const scored = [];
@@ -15897,26 +16324,26 @@ top.push(KIBOS[saved[si].kibo]);
 }
 pools[si] = top.length ? top : [KIBOS.none];
 }
-// Cross-pollinate top-2 kibos across slots so swap assignments are always reachable
 const crossTop = [];
 for (let si = 0; si < 3; si++) {
+if (isKbL(si)) continue;
 pools[si].slice(0, 2).forEach(kb => { if (kb && kb.id !== 'none' && !crossTop.some(x => x.id === kb.id)) crossTop.push(kb); });
 }
 for (let si = 0; si < 3; si++) {
+if (isKbL(si)) continue;
 crossTop.forEach(kb => {
 if (pools[si].length < 7 && !pools[si].some(x => x.id === kb.id)) pools[si].push(kb);
 });
 }
 
-// Evaluate ALL valid 3-slot (k0, k1, k2) triples simultaneously!
 const topTriples = [];
 for (const k0 of pools[0]) {
 pArr[0].kibo = k0.id; pArr[0].kiboGenes = null;
 for (const k1 of pools[1]) {
-if (opts.noDupKibo && k1.id !== 'none' && k1.id === k0.id) continue;
+if (opts.noDupKibo && k1.id !== 'none' && k1.id === k0.id && !(isKbL(0) && isKbL(1))) continue;
 pArr[1].kibo = k1.id; pArr[1].kiboGenes = null;
 for (const k2 of pools[2]) {
-if (opts.noDupKibo && k2.id !== 'none' && (k2.id === k0.id || k2.id === k1.id)) continue;
+if (opts.noDupKibo && k2.id !== 'none' && ((k2.id === k0.id && !(isKbL(0) && isKbL(2))) || (k2.id === k1.id && !(isKbL(1) && isKbL(2))))) continue;
 pArr[2].kibo = k2.id; pArr[2].kiboGenes = null;
 const d = evalP(pArr);
 if (topTriples.length < 5 || d > topTriples[topTriples.length - 1].d) {
@@ -15930,7 +16357,6 @@ if (topTriples.length > 5) topTriples.pop();
 
 if (topTriples.length) {
 if (refineTopGenes && KIBO_GENE_LIST.length) {
-// Refine gene presets on each of the top-5 Kibo triples so gene-dependent kibos win fairly!
 let bestFinalD = -1, bestFinalIds = topTriples[0].ids, bestFinalGenes = null, bestFinalModes = null;
 for (const cand of topTriples) {
 for (let j = 0; j < 3; j++) { pArr[j].kibo = cand.ids[j]; pArr[j].kiboGenes = null; }
@@ -15992,9 +16418,16 @@ function renderRecPicker() {
 const grid = document.getElementById('recPickGrid');
 const lockGrid = document.getElementById('recLockGrid');
 if (!grid || !HERO_LIST.length) return;
+recSlots.forEach(ensureRecSlotShape);
+const envNow = readEnv();
 const sCols = ['var(--wind)', 'var(--water)', 'var(--maple)'];
 const slotRoles = ['1P 메인', '2P 서브', '3P 서폿'];
-const lockCnt = recSlots.reduce((acc, sl) => acc + (sl.lockConst ? 1 : 0) + (sl.lockSigil && sl.sigil ? 1 : 0), 0);
+const lockCnt = recSlots.reduce((acc, sl) => acc
+  + (sl.lockConst ? 1 : 0)
+  + (sl.lockSigil && sl.sigil ? 1 : 0)
+  + (sl.lockKibo && sl.kibo != null ? 1 : 0)
+  + (sl.lockWeapon ? 1 : 0)
+  + (sl.lockGear && sl.gear ? 1 : 0), 0);
 const unlBtn = document.getElementById('recUnlockAllBtn');
 if (unlBtn) unlBtn.style.opacity = lockCnt > 0 ? '1' : '0.55';
 const advBadge = document.getElementById('recAdvBadge');
@@ -16003,7 +16436,16 @@ if (advBadge) {
   advBadge.className = `cbadge ${lockCnt > 0 ? 'part' : 'dim'}`;
 }
 const statusSum = document.getElementById('recLockStatusSummary');
-if (statusSum) statusSum.textContent = lockCnt > 0 ? `🔒 고정 항목 ${lockCnt}개 적용 중` : '';
+if (statusSum) {
+  const parts = [];
+  if (lockCnt > 0) parts.push(`🔒 고정 ${lockCnt}건`);
+  if (recDirty && recResults && !recComputing) parts.push(`<span style="color:var(--accent);">● 변경 사항 있음 — [최적 빌드 계산 ✨]을 눌러 갱신</span>`);
+  statusSum.innerHTML = parts.join(' · ');
+}
+const runBtn = document.getElementById('recRunBtn');
+if (runBtn && !recComputing) {
+  runBtn.textContent = (recDirty && recResults) ? '최적 빌드 다시 계산 ✨' : '최적 빌드 계산 ✨';
+}
 
 const curRes = recResults && recResults[recResults.activeKey];
 const curIds = recSlots.map(s => s.id).slice().sort().join('|');
@@ -16016,11 +16458,25 @@ if (hasMatchRes) {
   grid.innerHTML = `<div class="party-cards" style="padding:0;">${pArr.map((p, si) => {
     const origIdx = Math.max(0, recSlots.findIndex(x => x.id === p.id));
     const rSl = recSlots[origIdx] || {};
-    const h = HERO_DB[p.id], kb = KIBOS[p.kibo || 'none'] || KIBOS.none, sig = resolveSigil(p.sigil);
-    const s2 = sim.s2List[si], gInfo = s2?.gear || {};
+    ensureRecSlotShape(rSl);
+    const h = HERO_DB[p.id];
+    const dispKbId = (rSl.lockKibo && rSl.kibo != null) ? rSl.kibo : (p.kibo || 'none');
+    const kb = KIBOS[dispKbId] || KIBOS.none;
+    const kbPending = !!(rSl.lockKibo && dispKbId !== (p.kibo || 'none'));
+    const dispSigId = (rSl.lockSigil && rSl.sigil) ? findSigilId(rSl.sigil) : p.sigil;
+    const dispSigLv = (rSl.lockSigil && rSl.sigil) ? (rSl.sigilLv || 1) : (p.sigilLv || 1);
+    const sig = resolveSigil(dispSigId);
+    const sigPending = !!(rSl.lockSigil && (dispSigId !== p.sigil || dispSigLv !== p.sigilLv));
+    const s2 = sim.s2List[si];
+    const dispGearSrc = {
+      ...p,
+      weapon: rSl.lockWeapon ? rSl.weapon : p.weapon,
+      ...(rSl.lockGear && rSl.gear ? rSl.gear : {})
+    };
+    const gInfo = (rSl.lockWeapon || rSl.lockGear) ? resolveGearLoadout(dispGearSrc, envNow) : (s2?.gear || resolveGearLoadout(p, envNow));
     const share = (sim.slotDmg[si] / tot) * 100, dps = sim.slotDmg[si] / Math.max(0.1, sim.realTime || sim.totalTime);
     const elCol = ELEM_META[h?.els?.[0] || 'none']?.c || '#64748b';
-    const gSlots = getEffectiveKiboGenes(p, kb);
+    const gSlots = getEffectiveKiboGenes(kbPending ? { ...p, kibo: kb.id, kiboGenes: null } : p, kb);
     const genePills = gSlots.slice(0, 4).map((e, gi) => {
       const r = resolveGeneTier(e);
       if (!r) return '';
@@ -16039,8 +16495,11 @@ if (hasMatchRes) {
       const nm = gp.item ? `${gp.tag}: ${gp.item.nameKo || gp.item.name}` : `${gp.tag}: 미장착`;
       return `<div class="p-gear-tile" title="${escHtml(nm)}">${gearIconHtml(gp.item, gp.setKey, gp.partKey, gp.tag, true)}<span class="p-gear-tile-tag">${gp.tag}</span></div>`;
     }).join('');
-    const isSL = !!(rSl.lockSigil && rSl.sigil === sig.id);
-    const hidEsc = escTip(p.id), sidEsc = escTip(sig.id);
+    const isSL = !!rSl.lockSigil;
+    const isKL = !!rSl.lockKibo;
+    const isGL = !!(rSl.lockWeapon || rSl.lockGear);
+    const gearLockTag = (rSl.lockWeapon && rSl.lockGear) ? '🔒 고정' : (rSl.lockWeapon ? '🔒 무기' : (rSl.lockGear ? '🔒 방어구' : '🔓 고정'));
+    const hidEsc = escTip(p.id), sidEsc = escTip(sig.id), kidEsc = escTip(kb.id);
 
     return `<div class="p-card" style="cursor:default;">
       <div class="p-card-top" style="background:linear-gradient(115deg, ${elCol}30 0%, ${elCol}12 52%, transparent 100%);">
@@ -16060,12 +16519,15 @@ if (hasMatchRes) {
         <div class="av-lg" style="cursor:pointer;" onclick="openHeroModal(${origIdx},'rec')" title="클릭하여 캐릭터 교체">${avatarHtml(p.id, `<span class="av-slot-tag">${si+1}P</span><button class="av-swap-btn" onclick="event.stopPropagation();openHeroModal(${origIdx},'rec')">교체</button>`)}</div>
       </div>
       <div class="p-card-rows">
-        <div class="p-vrow">
+        <div class="p-vrow clickable" onclick="openRecKiboModalByHero('${hidEsc}')" title="클릭하여 고정 키보 변경">
           <span class="p-vrow-lbl">키보</span>
           <div class="p-vrow-ico">${kiboIconHtml(kb)}</div>
           <div class="p-vrow-main">
-            <div class="p-vrow-title">${kb.id==='none'?'미장착':escHtml(kb.name)} ${kbEls.map(e => elemIconHtml(e, 15)).join('')}</div>
-            <div class="p-vrow-sub">${kb.id==='none'?'-':`<span style="color:var(--accent);font-weight:700;">${escHtml(genePresets[si])}</span>`}</div>
+            <div class="p-vrow-title" style="justify-content:space-between;">
+              <span style="overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:4px;">${kb.id==='none'?'미장착':escHtml(kb.name)} ${kbEls.map(e => elemIconHtml(e, 15)).join('')}</span>
+              <button class="rec-lock-btn ${isKL?'locked':''}" onclick="event.stopPropagation();toggleRecResultKiboLock('${hidEsc}','${kidEsc}')">${isKL?'🔒 고정':'🔓 고정'}</button>
+            </div>
+            <div class="p-vrow-sub">${kb.id==='none'?'-':`<span style="color:var(--accent);font-weight:700;">${kbPending ? '계산 대기 중' : escHtml(genePresets[si])}</span>`}</div>
           </div>
         </div>
         <div class="p-vrow clickable" onclick="openRecSigilModalByHero('${hidEsc}')" title="클릭하여 고정 영자 변경">
@@ -16073,17 +16535,18 @@ if (hasMatchRes) {
           <div class="p-vrow-ico">${sigilIconHtml(sig)}</div>
           <div class="p-vrow-main">
             <div class="p-vrow-title" style="justify-content:space-between;">
-              <span style="overflow:hidden;text-overflow:ellipsis;">${escHtml(sig.name)} <span class="num" style="color:var(--accent);">R${p.sigilLv}</span></span>
-              <button class="rec-lock-btn ${isSL?'locked':''}" onclick="event.stopPropagation();toggleRecResultSigilLock('${hidEsc}','${sidEsc}',${p.sigilLv||1})">${isSL?'🔒 고정':'🔓 고정'}</button>
+              <span style="overflow:hidden;text-overflow:ellipsis;">${escHtml(sig.name)}${sig.id==='none'?'':` <span class="num" style="color:var(--accent);">R${dispSigLv}</span>`}${sigPending?' <span style="font-size:10.5px;color:var(--muted);">(대기)</span>':''}</span>
+              <button class="rec-lock-btn ${isSL?'locked':''}" onclick="event.stopPropagation();toggleRecResultSigilLock('${hidEsc}','${sidEsc}',${dispSigLv})">${isSL?'🔒 고정':'🔓 고정'}</button>
             </div>
           </div>
         </div>
-        <div class="p-vrow p-gear-vrow">
+        <div class="p-vrow p-gear-vrow clickable" onclick="openRecGearModalByHero('${hidEsc}')" title="클릭하여 고정 무기 · 방어구 편집">
           <span class="p-vrow-lbl">장비</span>
           <div class="p-gear-strip-wrap">
             <div class="p-gear-strip">${gearStripHtml}</div>
-            <div class="p-gear-set-line">
-              <span>${escHtml(fmtPartySetDisplay(p))}</span>
+            <div class="p-gear-set-line" style="justify-content:space-between;">
+              <span>${escHtml(fmtPartySetDisplay(dispGearSrc))}</span>
+              <button class="rec-lock-btn ${isGL?'locked':''}" onclick="event.stopPropagation();toggleRecResultGearLock('${hidEsc}')">${gearLockTag}</button>
             </div>
           </div>
         </div>
@@ -16097,7 +16560,7 @@ if (hasMatchRes) {
         <div class="rec-card-fold-body">
           <div><b>5★ 무기:</b> ${escHtml(gInfo.weapon?.nameKo || '미장착')}</div>
           <div><b>방어구·장신구:</b> ${escHtml(gInfo.chest?.nameKo || '-')} · ${escHtml(gInfo.greaves?.nameKo || '-')} · ${escHtml(gInfo.helm?.nameKo || '-')} · ${escHtml(gInfo.bracers?.nameKo || '-')}</div>
-          <div><b>세트 효과:</b> ${escHtml(fmtGearSetDesc(p))}</div>
+          <div><b>세트 효과:</b> ${escHtml(fmtGearSetDesc(dispGearSrc))}</div>
           ${kb.id !== 'none' ? `<div><b>키보 Q:</b> ${escHtml(fmtKiboQShort(kb, getCurKiboLvIdx()))}</div>` : ''}
           <div class="num" style="padding-top:5px;border-top:1px dashed var(--border);"><b>스탯:</b> 공 ${fmt(s2.atk)} · 치확 ${(s2.cr*100).toFixed(1)}% · 치피 ${(s2.cd*100).toFixed(0)}% · 초월 ${fmt(s2.mast)}</div>
         </div>
@@ -16110,6 +16573,10 @@ if (hasMatchRes) {
     const elCol = ELEM_META[h?.els?.[0] || 'none']?.c || '#64748b';
     const hasSigLock = !!(sl.lockSigil && sl.sigil);
     const lSig = hasSigLock ? resolveSigil(sl.sigil) : null;
+    const hasKbLock = !!(sl.lockKibo && sl.kibo != null);
+    const lKb = hasKbLock ? (KIBOS[sl.kibo] || KIBOS.none) : null;
+    const hasGearLock = !!(sl.lockWeapon || (sl.lockGear && sl.gear));
+    const gearSummary = hasGearLock ? fmtRecGearLockSummary(sl, envNow) : '자동 추천 (클릭하여 고정)';
     return `<div class="p-card" style="cursor:default;">
       <div class="p-card-top" style="background:linear-gradient(115deg, ${elCol}30 0%, ${elCol}12 52%, transparent 100%);">
         <div class="p-card-head-left">
@@ -16124,14 +16591,24 @@ if (hasMatchRes) {
             <span style="font-weight:800;color:var(--text);">${escHtml(h.role)}</span>
             ${(h.els || []).map(e => `<span style="display:inline-flex;align-items:center;gap:4px;font-weight:700;">${elemIconHtml(e, 16)}${ELEM_META[e]?.n || '무'}</span>`).join('')}
           </div>
-          <div class="p-card-dps num" style="color:var(--muted);font-size:13px;">${recComputing ? '최적 빌드 계산 중...' : '최적 빌드 계산 대기'}</div>
+          <div class="p-card-dps num" style="color:var(--muted);font-size:13px;">${recComputing ? '최적 빌드 계산 중...' : '계산 버튼 대기 중'}</div>
         </div>
         <div class="av-lg" style="cursor:pointer;" onclick="openHeroModal(${i},'rec')">${avatarHtml(h.id, `<span class="av-slot-tag">${i+1}P</span><button class="av-swap-btn" onclick="event.stopPropagation();openHeroModal(${i},'rec')">교체</button>`)}</div>
       </div>
       <div class="p-card-rows">
-        <div class="p-vrow clickable" onclick="openSigilModal(${i},'rec')" style="border-bottom:none;">
+        <div class="p-vrow clickable" onclick="openKiboModal(${i},'rec')">
+          <span class="p-vrow-lbl">키보</span>
+          ${hasKbLock ? `<div class="p-vrow-ico" style="width:36px;height:36px;">${kiboIconHtml(lKb)}</div>` : ''}
+          <div class="p-vrow-main" style="font-size:13px;color:${hasKbLock?'var(--text)':'var(--muted)'};font-weight:${hasKbLock?800:600};">${hasKbLock ? `🔒 ${escHtml(lKb.name)}` : '자동 추천 (클릭하여 고정)'}</div>
+        </div>
+        <div class="p-vrow clickable" onclick="openSigilModal(${i},'rec')">
           <span class="p-vrow-lbl">영자</span>
-          <div class="p-vrow-main" style="font-size:13px;color:var(--muted);">${hasSigLock && lSig ? `🔒 ${escHtml(lSig.name)} R${sl.sigilLv||1}` : '자동 추천 (클릭하여 고정)'}</div>
+          ${hasSigLock && lSig ? `<div class="p-vrow-ico" style="width:36px;height:36px;">${sigilIconHtml(lSig)}</div>` : ''}
+          <div class="p-vrow-main" style="font-size:13px;color:${hasSigLock?'var(--text)':'var(--muted)'};font-weight:${hasSigLock?800:600};">${hasSigLock && lSig ? `🔒 ${escHtml(lSig.name)}${lSig.id==='none'?'':` R${sl.sigilLv||1}`}` : '자동 추천 (클릭하여 고정)'}</div>
+        </div>
+        <div class="p-vrow clickable" onclick="openRecGearModal(${i})" style="border-bottom:none;">
+          <span class="p-vrow-lbl">장비</span>
+          <div class="p-vrow-main" style="font-size:13px;color:${hasGearLock?'var(--text)':'var(--muted)'};font-weight:${hasGearLock?800:600};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${hasGearLock ? `🔒 ${escHtml(gearSummary)}` : gearSummary}</div>
         </div>
       </div>
     </div>`;
@@ -16144,7 +16621,10 @@ if (lockGrid) {
     const hasSigLock = !!(sl.lockSigil && sl.sigil);
     const lSig = hasSigLock ? resolveSigil(sl.sigil) : null;
     const sigRoleOk = !lSig || isSigilActive(lSig, h.role);
-    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+    const hasKbLock = !!(sl.lockKibo && sl.kibo != null);
+    const lKb = hasKbLock ? (KIBOS[sl.kibo] || KIBOS.none) : null;
+    const hasGearLock = !!(sl.lockWeapon || (sl.lockGear && sl.gear));
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
         <span style="font-weight:800;font-size:13px;">${i+1}P · ${escHtml(h.id)}</span>
         <button class="rec-lock-btn ${sl.lockConst?'locked':''}" onclick="toggleRecConstLock(${i})">${sl.lockConst?'🔒 돌파 고정중':'🔓 돌파 고정'}</button>
@@ -16164,6 +16644,27 @@ if (lockGrid) {
         <span style="font-size:12.5px;color:var(--muted);">영자 자동 추천</span>
         <button class="rec-lock-btn" onclick="openSigilModal(${i},'rec')">🔒 영자 고정</button>
       </div>`}
+      ${hasKbLock ? `<div class="rec-sigil-lock-bar locked">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;cursor:pointer;" onclick="openKiboModal(${i},'rec')">
+          <div class="rec-sigil-mini-ico">${kiboIconHtml(lKb)}</div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(lKb.name)}</div>
+          </div>
+        </div>
+        <button class="btn xs" onclick="clearRecKiboLock(${i})">해제</button>
+      </div>` : `<div class="rec-sigil-lock-bar">
+        <span style="font-size:12.5px;color:var(--muted);">키보 자동 추천</span>
+        <button class="rec-lock-btn" onclick="openKiboModal(${i},'rec')">🔒 키보 고정</button>
+      </div>`}
+      ${hasGearLock ? `<div class="rec-sigil-lock-bar locked">
+        <div style="min-width:0;flex:1;cursor:pointer;" onclick="openRecGearModal(${i})">
+          <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(fmtRecGearLockSummary(sl, envNow))}</div>
+        </div>
+        <button class="btn xs" onclick="clearRecGearLock(${i})">해제</button>
+      </div>` : `<div class="rec-sigil-lock-bar">
+        <span style="font-size:12.5px;color:var(--muted);">장비 자동 추천</span>
+        <button class="rec-lock-btn" onclick="openRecGearModal(${i})">🔒 장비 고정</button>
+      </div>`}
     </div>`;
   }).join('');
 }
@@ -16174,6 +16675,7 @@ if (!HERO_LIST.length || recComputing) return;
 const wrap = document.getElementById('recResultWrap');
 const btn = document.getElementById('recRunBtn');
 recComputing = true;
+recDirty = false;
 renderRecPicker();
 if (btn) btn.textContent = '계산 중...';
 const modeTxt = recCycleMode === 'auto' ? '1분·2분 사이클' : `${fmtRecTargetLabel(recCycleMode)} 사이클`;
@@ -16195,6 +16697,7 @@ if (recCycleMode === 'auto' || recCycleMode === '60') out['60'] = optimizePartyF
 if (recCycleMode === 'auto' || recCycleMode === '120') out['120'] = optimizePartyForTarget(ordered, 120, opts);
 recResults = out;
 recComputing = false;
+recDirty = false;
 renderRecResult();
 } catch (err) {
 console.error('[BuildRec]', err);
@@ -16203,7 +16706,7 @@ renderRecPicker();
 if (wrap) wrap.innerHTML = `<div class="box" style="color:var(--debuff);padding:18px;">빌드 추천 계산 오류: ${escHtml(err.message)}</div>`;
 } finally {
 recComputing = false;
-if (btn) btn.textContent = '최적 빌드 계산 ✨';
+if (btn) btn.textContent = (recDirty && recResults) ? '최적 빌드 다시 계산 ✨' : '최적 빌드 계산 ✨';
 }
 }, 20);
 }
@@ -16381,11 +16884,22 @@ toast(`"${name}" 프리셋으로 저장했습니다.`);
 function renderRecView() {
 if (!HERO_LIST.length) return;
 recSlots.forEach((sl, idx) => {
+ensureRecSlotShape(sl);
 if (!HERO_DB[sl.id]) sl.id = party[idx]?.id || HERO_LIST[idx]?.id;
 });
 renderRecPicker();
-if (!recResults) runBuildRecommendation();
-else renderRecResult();
+if (recResults) {
+renderRecResult();
+} else {
+const wrap = document.getElementById('recResultWrap');
+if (wrap) {
+wrap.innerHTML = `<div class="box" style="text-align:center;padding:30px 20px;color:var(--muted);">
+  <div style="font-size:15.5px;font-weight:800;color:var(--text);margin-bottom:6px;">캐릭터 · 고정 조건(돌파 · 영자 · 키보 · 장비)을 설정한 뒤 계산하세요</div>
+  <div style="font-size:13px;margin-bottom:14px;">각 카드의 <b>키보 · 영자 · 장비</b> 행을 클릭하면 원하는 항목만 미리 고정해 두고 나머지를 자동 최적화할 수 있습니다.</div>
+  <button class="btn primary" onclick="runBuildRecommendation()">최적 빌드 계산 ✨</button>
+</div>`;
+}
+}
 }
 
 async function bootApp(forceRefresh = false) {
@@ -16477,7 +16991,7 @@ const TOUR_STEPS = [
     page: 'view-rec',
     selector: '#view-rec .rec-top-card',
     title: '[빌드 추천] 캐릭터 3명 자동 최적화',
-    desc: '원하는 캐릭터 3명만 고르면 <b>1사이클(24s) · 1분 · 2분</b> 최적 로테이션과 추천 장비·영자·키보·인자를 자동 탐색해 상단 카드에 바로 표시합니다. 돌파나 영자를 <b>🔒 고정</b>한 채 나머지만 최적화하거나 시뮬레이터에 즉시 적용해 보세요.'
+    desc: '캐릭터 3명과 원하는 <b>돌파 · 영자 · 키보 · 장비 🔒 고정</b> 조건을 고른 뒤 <b>최적 빌드 계산 ✨</b> 버튼을 누르면 1사이클(24s)·1분·2분 최적 로테이션과 추천 세팅을 계산해 상단 카드에 표시합니다.'
   },
   {
     page: 'view-docs',
@@ -16633,8 +17147,9 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') finishOnboardingTour(true);
     else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); nextTourStep(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); prevTourStep(); }
-  } else if (e.key === 'Escape' && document.getElementById('guideModal')?.classList.contains('open')) {
-    closeGuideModal();
+  } else if (e.key === 'Escape') {
+    if (document.getElementById('recGearModal')?.classList.contains('open')) closeRecGearModal();
+    else if (document.getElementById('guideModal')?.classList.contains('open')) closeGuideModal();
   }
 });
 
