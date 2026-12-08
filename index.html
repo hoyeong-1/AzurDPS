@@ -1212,6 +1212,7 @@ transition:transform .2s;
 .vibe-card:hover .vibe-set-mosaic-cell { transform:scale(1.03); }
 .vibe-set-mosaic-cell img { width:100%; height:100%; object-fit:contain; display:block; }
 .vibe-side-art.kibo-fill img { width:100%; height:100%; object-fit:contain; transform:scale(1.08); display:block; }
+.kibo-art-img { object-fit:contain !important; padding:2px; }
 .gear-thumb-sm {
 width:42px; height:42px; border-radius:8px; overflow:hidden; flex-shrink:0;
 background:var(--surface-2); border:1px solid var(--border-strong);
@@ -2604,19 +2605,35 @@ if (arr.length) return arr;
 }
 return (kb.el && kb.el !== 'none' && ELEM_META[kb.el]) ? [kb.el] : [];
 }
+function resolveKiboObj(kb) {
+if (!kb) return null;
+if (typeof kb === 'string') return KIBOS[kb] || null;
+if (kb.gameId) return kb;
+return KIBOS[kb.id || kb.name] || kb;
+}
+function kiboBaseGameId(kb) {
+const obj = resolveKiboObj(kb);
+if (!obj || obj.id === 'none') return '';
+const m = String(obj.icon || '').match(/tex_icon_pet_(\d+)/);
+if (m && String(obj.gameId || '') !== m[1]) return m[1];
+return '';
+}
 function kiboFallbackUrl(kb) {
-if (!kb || kb.id === 'none') return '';
-if (kb.icon) return kb.icon.startsWith('http') ? kb.icon : `https://azur.analytics.moe${kb.icon}`;
-return kb.gameId ? `${AZUR_ICON_BASE}/pet/tex_icon_pet_${kb.gameId}.png` : '';
+const obj = resolveKiboObj(kb);
+if (!obj || obj.id === 'none') return '';
+if (obj.icon) return obj.icon.startsWith('http') ? obj.icon : `https://azur.analytics.moe${obj.icon}`;
+return obj.gameId ? `${AZUR_ICON_BASE}/pet/tex_icon_pet_${obj.gameId}.png` : '';
 }
 function kiboLocalUrl(kb) {
-if (!kb || kb.id === 'none') return '';
-return kb.gameId ? `${AZUR_IMG_BASE}/kibos/${kb.gameId}.webp` : kiboFallbackUrl(kb);
+const obj = resolveKiboObj(kb);
+if (!obj || obj.id === 'none') return '';
+return obj.gameId ? `${AZUR_IMG_BASE}/kibos/${obj.gameId}.webp` : kiboFallbackUrl(obj);
 }
 function kiboIconUrl(kb) {
-if (!kb || kb.id === 'none') return '';
-if (kb.gameId) return `https://azur.vibeattic.com/kibo/art/${kb.gameId}.webp`;
-return kiboFallbackUrl(kb);
+const obj = resolveKiboObj(kb);
+if (!obj || obj.id === 'none') return '';
+if (obj.gameId) return `https://azur.vibeattic.com/kibo/art/${obj.gameId}.webp`;
+return kiboFallbackUrl(obj);
 }
 function sigilIconHtml(sig) {
 const url = sigilIconUrl(sig), fbUrl = sigilFallbackUrl(sig);
@@ -2628,13 +2645,38 @@ const onErr = (fbUrl && fbUrl !== url)
 : `this.style.display='none';this.nextElementSibling.style.display='flex';`;
 return `<img src="${url}" alt="${escHtml(sig.name)}" loading="lazy" onerror="${onErr}" />${fb}`;
 }
+function handleKiboImgErr(img) {
+const gid = img.dataset.gid || '';
+const baseGid = img.dataset.baseGid || '';
+const locUrl = img.dataset.loc || '';
+const fbUrl = img.dataset.fbUrl || '';
+const cands = [];
+if (gid) cands.push(`https://azur.vibeattic.com/kibo/art/${gid}.webp`);
+if (baseGid && baseGid !== gid) cands.push(`https://azur.vibeattic.com/kibo/art/${baseGid}.webp`);
+if (locUrl) cands.push(locUrl);
+if (fbUrl) cands.push(fbUrl);
+const unique = cands.filter((u, i, a) => u && a.indexOf(u) === i);
+let idx = Number(img.dataset.fb || 0);
+const cur = img.getAttribute('src') || '';
+while (idx < unique.length && unique[idx] === cur) idx++;
+if (idx < unique.length) {
+img.dataset.fb = String(idx + 1);
+img.src = unique[idx];
+} else {
+img.onerror = null;
+img.style.display = 'none';
+if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+}
+}
 function kiboIconHtml(kb) {
-const url = kiboIconUrl(kb), locUrl = kiboLocalUrl(kb), fbUrl = kiboFallbackUrl(kb);
-const em = ELEM_META[kb?.el || 'none'] || ELEM_META.none;
-const fb = `<div class="gear-ico-fb" style="${url?'display:none;':''}background:${em.c}20;color:${em.c};">${kb?.id==='none'?'-':em.s}</div>`;
+const obj = resolveKiboObj(kb);
+const url = kiboIconUrl(obj), locUrl = kiboLocalUrl(obj), fbUrl = kiboFallbackUrl(obj);
+const gid = obj?.gameId != null ? String(obj.gameId) : '';
+const baseGid = kiboBaseGameId(obj);
+const em = ELEM_META[obj?.el || 'none'] || ELEM_META.none;
+const fb = `<div class="gear-ico-fb" style="${url?'display:none;':''}background:${em.c}20;color:${em.c};">${!obj||obj.id==='none'?'-':em.s}</div>`;
 if (!url) return fb;
-const onErr = `const s=Number(this.dataset.fb||0);if(s===0&&'${locUrl}'&&'${locUrl}'!=='${url}'){this.dataset.fb='1';this.src='${locUrl}';}else if(s<=1&&'${fbUrl}'&&'${fbUrl}'!=='${locUrl}'&&'${fbUrl}'!=='${url}'){this.dataset.fb='2';this.src='${fbUrl}';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}`;
-return `<img src="${url}" alt="${escHtml(kb.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="${onErr}" />${fb}`;
+return `<img src="${escHtml(url)}" alt="${escHtml(obj.name || '')}" class="kibo-art-img" loading="lazy" data-gid="${escHtml(gid)}" data-base-gid="${escHtml(baseGid)}" data-loc="${escHtml(locUrl)}" data-fb-url="${escHtml(fbUrl)}" onerror="handleKiboImgErr(this)" />${fb}`;
 }
 const LS_THEME_KEY = 'azur_dps_theme_v1';
 let workbenchOpen = true, effSection = 'all', effViewMode = 'grid';
